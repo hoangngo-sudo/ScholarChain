@@ -11,7 +11,7 @@
 - Seed reviewed (path + sha256): .github/agents/factory-engineer.agent.md — 1c5fb9058956221de0826fe92a1abd6bfeb3dcac77bf4e20dbe305c3e45e0ba2
 - I read the complete seed file line by line: yes
 - Independent review findings I ACCEPT / REJECT / DEFER: ACCEPT
-  - `disable-model-invocation: false` justification (keep false vs set true): ACCEPT; phase 1 need orchestrator delegation
+  - `disable-model-invocation: false` justification: phase 1 need orchestrator delegation
   - floor-not-installed / unfenced `execute` disclosure: ACCEPT
   - residual risk — repo-wide `edit`/`execute` + self-modification: ACCEPT
   - residual risk — auto-invocation enabled; "human work order" not machine-verified: ACCEPT
@@ -20,7 +20,7 @@
   instead of the assignment's `.claude/agents/factory-engineer.md`: acknowledged yes
 - I accept these residual risks: ACCEPT
 - **Decision: RATIFIED**
-- Commit hash accepted (`git rev-parse HEAD` after committing the seed):
+- Commit hash accepted: 246d6642e6cbfc5418abcfb3812436819f4ea26a
 - Signature / initials: MN
 
 ## Agent-assembled factual record (not approval)
