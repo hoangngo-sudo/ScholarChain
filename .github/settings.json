@@ -1,0 +1,6 @@
+{
+  "chat.useHooks": true,
+  "chat.useClaudeHooks": false,
+  "chat.subagents.defaultToAuto": false,
+  "chat.subagents.allowInvocationsFromSubagents": false
+}

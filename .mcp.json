@@ -1,0 +1,76 @@
+{
+  "_scholarchain": {
+    "status": "proposed-not-activated",
+    "phase": "Phase 1",
+    "policy": "Least privilege and read-only discovery. No server was installed, started, or authenticated during Phase 1.",
+    "secret_handling": "Environment values are placeholders only. Never commit a token, access key, session token, or populated credential file.",
+    "activation_gate": "Human ratification plus a bounded trust-boundary probe before any MCP server is used. See docs/agents.md.",
+    "notes": [
+      "The guard hook remains the executable fence even if a server advertises a write tool.",
+      "Every server below is declarative configuration, not evidence of a working connection.",
+      "Provider packages and flags are UNVERIFIED until the activation probe."
+    ]
+  },
+  "mcpServers": {
+    "github-readonly": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_READ_ONLY=1",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}",
+        "GITHUB_READ_ONLY": "1"
+      },
+      "description": "Read-only GitHub repository, issue, and pull-request inspection for ScholarChain.",
+      "trust_boundary": "Sees repository metadata and diffs visible to the supplied token. The token must be a fine-grained read-only token scoped to the ScholarChain repository; never an admin or organization-wide token. No write toolset is intended. Diffs may contain sensitive code, so output stays in the human-approved session."
+    },
+    "aws-api-readonly": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-api-mcp-server@latest",
+        "--read-only"
+      ],
+      "env": {
+        "AWS_PROFILE": "${AWS_PROFILE}",
+        "AWS_REGION": "${AWS_REGION}",
+        "AWS_API_MCP_WORKING_DIR": "${AWS_API_MCP_WORKING_DIR}"
+      },
+      "description": "Read-only AWS API inspection for ScholarChain resources.",
+      "trust_boundary": "Uses the local AWS profile selected by the operator. The server is started with --read-only, and the PreToolUse guard independently denies destructive AWS operations. No credential values are stored here. The profile must use a least-privilege inspection role, not an administrator role. The --read-only flag is UNVERIFIED until the activation probe."
+    },
+    "terraform-docs": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "hashicorp/terraform-mcp-server"
+      ],
+      "env": {},
+      "description": "Terraform provider and resource documentation inspection.",
+      "trust_boundary": "Documentation lookup only. It must not run terraform apply or terraform destroy and must not receive cloud credentials. Terraform execution stays in the human-approved deploy path."
+    },
+    "aws-docs": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-documentation-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "description": "AWS documentation lookup for service behavior and API reference.",
+      "trust_boundary": "Public documentation lookup only. No AWS credentials are required or permitted. Do not add account identifiers, secrets, or private resource names to documentation queries."
+    }
+  }
+}

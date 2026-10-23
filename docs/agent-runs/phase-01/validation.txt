@@ -1,0 +1,129 @@
+# Phase 1 static validation (independently re-run by orchestrator)
+
+UTC 2026-10-19T06:34:06Z
+
+## validate-agent-files.sh
+
+PASS: 29
+  PASS JSON parse: 4 files
+  PASS .claude/agents: 18 agents with required fields and report contracts
+  PASS .github/agents: 18 agents with required fields and report contracts
+  PASS parity: build-engineer bodies match
+  PASS parity: domain-engineer bodies match
+  PASS parity: dataset-engineer bodies match
+  PASS parity: hadoop-engineer bodies match
+  PASS parity: entity-resolution-engineer bodies match
+  PASS parity: spark-engineer bodies match
+  PASS parity: storage-engineer bodies match
+  PASS parity: rag-engineer bodies match
+  PASS parity: service-engineer bodies match
+  PASS parity: test-engineer bodies match
+  PASS parity: code-reviewer bodies match
+  PASS parity: infra-engineer bodies match
+  PASS parity: deploy-engineer bodies match
+  PASS parity: experiment-engineer bodies match
+  PASS parity: documentation-engineer bodies match
+  PASS parity: incident-responder bodies match
+  PASS parity: dependency-updater bodies match
+  PASS commands: 10 files with agent, inputs, gates, refusals
+  PASS .claude/settings.json hook command back-references exist
+  PASS .github/settings.json: canonical Copilot control-plane keys present
+  PASS .github/hooks/hooks.json hook command back-references exist
+  PASS hooks: 8 executable scripts pass bash -n
+  PASS docs/agents.md: ownership, routing, reviewer, naming, and model policy present
+  PASS CLAUDE.md: identity, boundaries, definition of done, security, and model policy present
+  PASS docs/agent-runs/README.md: evidence format and immutability rules present
+  PASS .mcp.json: four declarative least-privilege servers with trust boundaries
+WARN: 1
+  WARN parity: factory-engineer is an intentional adapted-mirror exception
+ALL STATIC VALIDATIONS PASSED
+
+validator_exit=0
+
+## JSON parse
+PASS .claude/settings.json
+PASS .github/settings.json
+PASS .github/hooks/hooks.json
+PASS .mcp.json
+
+## bash -n
+PASS .claude/hooks/format-scala.sh
+PASS .claude/hooks/guard-dangerous.sh
+PASS .claude/hooks/validate-agent-files.sh
+PASS .claude/hooks/verify-tests-ran.sh
+PASS .github/hooks/format-scala.sh
+PASS .github/hooks/guard-dangerous.sh
+PASS .github/hooks/validate-agent-files.sh
+PASS .github/hooks/verify-tests-ran.sh
+
+## executable bits
+EXEC .claude/hooks/format-scala.sh
+EXEC .claude/hooks/guard-dangerous.sh
+EXEC .claude/hooks/validate-agent-files.sh
+EXEC .claude/hooks/verify-tests-ran.sh
+EXEC .github/hooks/format-scala.sh
+EXEC .github/hooks/guard-dangerous.sh
+EXEC .github/hooks/validate-agent-files.sh
+EXEC .github/hooks/verify-tests-ran.sh
+
+## hook parity
+082085b58504b7cf85bb9f053f1ca263f4630bb89fb9cc43d7eb4f06e4885571  .claude/hooks/format-scala.sh
+082085b58504b7cf85bb9f053f1ca263f4630bb89fb9cc43d7eb4f06e4885571  .github/hooks/format-scala.sh
+ae5eaf9351821891d00b802ef1df938154edbe6d44c23ef3a7e2dda224041e5b  .claude/hooks/guard-dangerous.sh
+ae5eaf9351821891d00b802ef1df938154edbe6d44c23ef3a7e2dda224041e5b  .github/hooks/guard-dangerous.sh
+bbb70b19a8a766178d5a8e0f4fd66248f5087bf0edcd28d5fc98fcb6e82fc06f  .claude/hooks/validate-agent-files.sh
+bbb70b19a8a766178d5a8e0f4fd66248f5087bf0edcd28d5fc98fcb6e82fc06f  .github/hooks/validate-agent-files.sh
+4110fb24d13f4a8efaca2ee9d3b894021da7e7c4f05ec32f57253cd793d69bd8  .claude/hooks/verify-tests-ran.sh
+4110fb24d13f4a8efaca2ee9d3b894021da7e7c4f05ec32f57253cd793d69bd8  .github/hooks/verify-tests-ran.sh
+
+## reviewer fence
+.github/agents/code-reviewer.agent.md:2:name: code-reviewer
+.github/agents/code-reviewer.agent.md:4:model: 'deepseek-flash'
+.github/agents/code-reviewer.agent.md:5:tools: ['read', 'search']
+.claude/agents/code-reviewer.md:2:name: code-reviewer
+.claude/agents/code-reviewer.md:4:tools: Read, Grep, Glob
+.claude/agents/code-reviewer.md:5:model: deepseek-flash
+
+## model bindings
+     18 model: 'deepseek-flash'
+
+## specialist agents fields
+     18 agents: []
+
+## git status
+?? .claude/
+?? .github/agents/build-engineer.agent.md
+?? .github/agents/code-reviewer.agent.md
+?? .github/agents/dataset-engineer.agent.md
+?? .github/agents/dependency-updater.agent.md
+?? .github/agents/deploy-engineer.agent.md
+?? .github/agents/documentation-engineer.agent.md
+?? .github/agents/domain-engineer.agent.md
+?? .github/agents/entity-resolution-engineer.agent.md
+?? .github/agents/experiment-engineer.agent.md
+?? .github/agents/hadoop-engineer.agent.md
+?? .github/agents/incident-responder.agent.md
+?? .github/agents/infra-engineer.agent.md
+?? .github/agents/rag-engineer.agent.md
+?? .github/agents/service-engineer.agent.md
+?? .github/agents/spark-engineer.agent.md
+?? .github/agents/storage-engineer.agent.md
+?? .github/agents/test-engineer.agent.md
+?? .github/commands/
+?? .github/hooks/
+?? .github/settings.json
+?? .mcp.json
+?? CLAUDE.md
+?? docs/agent-runs/README.md
+?? docs/agent-runs/phase-01/
+?? docs/agents.md
+
+## seed hash
+1c5fb9058956221de0826fe92a1abd6bfeb3dcac77bf4e20dbe305c3e45e0ba2  .github/agents/factory-engineer.agent.md
+
+## diff stat
+ .mcp.json                                          |   76 ++++
+ CLAUDE.md                                          |  103 +++++
+ docs/agent-runs/README.md                          |   78 ++++
+ docs/agents.md                                     |  314 +++++++++++++++
+ 60 files changed, 5696 insertions(+)
