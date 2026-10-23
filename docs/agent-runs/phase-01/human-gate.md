@@ -33,7 +33,7 @@
   - `test-engineer` path boundary prompt-level only
   - same-family review is not cross-model validation
 - **Decision: RATIFIED**
-- Commit hash accepted:
+- Commit hash accepted: d0c115effaa252b194c2559a969197e69b1d34a
 - Signature / initials: MN
 
 ## Agent-assembled factual record (not approval)
