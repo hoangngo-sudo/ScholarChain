@@ -75,4 +75,4 @@ fresh session before the change is effective.
 | Phase | Directory | Status |
 |---|---|---|
 | 0 | `phase-00/` | RATIFIED by Minh Ngo, 2026-10-19; commit `246d6642e6cbfc5418abcfb3812436819f4ea26a` |
-| 1 | `phase-01/` | Proposed control plane; awaiting human ratification |
+| 1 | `phase-01/` | RATIFIED by Minh Ngo, 2026-10-22; commit `0d0c115effaa252b194c2559a969197e69b1d34a`; six post-ratification probes PASS 2026-10-23 (`probes/`); live hook enforcement UNVERIFIED |

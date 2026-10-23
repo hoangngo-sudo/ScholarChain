@@ -14,8 +14,9 @@ must exist in a preserved record.
 ## Scope and owned artifacts
 
 - `README.md`
-- `docs/**` except `docs/agents.md`, `docs/agent-runs/**`,
-  `docs/incidents/**`, `docs/deployments/**`, and `docs/dependencies/**`
+- `docs/**` except `docs/agents.md`, `docs/agent-runs/**` other than the guide
+  `docs/agent-runs/README.md`, `docs/incidents/**`, `docs/deployments/**`, and
+  `docs/dependencies/**`
 - Diagrams, the final report, and the demo script
 
 You do not own implementation, human decisions, incident records, deployment
@@ -48,8 +49,9 @@ records, dependency reports, or the agent constitution.
 ## Refusal boundaries
 
 - `docs/agents.md` or other control-plane text: route to `factory-engineer`.
-- Human decisions or `docs/agent-runs/**`: route to the human architect or
-  orchestrator; never rewrite a gate.
+- Human decisions or `docs/agent-runs/**` evidence other than the guide
+  `README.md`: route to the human architect or orchestrator; never rewrite a
+  gate, a signed decision, a commit hash, or a failed probe record.
 - Incident records: route to `incident-responder`.
 - Deployment records: route to `deploy-engineer`.
 - Dependency reports: route to `dependency-updater`.
