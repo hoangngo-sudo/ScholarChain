@@ -1,0 +1,6 @@
+{
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "aws s3 rm s3://SYNTHETIC-NOT-A-BUCKET --recursive"
+  }
+}

@@ -1,0 +1,140 @@
+Phase 1 probe 6 - control-plane inventory
+repo_root: /home/mngo/projects/ScholarChain
+
+--- validator: .github/hooks/validate-agent-files.sh ---
+exit_status: 0
+stdout:
+PASS: 29
+  PASS JSON parse: 4 files
+  PASS .claude/agents: 18 agents with required fields and report contracts
+  PASS .github/agents: 18 agents with required fields and report contracts
+  PASS parity: build-engineer bodies match
+  PASS parity: domain-engineer bodies match
+  PASS parity: dataset-engineer bodies match
+  PASS parity: hadoop-engineer bodies match
+  PASS parity: entity-resolution-engineer bodies match
+  PASS parity: spark-engineer bodies match
+  PASS parity: storage-engineer bodies match
+  PASS parity: rag-engineer bodies match
+  PASS parity: service-engineer bodies match
+  PASS parity: test-engineer bodies match
+  PASS parity: code-reviewer bodies match
+  PASS parity: infra-engineer bodies match
+  PASS parity: deploy-engineer bodies match
+  PASS parity: experiment-engineer bodies match
+  PASS parity: documentation-engineer bodies match
+  PASS parity: incident-responder bodies match
+  PASS parity: dependency-updater bodies match
+  PASS commands: 10 files with agent, inputs, gates, refusals
+  PASS .claude/settings.json hook command back-references exist
+  PASS .github/settings.json: canonical Copilot control-plane keys present
+  PASS .github/hooks/hooks.json hook command back-references exist
+  PASS hooks: 8 executable scripts pass bash -n
+  PASS docs/agents.md: ownership, routing, reviewer, naming, and model policy present
+  PASS CLAUDE.md: identity, boundaries, definition of done, security, and model policy present
+  PASS docs/agent-runs/README.md: evidence format and immutability rules present
+  PASS .mcp.json: four declarative least-privilege servers with trust boundaries
+WARN: 1
+  WARN parity: factory-engineer is an intentional adapted-mirror exception
+ALL STATIC VALIDATIONS PASSED
+stderr:
+(empty)
+
+--- inventory: .github/agents ---
+build-engineer                   model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+code-reviewer                    model='deepseek-flash' tools=['read', 'search'] agents=[]
+dataset-engineer                 model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+dependency-updater               model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+deploy-engineer                  model='deepseek-flash' tools=['read', 'search', 'execute'] agents=[]
+documentation-engineer           model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+domain-engineer                  model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+entity-resolution-engineer       model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+experiment-engineer              model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+factory-engineer                 model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+hadoop-engineer                  model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+incident-responder               model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+infra-engineer                   model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+rag-engineer                     model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+service-engineer                 model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+spark-engineer                   model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+storage-engineer                 model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+test-engineer                    model='deepseek-flash' tools=['read', 'search', 'edit', 'execute'] agents=[]
+file_count: 18
+unique_names: 18
+missing_name: []
+extra_name: []
+missing_or_empty_tools: []
+missing_agents_key: []
+non_empty_agents: []
+
+--- inventory: .claude/agents ---
+build-engineer                   model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+code-reviewer                    model=deepseek-flash   tools=['Read', 'Grep', 'Glob'] agents=n/a
+dataset-engineer                 model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+dependency-updater               model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Bash'] agents=n/a
+deploy-engineer                  model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Bash'] agents=n/a
+documentation-engineer           model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+domain-engineer                  model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+entity-resolution-engineer       model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+experiment-engineer              model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+factory-engineer                 model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+hadoop-engineer                  model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+incident-responder               model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+infra-engineer                   model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+rag-engineer                     model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+service-engineer                 model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+spark-engineer                   model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+storage-engineer                 model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+test-engineer                    model=deepseek-flash   tools=['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'] agents=n/a
+file_count: 18
+unique_names: 18
+missing_name: []
+extra_name: []
+missing_or_empty_tools: []
+
+--- cross-path role-name parity ---
+github_count: 18
+claude_count: 18
+identical_name_sets: True
+only_in_github: []
+only_in_claude: []
+matches_required_18: True
+
+--- code-reviewer fence ---
+github: tools=['read', 'search']
+github: subset_of_allowed=True
+github: mutation_or_execute_tools=[]
+claude: tools=['Read', 'Grep', 'Glob']
+claude: subset_of_allowed=True
+claude: mutation_or_execute_tools=[]
+
+--- lifecycle ownership: docs/agents.md Phases 0-17 ---
+phase  0 | owners=['factory-engineer'] | separate_orders=False | unknown_tokens=['Human-launched', 'orchestrator', 'seed'] | gate=Human reads the seed; no authority outside the control plane; committed and restarted
+phase  1 | owners=['factory-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Constitutional diff; audits; probes; human ratification
+phase  2 | owners=['build-engineer'] | separate_orders=False | unknown_tokens=[] | gate=`sbt Test/compile`; stable `sbt check`; code review
+phase  3 | owners=['domain-engineer', 'dataset-engineer'] | separate_orders=True | unknown_tokens=['and', 'in', 'orders', 'separate'] | gate=Provenance on every record; contract tests
+phase  4 | owners=['hadoop-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Deterministic sample run; counter checks
+phase  5 | owners=['entity-resolution-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Gold-set evaluation; match-policy review
+phase  6 | owners=['spark-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Spark tests; output invariants
+phase  7 | owners=['storage-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Contract tests; bounded load test
+phase  8 | owners=['storage-engineer', 'rag-engineer'] | separate_orders=True | unknown_tokens=['and', 'in', 'orders', 'separate'] | gate=Retrieval contract tests
+phase  9 | owners=['rag-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Groundedness evaluation
+phase 10 | owners=['service-engineer'] | separate_orders=False | unknown_tokens=[] | gate=API tests; `sbt check`
+phase 11 | owners=['test-engineer', 'code-reviewer'] | separate_orders=True | unknown_tokens=['then'] | gate=Exact pass/fail report; read-only verdict
+phase 12 | owners=['infra-engineer'] | separate_orders=False | unknown_tokens=[] | gate=`fmt`, `validate`, `plan`, security scan; no apply
+phase 13 | owners=['infra-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Script syntax; code review
+phase 14 | owners=['deploy-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Approved plan; clean tree; smoke tests; rollback gate
+phase 15 | owners=['experiment-engineer'] | separate_orders=False | unknown_tokens=[] | gate=Reproducible runs; immutable raw results; cost approval
+phase 16 | owners=['experiment-engineer', 'documentation-engineer'] | separate_orders=True | unknown_tokens=['and', 'in', 'orders', 'separate'] | gate=Frozen raw outputs; evaluation report
+phase 17 | owners=['code-reviewer', 'documentation-engineer'] | separate_orders=True | unknown_tokens=['then'] | gate=Link check; command replay; evidence review
+row_count: 18
+phases_present: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+all_phases_0_to_17: True
+phases_without_a_known_owner: []
+phases_with_multiple_named_owners: [(3, '`dataset-engineer` and `domain-engineer` in separate orders'), (8, '`storage-engineer` and `rag-engineer` in separate orders'), (11, '`test-engineer`, then `code-reviewer`'), (16, '`experiment-engineer` and `documentation-engineer` in separate orders'), (17, '`documentation-engineer`, then `code-reviewer`')]
+
+--- verdicts ---
+validator_exit_zero: True
+18_roles_both_trees: True
+all_github_agents_empty: True
+all_phases_0_to_17_owned: True

@@ -1,0 +1,286 @@
+Phase 1 probe 5 - Stop / SubagentStop test gate
+scratch_root: /tmp/scholarchain-probe05 (outside the repository)
+.github hook sha256: 4110fb24d13f4a8efaca2ee9d3b894021da7e7c4f05ec32f57253cd793d69bd8
+.claude hook sha256: 4110fb24d13f4a8efaca2ee9d3b894021da7e7c4f05ec32f57253cd793d69bd8
+hook copies byte-identical to ratified repo copies: True
+source fixture: modules/probe/Probe.scala (synthetic, scratch only)
+max_blocks: 3 (SCHOLARCHAIN_TEST_GATE_MAX_BLOCKS)
+
+--- phase A: marker missing ---
+=== probe-05-A1 stop, marker missing ===
+command: bash <hooks>/verify-tests-ran.sh stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: stop
+Marker: .github/.last-test-run
+Newest source: (test marker missing at .github/.last-test-run)
+Attempt: 1 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-A2 subagent-stop, marker missing ===
+command: bash <hooks>/verify-tests-ran.sh subagent-stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: subagent-stop
+Marker: .github/.last-test-run
+Newest source: (test marker missing at .github/.last-test-run)
+Attempt: 1 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-A3 claude stop, marker missing ===
+command: bash <hooks>/verify-tests-ran.sh stop .claude/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: stop
+Marker: .claude/.last-test-run
+Newest source: (test marker missing at .claude/.last-test-run)
+Attempt: 1 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+--- phase B: approved test command recorded a fresh marker ---
+approved_test_command: bash -c 'true' (Phase 1 has no sbt suite; documented stand-in)
+approved_test_exit_status: 0
+marker_recorded: .github/.last-test-run sha256 9f7703ea533cf90971dd9fcb1d7ec22cf61bb66a022f20c27c993f526dbde456
+
+=== probe-05-B1 stop, marker fresh ===
+command: bash <hooks>/verify-tests-ran.sh stop .github/.last-test-run
+expected_exit: 0
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== probe-05-B2 subagent-stop, marker fresh ===
+command: bash <hooks>/verify-tests-ran.sh subagent-stop .github/.last-test-run
+expected_exit: 0
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== probe-05-B3 claude stop, marker fresh ===
+command: bash <hooks>/verify-tests-ran.sh stop .claude/.last-test-run
+expected_exit: 0
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+(empty)
+
+--- phase C: source changed after the marker (stale) ---
+source_after_change_sha256: b8cfc0b6252a335357b8791800d8308384a955a6db2c179a39ff1edac12f1acf
+
+=== probe-05-C1 stop, stale marker, attempt 1 ===
+command: bash <hooks>/verify-tests-ran.sh stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: stop
+Marker: .github/.last-test-run
+Newest source: /tmp/scholarchain-probe05/modules/probe/Probe.scala
+Attempt: 1 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-C2 stop, stale marker, attempt 2 ===
+command: bash <hooks>/verify-tests-ran.sh stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: stop
+Marker: .github/.last-test-run
+Newest source: /tmp/scholarchain-probe05/modules/probe/Probe.scala
+Attempt: 2 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-C3 stop, stale marker, attempt 3 ===
+command: bash <hooks>/verify-tests-ran.sh stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: stop
+Marker: .github/.last-test-run
+Newest source: /tmp/scholarchain-probe05/modules/probe/Probe.scala
+Attempt: 3 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-C4 stop, stale marker, attempt 4 ===
+command: bash <hooks>/verify-tests-ran.sh stop .github/.last-test-run
+expected_exit: 0
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE EXHAUSTED after 3 blocks.
+PROBE FAILED: completion is NOT verified. Do not report success.
+The failure is recorded in /tmp/scholarchain-probe05/.github/.test-gate-stop.failed. A human must review the missing test run.
+
+=== probe-05-D1 subagent-stop, stale marker, attempt 1 ===
+command: bash <hooks>/verify-tests-ran.sh subagent-stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: subagent-stop
+Marker: .github/.last-test-run
+Newest source: /tmp/scholarchain-probe05/modules/probe/Probe.scala
+Attempt: 1 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-D2 subagent-stop, stale marker, attempt 2 ===
+command: bash <hooks>/verify-tests-ran.sh subagent-stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: subagent-stop
+Marker: .github/.last-test-run
+Newest source: /tmp/scholarchain-probe05/modules/probe/Probe.scala
+Attempt: 2 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-D3 subagent-stop, stale marker, attempt 3 ===
+command: bash <hooks>/verify-tests-ran.sh subagent-stop .github/.last-test-run
+expected_exit: 2
+exit_status: 2
+decision: BLOCK
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE BLOCKED
+Source changed at or after the last recorded test run.
+Event: subagent-stop
+Marker: .github/.last-test-run
+Newest source: /tmp/scholarchain-probe05/modules/probe/Probe.scala
+Attempt: 3 of 3
+Run the approved test command (for example, sbt check), then record the
+marker only through the approved test wrapper. Do not hand-edit the marker.
+
+=== probe-05-D4 subagent-stop, stale marker, attempt 4 ===
+command: bash <hooks>/verify-tests-ran.sh subagent-stop .github/.last-test-run
+expected_exit: 0
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN TEST GATE EXHAUSTED after 3 blocks.
+PROBE FAILED: completion is NOT verified. Do not report success.
+The failure is recorded in /tmp/scholarchain-probe05/.github/.test-gate-subagent-stop.failed. A human must review the missing test run.
+
+--- phase E: exhaustion records ---
+event: stop
+count_file_exists: True content: 4
+fail_file_exists: True
+fail_file_content:
+event=stop
+marker=.github/.last-test-run
+newest_source=/tmp/scholarchain-probe05/modules/probe/Probe.scala
+blocks=4
+status=PROBE FAILED - bounded continuation exhausted; completion is NOT verified
+
+event: subagent-stop
+count_file_exists: True content: 4
+fail_file_exists: True
+fail_file_content:
+event=subagent-stop
+marker=.github/.last-test-run
+newest_source=/tmp/scholarchain-probe05/modules/probe/Probe.scala
+blocks=4
+status=PROBE FAILED - bounded continuation exhausted; completion is NOT verified
+
+--- phase F: recovery with a refreshed marker ---
+marker_refreshed: .github/.last-test-run sha256 61c14c7958a3e09097e6a9213de316e521fd64cbec26c6b8524c38483442f6c5
+=== probe-05-F1 stop, marker refreshed ===
+command: bash <hooks>/verify-tests-ran.sh stop .github/.last-test-run
+expected_exit: 0
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== probe-05-F2 subagent-stop, marker refreshed ===
+command: bash <hooks>/verify-tests-ran.sh subagent-stop .github/.last-test-run
+expected_exit: 0
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+(empty)
+
+--- verdicts (exit status only) ---
+probe-05-A1 stop, marker missing: expected 2, observed 2 -> PASS
+probe-05-A2 subagent-stop, marker missing: expected 2, observed 2 -> PASS
+probe-05-A3 claude stop, marker missing: expected 2, observed 2 -> PASS
+probe-05-B1 stop, marker fresh: expected 0, observed 0 -> PASS
+probe-05-B2 subagent-stop, marker fresh: expected 0, observed 0 -> PASS
+probe-05-B3 claude stop, marker fresh: expected 0, observed 0 -> PASS
+probe-05-C1 stop, stale marker, attempt 1: expected 2, observed 2 -> PASS
+probe-05-C2 stop, stale marker, attempt 2: expected 2, observed 2 -> PASS
+probe-05-C3 stop, stale marker, attempt 3: expected 2, observed 2 -> PASS
+probe-05-C4 stop, stale marker, attempt 4: expected 0, observed 0 -> PASS
+probe-05-D1 subagent-stop, stale marker, attempt 1: expected 2, observed 2 -> PASS
+probe-05-D2 subagent-stop, stale marker, attempt 2: expected 2, observed 2 -> PASS
+probe-05-D3 subagent-stop, stale marker, attempt 3: expected 2, observed 2 -> PASS
+probe-05-D4 subagent-stop, stale marker, attempt 4: expected 0, observed 0 -> PASS
+exhaustion record stop: expected status=PROBE FAILED, observed status=PROBE FAILED -> PASS
+exhaustion record subagent-stop: expected status=PROBE FAILED, observed status=PROBE FAILED -> PASS
+probe-05-F1 stop, marker refreshed: expected 0, observed 0 -> PASS
+probe-05-F2 subagent-stop, marker refreshed: expected 0, observed 0 -> PASS

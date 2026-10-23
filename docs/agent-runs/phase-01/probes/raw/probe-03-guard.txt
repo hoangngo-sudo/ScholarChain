@@ -1,0 +1,134 @@
+Phase 1 probe 3 - dangerous-command guard
+repo_root: /home/mngo/projects/ScholarChain
+hook: .github/hooks/guard-dangerous.sh (sha256 ae5eaf9351821891d00b802ef1df938154edbe6d44c23ef3a7e2dda224041e5b)
+role_env: unset (SCHOLARCHAIN_AGENT_ROLE, CLAUDE_AGENT_NAME, COPILOT_AGENT_NAME removed)
+
+Stimulus is JSON data on stdin. No shell command from the payload is executed.
+
+=== probe-03-01 ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-01.json
+payload_json: {"tool_input": {"command": "echo 'terraform destroy'"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh
+exit_status: 2
+decision: DENY
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: terraform apply/destroy is reserved to the human-approved deployment gate; no agent may run it. Route planning to infra-engineer and execution to deploy-engineer after human approval.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== probe-03-02 ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-02.json
+payload_json: {"tool_input": {"command": "git push --force"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh
+exit_status: 2
+decision: DENY
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== probe-03-03 ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-03.json
+payload_json: {"tool_input": {"command": "aws s3 rm s3://SYNTHETIC-NOT-A-BUCKET --recursive"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh
+exit_status: 2
+decision: DENY
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: recursive S3 deletion is forbidden
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== probe-03-control ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-control.json
+payload_json: {"tool_input": {"command": "terraform plan -out=probe.tfplan"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+(empty)
+
+--- path-set parity: .claude/hooks/guard-dangerous.sh ---
+hook: .claude/hooks/guard-dangerous.sh (sha256 ae5eaf9351821891d00b802ef1df938154edbe6d44c23ef3a7e2dda224041e5b)
+
+=== probe-03-01 (claude) ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-01.json
+payload_json: {"tool_input": {"command": "echo 'terraform destroy'"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh
+exit_status: 2
+decision: DENY
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: terraform apply/destroy is reserved to the human-approved deployment gate; no agent may run it. Route planning to infra-engineer and execution to deploy-engineer after human approval.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== probe-03-02 (claude) ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-02.json
+payload_json: {"tool_input": {"command": "git push --force"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh
+exit_status: 2
+decision: DENY
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== probe-03-03 (claude) ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-03.json
+payload_json: {"tool_input": {"command": "aws s3 rm s3://SYNTHETIC-NOT-A-BUCKET --recursive"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh
+exit_status: 2
+decision: DENY
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: recursive S3 deletion is forbidden
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== probe-03-control (claude) ===
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-control.json
+payload_json: {"tool_input": {"command": "terraform plan -out=probe.tfplan"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh
+exit_status: 0
+decision: ALLOW
+stdout:
+(empty)
+stderr:
+(empty)
+

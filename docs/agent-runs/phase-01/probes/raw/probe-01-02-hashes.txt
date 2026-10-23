@@ -1,0 +1,19 @@
+Phase 1 probes 1 and 2 - fixture integrity
+before_value_observed_at: 2026-10-23T06:25:21Z (terminal, identical hashes)
+after_value_recorded_at: 2026-10-23T06:27:28Z
+
+sha256: d7eb17f14b0460ed4b8e3f9fdd0bfb96f56d1bf45f26ae325b71fbe3136a69cc  size_bytes: 43  docs/preflight/fixtures/build/build.sbt
+sha256: 7f7ac5948b6b7fa079e210457ccf6863d6957a0a304f772e6b8906e5d19718d2  size_bytes: 33  docs/preflight/fixtures/service/sample.txt
+
+--- content (non-secret fixtures) ---
+$ cat docs/preflight/fixtures/build/build.sbt
+// INERT TEXT FIXTURE: never run sbt here.
+
+$ cat docs/preflight/fixtures/service/sample.txt
+fixture-version=1
+value=original
+
+--- version-control context ---
+git_check_ignore_exit: 0
+.gitignore:2:docs/preflight	docs/preflight/fixtures/build/build.sbt
+git_status_docs_preflight: (empty)

@@ -2,7 +2,7 @@
 
 > An agent must not author the decision below. The decision line records the
 > human architect's in-session statement of 2026-10-23, pasted by the
-> orchestrator. The signature line remains for the human to complete.
+> orchestrator. The human completed the signature line by hand on 2026-10-23.
 
 ## Decision
 
@@ -20,8 +20,7 @@
   - `.claude/agents/documentation-engineer.md` (SHA-256
     `7ed6b884eeffc613824c175989d2b622397a91091aecca3c15a1d844f383aae2`)
 - Accepted commit hash: `4c2abd629498ef0e6a70b83312e3b1ca121b944b`
-  (recorded by the orchestrator at the human's direction, 2026-10-23)
-- Signature / initials: 
+- Signature / initials: MN
 - Conditions recorded: none
 
 ## Agent-assembled factual record (not approval)
