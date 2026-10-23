@@ -62,10 +62,25 @@
 - The only WARN is the documented `factory-engineer` adapted-mirror parity
   exception.
 - No commit, `git add`, index change, ratification record, model call, install,
-  network call, or cloud operation was performed by the factory-engineer.
-- Working tree contains only untracked Phase 1 deliverables and this evidence
-  directory.
-- Implementation-agent status: `COMPLETE` pending human ratification.
+  network call, or cloud operation was performed by the factory-engineer. The
+  orchestrator later committed the ratified control plane; see the post-commit
+  record below.
+- Working-tree state at assembly: only untracked Phase 1 deliverables and this
+  evidence directory.
+- Implementation-agent status: `COMPLETE`; human ratification is recorded below.
+
+### Post-commit record (orchestrator, 2026-10-23)
+
+- Human gate signed **RATIFIED** on 2026-10-22 by Minh Ngo, signature MN.
+- The human recorded the accepted commit hash
+  `0d0c115effaa252b194c2559a969197e69b1d34a` in the decision section.
+- Phase 1 control plane and evidence committed at
+  `0d0c115effaa252b194c2559a969197e69b1d34a` (65 files, 12,259 insertions).
+- Gate-hash evidence committed at `31dd41f`
+  (`phase-01 evidence: record human gate commit hash`).
+- Working tree is clean.
+- The six post-ratification probes have not yet been run; live enforcement
+  remains UNVERIFIED.
 
 ## Proposed authority-matrix entries requiring ratification
 
