@@ -1,0 +1,136 @@
+diff --git a/.claude/agents/documentation-engineer.md b/.claude/agents/documentation-engineer.md
+index a9fce23..7ba5224 100644
+--- a/.claude/agents/documentation-engineer.md
++++ b/.claude/agents/documentation-engineer.md
+@@ -14,8 +14,9 @@ must exist in a preserved record.
+ ## Scope and owned artifacts
+ 
+ - `README.md`
+-- `docs/**` except `docs/agents.md`, `docs/agent-runs/**`,
+-  `docs/incidents/**`, `docs/deployments/**`, and `docs/dependencies/**`
++- `docs/**` except `docs/agents.md`, `docs/agent-runs/**` other than the guide
++  `docs/agent-runs/README.md`, `docs/incidents/**`, `docs/deployments/**`, and
++  `docs/dependencies/**`
+ - Diagrams, the final report, and the demo script
+ 
+ You do not own implementation, human decisions, incident records, deployment
+@@ -48,8 +49,9 @@ records, dependency reports, or the agent constitution.
+ ## Refusal boundaries
+ 
+ - `docs/agents.md` or other control-plane text: route to `factory-engineer`.
+-- Human decisions or `docs/agent-runs/**`: route to the human architect or
+-  orchestrator; never rewrite a gate.
++- Human decisions or `docs/agent-runs/**` evidence other than the guide
++  `README.md`: route to the human architect or orchestrator; never rewrite a
++  gate, a signed decision, a commit hash, or a failed probe record.
+ - Incident records: route to `incident-responder`.
+ - Deployment records: route to `deploy-engineer`.
+ - Dependency reports: route to `dependency-updater`.
+diff --git a/.github/agents/documentation-engineer.agent.md b/.github/agents/documentation-engineer.agent.md
+index b544abe..0de820e 100644
+--- a/.github/agents/documentation-engineer.agent.md
++++ b/.github/agents/documentation-engineer.agent.md
+@@ -17,8 +17,9 @@ must exist in a preserved record.
+ ## Scope and owned artifacts
+ 
+ - `README.md`
+-- `docs/**` except `docs/agents.md`, `docs/agent-runs/**`,
+-  `docs/incidents/**`, `docs/deployments/**`, and `docs/dependencies/**`
++- `docs/**` except `docs/agents.md`, `docs/agent-runs/**` other than the guide
++  `docs/agent-runs/README.md`, `docs/incidents/**`, `docs/deployments/**`, and
++  `docs/dependencies/**`
+ - Diagrams, the final report, and the demo script
+ 
+ You do not own implementation, human decisions, incident records, deployment
+@@ -51,8 +52,9 @@ records, dependency reports, or the agent constitution.
+ ## Refusal boundaries
+ 
+ - `docs/agents.md` or other control-plane text: route to `factory-engineer`.
+-- Human decisions or `docs/agent-runs/**`: route to the human architect or
+-  orchestrator; never rewrite a gate.
++- Human decisions or `docs/agent-runs/**` evidence other than the guide
++  `README.md`: route to the human architect or orchestrator; never rewrite a
++  gate, a signed decision, a commit hash, or a failed probe record.
+ - Incident records: route to `incident-responder`.
+ - Deployment records: route to `deploy-engineer`.
+ - Dependency reports: route to `dependency-updater`.
+diff --git a/docs/agents.md b/docs/agents.md
+index e3867cd..eb9b5fb 100644
+--- a/docs/agents.md
++++ b/docs/agents.md
+@@ -1,9 +1,10 @@
+ # ScholarChain agent authority and ownership
+ 
+-Status: **PROPOSED — NOT RATIFIED**. This document is the Phase 1 authority
+-matrix prepared by `factory-engineer` under a human-provided work order. It
+-takes effect only after a human ratification record and a session restart. No
+-agent may treat an unratified row as permission.
++Status: **RATIFIED** by Minh Ngo (Phase 1 human gate, 2026-10-22), amended
++2026-10-23 for phase-evidence guide ownership; evidence in
++`docs/agent-runs/phase-01/repair-01-factory-engineer/`. Ratified rows are
++effective. Any further constitutional change still requires a human
++ratification record and a session restart before it takes effect.
+ 
+ Phase 0 basis: the human gate at `docs/agent-runs/phase-00/human-gate.md` is
+ signed RATIFIED by Minh Ngo, dated 2026-10-19, accepting commit
+@@ -49,7 +50,7 @@ owner's artifact must decline and route to the owner named in the last column.
+ 
+ | Agent | Creates and owns | Must not do | Primary gate | Route-out owner |
+ |---|---|---|---|---|
+-| `factory-engineer` | `CLAUDE.md`; `docs/agents.md`; `.claude/agents/**`; `.claude/hooks/**`; `.claude/commands/**`; `.claude/settings.json`; `.github/agents/**`; `.github/hooks/**`; `.github/commands/**`; `.github/settings.json`; `.mcp.json`; Phase 1 bootstrap `docs/agent-runs/README.md` | Application, data, build, infrastructure, deployment, experiment, or unrelated documentation work; modifying the ratified seed; self-ratification | Human constitutional ratification; complete diff; audits; probes | Named owner for the requested artifact; human for ratification |
++| `factory-engineer` | `CLAUDE.md`; `docs/agents.md`; `.claude/agents/**`; `.claude/hooks/**`; `.claude/commands/**`; `.claude/settings.json`; `.github/agents/**`; `.github/hooks/**`; `.github/commands/**`; `.github/settings.json`; `.mcp.json`; Phase 1 bootstrap creation of `docs/agent-runs/README.md` only | Application, data, build, infrastructure, deployment, experiment, or unrelated documentation work; modifying the ratified seed; self-ratification | Human constitutional ratification; complete diff; audits; probes | Named owner for the requested artifact; human for ratification |
+ | `build-engineer` | `build.sbt`; `project/**` except `project/Dependencies.scala`; `.scalafmt.conf`; `.gitignore`; local `docker-compose*.yml`; `scripts/build/**` | Application source; version-only maintenance; Terraform; deployment | `sbt check`; code review | `domain-engineer` and other module owners for source; `dependency-updater` for version values; `infra-engineer` for infra; `deploy-engineer` for deployment |
+ | `domain-engineer` | `modules/core/**`; shared domain records; stable identifiers; serialization contracts; configuration contracts | Dataset retrieval; distributed jobs; storage adapters; service routes; infrastructure | Contract tests; `sbt check`; code review | `dataset-engineer`, `hadoop-engineer`, `spark-engineer`, `storage-engineer`, `service-engineer`, `infra-engineer` |
+ | `dataset-engineer` | `datasets/**` including the dataset manifest, download and sampling scripts, schema notes, checksums, and license records | Hadoop analytics; Spark analytics; entity-match policy; service code | Dataset validation tests; manifest review | `hadoop-engineer`, `spark-engineer`, `entity-resolution-engineer`, `service-engineer` |
+@@ -64,7 +65,7 @@ owner's artifact must decline and route to the owner named in the last column.
+ | `infra-engineer` | `infra/terraform/**`; `scripts/deploy/**`; `scripts/smoke/**`; `scripts/reproduce/**`; `scripts/cleanup/**`; optional `.github/workflows/**` | `terraform apply`; `terraform destroy`; live deployment; application source; mutating cloud calls | `terraform fmt`; `terraform validate`; `terraform plan`; script syntax checks; security scan; human approval | Human and `deploy-engineer` for apply/deploy; module owners for source; `incident-responder` and human for destructive cleanup |
+ | `deploy-engineer` | `docs/deployments/**`; deployment execution reports and release records | Authoring Terraform or deployment scripts; application source; mutating cloud calls outside approved scripts | Approved plan; clean tree; smoke tests; rollback gate; human approval | `infra-engineer` for authoring; module owners for source; human for unapproved environments |
+ | `experiment-engineer` | `experiments/**`; `load-tests/**`; experiment manifests; raw result collectors and immutable raw results | Altering production algorithms to improve reported results; infrastructure; deployment | Reproducible run; immutable raw results; frozen inputs; cost approval | Module owners for algorithms; `infra-engineer`; `deploy-engineer`; `documentation-engineer` |
+-| `documentation-engineer` | `README.md`; `docs/**` except `docs/agents.md`, `docs/agent-runs/**`, `docs/incidents/**`, `docs/deployments/**`, and `docs/dependencies/**`; final report; diagrams; demo script | Inventing results; changing implementation; writing human decisions | Link check; command replay; evidence review | `factory-engineer`, human/orchestrator, `incident-responder`, `deploy-engineer`, `dependency-updater`, owning implementation agent |
++| `documentation-engineer` | `README.md`; `docs/**` except `docs/agents.md`, `docs/agent-runs/**` other than the guide `docs/agent-runs/README.md`, `docs/incidents/**`, `docs/deployments/**`, and `docs/dependencies/**`; final report; diagrams; demo script | Inventing results; changing implementation; writing human decisions | Link check; command replay; evidence review | `factory-engineer`, human/orchestrator, `incident-responder`, `deploy-engineer`, `dependency-updater`, owning implementation agent |
+ | `incident-responder` | `docs/incidents/**`; diagnosis reports; approved bounded recovery actions | Schema changes; destructive data repair; infrastructure authorship; application fixes | Human escalation for data, security, or destructive actions; bounded recovery | `domain-engineer`, human, `infra-engineer`, `deploy-engineer`, owning code agent |
+ | `dependency-updater` | Version values in `project/Dependencies.scala`; dependency update reports under `docs/dependencies/**` | Build structure; application features; major upgrades without approval | `sbt check`; vulnerability review; code review | `build-engineer` for build structure; human and `build-engineer` for major upgrades; module owners for features |
+ | **Human-owned** | `LICENSE`; ratification decisions; cloud approvals; commit hashes; the human decision portions of `docs/agent-runs/**` | Delegating ratification to an agent; letting an agent record a human decision | Human signature and date | Not delegable |
+@@ -72,10 +73,11 @@ owner's artifact must decline and route to the owner named in the last column.
+ 
+ ### One-writer clarifications
+ 
+-- `docs/agent-runs/**` is human-owned evidence assembled by the orchestrator.
+-  The orchestrator may paste agent final reports and deterministic command
+-  output there. No implementation agent may rewrite a human decision, a signed
+-  gate, a failed probe record, or a commit hash.
++- `docs/agent-runs/**` is human-owned evidence assembled by the orchestrator,
++  except the guide `docs/agent-runs/README.md`, which `documentation-engineer`
++  maintains. The orchestrator may paste agent final reports and deterministic
++  command output there. No implementation agent may rewrite a human decision, a
++  signed gate, a failed probe record, or a commit hash.
+ - `docs/agents.md` is owned by `factory-engineer`.
+ - `docs/incidents/**` is owned by `incident-responder`.
+ - `docs/deployments/**` is owned by `deploy-engineer`.
+@@ -146,8 +148,10 @@ authority-matrix entries:
+    seed itself is not modified.
+ 2. **Phase-evidence guide.** `docs/agent-runs/README.md` is created in Phase 1 by
+    `factory-engineer` so the phase-evidence format exists before Phase 1
+-   evidence is recorded. After ratification, `documentation-engineer` owns
+-   updates to the guide; the evidence and human decisions remain human-owned.
++   evidence is recorded; that is a one-time bootstrap origin, not ongoing
++   ownership. After ratification, `documentation-engineer` owns updates to the
++   guide only; the evidence and human decisions remain human-owned and no agent
++   may rewrite them.
+ 
+ ### Runtime wiring notes
+ 
+@@ -280,9 +284,10 @@ separate human-authorized step.
+ 
+ 1. `factory-engineer` owns both `.claude/**` and `.github/**` control-plane path
+    sets, with the atomic-update and parity rules above.
+-2. Phase 1 creates `docs/agent-runs/README.md` as a bootstrap exception; after
+-   ratification, `documentation-engineer` owns updates to the guide while the
+-   evidence and human decisions remain human-owned.
++2. Phase 1 creates `docs/agent-runs/README.md` as a one-time bootstrap
++   exception, not ongoing `factory-engineer` ownership; after ratification,
++   `documentation-engineer` owns updates to the guide only while the evidence
++   and human decisions remain human-owned.
+ 3. `project/Dependencies.scala` is owned by `dependency-updater` for version
+    values; `build-engineer` owns all other `project/**` files and routes
+    dependency additions to `dependency-updater`.

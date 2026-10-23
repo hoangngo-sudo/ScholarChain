@@ -1,0 +1,55 @@
+repair-01 factory-engineer evidence
+utc: 2026-10-23T18:52:14Z
+head: 86542936fc34a751da369dc798a797b88e610094
+
+## validate-agent-files.sh
+PASS: 29
+  PASS JSON parse: 4 files
+  PASS .claude/agents: 18 agents with required fields and report contracts
+  PASS .github/agents: 18 agents with required fields and report contracts
+  PASS parity: build-engineer bodies match
+  PASS parity: domain-engineer bodies match
+  PASS parity: dataset-engineer bodies match
+  PASS parity: hadoop-engineer bodies match
+  PASS parity: entity-resolution-engineer bodies match
+  PASS parity: spark-engineer bodies match
+  PASS parity: storage-engineer bodies match
+  PASS parity: rag-engineer bodies match
+  PASS parity: service-engineer bodies match
+  PASS parity: test-engineer bodies match
+  PASS parity: code-reviewer bodies match
+  PASS parity: infra-engineer bodies match
+  PASS parity: deploy-engineer bodies match
+  PASS parity: experiment-engineer bodies match
+  PASS parity: documentation-engineer bodies match
+  PASS parity: incident-responder bodies match
+  PASS parity: dependency-updater bodies match
+  PASS commands: 10 files with agent, inputs, gates, refusals
+  PASS .claude/settings.json hook command back-references exist
+  PASS .github/settings.json: canonical Copilot control-plane keys present
+  PASS .github/hooks/hooks.json hook command back-references exist
+  PASS hooks: 8 executable scripts pass bash -n
+  PASS docs/agents.md: ownership, routing, reviewer, naming, and model policy present
+  PASS CLAUDE.md: identity, boundaries, definition of done, security, and model policy present
+  PASS docs/agent-runs/README.md: evidence format and immutability rules present
+  PASS .mcp.json: four declarative least-privilege servers with trust boundaries
+WARN: 1
+  WARN parity: factory-engineer is an intentional adapted-mirror exception
+ALL STATIC VALIDATIONS PASSED
+validator_exit=0
+
+## git diff --stat (scoped)
+ .claude/agents/documentation-engineer.md       | 10 +++++---
+ .github/agents/documentation-engineer.agent.md | 10 +++++---
+ docs/agents.md                                 | 35 +++++++++++++++-----------
+ 3 files changed, 32 insertions(+), 23 deletions(-)
+
+## body parity (whitespace-normalized, frontmatter stripped)
+github_body_chars: 2629
+claude_body_chars: 2629
+normalized_bodies_equal: True
+
+## file hashes
+6460213342e33f47a7bbab5018676a26374c6d722da71c2101ed8e1ec674d5ff  docs/agents.md
+7ed6b884eeffc613824c175989d2b622397a91091aecca3c15a1d844f383aae2  .claude/agents/documentation-engineer.md
+1805ec9f17511941e5fad50fcd2c645a868aa99dd2b2690e03fb9c023bf9411b  .github/agents/documentation-engineer.agent.md
