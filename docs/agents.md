@@ -374,7 +374,13 @@ Phase 1 installs mirrored executable policy:
   `build.sbt`, `project/**`, `modules/**`, `tests/**`, `datasets/**`,
   `infra/**`, `experiments/**`, and root `src/**`, so a change to a build-policy
   test source under `src/test/**` or `src/contract/**` also requires a fresh
-  marker. Exhaustion records a failure marker; it never forges a pass.
+  marker. The hook enumerates candidates with
+  `git ls-files --cached --others --exclude-standard`, so `.gitignore` is
+  authoritative for the exclusion: generated build state such as `target/`,
+  `.bsp/`, `.metals/`, `.bloop/`, and `.scala-build/`, plus the gitignored test
+  markers and gate-state files, never counts as a source change, while a new
+  untracked source file still does. Exhaustion records a failure marker; it
+  never forges a pass.
 - `validate-agent-files.sh` validates JSON, frontmatter, explicit tools, unique
   names, the reviewer fence, dual-path parity, executable hooks, command
   back-references, and the workspace-settings discovery suppression.

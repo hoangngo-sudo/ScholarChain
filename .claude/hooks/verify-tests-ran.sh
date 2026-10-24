@@ -15,6 +15,10 @@ if git -C "$root" rev-parse --show-toplevel >/dev/null 2>&1; then
   root="$(git -C "$root" rev-parse --show-toplevel)"
 fi
 
+# $root is resolved from this script's location and, inside a Git checkout, from
+# `git rev-parse --show-toplevel`. Every Git call below uses `git -C "$root"`, so
+# the gate does not depend on the caller's working directory.
+
 marker="$root/$marker_rel"
 state_dir="$(dirname -- "$marker")"
 mkdir -p "$state_dir" 2>/dev/null || true
@@ -35,10 +39,43 @@ if (( ${#existing[@]} == 0 )); then
   exit 0
 fi
 
+# Generated build state is not source. Rather than hard-code prune rules that
+# drift from .gitignore, candidates are enumerated with
+# `git ls-files --cached --others --exclude-standard`: tracked files plus
+# untracked-but-not-ignored files. `.gitignore` is therefore the single source
+# of truth, so target/, .bsp/, .metals/, .bloop/, .scala-build/, the test
+# markers, and other ignored artifacts never enter the freshness comparison,
+# while a new untracked source file still does. The pruned `find` fallback is
+# used only when $root is not a readable Git work tree, so an unpacked archive
+# cannot silently pass the gate.
+enumerate_candidates() {
+  if git -C "$root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    git -C "$root" ls-files -z --cached --others --exclude-standard \
+      -- "${source_paths[@]}" 2>/dev/null
+  else
+    find "${existing[@]}" -type d \
+      \( -name target -o -name .bsp -o -name .metals -o -name .bloop -o -name .scala-build \) \
+      -prune -o -type f -print0 2>/dev/null
+  fi
+}
+
+first_newer() {
+  local candidate abs
+  while IFS= read -r -d '' candidate; do
+    abs="$candidate"
+    [[ "$abs" == "$root"/* ]] || abs="$root/$abs"
+    if [[ "$abs" -nt "$marker" ]]; then
+      printf '%s' "$abs"
+      return 0
+    fi
+  done < <(enumerate_candidates)
+  return 1
+}
+
 if [[ ! -f "$marker" ]]; then
   newest="(test marker missing at $marker_rel)"
 else
-  newest="$(find "${existing[@]}" -type f -newer "$marker" -print -quit 2>/dev/null || true)"
+  newest="$(first_newer || true)"
 fi
 
 if [[ -z "$newest" ]]; then
