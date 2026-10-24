@@ -20,26 +20,56 @@ separate session with a separate role and context, but it uses the same model
 family; that is not cross-model validation, and shared blind spots must be
 disclosed.
 
-## Module dependency boundaries
+## Module dependency boundaries and version compatibility
 
-The sbt build is a one-way dependency graph. Cycles are forbidden. A production
-module may depend only on the modules listed for it.
+The sbt build is a **cross-build**, not a single-Scala build. Its module graph is
+one-way and acyclic: a production module may depend only on the modules listed
+for it, and only when they can share a binary Scala version. Cycles are
+forbidden.
 
-| Module | Directory (authority) | sbt project (Phase 2) | May depend on |
-|---|---|---|---|
-| `core` | `modules/core/**` | `core` | Nothing inside ScholarChain |
-| `hadoop` | `modules/hadoop/**` | `hadoop` | `core` |
-| `entity-resolution` | `modules/entity-resolution/**` | `entityResolution` | `core` |
-| `spark` | `modules/spark/**` | `sparkAnalytics` | `core`, `entity-resolution` |
-| `storage` | `modules/storage/**` | `storage` | `core` |
-| `rag` | `modules/rag/**` | `rag` | `core`, `storage` |
-| `services` | `modules/services/**` | `services` | `core`, `rag`, `storage` |
-| `tests` | `tests/**` | test scope | All production modules, test scope only |
+| Module | Directory (authority) | sbt project (Phase 2) | Scala versions | May depend on |
+|---|---|---|---|---|
+| `core` | `modules/core/**` | `core` | 3.3.x and 2.12.x | Nothing inside ScholarChain |
+| `hadoop` | `modules/hadoop/**` | `hadoop` | 3.3.x | `core` |
+| `entity-resolution` | `modules/entity-resolution/**` | `entityResolution` | 3.3.x and 2.12.x | `core` |
+| `spark` | `modules/spark/**` | `sparkAnalytics` | 2.12.21 only | `core`, `entity-resolution` |
+| `storage` | `modules/storage/**` | `storage` | 3.3.x | `core` |
+| `rag` | `modules/rag/**` | `rag` | 3.3.x | `core`, `storage` |
+| `services` | `modules/services/**` | `services` | 3.3.x | `core`, `rag`, `storage` |
+| `tests` | `tests/**` | test scope | 3.3.x | All production modules **except `sparkAnalytics`**, test scope only |
+
+`core` and `entityResolution` compile for **both** Scala 3.3.x and Scala 2.12.x,
+because `sparkAnalytics` is Scala 2.12 only and depends on them.
+`sparkAnalytics` is fixed to Scala **2.12.21**; Spark 3.5.8 publishes no Scala 3
+artifacts. `hadoop`, `storage`, `rag`, `services`, and `tests` remain Scala
+3.3.x.
+
+**Source-compatibility law.** Source in a cross-built module must compile under
+both compilers: it uses no Scala 3-only construct (`enum`, `given`/`using`,
+union or intersection types, `*` varargs, `extension` methods) and no Scala
+2-only construct (for example procedure syntax, `do`/`while`, or existential
+types). Every library a cross-built module uses must publish for both binary
+versions. A cross-built module meets the definition of done only when it
+compiles and tests under both compilers.
+
+**Binary-version boundary law.** A Scala 3 module must never depend on a Scala
+2.12-only module, and a Scala 2.12 module must never depend on a Scala 3-only
+module. `sparkAnalytics` must not depend on `services`, `rag`, or `storage`.
+Shared code belongs in a cross-built module and must satisfy the
+source-compatibility law.
 
 `spark` must not depend on `services`. `services` must not import Hadoop or Spark
 job internals. `core` must not import AWS SDK clients, service routes, or
 distributed execution code. `datasets/**`, `infra/**`, and `experiments/**` are
 not production sbt modules and must not be imported by production code.
+
+**Tests/Spark edge exception.** `tests` stays on Scala 3.3.x and depends on
+`services`, which is Scala 3-only, so `tests` cannot be cross-built to Scala
+2.12; Scala 3 and Scala 2.12 artifacts are binary incompatible and cannot share
+one test classpath. `tests` therefore depends on all production modules
+**except `sparkAnalytics`**. Spark graph assertions live in
+`modules/spark/src/test/scala/**`, owned by `spark-engineer`, and run under Scala
+2.12.21.
 
 The Phase 2 build-engineer must reconcile the authority paths
 `modules/entity-resolution/**` and `modules/spark/**` with the sbt project names
