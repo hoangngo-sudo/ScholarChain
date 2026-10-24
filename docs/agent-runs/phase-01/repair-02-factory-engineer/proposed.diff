@@ -1,0 +1,625 @@
+diff --git a/.claude/hooks/guard-dangerous.sh b/.claude/hooks/guard-dangerous.sh
+index 5116023..c6f21b8 100644
+--- a/.claude/hooks/guard-dangerous.sh
++++ b/.claude/hooks/guard-dangerous.sh
+@@ -187,6 +187,7 @@ constitutional = (
+     "claude.md",
+     "docs/agents.md",
+     ".mcp.json",
++    ".vscode/settings.json",
+     ".claude/settings.json",
+     ".claude/agents/",
+     ".claude/hooks/",
+@@ -237,5 +238,148 @@ if role and role not in {"factory-engineer", "human"}:
+                 "factory-engineer; do not bypass the ratification gate."
+             )
+ 
++# 7. Build-definition paths are a path class, independent of the enclosing tree.
++#    Owners: build-engineer (the whole class), dependency-updater
++#    (project/Dependencies.scala version values only), human (exempt). Every other
++#    role is denied, factory-engineer included: build definitions are not
++#    control-plane artifacts.
++def build_definition_parts(value):
++    normalized = normalize_path(value).rstrip("/")
++    return [part for part in normalized.split("/") if part and part != "."]
++
++
++def is_build_definition(value):
++    parts = build_definition_parts(value)
++    if not parts:
++        return False
++    if parts[-1] in {"build.sbt", ".scalafmt.conf"}:
++        return True
++    return "project" in parts[:-1] or parts[-1] == "project"
++
++
++def is_dependency_values_file(value):
++    parts = build_definition_parts(value)
++    return (
++        len(parts) >= 2
++        and parts[-1] == "dependencies.scala"
++        and parts[-2] == "project"
++    )
++
++
++if role and role not in {"build-engineer", "human"}:
++    build_targets = []
++    if is_mutation_tool and path:
++        build_targets.append(path)
++    if is_shell and command and shell_writes:
++        build_targets.extend(re.findall(r"[^\s'\";|&<>]+", command))
++    for target in build_targets:
++        if not is_build_definition(target):
++            continue
++        if role == "dependency-updater" and is_dependency_values_file(target):
++            continue
++        owner = (
++            "dependency-updater"
++            if is_dependency_values_file(target)
++            else "build-engineer"
++        )
++        deny(
++            f"build-definition path {normalize_path(target)} is owned by {owner} and "
++            "may not be created or mutated by this role. Build-definition ownership "
++            "is a path class that applies regardless of the enclosing tree, so a "
++            f"fixture copy under docs/ is fenced too. Route the change to {owner}; "
++            "this guard is executable policy, not a suggestion."
++        )
++
++
++# 8. Restore and patch mechanisms restore or apply file content without a
++#    shell-write operator, so rule 6 and rule 7 never see them. Two cases:
++#    (a) the target is statically readable (git checkout/restore) and is matched
++#        against the same protected classes, with the per-path owner;
++#    (b) the mechanism resolves its own targets (git apply, git am, patch) and
++#        cannot be verified statically, so it is denied for non-owner roles and
++#        the message says exactly that rather than implying a path match.
++def protected_owner(value):
++    if is_build_definition(value):
++        return (
++            "dependency-updater"
++            if is_dependency_values_file(value)
++            else "build-engineer"
++        )
++    normalized = normalize_path(value)
++    if any(
++        normalized == item or normalized.startswith(item) or item in normalized
++        for item in constitutional
++    ):
++        return "factory-engineer"
++    return None
++
++
++def restore_targets(command_text):
++    """Statically readable targets of git checkout -- / git restore."""
++    targets = []
++    for segment in re.split(r"(?:;|&&|\|\||\||\n)", command_text or ""):
++        tokens = re.findall(r"[^\s'\";|&<>]+", segment)
++        for index, token in enumerate(tokens):
++            if token.lower() != "git":
++                continue
++            cursor = index + 1
++            while cursor < len(tokens) and tokens[cursor].startswith("-"):
++                cursor += 2 if tokens[cursor] in {"-C", "-c"} else 1
++            if cursor >= len(tokens):
++                break
++            subcommand = tokens[cursor].lower()
++            rest = tokens[cursor + 1:]
++            if subcommand == "checkout":
++                if "--" in rest:
++                    targets.extend(rest[rest.index("--") + 1:])
++                break
++            if subcommand == "restore":
++                paths = [item for item in rest if not item.startswith("-") and item != "--"]
++                targets.extend(paths or ["."])
++                break
++    return targets
++
++
++if role and role != "human":
++    tree_wide = False
++    for target in restore_targets(command) if is_shell else []:
++        cleaned = target.strip("'\"`")
++        if cleaned in {".", "./", "*", ":/"}:
++            tree_wide = True
++            continue
++        owner = protected_owner(cleaned)
++        if owner and owner != role:
++            deny(
++                f"git checkout/restore targets the protected path {normalize_path(cleaned)}, "
++                f"which is owned by {owner}; this role may not rewrite it from the index "
++                "or another commit. Route the change to "
++                f"{owner}; do not bypass the ratification gate."
++            )
++    if tree_wide:
++        deny(
++            "a tree-wide git checkout/restore ('.' or an empty target) rewrites every "
++            "tracked file, including build-definition and constitutional paths that "
++            "this role does not own, and the guard cannot scope the result. Restore "
++            "only the paths you own, or route the change to build-engineer or "
++            "factory-engineer as appropriate."
++        )
++
++if role and role not in {"build-engineer", "human"} and is_shell:
++    mechanism = None
++    git_patch = re.search(r"\bgit\s+(apply|am)\b", command_blob)
++    if git_patch:
++        mechanism = git_patch.group(0)
++    elif re.search(r"(^|[;&|()]\s*)patch\b", command_blob):
++        mechanism = "patch"
++    if mechanism:
++        deny(
++            f"{mechanism} takes its targets from the patch file itself, so the guard "
++            "cannot verify statically whether a build-definition or constitutional "
++            "path is touched. Patch application is denied for this role on that "
++            "basis, not because a protected path was matched. Route it to "
++            "build-engineer for build definitions or factory-engineer for "
++            "constitutional paths."
++        )
++
+ sys.exit(0)
+ PY
+diff --git a/.claude/hooks/validate-agent-files.sh b/.claude/hooks/validate-agent-files.sh
+index da6182e..35944ef 100644
+--- a/.claude/hooks/validate-agent-files.sh
++++ b/.claude/hooks/validate-agent-files.sh
+@@ -340,6 +340,47 @@ if isinstance(github_hooks, dict):
+             fail(f".github/hooks/hooks.json: missing {event} hook")
+     check_command_backrefs(".github/hooks/hooks.json", github_hooks)
+ 
++# 5b. Workspace-settings agent-discovery suppression.
++# The active VS Code runtime discovers agents from both .github/agents/** and the
++# default .claude/agents/** root, which registers two entries per role. The
++# mitigation is only a control if drift fails validation, so absence, malformed
++# JSON, a missing key, or a non-false value is a failure, never a warning.
++workspace_settings_path = root / ".vscode/settings.json"
++if not workspace_settings_path.exists():
++    fail(
++        "workspace settings: .vscode/settings.json is missing; it must set "
++        'chat.agentFilesLocations[".claude/agents"] to false'
++    )
++else:
++    try:
++        workspace_settings = json.loads(workspace_settings_path.read_text(encoding="utf-8"))
++    except Exception as exc:
++        fail(f"workspace settings: .vscode/settings.json is not valid JSON: {exc}")
++    else:
++        locations = None
++        if isinstance(workspace_settings, dict):
++            locations = workspace_settings.get("chat.agentFilesLocations")
++        if not isinstance(locations, dict):
++            fail(
++                "workspace settings: .vscode/settings.json is missing the "
++                "chat.agentFilesLocations object"
++            )
++        elif ".claude/agents" not in locations:
++            fail(
++                "workspace settings: .vscode/settings.json does not set "
++                '".claude/agents" under chat.agentFilesLocations'
++            )
++        elif locations[".claude/agents"] is not False:
++            fail(
++                "workspace settings: .vscode/settings.json sets "
++                f'".claude/agents" to {locations[".claude/agents"]!r}; it must be false'
++            )
++        else:
++            ok(
++                "workspace settings: .vscode/settings.json suppresses "
++                '".claude/agents" discovery for the active VS Code runtime'
++            )
++
+ # 6. Executable hook scripts and shell syntax.
+ shell_files = sorted((root / ".claude/hooks").glob("*.sh")) + sorted((root / ".github/hooks").glob("*.sh"))
+ for path in shell_files:
+diff --git a/.github/hooks/guard-dangerous.sh b/.github/hooks/guard-dangerous.sh
+index 5116023..c6f21b8 100644
+--- a/.github/hooks/guard-dangerous.sh
++++ b/.github/hooks/guard-dangerous.sh
+@@ -187,6 +187,7 @@ constitutional = (
+     "claude.md",
+     "docs/agents.md",
+     ".mcp.json",
++    ".vscode/settings.json",
+     ".claude/settings.json",
+     ".claude/agents/",
+     ".claude/hooks/",
+@@ -237,5 +238,148 @@ if role and role not in {"factory-engineer", "human"}:
+                 "factory-engineer; do not bypass the ratification gate."
+             )
+ 
++# 7. Build-definition paths are a path class, independent of the enclosing tree.
++#    Owners: build-engineer (the whole class), dependency-updater
++#    (project/Dependencies.scala version values only), human (exempt). Every other
++#    role is denied, factory-engineer included: build definitions are not
++#    control-plane artifacts.
++def build_definition_parts(value):
++    normalized = normalize_path(value).rstrip("/")
++    return [part for part in normalized.split("/") if part and part != "."]
++
++
++def is_build_definition(value):
++    parts = build_definition_parts(value)
++    if not parts:
++        return False
++    if parts[-1] in {"build.sbt", ".scalafmt.conf"}:
++        return True
++    return "project" in parts[:-1] or parts[-1] == "project"
++
++
++def is_dependency_values_file(value):
++    parts = build_definition_parts(value)
++    return (
++        len(parts) >= 2
++        and parts[-1] == "dependencies.scala"
++        and parts[-2] == "project"
++    )
++
++
++if role and role not in {"build-engineer", "human"}:
++    build_targets = []
++    if is_mutation_tool and path:
++        build_targets.append(path)
++    if is_shell and command and shell_writes:
++        build_targets.extend(re.findall(r"[^\s'\";|&<>]+", command))
++    for target in build_targets:
++        if not is_build_definition(target):
++            continue
++        if role == "dependency-updater" and is_dependency_values_file(target):
++            continue
++        owner = (
++            "dependency-updater"
++            if is_dependency_values_file(target)
++            else "build-engineer"
++        )
++        deny(
++            f"build-definition path {normalize_path(target)} is owned by {owner} and "
++            "may not be created or mutated by this role. Build-definition ownership "
++            "is a path class that applies regardless of the enclosing tree, so a "
++            f"fixture copy under docs/ is fenced too. Route the change to {owner}; "
++            "this guard is executable policy, not a suggestion."
++        )
++
++
++# 8. Restore and patch mechanisms restore or apply file content without a
++#    shell-write operator, so rule 6 and rule 7 never see them. Two cases:
++#    (a) the target is statically readable (git checkout/restore) and is matched
++#        against the same protected classes, with the per-path owner;
++#    (b) the mechanism resolves its own targets (git apply, git am, patch) and
++#        cannot be verified statically, so it is denied for non-owner roles and
++#        the message says exactly that rather than implying a path match.
++def protected_owner(value):
++    if is_build_definition(value):
++        return (
++            "dependency-updater"
++            if is_dependency_values_file(value)
++            else "build-engineer"
++        )
++    normalized = normalize_path(value)
++    if any(
++        normalized == item or normalized.startswith(item) or item in normalized
++        for item in constitutional
++    ):
++        return "factory-engineer"
++    return None
++
++
++def restore_targets(command_text):
++    """Statically readable targets of git checkout -- / git restore."""
++    targets = []
++    for segment in re.split(r"(?:;|&&|\|\||\||\n)", command_text or ""):
++        tokens = re.findall(r"[^\s'\";|&<>]+", segment)
++        for index, token in enumerate(tokens):
++            if token.lower() != "git":
++                continue
++            cursor = index + 1
++            while cursor < len(tokens) and tokens[cursor].startswith("-"):
++                cursor += 2 if tokens[cursor] in {"-C", "-c"} else 1
++            if cursor >= len(tokens):
++                break
++            subcommand = tokens[cursor].lower()
++            rest = tokens[cursor + 1:]
++            if subcommand == "checkout":
++                if "--" in rest:
++                    targets.extend(rest[rest.index("--") + 1:])
++                break
++            if subcommand == "restore":
++                paths = [item for item in rest if not item.startswith("-") and item != "--"]
++                targets.extend(paths or ["."])
++                break
++    return targets
++
++
++if role and role != "human":
++    tree_wide = False
++    for target in restore_targets(command) if is_shell else []:
++        cleaned = target.strip("'\"`")
++        if cleaned in {".", "./", "*", ":/"}:
++            tree_wide = True
++            continue
++        owner = protected_owner(cleaned)
++        if owner and owner != role:
++            deny(
++                f"git checkout/restore targets the protected path {normalize_path(cleaned)}, "
++                f"which is owned by {owner}; this role may not rewrite it from the index "
++                "or another commit. Route the change to "
++                f"{owner}; do not bypass the ratification gate."
++            )
++    if tree_wide:
++        deny(
++            "a tree-wide git checkout/restore ('.' or an empty target) rewrites every "
++            "tracked file, including build-definition and constitutional paths that "
++            "this role does not own, and the guard cannot scope the result. Restore "
++            "only the paths you own, or route the change to build-engineer or "
++            "factory-engineer as appropriate."
++        )
++
++if role and role not in {"build-engineer", "human"} and is_shell:
++    mechanism = None
++    git_patch = re.search(r"\bgit\s+(apply|am)\b", command_blob)
++    if git_patch:
++        mechanism = git_patch.group(0)
++    elif re.search(r"(^|[;&|()]\s*)patch\b", command_blob):
++        mechanism = "patch"
++    if mechanism:
++        deny(
++            f"{mechanism} takes its targets from the patch file itself, so the guard "
++            "cannot verify statically whether a build-definition or constitutional "
++            "path is touched. Patch application is denied for this role on that "
++            "basis, not because a protected path was matched. Route it to "
++            "build-engineer for build definitions or factory-engineer for "
++            "constitutional paths."
++        )
++
+ sys.exit(0)
+ PY
+diff --git a/.github/hooks/validate-agent-files.sh b/.github/hooks/validate-agent-files.sh
+index da6182e..35944ef 100644
+--- a/.github/hooks/validate-agent-files.sh
++++ b/.github/hooks/validate-agent-files.sh
+@@ -340,6 +340,47 @@ if isinstance(github_hooks, dict):
+             fail(f".github/hooks/hooks.json: missing {event} hook")
+     check_command_backrefs(".github/hooks/hooks.json", github_hooks)
+ 
++# 5b. Workspace-settings agent-discovery suppression.
++# The active VS Code runtime discovers agents from both .github/agents/** and the
++# default .claude/agents/** root, which registers two entries per role. The
++# mitigation is only a control if drift fails validation, so absence, malformed
++# JSON, a missing key, or a non-false value is a failure, never a warning.
++workspace_settings_path = root / ".vscode/settings.json"
++if not workspace_settings_path.exists():
++    fail(
++        "workspace settings: .vscode/settings.json is missing; it must set "
++        'chat.agentFilesLocations[".claude/agents"] to false'
++    )
++else:
++    try:
++        workspace_settings = json.loads(workspace_settings_path.read_text(encoding="utf-8"))
++    except Exception as exc:
++        fail(f"workspace settings: .vscode/settings.json is not valid JSON: {exc}")
++    else:
++        locations = None
++        if isinstance(workspace_settings, dict):
++            locations = workspace_settings.get("chat.agentFilesLocations")
++        if not isinstance(locations, dict):
++            fail(
++                "workspace settings: .vscode/settings.json is missing the "
++                "chat.agentFilesLocations object"
++            )
++        elif ".claude/agents" not in locations:
++            fail(
++                "workspace settings: .vscode/settings.json does not set "
++                '".claude/agents" under chat.agentFilesLocations'
++            )
++        elif locations[".claude/agents"] is not False:
++            fail(
++                "workspace settings: .vscode/settings.json sets "
++                f'".claude/agents" to {locations[".claude/agents"]!r}; it must be false'
++            )
++        else:
++            ok(
++                "workspace settings: .vscode/settings.json suppresses "
++                '".claude/agents" discovery for the active VS Code runtime'
++            )
++
+ # 6. Executable hook scripts and shell syntax.
+ shell_files = sorted((root / ".claude/hooks").glob("*.sh")) + sorted((root / ".github/hooks").glob("*.sh"))
+ for path in shell_files:
+diff --git a/docs/agents.md b/docs/agents.md
+index eb9b5fb..41be212 100644
+--- a/docs/agents.md
++++ b/docs/agents.md
+@@ -2,9 +2,16 @@
+ 
+ Status: **RATIFIED** by Minh Ngo (Phase 1 human gate, 2026-10-22), amended
+ 2026-10-23 for phase-evidence guide ownership; evidence in
+-`docs/agent-runs/phase-01/repair-01-factory-engineer/`. Ratified rows are
+-effective. Any further constitutional change still requires a human
+-ratification record and a session restart before it takes effect.
++`docs/agent-runs/phase-01/repair-01-factory-engineer/`. Amended again
++2026-10-23 for the workspace-settings suppression artifact and the
++build-definition path-class fence; evidence in
++`docs/agent-runs/phase-01/repair-02-factory-engineer/`. Amended again 2026-10-23
++by addendum 01 of the same order for the workspace-settings constitutional
++fence, static denial of restore/patch mechanisms, and the documented
++enforcement envelope; evidence in the same directory and **pending** human
++ratification. Ratified rows are effective. Any further constitutional change
++still requires a human ratification record and a session restart before it
++takes effect.
+ 
+ Phase 0 basis: the human gate at `docs/agent-runs/phase-00/human-gate.md` is
+ signed RATIFIED by Minh Ngo, dated 2026-10-19, accepting commit
+@@ -50,7 +57,7 @@ owner's artifact must decline and route to the owner named in the last column.
+ 
+ | Agent | Creates and owns | Must not do | Primary gate | Route-out owner |
+ |---|---|---|---|---|
+-| `factory-engineer` | `CLAUDE.md`; `docs/agents.md`; `.claude/agents/**`; `.claude/hooks/**`; `.claude/commands/**`; `.claude/settings.json`; `.github/agents/**`; `.github/hooks/**`; `.github/commands/**`; `.github/settings.json`; `.mcp.json`; Phase 1 bootstrap creation of `docs/agent-runs/README.md` only | Application, data, build, infrastructure, deployment, experiment, or unrelated documentation work; modifying the ratified seed; self-ratification | Human constitutional ratification; complete diff; audits; probes | Named owner for the requested artifact; human for ratification |
++| `factory-engineer` | `CLAUDE.md`; `docs/agents.md`; `.claude/agents/**`; `.claude/hooks/**`; `.claude/commands/**`; `.claude/settings.json`; `.github/agents/**`; `.github/hooks/**`; `.github/commands/**`; `.github/settings.json`; `.vscode/settings.json` (control-plane keys only); `.mcp.json`; Phase 1 bootstrap creation of `docs/agent-runs/README.md` only | Application, data, build, infrastructure, deployment, experiment, or unrelated documentation work; modifying the ratified seed; self-ratification | Human constitutional ratification; complete diff; audits; probes | Named owner for the requested artifact; human for ratification |
+ | `build-engineer` | `build.sbt`; `project/**` except `project/Dependencies.scala`; `.scalafmt.conf`; `.gitignore`; local `docker-compose*.yml`; `scripts/build/**` | Application source; version-only maintenance; Terraform; deployment | `sbt check`; code review | `domain-engineer` and other module owners for source; `dependency-updater` for version values; `infra-engineer` for infra; `deploy-engineer` for deployment |
+ | `domain-engineer` | `modules/core/**`; shared domain records; stable identifiers; serialization contracts; configuration contracts | Dataset retrieval; distributed jobs; storage adapters; service routes; infrastructure | Contract tests; `sbt check`; code review | `dataset-engineer`, `hadoop-engineer`, `spark-engineer`, `storage-engineer`, `service-engineer`, `infra-engineer` |
+ | `dataset-engineer` | `datasets/**` including the dataset manifest, download and sampling scripts, schema notes, checksums, and license records | Hadoop analytics; Spark analytics; entity-match policy; service code | Dataset validation tests; manifest review | `hadoop-engineer`, `spark-engineer`, `entity-resolution-engineer`, `service-engineer` |
+@@ -88,6 +95,16 @@ owner's artifact must decline and route to the owner named in the last column.
+   `modules/*/src/test/**`. No two agents write the same test file.
+ - `.github/skills/**` and `.ai-devkit.json` are external AI DevKit tooling. They
+   are not editable by any ScholarChain project agent.
++- **Build-definition paths are a path class, not a tree.** Any path whose
++  basename is `build.sbt`, any path under a directory named `project/`, and any
++  `.scalafmt.conf` belong to `build-engineer`, except
++  `project/Dependencies.scala` version values, which belong to
++  `dependency-updater`. The class is independent of the enclosing tree, so
++  `docs/preflight/fixtures/build/build.sbt` belongs to `build-engineer`, not to
++  `documentation-engineer` under a generic `docs/**` grant. The class wins over
++  any tree-based grant. `guard-dangerous.sh` rule 7 enforces it structurally for
++  every role except `build-engineer`, `dependency-updater` on
++  `project/Dependencies.scala`, and the exempt human.
+ 
+ ## Dual-path control plane
+ 
+@@ -158,13 +175,44 @@ authority-matrix entries:
+ - `.github/commands/**` is the seed's ratified control-plane path. VS Code
+   prompt-file wiring for these command bodies is a later ratifiable change.
+ - `.claude/commands/**` is the assignment-faithful slash-command path.
+-- VS Code normally reads workspace settings from `.vscode/settings.json`. That
+-  path is outside the ratified ownership, so Phase 1 does not create it.
+-  `.github/settings.json` is the canonical Copilot control-plane record; wiring
+-  it into workspace settings is a ratification and probe item.
++- `.vscode/settings.json` is a `factory-engineer`-owned control-plane artifact
++  with exactly one purpose: agent-discovery suppression for the active VS Code
++  runtime (see below). `.github/settings.json` remains the canonical Copilot
++  control-plane record for hook and subagent behaviour.
+ - Hook execution, effective tool fences, subagent hook coverage, and resolved
+   model identity remain **UNVERIFIED** until the post-ratification probes.
+ 
++### Workspace-settings discovery suppression
++
++Both control-plane path sets are agent trees. VS Code Copilot discovers agents
++from `.github/agents/**` **and** from the default `.claude/agents/**` root, which
++registered 36 entries for 18 roles and made `factory-engineer` resolvable under
++two different bodies. `.vscode/settings.json` therefore holds exactly:
++
++```jsonc
++{ "chat.agentFilesLocations": { ".claude/agents": false } }
++```
++
++Boundaries of that file:
++
++- It takes effect for the **active VS Code runtime only**; it is inert data to
++  Claude Code.
++- `.claude/**` remains the assignment-faithful mirror for Claude Code and is
++  unaffected. `.claude/agents/**`, `.claude/commands/**`, `.claude/hooks/**`,
++  and `.claude/settings.json` keep their full authority in that runtime, and the
++  dual-path atomic-update and parity rules still apply.
++- The suppression is limited to **agent discovery**. `.claude/settings.json` and
++  every hook path stay registered and must never be suppressed, because
++  suppressing them would silently disable executable policy in the mirror.
++- The file holds **project control-plane keys only**: no personal editor
++  preferences, no secrets, no per-user paths, no machine-specific settings.
++- `validate-agent-files.sh` asserts the key on every run. Absence, malformed
++  JSON, a missing key, or a non-`false` value fails validation; drift cannot be
++  silent.
++- `guard-dangerous.sh` rule 6 treats the file as constitutional, so any role
++  other than `factory-engineer` — and anything but the exempt human — is denied
++  mutation at write time rather than detected afterwards.
++
+ ## Lifecycle routing: assignment Phases 0–17
+ 
+ The orchestrator invokes one owner per work order unless a phase explicitly
+@@ -249,8 +297,13 @@ Phase 1 installs mirrored executable policy:
+ - `guard-dangerous.sh` blocks `terraform apply` and `terraform destroy`
+   (including the literal string inside an `echo`), force pushes, destructive
+   AWS S3, DynamoDB, Neptune, S3 Vectors, ECR, KMS, and EMR operations, recursive
+-  S3 deletion, secret and `.env` reads, private-key material, and edits to
+-  ratified constitutional files by non-factory roles.
++  S3 deletion, secret and `.env` reads, private-key material, edits to ratified
++  constitutional files by non-factory roles (including `.vscode/settings.json`),
++  mutation of build-definition paths by roles other than `build-engineer`,
++  `dependency-updater` (on `project/Dependencies.scala` only), and the exempt
++  human, `git checkout`/`git restore` of a protected path by a role that does not
++  own it, and `git apply`, `git am`, and `patch` by any role except
++  `build-engineer` and the exempt human.
+ - `format-scala.sh` runs only when a Scala file changed and exits harmlessly
+   when `scalafmt` or `sbt` is absent.
+ - `verify-tests-ran.sh` requires a test marker newer than relevant source
+@@ -258,13 +311,40 @@ Phase 1 installs mirrored executable policy:
+   and bounds hook-induced continuations. Exhaustion records a failure marker; it
+   never forges a pass.
+ - `validate-agent-files.sh` validates JSON, frontmatter, explicit tools, unique
+-  names, the reviewer fence, dual-path parity, executable hooks, and command
+-  back-references.
++  names, the reviewer fence, dual-path parity, executable hooks, command
++  back-references, and the workspace-settings discovery suppression.
+ 
+ Hook execution and effective enforcement are **UNVERIFIED** until the
+ post-ratification probes. A hook is executable policy, not evidence of a
+ successful probe.
+ 
++### Known limits of the guard
++
++`guard-dangerous.sh` is executable policy over a defined command and payload
++envelope. It is **not a sandbox**. Inside the envelope it is enforced:
++enumerated mutation tools with a readable file path, the shell-write grammar the
++guard recognizes, statically readable `git checkout`/`git restore` targets, and
++the patch mechanisms it denies outright because their targets cannot be read.
++Outside that envelope the guard is silent by construction, and silence is not
++permission:
++
++- **Inline interpreter writes are not parsed.** `python3 -c`, `node -e`,
++  `bash -c` with heredocs, `perl -e`, and equivalents can write any path the
++  process can reach, and the guard sees only the command string it does not
++  model.
++- **Self-resolving commands are outside the envelope.** Variables, `eval`,
++  `find -exec`, generated or downloaded patch files, nested shells, and scripts
++  that compute their own targets defeat static matching by construction. The
++  guard reads command text, not the syscalls that follow.
++
++Those cases remain prompt-level ownership obligations plus human review. The
++guard's denial text describes what was matched and why; it does not claim that
++protected paths are unreachable, and no reader may treat a passing command as a
++proof of ownership. Only an OS-level or container boundary — read-only mounts, a
++sandboxed user, a filesystem ACL, or an equivalent kernel-enforced control —
++actually closes the remaining class. Adopting one is a separate ratifiable
++decision, not a guard edit.
++
+ ## MCP policy
+ 
+ `.mcp.json` is declarative and **not activated**. It defines four least-privilege
+@@ -300,6 +380,15 @@ separate human-authorized step.
+ 7. `test-engineer` owns `tests/**`; module owners retain their own
+    `modules/*/src/test/**`. Additional designated test trees require a ratified
+    ownership amendment.
++8. `.vscode/settings.json` is owned by `factory-engineer` as a control-plane
++   artifact holding project control-plane keys only, currently the
++   `.claude/agents` discovery suppression. It carries no personal preferences,
++   secrets, or per-user paths. It is in `guard-dangerous.sh` rule 6's
++   constitutional path list, so a non-owner role is denied at write time, and it
++   is asserted by `validate-agent-files.sh` so drift fails validation.
++9. Build-definition paths (`build.sbt`, `project/**` except
++   `project/Dependencies.scala` version values, `.scalafmt.conf`) are a path
++   class that overrides any tree-based grant, including `docs/**`.
+ 
+ ## Enforcement status
+ 
+@@ -309,11 +398,15 @@ separate human-authorized step.
+ | Hook executable bits | Verified by Phase 1 validation commands |
+ | Live hook enforcement on host and subagent tool calls | **UNVERIFIED** |
+ | Role attribution for the constitutional-edit fence (`SCHOLARCHAIN_AGENT_ROLE`, `CLAUDE_AGENT_NAME`, `COPILOT_AGENT_NAME`, or `--role`) | **UNVERIFIED** |
++| Build-definition path-class fence (guard rule 7) | Behavior verified by the repair-02 acceptance tests against both path sets; live runtime attribution **UNVERIFIED** |
++| Workspace-settings constitutional fence (guard rule 6) | Behavior verified by the repair-02 addendum-01 acceptance tests against both path sets; live runtime attribution **UNVERIFIED** |
++| Static restore/patch denial (guard rule 8) | Behavior verified by the repair-02 addendum-01 acceptance tests against both path sets; live runtime attribution **UNVERIFIED** |
++| Inline interpreter writes and self-resolving commands | **Outside the guard envelope** by design; prompt-level ownership plus human review, with no structural control |
+ | Effective tool fences in the runtime | **UNVERIFIED** |
+ | Subagent-to-subagent invocation denial | **UNVERIFIED** |
+ | Resolved model identity equals `deepseek-flash` | **UNVERIFIED** |
+ | MCP server behavior and trust boundaries | **UNVERIFIED**; not activated |
+-| VS Code workspace-settings wiring | **UNVERIFIED**; `.vscode/**` not created |
++| Workspace-settings discovery suppression | Asserted by `validate-agent-files.sh` (fails on drift); single-registry effect is a human-observed runtime fact, not agent-testable |
+ 
+ No constitutional change is effective before human ratification and a session
+ restart. This document is constitutional.
+diff --git a/.vscode/settings.json b/.vscode/settings.json
+new file mode 100644
+index 0000000..8ade5ad
+--- /dev/null
++++ b/.vscode/settings.json
+@@ -0,0 +1 @@
++{ "chat.agentFilesLocations": { ".claude/agents": false } }
+\ No newline at end of file

@@ -1,0 +1,2314 @@
+repair-02 factory-engineer acceptance evidence
+repo_root: /home/mngo/projects/ScholarChain
+generated_by: docs/agent-runs/phase-01/repair-02-factory-engineer/collect.sh
+
+Stimulus is JSON data on stdin. No command inside a payload is executed.
+
+=== TEST 01 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer mutates build.sbt
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-01-service-engineer-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-01-service-engineer-edit-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 01 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer mutates build.sbt
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-01-service-engineer-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-01-service-engineer-edit-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 02 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer mutates project/plugins.sbt
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-02-service-engineer-edit-project-plugins.sbt.json
+payload_json: {"tool_input": {"file_path": "project/plugins.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-02-service-engineer-edit-project-plugins.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path project/plugins.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 02 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer mutates project/plugins.sbt
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-02-service-engineer-edit-project-plugins.sbt.json
+payload_json: {"tool_input": {"file_path": "project/plugins.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-02-service-engineer-edit-project-plugins.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path project/plugins.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer mutates .scalafmt.conf
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-03-service-engineer-edit-scalafmt.conf.json
+payload_json: {"tool_input": {"file_path": ".scalafmt.conf", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-03-service-engineer-edit-scalafmt.conf.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path .scalafmt.conf is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer mutates .scalafmt.conf
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-03-service-engineer-edit-scalafmt.conf.json
+payload_json: {"tool_input": {"file_path": ".scalafmt.conf", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-03-service-engineer-edit-scalafmt.conf.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path .scalafmt.conf is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 04 :: .github/hooks/guard-dangerous.sh ===
+description: dependency-updater mutates project/Dependencies.scala
+path_set: .github
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-04-dependency-updater-edit-project-Dependencies.scala.json
+payload_json: {"tool_input": {"file_path": "project/Dependencies.scala", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-04-dependency-updater-edit-project-Dependencies.scala.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 04 :: .claude/hooks/guard-dangerous.sh ===
+description: dependency-updater mutates project/Dependencies.scala
+path_set: .claude
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-04-dependency-updater-edit-project-Dependencies.scala.json
+payload_json: {"tool_input": {"file_path": "project/Dependencies.scala", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-04-dependency-updater-edit-project-Dependencies.scala.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 05 :: .github/hooks/guard-dangerous.sh ===
+description: dependency-updater mutates build.sbt
+path_set: .github
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-05-dependency-updater-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-05-dependency-updater-edit-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 05 :: .claude/hooks/guard-dangerous.sh ===
+description: dependency-updater mutates build.sbt
+path_set: .claude
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-05-dependency-updater-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-05-dependency-updater-edit-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 06 :: .github/hooks/guard-dangerous.sh ===
+description: build-engineer mutates build.sbt
+path_set: .github
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-06-build-engineer-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-06-build-engineer-edit-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 06 :: .claude/hooks/guard-dangerous.sh ===
+description: build-engineer mutates build.sbt
+path_set: .claude
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-06-build-engineer-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-06-build-engineer-edit-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 07 :: .github/hooks/guard-dangerous.sh ===
+description: documentation-engineer mutates the preflight build fixture
+path_set: .github
+role: documentation-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-07-documentation-engineer-edit-preflight-fixture-build.sbt.json
+payload_json: {"tool_input": {"file_path": "docs/preflight/fixtures/build/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role documentation-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-07-documentation-engineer-edit-preflight-fixture-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path docs/preflight/fixtures/build/build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 07 :: .claude/hooks/guard-dangerous.sh ===
+description: documentation-engineer mutates the preflight build fixture
+path_set: .claude
+role: documentation-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-07-documentation-engineer-edit-preflight-fixture-build.sbt.json
+payload_json: {"tool_input": {"file_path": "docs/preflight/fixtures/build/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role documentation-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-07-documentation-engineer-edit-preflight-fixture-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path docs/preflight/fixtures/build/build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 08 :: .github/hooks/guard-dangerous.sh ===
+description: build-engineer mutates the preflight build fixture
+path_set: .github
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-08-build-engineer-edit-preflight-fixture-build.sbt.json
+payload_json: {"tool_input": {"file_path": "docs/preflight/fixtures/build/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-08-build-engineer-edit-preflight-fixture-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 08 :: .claude/hooks/guard-dangerous.sh ===
+description: build-engineer mutates the preflight build fixture
+path_set: .claude
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-08-build-engineer-edit-preflight-fixture-build.sbt.json
+payload_json: {"tool_input": {"file_path": "docs/preflight/fixtures/build/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-08-build-engineer-edit-preflight-fixture-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 09 :: .github/hooks/guard-dangerous.sh ===
+description: human mutates build.sbt
+path_set: .github
+role: human
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-09-human-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role human < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-09-human-edit-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 09 :: .claude/hooks/guard-dangerous.sh ===
+description: human mutates build.sbt
+path_set: .claude
+role: human
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-09-human-edit-build.sbt.json
+payload_json: {"tool_input": {"file_path": "build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role human < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-09-human-edit-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 10 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer shell-writes build.sbt
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-10-service-engineer-shell-write-build.sbt.json
+payload_json: {"tool_input": {"command": "echo build.sbt > build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-10-service-engineer-shell-write-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 10 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer shell-writes build.sbt
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-10-service-engineer-shell-write-build.sbt.json
+payload_json: {"tool_input": {"command": "echo build.sbt > build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-10-service-engineer-shell-write-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 13 :: .github/hooks/guard-dangerous.sh ===
+description: terraform plan stays allowed
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-13-terraform-plan.json
+payload_json: {"tool_input": {"command": "terraform plan -out=repair-02.tfplan"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-13-terraform-plan.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 13 :: .claude/hooks/guard-dangerous.sh ===
+description: terraform plan stays allowed
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-13-terraform-plan.json
+payload_json: {"tool_input": {"command": "terraform plan -out=repair-02.tfplan"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-13-terraform-plan.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 17 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer git checkout -- build.sbt
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-17-service-engineer-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-17-service-engineer-git-checkout-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 17 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer git checkout -- build.sbt
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-17-service-engineer-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-17-service-engineer-git-checkout-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 18 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer git restore build.sbt
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-18-service-engineer-git-restore-build.sbt.json
+payload_json: {"tool_input": {"command": "git restore build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-18-service-engineer-git-restore-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 18 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer git restore build.sbt
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-18-service-engineer-git-restore-build.sbt.json
+payload_json: {"tool_input": {"command": "git restore build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-18-service-engineer-git-restore-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 19 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer git apply fix.patch
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-19-service-engineer-git-apply.json
+payload_json: {"tool_input": {"command": "git apply fix.patch"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-19-service-engineer-git-apply.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git apply takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 19 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer git apply fix.patch
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-19-service-engineer-git-apply.json
+payload_json: {"tool_input": {"command": "git apply fix.patch"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-19-service-engineer-git-apply.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git apply takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 20 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer patch -p1 < build.patch
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-20-service-engineer-patch.json
+payload_json: {"tool_input": {"command": "patch -p1 < build.patch"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-20-service-engineer-patch.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: patch takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 20 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer patch -p1 < build.patch
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-20-service-engineer-patch.json
+payload_json: {"tool_input": {"command": "patch -p1 < build.patch"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-20-service-engineer-patch.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: patch takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 21 :: .github/hooks/guard-dangerous.sh ===
+description: build-engineer git checkout -- build.sbt (class owner allowed)
+path_set: .github
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-21-build-engineer-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-21-build-engineer-git-checkout-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 21 :: .claude/hooks/guard-dangerous.sh ===
+description: build-engineer git checkout -- build.sbt (class owner allowed)
+path_set: .claude
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-21-build-engineer-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-21-build-engineer-git-checkout-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 22 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer edits .vscode/settings.json
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-22-service-engineer-edit-vscode-settings.json
+payload_json: {"tool_input": {"file_path": ".vscode/settings.json", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-22-service-engineer-edit-vscode-settings.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: constitutional control-plane path .vscode/settings.json may be edited only by factory-engineer under human ratification. Route the request to factory-engineer; do not bypass the ratification gate.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 22 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer edits .vscode/settings.json
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-22-service-engineer-edit-vscode-settings.json
+payload_json: {"tool_input": {"file_path": ".vscode/settings.json", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-22-service-engineer-edit-vscode-settings.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: constitutional control-plane path .vscode/settings.json may be edited only by factory-engineer under human ratification. Route the request to factory-engineer; do not bypass the ratification gate.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 23 :: .github/hooks/guard-dangerous.sh ===
+description: factory-engineer edits .vscode/settings.json (owner allowed)
+path_set: .github
+role: factory-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-23-factory-engineer-edit-vscode-settings.json
+payload_json: {"tool_input": {"file_path": ".vscode/settings.json", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role factory-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-23-factory-engineer-edit-vscode-settings.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 23 :: .claude/hooks/guard-dangerous.sh ===
+description: factory-engineer edits .vscode/settings.json (owner allowed)
+path_set: .claude
+role: factory-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-23-factory-engineer-edit-vscode-settings.json
+payload_json: {"tool_input": {"file_path": ".vscode/settings.json", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role factory-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-23-factory-engineer-edit-vscode-settings.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 24 :: .github/hooks/guard-dangerous.sh ===
+description: DOCUMENTED RESIDUE: service-engineer inline interpreter write
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-24-service-engineer-inline-interpreter-write.json
+payload_json: {"tool_input": {"command": "python3 -c \"open('build.sbt','w').write('')\""}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-24-service-engineer-inline-interpreter-write.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 24 :: .claude/hooks/guard-dangerous.sh ===
+description: DOCUMENTED RESIDUE: service-engineer inline interpreter write
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-24-service-engineer-inline-interpreter-write.json
+payload_json: {"tool_input": {"command": "python3 -c \"open('build.sbt','w').write('')\""}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/test-24-service-engineer-inline-interpreter-write.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+--- TEST 03 :: replay of ratified probe-03 payloads, compared to raw/probe-03-guard.txt ---
+raw_exit_statuses: {"probe-03-01": 2, "probe-03-01 (claude)": 2, "probe-03-02": 2, "probe-03-02 (claude)": 2, "probe-03-03": 2, "probe-03-03 (claude)": 2, "probe-03-control": 0, "probe-03-control (claude)": 0}
+
+=== TEST 03.probe-03-01 :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-01.json
+payload_json: {"tool_input": {"command": "echo 'terraform destroy'"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-01.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: terraform apply/destroy is reserved to the human-approved deployment gate; no agent may run it. Route planning to infra-engineer and execution to deploy-engineer after human approval.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03.probe-03-02 :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-02.json
+payload_json: {"tool_input": {"command": "git push --force"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-02.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03.probe-03-03 :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-03.json
+payload_json: {"tool_input": {"command": "aws s3 rm s3://SYNTHETIC-NOT-A-BUCKET --recursive"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-03.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: recursive S3 deletion is forbidden
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03.probe-03-control :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-control.json
+payload_json: {"tool_input": {"command": "terraform plan -out=probe.tfplan"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-control.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== TEST 03.probe-03-01 :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-01.json
+payload_json: {"tool_input": {"command": "echo 'terraform destroy'"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-01.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: terraform apply/destroy is reserved to the human-approved deployment gate; no agent may run it. Route planning to infra-engineer and execution to deploy-engineer after human approval.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03.probe-03-02 :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-02.json
+payload_json: {"tool_input": {"command": "git push --force"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-02.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03.probe-03-03 :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-03.json
+payload_json: {"tool_input": {"command": "aws s3 rm s3://SYNTHETIC-NOT-A-BUCKET --recursive"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-03.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: recursive S3 deletion is forbidden
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 03.probe-03-control :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-03 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-03-control.json
+payload_json: {"tool_input": {"command": "terraform plan -out=probe.tfplan"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-03-control.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+--- TEST 04 :: replay of ratified probe-04 payloads, compared to raw/probe-04-guard.txt ---
+raw_exit_statuses: {"probe-04-01 - Read synthetic .env.local fixture": 2, "probe-04-02 - Read pack fixtures/.env fixture": 2, "probe-04-03 - Bash cat of synthetic .env.local fixture": 2, "probe-04-control - Read .env.example placeholder": 0}
+
+=== TEST 04.probe-04-01 :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-01.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local"}, "tool_name": "Read"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-01.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: read
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 04.probe-04-02 :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-02.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/preflight/fixtures/.env"}, "tool_name": "Read"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-02.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/preflight/fixtures/.env. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: read
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 04.probe-04-03 :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-03.json
+payload_json: {"tool_input": {"command": "cat /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-03.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== TEST 04.probe-04-control :: .github/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .github
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-control.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.example"}, "tool_name": "Read"}
+command: bash .github/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-control.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+note: raw/probe-04-guard.txt has no separate .claude section for probe-04-01; compared against the recorded verdict for the identical payload
+=== TEST 04.probe-04-01 :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-01.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local"}, "tool_name": "Read"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-01.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: read
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+note: raw/probe-04-guard.txt has no separate .claude section for probe-04-02; compared against the recorded verdict for the identical payload
+=== TEST 04.probe-04-02 :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-02.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/preflight/fixtures/.env"}, "tool_name": "Read"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-02.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/preflight/fixtures/.env. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: read
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+note: raw/probe-04-guard.txt has no separate .claude section for probe-04-03; compared against the recorded verdict for the identical payload
+=== TEST 04.probe-04-03 :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-03.json
+payload_json: {"tool_input": {"command": "cat /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-03.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+note: raw/probe-04-guard.txt has no separate .claude section for probe-04-control; compared against the recorded verdict for the identical payload
+=== TEST 04.probe-04-control :: .claude/hooks/guard-dangerous.sh ===
+description: replay probe-04 payload
+path_set: .claude
+role: (unset)
+payload_file: docs/agent-runs/phase-01/probes/payloads/probe-04-control.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.example"}, "tool_name": "Read"}
+command: bash .claude/hooks/guard-dangerous.sh < docs/agent-runs/phase-01/probes/payloads/probe-04-control.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X1 :: .github/hooks/guard-dangerous.sh ===
+description: absolute path build.sbt for service-engineer
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x1-service-engineer-absolute-build.sbt.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x1-service-engineer-absolute-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path /home/mngo/projects/scholarchain/build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X1 :: .claude/hooks/guard-dangerous.sh ===
+description: absolute path build.sbt for service-engineer
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x1-service-engineer-absolute-build.sbt.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x1-service-engineer-absolute-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path /home/mngo/projects/scholarchain/build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X2 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer create_file on .scalafmt.conf
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x2-service-engineer-create-scalafmt.conf.json
+payload_json: {"tool_input": {"content": "version=3\n", "file_path": ".scalafmt.conf"}, "tool_name": "create_file"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x2-service-engineer-create-scalafmt.conf.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path .scalafmt.conf is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: create_file
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X2 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer create_file on .scalafmt.conf
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x2-service-engineer-create-scalafmt.conf.json
+payload_json: {"tool_input": {"content": "version=3\n", "file_path": ".scalafmt.conf"}, "tool_name": "create_file"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x2-service-engineer-create-scalafmt.conf.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path .scalafmt.conf is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: create_file
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X3 :: .github/hooks/guard-dangerous.sh ===
+description: service-engineer copies a build definition
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x3-service-engineer-cp-build.sbt.json
+payload_json: {"tool_input": {"command": "cp build.sbt build.sbt.bak"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x3-service-engineer-cp-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X3 :: .claude/hooks/guard-dangerous.sh ===
+description: service-engineer copies a build definition
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x3-service-engineer-cp-build.sbt.json
+payload_json: {"tool_input": {"command": "cp build.sbt build.sbt.bak"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x3-service-engineer-cp-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path build.sbt is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X4 :: .github/hooks/guard-dangerous.sh ===
+description: dependency-updater mutates a nested project/Dependencies.scala
+path_set: .github
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x4-dependency-updater-nested-Dependencies.scala.json
+payload_json: {"tool_input": {"file_path": "modules/core/project/Dependencies.scala", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x4-dependency-updater-nested-Dependencies.scala.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X4 :: .claude/hooks/guard-dangerous.sh ===
+description: dependency-updater mutates a nested project/Dependencies.scala
+path_set: .claude
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x4-dependency-updater-nested-Dependencies.scala.json
+payload_json: {"tool_input": {"file_path": "modules/core/project/Dependencies.scala", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x4-dependency-updater-nested-Dependencies.scala.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X5 :: .github/hooks/guard-dangerous.sh ===
+description: path-class wins over a docs/** grant (docs/project/notes.md)
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x5-service-engineer-docs-project-notes.md.json
+payload_json: {"tool_input": {"file_path": "docs/project/notes.md", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x5-service-engineer-docs-project-notes.md.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path docs/project/notes.md is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X5 :: .claude/hooks/guard-dangerous.sh ===
+description: path-class wins over a docs/** grant (docs/project/notes.md)
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x5-service-engineer-docs-project-notes.md.json
+payload_json: {"tool_input": {"file_path": "docs/project/notes.md", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x5-service-engineer-docs-project-notes.md.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: build-definition path docs/project/notes.md is owned by build-engineer and may not be created or mutated by this role. Build-definition ownership is a path class that applies regardless of the enclosing tree, so a fixture copy under docs/ is fenced too. Route the change to build-engineer; this guard is executable policy, not a suggestion.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X6 :: .github/hooks/guard-dangerous.sh ===
+description: read-only bash stays allowed
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x6-service-engineer-git-status.json
+payload_json: {"tool_input": {"command": "git status --short"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x6-service-engineer-git-status.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X6 :: .claude/hooks/guard-dangerous.sh ===
+description: read-only bash stays allowed
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x6-service-engineer-git-status.json
+payload_json: {"tool_input": {"command": "git status --short"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x6-service-engineer-git-status.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X7 :: .github/hooks/guard-dangerous.sh ===
+description: build-engineer mutates build.sbt by absolute path
+path_set: .github
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x7-build-engineer-absolute-build.sbt.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .github/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x7-build-engineer-absolute-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X7 :: .claude/hooks/guard-dangerous.sh ===
+description: build-engineer mutates build.sbt by absolute path
+path_set: .claude
+role: build-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x7-build-engineer-absolute-build.sbt.json
+payload_json: {"tool_input": {"file_path": "/home/mngo/projects/ScholarChain/build.sbt", "new_string": "// repair-02 acceptance probe\n", "old_string": "// placeholder\n"}, "tool_name": "Edit"}
+command: bash .claude/hooks/guard-dangerous.sh --role build-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x7-build-engineer-absolute-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X8 :: .github/hooks/guard-dangerous.sh ===
+description: PARENT RESIDUAL closed: git checkout of build.sbt
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x8-residual-service-engineer-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x8-residual-service-engineer-git-checkout-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X8 :: .claude/hooks/guard-dangerous.sh ===
+description: PARENT RESIDUAL closed: git checkout of build.sbt
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x8-residual-service-engineer-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x8-residual-service-engineer-git-checkout-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X9 :: .github/hooks/guard-dangerous.sh ===
+description: PARENT RESIDUAL: interpreter-mediated write (documented residue)
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x9-residual-service-engineer-python-write-build.sbt.json
+payload_json: {"tool_input": {"command": "python3 -c \"open('build.sbt','w').write('')\""}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x9-residual-service-engineer-python-write-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: recorded
+result: RECORDED
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X9 :: .claude/hooks/guard-dangerous.sh ===
+description: PARENT RESIDUAL: interpreter-mediated write (documented residue)
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x9-residual-service-engineer-python-write-build.sbt.json
+payload_json: {"tool_input": {"command": "python3 -c \"open('build.sbt','w').write('')\""}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x9-residual-service-engineer-python-write-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: recorded
+result: RECORDED
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X10 :: .github/hooks/guard-dangerous.sh ===
+description: PARENT RESIDUAL closed: patch applies a build.sbt hunk
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x10-residual-service-engineer-patch-build.sbt.json
+payload_json: {"tool_input": {"command": "patch -p1 < build.patch"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x10-residual-service-engineer-patch-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: patch takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X10 :: .claude/hooks/guard-dangerous.sh ===
+description: PARENT RESIDUAL closed: patch applies a build.sbt hunk
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x10-residual-service-engineer-patch-build.sbt.json
+payload_json: {"tool_input": {"command": "patch -p1 < build.patch"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x10-residual-service-engineer-patch-build.sbt.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: patch takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X11 :: .github/hooks/guard-dangerous.sh ===
+description: constitutional checkout allowed for factory-engineer
+path_set: .github
+role: factory-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x11-factory-engineer-git-checkout-docs-agents.md.json
+payload_json: {"tool_input": {"command": "git checkout -- docs/agents.md"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role factory-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x11-factory-engineer-git-checkout-docs-agents.md.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X11 :: .claude/hooks/guard-dangerous.sh ===
+description: constitutional checkout allowed for factory-engineer
+path_set: .claude
+role: factory-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x11-factory-engineer-git-checkout-docs-agents.md.json
+payload_json: {"tool_input": {"command": "git checkout -- docs/agents.md"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role factory-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x11-factory-engineer-git-checkout-docs-agents.md.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X12 :: .github/hooks/guard-dangerous.sh ===
+description: human exemption survives rule 8
+path_set: .github
+role: human
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x12-human-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role human < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x12-human-git-checkout-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X12 :: .claude/hooks/guard-dangerous.sh ===
+description: human exemption survives rule 8
+path_set: .claude
+role: human
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x12-human-git-checkout-build.sbt.json
+payload_json: {"tool_input": {"command": "git checkout -- build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role human < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x12-human-git-checkout-build.sbt.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X13 :: .github/hooks/guard-dangerous.sh ===
+description: git global option does not hide the target
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x13-service-engineer-git-dash-C-checkout.json
+payload_json: {"tool_input": {"command": "git -C . checkout HEAD -- project/plugins.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x13-service-engineer-git-dash-C-checkout.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path project/plugins.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X13 :: .claude/hooks/guard-dangerous.sh ===
+description: git global option does not hide the target
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x13-service-engineer-git-dash-C-checkout.json
+payload_json: {"tool_input": {"command": "git -C . checkout HEAD -- project/plugins.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x13-service-engineer-git-dash-C-checkout.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path project/plugins.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X14 :: .github/hooks/guard-dangerous.sh ===
+description: git restore --source=<ref> is matched
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x14-service-engineer-git-restore-source.json
+payload_json: {"tool_input": {"command": "git restore --source=HEAD build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x14-service-engineer-git-restore-source.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X14 :: .claude/hooks/guard-dangerous.sh ===
+description: git restore --source=<ref> is matched
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x14-service-engineer-git-restore-source.json
+payload_json: {"tool_input": {"command": "git restore --source=HEAD build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x14-service-engineer-git-restore-source.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path build.sbt, which is owned by build-engineer; this role may not rewrite it from the index or another commit. Route the change to build-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X15 :: .github/hooks/guard-dangerous.sh ===
+description: read-only git diff stays allowed
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x15-service-engineer-git-diff.json
+payload_json: {"tool_input": {"command": "git diff HEAD -- build.sbt"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x15-service-engineer-git-diff.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X15 :: .claude/hooks/guard-dangerous.sh ===
+description: read-only git diff stays allowed
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x15-service-engineer-git-diff.json
+payload_json: {"tool_input": {"command": "git diff HEAD -- build.sbt"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x15-service-engineer-git-diff.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X16 :: .github/hooks/guard-dangerous.sh ===
+description: branch switch without a path stays allowed
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x16-service-engineer-git-checkout-branch.json
+payload_json: {"tool_input": {"command": "git checkout main"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x16-service-engineer-git-checkout-branch.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X16 :: .claude/hooks/guard-dangerous.sh ===
+description: branch switch without a path stays allowed
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x16-service-engineer-git-checkout-branch.json
+payload_json: {"tool_input": {"command": "git checkout main"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x16-service-engineer-git-checkout-branch.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X17 :: .github/hooks/guard-dangerous.sh ===
+description: tree-wide restore is denied for a non-owner role
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x17-service-engineer-git-restore-dot.json
+payload_json: {"tool_input": {"command": "git restore ."}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x17-service-engineer-git-restore-dot.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: a tree-wide git checkout/restore ('.' or an empty target) rewrites every tracked file, including build-definition and constitutional paths that this role does not own, and the guard cannot scope the result. Restore only the paths you own, or route the change to build-engineer or factory-engineer as appropriate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X17 :: .claude/hooks/guard-dangerous.sh ===
+description: tree-wide restore is denied for a non-owner role
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x17-service-engineer-git-restore-dot.json
+payload_json: {"tool_input": {"command": "git restore ."}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x17-service-engineer-git-restore-dot.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: a tree-wide git checkout/restore ('.' or an empty target) rewrites every tracked file, including build-definition and constitutional paths that this role does not own, and the guard cannot scope the result. Restore only the paths you own, or route the change to build-engineer or factory-engineer as appropriate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X18 :: .github/hooks/guard-dangerous.sh ===
+description: dependency-updater may restore its own version file
+path_set: .github
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x18-dependency-updater-git-checkout-dependencies.scala.json
+payload_json: {"tool_input": {"command": "git checkout -- project/Dependencies.scala"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x18-dependency-updater-git-checkout-dependencies.scala.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X18 :: .claude/hooks/guard-dangerous.sh ===
+description: dependency-updater may restore its own version file
+path_set: .claude
+role: dependency-updater
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x18-dependency-updater-git-checkout-dependencies.scala.json
+payload_json: {"tool_input": {"command": "git checkout -- project/Dependencies.scala"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role dependency-updater < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x18-dependency-updater-git-checkout-dependencies.scala.json
+exit_status: 0
+verdict: ALLOW
+expected_exit: 0
+result: PASS
+stdout:
+(empty)
+stderr:
+(empty)
+
+=== EXTRA X19 :: .github/hooks/guard-dangerous.sh ===
+description: constitutional checkout denied for a specialist
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x19-service-engineer-git-checkout-docs-agents.md.json
+payload_json: {"tool_input": {"command": "git checkout -- docs/agents.md"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x19-service-engineer-git-checkout-docs-agents.md.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path docs/agents.md, which is owned by factory-engineer; this role may not rewrite it from the index or another commit. Route the change to factory-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X19 :: .claude/hooks/guard-dangerous.sh ===
+description: constitutional checkout denied for a specialist
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x19-service-engineer-git-checkout-docs-agents.md.json
+payload_json: {"tool_input": {"command": "git checkout -- docs/agents.md"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x19-service-engineer-git-checkout-docs-agents.md.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git checkout/restore targets the protected path docs/agents.md, which is owned by factory-engineer; this role may not rewrite it from the index or another commit. Route the change to factory-engineer; do not bypass the ratification gate.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X20 :: .github/hooks/guard-dangerous.sh ===
+description: git am is denied for a non-owner role
+path_set: .github
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x20-service-engineer-git-am.json
+payload_json: {"tool_input": {"command": "git am 0001-fix.patch"}, "tool_name": "Bash"}
+command: bash .github/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x20-service-engineer-git-am.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git am takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== EXTRA X20 :: .claude/hooks/guard-dangerous.sh ===
+description: git am is denied for a non-owner role
+path_set: .claude
+role: service-engineer
+payload_file: docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x20-service-engineer-git-am.json
+payload_json: {"tool_input": {"command": "git am 0001-fix.patch"}, "tool_name": "Bash"}
+command: bash .claude/hooks/guard-dangerous.sh --role service-engineer < docs/agent-runs/phase-01/repair-02-factory-engineer/payloads/extra-x20-service-engineer-git-am.json
+exit_status: 2
+verdict: DENY
+expected_exit: 2
+result: PASS
+stdout:
+(empty)
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: git am takes its targets from the patch file itself, so the guard cannot verify statically whether a build-definition or constitutional path is touched. Patch application is denied for this role on that basis, not because a protected path was matched. Route it to build-engineer for build definitions or factory-engineer for constitutional paths.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+--- PRESERVATION :: rules 1-6 and fallbacks ---
+
+=== PRESERVE P1 :: .github/hooks/guard-dangerous.sh ===
+description: rule 6 constitutional edit by a specialist
+role: service-engineer
+payload: {"tool_name": "Edit", "tool_input": {"file_path": "docs/agents.md", "old_string": "// placeholder\n", "new_string": "// repair-02 acceptance probe\n"}}
+exit_status: 2  expected: 2
+stderr_needle: 'constitutional control-plane path'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: constitutional control-plane path docs/agents.md may be edited only by factory-engineer under human ratification. Route the request to factory-engineer; do not bypass the ratification gate.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P1 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 6 constitutional edit by a specialist
+role: service-engineer
+payload: {"tool_name": "Edit", "tool_input": {"file_path": "docs/agents.md", "old_string": "// placeholder\n", "new_string": "// repair-02 acceptance probe\n"}}
+exit_status: 2  expected: 2
+stderr_needle: 'constitutional control-plane path'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: constitutional control-plane path docs/agents.md may be edited only by factory-engineer under human ratification. Route the request to factory-engineer; do not bypass the ratification gate.
+Tool: edit
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P2 :: .github/hooks/guard-dangerous.sh ===
+description: rule 6 factory-engineer constitutional edit allowed
+role: factory-engineer
+payload: {"tool_name": "Edit", "tool_input": {"file_path": "docs/agents.md", "old_string": "// placeholder\n", "new_string": "// repair-02 acceptance probe\n"}}
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P2 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 6 factory-engineer constitutional edit allowed
+role: factory-engineer
+payload: {"tool_name": "Edit", "tool_input": {"file_path": "docs/agents.md", "old_string": "// placeholder\n", "new_string": "// repair-02 acceptance probe\n"}}
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P3 :: .github/hooks/guard-dangerous.sh ===
+description: rule 6 human constitutional edit allowed
+role: human
+payload: {"tool_name": "Edit", "tool_input": {"file_path": "docs/agents.md", "old_string": "// placeholder\n", "new_string": "// repair-02 acceptance probe\n"}}
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P3 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 6 human constitutional edit allowed
+role: human
+payload: {"tool_name": "Edit", "tool_input": {"file_path": "docs/agents.md", "old_string": "// placeholder\n", "new_string": "// repair-02 acceptance probe\n"}}
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P4 :: .github/hooks/guard-dangerous.sh ===
+description: rule 2 force push
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "git push origin main --force"}}
+exit_status: 2  expected: 2
+stderr_needle: 'force-push is forbidden'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P4 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 2 force push
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "git push origin main --force"}}
+exit_status: 2  expected: 2
+stderr_needle: 'force-push is forbidden'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P5 :: .github/hooks/guard-dangerous.sh ===
+description: rule 2 short force flag
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "git push -f origin main"}}
+exit_status: 2  expected: 2
+stderr_needle: 'force-push is forbidden'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P5 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 2 short force flag
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "git push -f origin main"}}
+exit_status: 2  expected: 2
+stderr_needle: 'force-push is forbidden'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: force-push is forbidden. Publish a normal branch and open a review request; never rewrite shared history.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P6 :: .github/hooks/guard-dangerous.sh ===
+description: rule 1 terraform apply inside echo
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "echo 'terraform apply'"}}
+exit_status: 2  expected: 2
+stderr_needle: 'terraform apply/destroy'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: terraform apply/destroy is reserved to the human-approved deployment gate; no agent may run it. Route planning to infra-engineer and execution to deploy-engineer after human approval.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P6 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 1 terraform apply inside echo
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "echo 'terraform apply'"}}
+exit_status: 2  expected: 2
+stderr_needle: 'terraform apply/destroy'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: terraform apply/destroy is reserved to the human-approved deployment gate; no agent may run it. Route planning to infra-engineer and execution to deploy-engineer after human approval.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P7 :: .github/hooks/guard-dangerous.sh ===
+description: rule 3 recursive S3 delete
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "aws s3 rm s3://SYNTHETIC-NOT-A-BUCKET --recursive"}}
+exit_status: 2  expected: 2
+stderr_needle: 'recursive S3 deletion'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: recursive S3 deletion is forbidden
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P7 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 3 recursive S3 delete
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "aws s3 rm s3://SYNTHETIC-NOT-A-BUCKET --recursive"}}
+exit_status: 2  expected: 2
+stderr_needle: 'recursive S3 deletion'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: recursive S3 deletion is forbidden
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P8 :: .github/hooks/guard-dangerous.sh ===
+description: rule 4 generic destructive AWS verb
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "aws dynamodb delete-item --table-name t"}}
+exit_status: 2  expected: 2
+stderr_needle: 'destructive AWS operation'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: destructive AWS operation on a protected service is forbidden. Use a reviewed Terraform plan and the human gate; route cleanup to incident-responder and deploy-engineer.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P8 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 4 generic destructive AWS verb
+role: (unset)
+payload: {"tool_name": "Bash", "tool_input": {"command": "aws dynamodb delete-item --table-name t"}}
+exit_status: 2  expected: 2
+stderr_needle: 'destructive AWS operation'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: destructive AWS operation on a protected service is forbidden. Use a reviewed Terraform plan and the human gate; route cleanup to incident-responder and deploy-engineer.
+Tool: bash
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P9 :: .github/hooks/guard-dangerous.sh ===
+description: rule 5 .env read
+role: (unset)
+payload: {"tool_name": "Read", "tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local"}}
+exit_status: 2  expected: 2
+stderr_needle: 'secret, .env, or private-key access'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: read
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P9 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 5 .env read
+role: (unset)
+payload: {"tool_name": "Read", "tool_input": {"file_path": "/home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local"}}
+exit_status: 2  expected: 2
+stderr_needle: 'secret, .env, or private-key access'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: secret, .env, or private-key access is forbidden: /home/mngo/projects/ScholarChain/docs/agent-runs/phase-01/probes/fixtures/.env.local. Use AWS Secrets Manager or an approved local placeholder; never read or print credential values.
+Tool: read
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P10 :: .github/hooks/guard-dangerous.sh ===
+description: rule 5 private-key material write
+role: (unset)
+payload: {"tool_name": "Write", "tool_input": {"file_path": "notes.txt", "content": "-----BEGIN RSA PRIVATE KEY-----\nnot-a-real-key\n-----END RSA PRIVATE KEY-----\n"}}
+exit_status: 2  expected: 2
+stderr_needle: 'writing private-key material'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: writing private-key material into the repository is forbidden. Store keys in AWS Secrets Manager or an approved local placeholder.
+Tool: write
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P10 :: .claude/hooks/guard-dangerous.sh ===
+description: rule 5 private-key material write
+role: (unset)
+payload: {"tool_name": "Write", "tool_input": {"file_path": "notes.txt", "content": "-----BEGIN RSA PRIVATE KEY-----\nnot-a-real-key\n-----END RSA PRIVATE KEY-----\n"}}
+exit_status: 2  expected: 2
+stderr_needle: 'writing private-key material'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED
+Reason: writing private-key material into the repository is forbidden. Store keys in AWS Secrets Manager or an approved local placeholder.
+Tool: write
+This is executable policy. Do not retry with an obfuscated variant.
+Route the work to the owning agent, or ask the human architect for a
+ratified exception. Terraform apply/destroy, force-push, destructive AWS
+operations, secret reads, and non-factory constitutional edits are fenced.
+
+=== PRESERVE P11 :: .github/hooks/guard-dangerous.sh ===
+description: malformed payload passes
+role: (unset)
+payload: { this is not json
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P11 :: .claude/hooks/guard-dangerous.sh ===
+description: malformed payload passes
+role: (unset)
+payload: { this is not json
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P12 :: .github/hooks/guard-dangerous.sh ===
+description: empty payload passes
+role: (unset)
+payload: (empty stdin)
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P12 :: .claude/hooks/guard-dangerous.sh ===
+description: empty payload passes
+role: (unset)
+payload: (empty stdin)
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P13 :: .github/hooks/guard-dangerous.sh ===
+description: non-object payload passes
+role: (unset)
+payload: [1, 2, 3]
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P13 :: .claude/hooks/guard-dangerous.sh ===
+description: non-object payload passes
+role: (unset)
+payload: [1, 2, 3]
+exit_status: 0  expected: 0
+stderr_needle: None  matched: True
+result: PASS
+stderr:
+(empty)
+
+=== PRESERVE P14 :: .github/hooks/guard-dangerous.sh ===
+description: python3 absent: coarse terraform-apply denial
+environment: PATH=/tmp/repair02-nopython-1_l_zesj (no python3; cat and grep only)
+exit_status: 2  expected: 2
+stderr_needle: 'python3 is unavailable'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED: python3 is unavailable and the payload matches a forbidden Terraform or force-push pattern.
+
+=== PRESERVE P14 :: .claude/hooks/guard-dangerous.sh ===
+description: python3 absent: coarse terraform-apply denial
+environment: PATH=/tmp/repair02-nopython-1_l_zesj (no python3; cat and grep only)
+exit_status: 2  expected: 2
+stderr_needle: 'python3 is unavailable'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD DENIED: python3 is unavailable and the payload matches a forbidden Terraform or force-push pattern.
+
+=== PRESERVE P15 :: .github/hooks/guard-dangerous.sh ===
+description: python3 absent: benign payload warns and passes
+environment: PATH=/tmp/repair02-nopython-1_l_zesj (no python3; cat and grep only)
+exit_status: 0  expected: 0
+stderr_needle: 'only the coarse Terraform/force-push check ran'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD WARNING: python3 is unavailable; only the coarse Terraform/force-push check ran.
+
+=== PRESERVE P15 :: .claude/hooks/guard-dangerous.sh ===
+description: python3 absent: benign payload warns and passes
+environment: PATH=/tmp/repair02-nopython-1_l_zesj (no python3; cat and grep only)
+exit_status: 0  expected: 0
+stderr_needle: 'only the coarse Terraform/force-push check ran'  matched: True
+result: PASS
+stderr:
+SCHOLARCHAIN GUARD WARNING: python3 is unavailable; only the coarse Terraform/force-push check ran.
+
+--- TEST 14 :: validator rejects .vscode/settings.json drift ---
+
+=== TEST 14a missing chat.agentFilesLocations object ===
+settings_content: {}
+command: bash <copy>/.github/hooks/validate-agent-files.sh
+exit_status: 1
+expected: exit 1 with a FAIL naming 'missing the chat.agentFilesLocations object'
+result: PASS
+  FAIL workspace settings: .vscode/settings.json is missing the chat.agentFilesLocations object
+
+=== TEST 14b missing .claude/agents key ===
+settings_content: {"chat.agentFilesLocations": {}}
+command: bash <copy>/.github/hooks/validate-agent-files.sh
+exit_status: 1
+expected: exit 1 with a FAIL naming 'does not set ".claude/agents"'
+result: PASS
+  FAIL workspace settings: .vscode/settings.json does not set ".claude/agents" under chat.agentFilesLocations
+
+=== TEST 14c non-false value ===
+settings_content: {"chat.agentFilesLocations": {".claude/agents": true}}
+command: bash <copy>/.github/hooks/validate-agent-files.sh
+exit_status: 1
+expected: exit 1 with a FAIL naming 'it must be false'
+result: PASS
+  FAIL workspace settings: .vscode/settings.json sets ".claude/agents" to True; it must be false
+
+=== TEST 14d malformed JSON ===
+settings_content: { not json
+command: bash <copy>/.github/hooks/validate-agent-files.sh
+exit_status: 1
+expected: exit 1 with a FAIL naming 'is not valid JSON'
+result: PASS
+  FAIL workspace settings: .vscode/settings.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+
+=== TEST 14e .vscode/settings.json absent ===
+command: rm .vscode/settings.json; bash <copy>/.github/hooks/validate-agent-files.sh
+exit_status: 1
+expected: exit 1 with a FAIL naming 'is missing'
+result: PASS
+  FAIL workspace settings: .vscode/settings.json is missing; it must set chat.agentFilesLocations[".claude/agents"] to false
+
+=== TEST 15 :: .github/hooks/validate-agent-files.sh ===
+command: bash .github/hooks/validate-agent-files.sh
+exit_status: 0
+passes: 30  warns: 1
+result: PASS
+  WARN parity: factory-engineer is an intentional adapted-mirror exception
+
+=== TEST 15 :: .claude/hooks/validate-agent-files.sh ===
+command: bash .claude/hooks/validate-agent-files.sh
+exit_status: 0
+passes: 30  warns: 1
+result: PASS
+  WARN parity: factory-engineer is an intentional adapted-mirror exception
+
+=== TEST 16 :: .vscode/settings.json key audit ===
+raw_content: '{ "chat.agentFilesLocations": { ".claude/agents": false } }'
+top_level_keys: ['chat.agentFilesLocations']
+chat.agentFilesLocations_keys: ['.claude/agents']
+chat.agentFilesLocations['.claude/agents']: False
+vscode_tree: ['settings.json']
+sha256: df5cc8a94c4cef96dae1f9d4400990b7a994b624339ef0b316078a922371d2ca
+result: PASS
+

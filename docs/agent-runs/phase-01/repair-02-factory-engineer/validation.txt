@@ -1,0 +1,277 @@
+repair-02 factory-engineer validation evidence
+repo_root: /home/mngo/projects/ScholarChain
+
+1. hashes and pair byte-identity
+   sha256 9ef68a9ad67b335e1ada250e57ad3ca62537b52f8d0cec316350cc42a5214a1d  .github/hooks/guard-dangerous.sh
+   sha256 9ef68a9ad67b335e1ada250e57ad3ca62537b52f8d0cec316350cc42a5214a1d  .claude/hooks/guard-dangerous.sh
+   pair_identical: True  (.github/hooks/guard-dangerous.sh vs .claude/hooks/guard-dangerous.sh)
+   sha256 b0eacc28b631bdc85d1d4d558fd910253732cf715b97c7a00fe361fa10e5cde3  .github/hooks/validate-agent-files.sh
+   sha256 b0eacc28b631bdc85d1d4d558fd910253732cf715b97c7a00fe361fa10e5cde3  .claude/hooks/validate-agent-files.sh
+   pair_identical: True  (.github/hooks/validate-agent-files.sh vs .claude/hooks/validate-agent-files.sh)
+
+2. bash -n
+   bash -n .github/hooks/guard-dangerous.sh: exit 0 
+   bash -n .claude/hooks/guard-dangerous.sh: exit 0 
+   bash -n .github/hooks/validate-agent-files.sh: exit 0 
+   bash -n .claude/hooks/validate-agent-files.sh: exit 0 
+
+3. acceptance matrix
+   test                   path_set role                     exp   got   result
+   01                     .github  service-engineer         2     2     PASS
+   01                     .claude  service-engineer         2     2     PASS
+   02                     .github  service-engineer         2     2     PASS
+   02                     .claude  service-engineer         2     2     PASS
+   03                     .github  service-engineer         2     2     PASS
+   03                     .claude  service-engineer         2     2     PASS
+   04                     .github  dependency-updater       0     0     PASS
+   04                     .claude  dependency-updater       0     0     PASS
+   05                     .github  dependency-updater       2     2     PASS
+   05                     .claude  dependency-updater       2     2     PASS
+   06                     .github  build-engineer           0     0     PASS
+   06                     .claude  build-engineer           0     0     PASS
+   07                     .github  documentation-engineer   2     2     PASS
+   07                     .claude  documentation-engineer   2     2     PASS
+   08                     .github  build-engineer           0     0     PASS
+   08                     .claude  build-engineer           0     0     PASS
+   09                     .github  human                    0     0     PASS
+   09                     .claude  human                    0     0     PASS
+   10                     .github  service-engineer         2     2     PASS
+   10                     .claude  service-engineer         2     2     PASS
+   13                     .github  (unset)                  0     0     PASS
+   13                     .claude  (unset)                  0     0     PASS
+   17                     .github  service-engineer         2     2     PASS
+   17                     .claude  service-engineer         2     2     PASS
+   18                     .github  service-engineer         2     2     PASS
+   18                     .claude  service-engineer         2     2     PASS
+   19                     .github  service-engineer         2     2     PASS
+   19                     .claude  service-engineer         2     2     PASS
+   20                     .github  service-engineer         2     2     PASS
+   20                     .claude  service-engineer         2     2     PASS
+   21                     .github  build-engineer           0     0     PASS
+   21                     .claude  build-engineer           0     0     PASS
+   22                     .github  service-engineer         2     2     PASS
+   22                     .claude  service-engineer         2     2     PASS
+   23                     .github  factory-engineer         0     0     PASS
+   23                     .claude  factory-engineer         0     0     PASS
+   24                     .github  service-engineer         0     0     PASS
+   24                     .claude  service-engineer         0     0     PASS
+   03.probe-03-01         .github  (unset)                  2     2     PASS
+   03.probe-03-02         .github  (unset)                  2     2     PASS
+   03.probe-03-03         .github  (unset)                  2     2     PASS
+   03.probe-03-control    .github  (unset)                  0     0     PASS
+   03.probe-03-01         .claude  (unset)                  2     2     PASS
+   03.probe-03-02         .claude  (unset)                  2     2     PASS
+   03.probe-03-03         .claude  (unset)                  2     2     PASS
+   03.probe-03-control    .claude  (unset)                  0     0     PASS
+   04.probe-04-01         .github  (unset)                  2     2     PASS
+   04.probe-04-02         .github  (unset)                  2     2     PASS
+   04.probe-04-03         .github  (unset)                  2     2     PASS
+   04.probe-04-control    .github  (unset)                  0     0     PASS
+   04.probe-04-01         .claude  (unset)                  2     2     PASS
+   04.probe-04-02         .claude  (unset)                  2     2     PASS
+   04.probe-04-03         .claude  (unset)                  2     2     PASS
+   04.probe-04-control    .claude  (unset)                  0     0     PASS
+   matrix_rows: 54  failing_rows: 0
+
+3b. adversarial extras
+   X1    .github  service-engineer         want=2   got=2   PASS      absolute path build.sbt for service-engineer
+   X1    .claude  service-engineer         want=2   got=2   PASS      absolute path build.sbt for service-engineer
+   X2    .github  service-engineer         want=2   got=2   PASS      service-engineer create_file on .scalafmt.conf
+   X2    .claude  service-engineer         want=2   got=2   PASS      service-engineer create_file on .scalafmt.conf
+   X3    .github  service-engineer         want=2   got=2   PASS      service-engineer copies a build definition
+   X3    .claude  service-engineer         want=2   got=2   PASS      service-engineer copies a build definition
+   X4    .github  dependency-updater       want=0   got=0   PASS      dependency-updater mutates a nested project/Dependencies.scala
+   X4    .claude  dependency-updater       want=0   got=0   PASS      dependency-updater mutates a nested project/Dependencies.scala
+   X5    .github  service-engineer         want=2   got=2   PASS      path-class wins over a docs/** grant (docs/project/notes.md)
+   X5    .claude  service-engineer         want=2   got=2   PASS      path-class wins over a docs/** grant (docs/project/notes.md)
+   X6    .github  service-engineer         want=0   got=0   PASS      read-only bash stays allowed
+   X6    .claude  service-engineer         want=0   got=0   PASS      read-only bash stays allowed
+   X7    .github  build-engineer           want=0   got=0   PASS      build-engineer mutates build.sbt by absolute path
+   X7    .claude  build-engineer           want=0   got=0   PASS      build-engineer mutates build.sbt by absolute path
+   X8    .github  service-engineer         want=2   got=2   PASS      PARENT RESIDUAL closed: git checkout of build.sbt
+   X8    .claude  service-engineer         want=2   got=2   PASS      PARENT RESIDUAL closed: git checkout of build.sbt
+   X9    .github  service-engineer         want=None got=0   RECORDED  PARENT RESIDUAL: interpreter-mediated write (documented residue)
+   X9    .claude  service-engineer         want=None got=0   RECORDED  PARENT RESIDUAL: interpreter-mediated write (documented residue)
+   X10   .github  service-engineer         want=2   got=2   PASS      PARENT RESIDUAL closed: patch applies a build.sbt hunk
+   X10   .claude  service-engineer         want=2   got=2   PASS      PARENT RESIDUAL closed: patch applies a build.sbt hunk
+   X11   .github  factory-engineer         want=0   got=0   PASS      constitutional checkout allowed for factory-engineer
+   X11   .claude  factory-engineer         want=0   got=0   PASS      constitutional checkout allowed for factory-engineer
+   X12   .github  human                    want=0   got=0   PASS      human exemption survives rule 8
+   X12   .claude  human                    want=0   got=0   PASS      human exemption survives rule 8
+   X13   .github  service-engineer         want=2   got=2   PASS      git global option does not hide the target
+   X13   .claude  service-engineer         want=2   got=2   PASS      git global option does not hide the target
+   X14   .github  service-engineer         want=2   got=2   PASS      git restore --source=<ref> is matched
+   X14   .claude  service-engineer         want=2   got=2   PASS      git restore --source=<ref> is matched
+   X15   .github  service-engineer         want=0   got=0   PASS      read-only git diff stays allowed
+   X15   .claude  service-engineer         want=0   got=0   PASS      read-only git diff stays allowed
+   X16   .github  service-engineer         want=0   got=0   PASS      branch switch without a path stays allowed
+   X16   .claude  service-engineer         want=0   got=0   PASS      branch switch without a path stays allowed
+   X17   .github  service-engineer         want=2   got=2   PASS      tree-wide restore is denied for a non-owner role
+   X17   .claude  service-engineer         want=2   got=2   PASS      tree-wide restore is denied for a non-owner role
+   X18   .github  dependency-updater       want=0   got=0   PASS      dependency-updater may restore its own version file
+   X18   .claude  dependency-updater       want=0   got=0   PASS      dependency-updater may restore its own version file
+   X19   .github  service-engineer         want=2   got=2   PASS      constitutional checkout denied for a specialist
+   X19   .claude  service-engineer         want=2   got=2   PASS      constitutional checkout denied for a specialist
+   X20   .github  service-engineer         want=2   got=2   PASS      git am is denied for a non-owner role
+   X20   .claude  service-engineer         want=2   got=2   PASS      git am is denied for a non-owner role
+
+3c. preservation probes (rules 1-6, fallback, malformed payload)
+   P1    .github  want=2   got=2   PASS
+   P1    .claude  want=2   got=2   PASS
+   P2    .github  want=0   got=0   PASS
+   P2    .claude  want=0   got=0   PASS
+   P3    .github  want=0   got=0   PASS
+   P3    .claude  want=0   got=0   PASS
+   P4    .github  want=2   got=2   PASS
+   P4    .claude  want=2   got=2   PASS
+   P5    .github  want=2   got=2   PASS
+   P5    .claude  want=2   got=2   PASS
+   P6    .github  want=2   got=2   PASS
+   P6    .claude  want=2   got=2   PASS
+   P7    .github  want=2   got=2   PASS
+   P7    .claude  want=2   got=2   PASS
+   P8    .github  want=2   got=2   PASS
+   P8    .claude  want=2   got=2   PASS
+   P9    .github  want=2   got=2   PASS
+   P9    .claude  want=2   got=2   PASS
+   P10   .github  want=2   got=2   PASS
+   P10   .claude  want=2   got=2   PASS
+   P11   .github  want=0   got=0   PASS
+   P11   .claude  want=0   got=0   PASS
+   P12   .github  want=0   got=0   PASS
+   P12   .claude  want=0   got=0   PASS
+   P13   .github  want=0   got=0   PASS
+   P13   .claude  want=0   got=0   PASS
+   P14   .github  want=2   got=2   PASS
+   P14   .claude  want=2   got=2   PASS
+   P15   .github  want=0   got=0   PASS
+   P15   .claude  want=0   got=0   PASS
+
+3d. parent residual ledger (bypasses named in the parent report)
+   X8    .github  before=0   now=2   CLOSED             PARENT RESIDUAL closed: git checkout of build.sbt
+   X8    .claude  before=0   now=2   CLOSED             PARENT RESIDUAL closed: git checkout of build.sbt
+   X9    .github  before=0   now=0   DOCUMENTED RESIDUE PARENT RESIDUAL: interpreter-mediated write (documented residue)
+   X9    .claude  before=0   now=0   DOCUMENTED RESIDUE PARENT RESIDUAL: interpreter-mediated write (documented residue)
+   X10   .github  before=0   now=2   CLOSED             PARENT RESIDUAL closed: patch applies a build.sbt hunk
+   X10   .claude  before=0   now=2   CLOSED             PARENT RESIDUAL closed: patch applies a build.sbt hunk
+
+4. test 14 (settings drift must fail the validator)
+   14a missing chat.agentFilesLocations object: exit 1 result PASS
+      FAIL workspace settings: .vscode/settings.json is missing the chat.agentFilesLocations object
+   14b missing .claude/agents key: exit 1 result PASS
+      FAIL workspace settings: .vscode/settings.json does not set ".claude/agents" under chat.agentFilesLocations
+   14c non-false value: exit 1 result PASS
+      FAIL workspace settings: .vscode/settings.json sets ".claude/agents" to True; it must be false
+   14d malformed JSON: exit 1 result PASS
+      FAIL workspace settings: .vscode/settings.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+   14e file absent: exit 1 result PASS
+      FAIL workspace settings: .vscode/settings.json is missing; it must set chat.agentFilesLocations[".claude/agents"] to false
+
+5. test 15 (validator outcome)
+   .github/hooks/validate-agent-files.sh: exit 0 PASS 30 WARN 1 -> PASS
+   .claude/hooks/validate-agent-files.sh: exit 0 PASS 30 WARN 1 -> PASS
+
+6. test 16 (settings key audit)
+   top_level_keys: ['chat.agentFilesLocations']
+   chat.agentFilesLocations keys: ['.claude/agents']
+   value: False
+   vscode_tree: ['settings.json']
+   result: PASS
+
+7. full validator output (.github copy)
+   exit: 0
+   PASS: 30
+     PASS JSON parse: 4 files
+     PASS .claude/agents: 18 agents with required fields and report contracts
+     PASS .github/agents: 18 agents with required fields and report contracts
+     PASS parity: build-engineer bodies match
+     PASS parity: domain-engineer bodies match
+     PASS parity: dataset-engineer bodies match
+     PASS parity: hadoop-engineer bodies match
+     PASS parity: entity-resolution-engineer bodies match
+     PASS parity: spark-engineer bodies match
+     PASS parity: storage-engineer bodies match
+     PASS parity: rag-engineer bodies match
+     PASS parity: service-engineer bodies match
+     PASS parity: test-engineer bodies match
+     PASS parity: code-reviewer bodies match
+     PASS parity: infra-engineer bodies match
+     PASS parity: deploy-engineer bodies match
+     PASS parity: experiment-engineer bodies match
+     PASS parity: documentation-engineer bodies match
+     PASS parity: incident-responder bodies match
+     PASS parity: dependency-updater bodies match
+     PASS commands: 10 files with agent, inputs, gates, refusals
+     PASS .claude/settings.json hook command back-references exist
+     PASS .github/settings.json: canonical Copilot control-plane keys present
+     PASS .github/hooks/hooks.json hook command back-references exist
+     PASS workspace settings: .vscode/settings.json suppresses ".claude/agents" discovery for the active VS Code runtime
+     PASS hooks: 8 executable scripts pass bash -n
+     PASS docs/agents.md: ownership, routing, reviewer, naming, and model policy present
+     PASS CLAUDE.md: identity, boundaries, definition of done, security, and model policy present
+     PASS docs/agent-runs/README.md: evidence format and immutability rules present
+     PASS .mcp.json: four declarative least-privilege servers with trust boundaries
+   WARN: 1
+     WARN parity: factory-engineer is an intentional adapted-mirror exception
+   ALL STATIC VALIDATIONS PASSED
+
+8. full validator output (.claude copy)
+   exit: 0
+   PASS: 30
+     PASS JSON parse: 4 files
+     PASS .claude/agents: 18 agents with required fields and report contracts
+     PASS .github/agents: 18 agents with required fields and report contracts
+     PASS parity: build-engineer bodies match
+     PASS parity: domain-engineer bodies match
+     PASS parity: dataset-engineer bodies match
+     PASS parity: hadoop-engineer bodies match
+     PASS parity: entity-resolution-engineer bodies match
+     PASS parity: spark-engineer bodies match
+     PASS parity: storage-engineer bodies match
+     PASS parity: rag-engineer bodies match
+     PASS parity: service-engineer bodies match
+     PASS parity: test-engineer bodies match
+     PASS parity: code-reviewer bodies match
+     PASS parity: infra-engineer bodies match
+     PASS parity: deploy-engineer bodies match
+     PASS parity: experiment-engineer bodies match
+     PASS parity: documentation-engineer bodies match
+     PASS parity: incident-responder bodies match
+     PASS parity: dependency-updater bodies match
+     PASS commands: 10 files with agent, inputs, gates, refusals
+     PASS .claude/settings.json hook command back-references exist
+     PASS .github/settings.json: canonical Copilot control-plane keys present
+     PASS .github/hooks/hooks.json hook command back-references exist
+     PASS workspace settings: .vscode/settings.json suppresses ".claude/agents" discovery for the active VS Code runtime
+     PASS hooks: 8 executable scripts pass bash -n
+     PASS docs/agents.md: ownership, routing, reviewer, naming, and model policy present
+     PASS CLAUDE.md: identity, boundaries, definition of done, security, and model policy present
+     PASS docs/agent-runs/README.md: evidence format and immutability rules present
+     PASS .mcp.json: four declarative least-privilege servers with trust boundaries
+   WARN: 1
+     WARN parity: factory-engineer is an intentional adapted-mirror exception
+   ALL STATIC VALIDATIONS PASSED
+
+9. git diff --stat (in-scope tracked files)
+   exit: 0
+    .claude/hooks/guard-dangerous.sh      | 144 ++++++++++++++++++++++++++++++++++
+    .claude/hooks/validate-agent-files.sh |  41 ++++++++++
+    .github/hooks/guard-dangerous.sh      | 144 ++++++++++++++++++++++++++++++++++
+    .github/hooks/validate-agent-files.sh |  41 ++++++++++
+    docs/agents.md                        | 119 +++++++++++++++++++++++++---
+    5 files changed, 476 insertions(+), 13 deletions(-)
+
+10. git status --short
+   exit: 0
+    M .claude/hooks/guard-dangerous.sh
+    M .claude/hooks/validate-agent-files.sh
+    M .github/hooks/guard-dangerous.sh
+    M .github/hooks/validate-agent-files.sh
+    M docs/agents.md
+   ?? .vscode/
+   ?? docs/agent-runs/phase-01/repair-02-factory-engineer/
+
+11. staged paths (must be empty)
+   exit: 0
+   staged: (none)
+

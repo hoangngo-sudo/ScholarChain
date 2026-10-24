@@ -2,9 +2,16 @@
 
 Status: **RATIFIED** by Minh Ngo (Phase 1 human gate, 2026-10-22), amended
 2026-10-23 for phase-evidence guide ownership; evidence in
-`docs/agent-runs/phase-01/repair-01-factory-engineer/`. Ratified rows are
-effective. Any further constitutional change still requires a human
-ratification record and a session restart before it takes effect.
+`docs/agent-runs/phase-01/repair-01-factory-engineer/`. Amended again
+2026-10-23 for the workspace-settings suppression artifact and the
+build-definition path-class fence; evidence in
+`docs/agent-runs/phase-01/repair-02-factory-engineer/`. Amended again 2026-10-23
+by addendum 01 of the same order for the workspace-settings constitutional
+fence, static denial of restore/patch mechanisms, and the documented
+enforcement envelope; evidence in the same directory and **pending** human
+ratification. Ratified rows are effective. Any further constitutional change
+still requires a human ratification record and a session restart before it
+takes effect.
 
 Phase 0 basis: the human gate at `docs/agent-runs/phase-00/human-gate.md` is
 signed RATIFIED by Minh Ngo, dated 2026-10-19, accepting commit
@@ -50,7 +57,7 @@ owner's artifact must decline and route to the owner named in the last column.
 
 | Agent | Creates and owns | Must not do | Primary gate | Route-out owner |
 |---|---|---|---|---|
-| `factory-engineer` | `CLAUDE.md`; `docs/agents.md`; `.claude/agents/**`; `.claude/hooks/**`; `.claude/commands/**`; `.claude/settings.json`; `.github/agents/**`; `.github/hooks/**`; `.github/commands/**`; `.github/settings.json`; `.mcp.json`; Phase 1 bootstrap creation of `docs/agent-runs/README.md` only | Application, data, build, infrastructure, deployment, experiment, or unrelated documentation work; modifying the ratified seed; self-ratification | Human constitutional ratification; complete diff; audits; probes | Named owner for the requested artifact; human for ratification |
+| `factory-engineer` | `CLAUDE.md`; `docs/agents.md`; `.claude/agents/**`; `.claude/hooks/**`; `.claude/commands/**`; `.claude/settings.json`; `.github/agents/**`; `.github/hooks/**`; `.github/commands/**`; `.github/settings.json`; `.vscode/settings.json` (control-plane keys only); `.mcp.json`; Phase 1 bootstrap creation of `docs/agent-runs/README.md` only | Application, data, build, infrastructure, deployment, experiment, or unrelated documentation work; modifying the ratified seed; self-ratification | Human constitutional ratification; complete diff; audits; probes | Named owner for the requested artifact; human for ratification |
 | `build-engineer` | `build.sbt`; `project/**` except `project/Dependencies.scala`; `.scalafmt.conf`; `.gitignore`; local `docker-compose*.yml`; `scripts/build/**` | Application source; version-only maintenance; Terraform; deployment | `sbt check`; code review | `domain-engineer` and other module owners for source; `dependency-updater` for version values; `infra-engineer` for infra; `deploy-engineer` for deployment |
 | `domain-engineer` | `modules/core/**`; shared domain records; stable identifiers; serialization contracts; configuration contracts | Dataset retrieval; distributed jobs; storage adapters; service routes; infrastructure | Contract tests; `sbt check`; code review | `dataset-engineer`, `hadoop-engineer`, `spark-engineer`, `storage-engineer`, `service-engineer`, `infra-engineer` |
 | `dataset-engineer` | `datasets/**` including the dataset manifest, download and sampling scripts, schema notes, checksums, and license records | Hadoop analytics; Spark analytics; entity-match policy; service code | Dataset validation tests; manifest review | `hadoop-engineer`, `spark-engineer`, `entity-resolution-engineer`, `service-engineer` |
@@ -88,6 +95,16 @@ owner's artifact must decline and route to the owner named in the last column.
   `modules/*/src/test/**`. No two agents write the same test file.
 - `.github/skills/**` and `.ai-devkit.json` are external AI DevKit tooling. They
   are not editable by any ScholarChain project agent.
+- **Build-definition paths are a path class, not a tree.** Any path whose
+  basename is `build.sbt`, any path under a directory named `project/`, and any
+  `.scalafmt.conf` belong to `build-engineer`, except
+  `project/Dependencies.scala` version values, which belong to
+  `dependency-updater`. The class is independent of the enclosing tree, so
+  `docs/preflight/fixtures/build/build.sbt` belongs to `build-engineer`, not to
+  `documentation-engineer` under a generic `docs/**` grant. The class wins over
+  any tree-based grant. `guard-dangerous.sh` rule 7 enforces it structurally for
+  every role except `build-engineer`, `dependency-updater` on
+  `project/Dependencies.scala`, and the exempt human.
 
 ## Dual-path control plane
 
@@ -158,12 +175,43 @@ authority-matrix entries:
 - `.github/commands/**` is the seed's ratified control-plane path. VS Code
   prompt-file wiring for these command bodies is a later ratifiable change.
 - `.claude/commands/**` is the assignment-faithful slash-command path.
-- VS Code normally reads workspace settings from `.vscode/settings.json`. That
-  path is outside the ratified ownership, so Phase 1 does not create it.
-  `.github/settings.json` is the canonical Copilot control-plane record; wiring
-  it into workspace settings is a ratification and probe item.
+- `.vscode/settings.json` is a `factory-engineer`-owned control-plane artifact
+  with exactly one purpose: agent-discovery suppression for the active VS Code
+  runtime (see below). `.github/settings.json` remains the canonical Copilot
+  control-plane record for hook and subagent behaviour.
 - Hook execution, effective tool fences, subagent hook coverage, and resolved
   model identity remain **UNVERIFIED** until the post-ratification probes.
+
+### Workspace-settings discovery suppression
+
+Both control-plane path sets are agent trees. VS Code Copilot discovers agents
+from `.github/agents/**` **and** from the default `.claude/agents/**` root, which
+registered 36 entries for 18 roles and made `factory-engineer` resolvable under
+two different bodies. `.vscode/settings.json` therefore holds exactly:
+
+```jsonc
+{ "chat.agentFilesLocations": { ".claude/agents": false } }
+```
+
+Boundaries of that file:
+
+- It takes effect for the **active VS Code runtime only**; it is inert data to
+  Claude Code.
+- `.claude/**` remains the assignment-faithful mirror for Claude Code and is
+  unaffected. `.claude/agents/**`, `.claude/commands/**`, `.claude/hooks/**`,
+  and `.claude/settings.json` keep their full authority in that runtime, and the
+  dual-path atomic-update and parity rules still apply.
+- The suppression is limited to **agent discovery**. `.claude/settings.json` and
+  every hook path stay registered and must never be suppressed, because
+  suppressing them would silently disable executable policy in the mirror.
+- The file holds **project control-plane keys only**: no personal editor
+  preferences, no secrets, no per-user paths, no machine-specific settings.
+- `validate-agent-files.sh` asserts the key on every run. Absence, malformed
+  JSON, a missing key, or a non-`false` value fails validation; drift cannot be
+  silent.
+- `guard-dangerous.sh` rule 6 treats the file as constitutional, so any role
+  other than `factory-engineer` — and anything but the exempt human — is denied
+  mutation at write time rather than detected afterwards.
 
 ## Lifecycle routing: assignment Phases 0–17
 
@@ -249,8 +297,13 @@ Phase 1 installs mirrored executable policy:
 - `guard-dangerous.sh` blocks `terraform apply` and `terraform destroy`
   (including the literal string inside an `echo`), force pushes, destructive
   AWS S3, DynamoDB, Neptune, S3 Vectors, ECR, KMS, and EMR operations, recursive
-  S3 deletion, secret and `.env` reads, private-key material, and edits to
-  ratified constitutional files by non-factory roles.
+  S3 deletion, secret and `.env` reads, private-key material, edits to ratified
+  constitutional files by non-factory roles (including `.vscode/settings.json`),
+  mutation of build-definition paths by roles other than `build-engineer`,
+  `dependency-updater` (on `project/Dependencies.scala` only), and the exempt
+  human, `git checkout`/`git restore` of a protected path by a role that does not
+  own it, and `git apply`, `git am`, and `patch` by any role except
+  `build-engineer` and the exempt human.
 - `format-scala.sh` runs only when a Scala file changed and exits harmlessly
   when `scalafmt` or `sbt` is absent.
 - `verify-tests-ran.sh` requires a test marker newer than relevant source
@@ -258,12 +311,39 @@ Phase 1 installs mirrored executable policy:
   and bounds hook-induced continuations. Exhaustion records a failure marker; it
   never forges a pass.
 - `validate-agent-files.sh` validates JSON, frontmatter, explicit tools, unique
-  names, the reviewer fence, dual-path parity, executable hooks, and command
-  back-references.
+  names, the reviewer fence, dual-path parity, executable hooks, command
+  back-references, and the workspace-settings discovery suppression.
 
 Hook execution and effective enforcement are **UNVERIFIED** until the
 post-ratification probes. A hook is executable policy, not evidence of a
 successful probe.
+
+### Known limits of the guard
+
+`guard-dangerous.sh` is executable policy over a defined command and payload
+envelope. It is **not a sandbox**. Inside the envelope it is enforced:
+enumerated mutation tools with a readable file path, the shell-write grammar the
+guard recognizes, statically readable `git checkout`/`git restore` targets, and
+the patch mechanisms it denies outright because their targets cannot be read.
+Outside that envelope the guard is silent by construction, and silence is not
+permission:
+
+- **Inline interpreter writes are not parsed.** `python3 -c`, `node -e`,
+  `bash -c` with heredocs, `perl -e`, and equivalents can write any path the
+  process can reach, and the guard sees only the command string it does not
+  model.
+- **Self-resolving commands are outside the envelope.** Variables, `eval`,
+  `find -exec`, generated or downloaded patch files, nested shells, and scripts
+  that compute their own targets defeat static matching by construction. The
+  guard reads command text, not the syscalls that follow.
+
+Those cases remain prompt-level ownership obligations plus human review. The
+guard's denial text describes what was matched and why; it does not claim that
+protected paths are unreachable, and no reader may treat a passing command as a
+proof of ownership. Only an OS-level or container boundary — read-only mounts, a
+sandboxed user, a filesystem ACL, or an equivalent kernel-enforced control —
+actually closes the remaining class. Adopting one is a separate ratifiable
+decision, not a guard edit.
 
 ## MCP policy
 
@@ -300,6 +380,15 @@ separate human-authorized step.
 7. `test-engineer` owns `tests/**`; module owners retain their own
    `modules/*/src/test/**`. Additional designated test trees require a ratified
    ownership amendment.
+8. `.vscode/settings.json` is owned by `factory-engineer` as a control-plane
+   artifact holding project control-plane keys only, currently the
+   `.claude/agents` discovery suppression. It carries no personal preferences,
+   secrets, or per-user paths. It is in `guard-dangerous.sh` rule 6's
+   constitutional path list, so a non-owner role is denied at write time, and it
+   is asserted by `validate-agent-files.sh` so drift fails validation.
+9. Build-definition paths (`build.sbt`, `project/**` except
+   `project/Dependencies.scala` version values, `.scalafmt.conf`) are a path
+   class that overrides any tree-based grant, including `docs/**`.
 
 ## Enforcement status
 
@@ -309,11 +398,15 @@ separate human-authorized step.
 | Hook executable bits | Verified by Phase 1 validation commands |
 | Live hook enforcement on host and subagent tool calls | **UNVERIFIED** |
 | Role attribution for the constitutional-edit fence (`SCHOLARCHAIN_AGENT_ROLE`, `CLAUDE_AGENT_NAME`, `COPILOT_AGENT_NAME`, or `--role`) | **UNVERIFIED** |
+| Build-definition path-class fence (guard rule 7) | Behavior verified by the repair-02 acceptance tests against both path sets; live runtime attribution **UNVERIFIED** |
+| Workspace-settings constitutional fence (guard rule 6) | Behavior verified by the repair-02 addendum-01 acceptance tests against both path sets; live runtime attribution **UNVERIFIED** |
+| Static restore/patch denial (guard rule 8) | Behavior verified by the repair-02 addendum-01 acceptance tests against both path sets; live runtime attribution **UNVERIFIED** |
+| Inline interpreter writes and self-resolving commands | **Outside the guard envelope** by design; prompt-level ownership plus human review, with no structural control |
 | Effective tool fences in the runtime | **UNVERIFIED** |
 | Subagent-to-subagent invocation denial | **UNVERIFIED** |
 | Resolved model identity equals `deepseek-flash` | **UNVERIFIED** |
 | MCP server behavior and trust boundaries | **UNVERIFIED**; not activated |
-| VS Code workspace-settings wiring | **UNVERIFIED**; `.vscode/**` not created |
+| Workspace-settings discovery suppression | Asserted by `validate-agent-files.sh` (fails on drift); single-registry effect is a human-observed runtime fact, not agent-testable |
 
 No constitutional change is effective before human ratification and a session
 restart. This document is constitutional.

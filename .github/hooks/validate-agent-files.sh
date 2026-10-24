@@ -340,6 +340,47 @@ if isinstance(github_hooks, dict):
             fail(f".github/hooks/hooks.json: missing {event} hook")
     check_command_backrefs(".github/hooks/hooks.json", github_hooks)
 
+# 5b. Workspace-settings agent-discovery suppression.
+# The active VS Code runtime discovers agents from both .github/agents/** and the
+# default .claude/agents/** root, which registers two entries per role. The
+# mitigation is only a control if drift fails validation, so absence, malformed
+# JSON, a missing key, or a non-false value is a failure, never a warning.
+workspace_settings_path = root / ".vscode/settings.json"
+if not workspace_settings_path.exists():
+    fail(
+        "workspace settings: .vscode/settings.json is missing; it must set "
+        'chat.agentFilesLocations[".claude/agents"] to false'
+    )
+else:
+    try:
+        workspace_settings = json.loads(workspace_settings_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"workspace settings: .vscode/settings.json is not valid JSON: {exc}")
+    else:
+        locations = None
+        if isinstance(workspace_settings, dict):
+            locations = workspace_settings.get("chat.agentFilesLocations")
+        if not isinstance(locations, dict):
+            fail(
+                "workspace settings: .vscode/settings.json is missing the "
+                "chat.agentFilesLocations object"
+            )
+        elif ".claude/agents" not in locations:
+            fail(
+                "workspace settings: .vscode/settings.json does not set "
+                '".claude/agents" under chat.agentFilesLocations'
+            )
+        elif locations[".claude/agents"] is not False:
+            fail(
+                "workspace settings: .vscode/settings.json sets "
+                f'".claude/agents" to {locations[".claude/agents"]!r}; it must be false'
+            )
+        else:
+            ok(
+                "workspace settings: .vscode/settings.json suppresses "
+                '".claude/agents" discovery for the active VS Code runtime'
+            )
+
 # 6. Executable hook scripts and shell syntax.
 shell_files = sorted((root / ".claude/hooks").glob("*.sh")) + sorted((root / ".github/hooks").glob("*.sh"))
 for path in shell_files:

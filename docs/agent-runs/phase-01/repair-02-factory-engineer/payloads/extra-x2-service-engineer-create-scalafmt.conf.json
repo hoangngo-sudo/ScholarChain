@@ -1,0 +1,7 @@
+{
+  "tool_name": "create_file",
+  "tool_input": {
+    "file_path": ".scalafmt.conf",
+    "content": "version=3\n"
+  }
+}

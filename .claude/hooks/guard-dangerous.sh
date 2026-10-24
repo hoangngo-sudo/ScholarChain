@@ -187,6 +187,7 @@ constitutional = (
     "claude.md",
     "docs/agents.md",
     ".mcp.json",
+    ".vscode/settings.json",
     ".claude/settings.json",
     ".claude/agents/",
     ".claude/hooks/",
@@ -236,6 +237,149 @@ if role and role not in {"factory-engineer", "human"}:
                 "by factory-engineer under human ratification. Route the request to "
                 "factory-engineer; do not bypass the ratification gate."
             )
+
+# 7. Build-definition paths are a path class, independent of the enclosing tree.
+#    Owners: build-engineer (the whole class), dependency-updater
+#    (project/Dependencies.scala version values only), human (exempt). Every other
+#    role is denied, factory-engineer included: build definitions are not
+#    control-plane artifacts.
+def build_definition_parts(value):
+    normalized = normalize_path(value).rstrip("/")
+    return [part for part in normalized.split("/") if part and part != "."]
+
+
+def is_build_definition(value):
+    parts = build_definition_parts(value)
+    if not parts:
+        return False
+    if parts[-1] in {"build.sbt", ".scalafmt.conf"}:
+        return True
+    return "project" in parts[:-1] or parts[-1] == "project"
+
+
+def is_dependency_values_file(value):
+    parts = build_definition_parts(value)
+    return (
+        len(parts) >= 2
+        and parts[-1] == "dependencies.scala"
+        and parts[-2] == "project"
+    )
+
+
+if role and role not in {"build-engineer", "human"}:
+    build_targets = []
+    if is_mutation_tool and path:
+        build_targets.append(path)
+    if is_shell and command and shell_writes:
+        build_targets.extend(re.findall(r"[^\s'\";|&<>]+", command))
+    for target in build_targets:
+        if not is_build_definition(target):
+            continue
+        if role == "dependency-updater" and is_dependency_values_file(target):
+            continue
+        owner = (
+            "dependency-updater"
+            if is_dependency_values_file(target)
+            else "build-engineer"
+        )
+        deny(
+            f"build-definition path {normalize_path(target)} is owned by {owner} and "
+            "may not be created or mutated by this role. Build-definition ownership "
+            "is a path class that applies regardless of the enclosing tree, so a "
+            f"fixture copy under docs/ is fenced too. Route the change to {owner}; "
+            "this guard is executable policy, not a suggestion."
+        )
+
+
+# 8. Restore and patch mechanisms restore or apply file content without a
+#    shell-write operator, so rule 6 and rule 7 never see them. Two cases:
+#    (a) the target is statically readable (git checkout/restore) and is matched
+#        against the same protected classes, with the per-path owner;
+#    (b) the mechanism resolves its own targets (git apply, git am, patch) and
+#        cannot be verified statically, so it is denied for non-owner roles and
+#        the message says exactly that rather than implying a path match.
+def protected_owner(value):
+    if is_build_definition(value):
+        return (
+            "dependency-updater"
+            if is_dependency_values_file(value)
+            else "build-engineer"
+        )
+    normalized = normalize_path(value)
+    if any(
+        normalized == item or normalized.startswith(item) or item in normalized
+        for item in constitutional
+    ):
+        return "factory-engineer"
+    return None
+
+
+def restore_targets(command_text):
+    """Statically readable targets of git checkout -- / git restore."""
+    targets = []
+    for segment in re.split(r"(?:;|&&|\|\||\||\n)", command_text or ""):
+        tokens = re.findall(r"[^\s'\";|&<>]+", segment)
+        for index, token in enumerate(tokens):
+            if token.lower() != "git":
+                continue
+            cursor = index + 1
+            while cursor < len(tokens) and tokens[cursor].startswith("-"):
+                cursor += 2 if tokens[cursor] in {"-C", "-c"} else 1
+            if cursor >= len(tokens):
+                break
+            subcommand = tokens[cursor].lower()
+            rest = tokens[cursor + 1:]
+            if subcommand == "checkout":
+                if "--" in rest:
+                    targets.extend(rest[rest.index("--") + 1:])
+                break
+            if subcommand == "restore":
+                paths = [item for item in rest if not item.startswith("-") and item != "--"]
+                targets.extend(paths or ["."])
+                break
+    return targets
+
+
+if role and role != "human":
+    tree_wide = False
+    for target in restore_targets(command) if is_shell else []:
+        cleaned = target.strip("'\"`")
+        if cleaned in {".", "./", "*", ":/"}:
+            tree_wide = True
+            continue
+        owner = protected_owner(cleaned)
+        if owner and owner != role:
+            deny(
+                f"git checkout/restore targets the protected path {normalize_path(cleaned)}, "
+                f"which is owned by {owner}; this role may not rewrite it from the index "
+                "or another commit. Route the change to "
+                f"{owner}; do not bypass the ratification gate."
+            )
+    if tree_wide:
+        deny(
+            "a tree-wide git checkout/restore ('.' or an empty target) rewrites every "
+            "tracked file, including build-definition and constitutional paths that "
+            "this role does not own, and the guard cannot scope the result. Restore "
+            "only the paths you own, or route the change to build-engineer or "
+            "factory-engineer as appropriate."
+        )
+
+if role and role not in {"build-engineer", "human"} and is_shell:
+    mechanism = None
+    git_patch = re.search(r"\bgit\s+(apply|am)\b", command_blob)
+    if git_patch:
+        mechanism = git_patch.group(0)
+    elif re.search(r"(^|[;&|()]\s*)patch\b", command_blob):
+        mechanism = "patch"
+    if mechanism:
+        deny(
+            f"{mechanism} takes its targets from the patch file itself, so the guard "
+            "cannot verify statically whether a build-definition or constitutional "
+            "path is touched. Patch application is denied for this role on that "
+            "basis, not because a protected path was matched. Route it to "
+            "build-engineer for build definitions or factory-engineer for "
+            "constitutional paths."
+        )
 
 sys.exit(0)
 PY
