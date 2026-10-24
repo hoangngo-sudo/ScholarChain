@@ -17,7 +17,7 @@ Complete by hand. Do not accept any pre-filled value below as a decision.
 - Statement recorded verbatim: I accept the Phase 2 build and repository skeleton
 - Phase gate reviewed against: `work-order.md`, `validation.txt`,
   `review-report.md`, `re-review-report.md`, `residuals.md`
-- Accepted commit hash:
+- Accepted commit hash: 67335364ed25fb0c2cd29a31aa3183ed95e83c94
 - Signature / initials: MN
 
 ## Ratification statement to record
@@ -93,21 +93,26 @@ line; see `cross-build-record.md` for the full cross-build evidence and review.
 | Scala 3 suites run through a real aggregate, not root-only | PASS | `ScopeFilter` over projects with suites; both suites 8/8 and 6/6 |
 | Spark code compiles and Spark tests pass under 2.12 | **NOT PROVEN** | no Spark source exists yet; Phase 6 obligation |
 
-### Additional gates now required before this gate is effective
+### Gate closure — 2026-10-24
 
-1. **Amendment 02 signature is incomplete.** `human-gate-02.md` records
-   `RATIFIED` with a human of record and date, but the `Statement recorded
-   verbatim:` line, `Accepted commit hash:`, and `Signature / initials:` are
-   blank. The gate's own terms require the verbatim statement. Complete the
-   record before the amendment is applied.
-2. **Amendment 03 (hook scope) is prepared and unsigned.**
-   `proposed-amendment-03.diff` prunes generated build state (`target/`, `.bsp/`,
-   `.metals/`, `.bloop/`, `.scala-build/`). Without it, any `sbt` invocation
-   after the marker re-trips the Stop gate and can produce a false
-   `PROBE FAILED` record. See `human-gate-03.md`.
-3. **Amendment 02 text is not applied.** `CLAUDE.md` and `docs/agents.md` still
-   describe a single-Scala build. `build.sbt` states this honestly; no one may
-   claim the constitution already encodes the cross-build.
-4. **Reproducibility warning.** `sbt ++2.12.21` is mandatory for Spark work. A
+All four gates are signed and their accepted commits are recorded.
+
+1. **Amendment 01** — applied at `b749e56cd623aa80bdf4c9d71aebe3d4351af82d`.
+   Root `src/test/**` and `src/contract/**` belong to `build-engineer`; both
+   `verify-tests-ran.sh` envelopes cover `src`.
+2. **Amendment 02** — applied at `3c22e25fa15b9f7cf18613d9b759646efa74a9ff`.
+   `CLAUDE.md` and `docs/agents.md` now carry the cross-build law and the
+   `tests`/`sparkAnalytics` exception.
+3. **Amendment 03** — applied at `ceaa7a4fd734c48da39d72953ed70c17338f800d`.
+   Both hook path sets enumerate candidates with
+   `git ls-files --cached --others --exclude-standard`, so generated build state
+   (`target/`, `.bsp/`, `.metals/`, `.bloop/`, `.scala-build/`) no longer counts
+   as a source change while new untracked sources still do.
+4. **Phase 2 build** — accepted at `67335364ed25fb0c2cd29a31aa3183ed95e83c94`;
+   evidence record at `ef4bff8bafd7db490ced5c8cc4bf2f4da49aac13`.
+5. **Approved test command.** `bash scripts/build/check.sh`. A bare
+   `sbt check` cannot satisfy the Stop gate, because sbt flushes generated
+   stream files after `markTestRun` returns.
+6. **Reproducibility warning.** `sbt ++2.12.21` is mandatory for Spark work. A
    bare `sbt sparkAnalytics/Compile/compile` fails; a bare root `sbt compile`
    silently excludes `sparkAnalytics`.

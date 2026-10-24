@@ -18,7 +18,7 @@ Complete by hand. Do not accept any pre-filled value below as a decision.
 - Diff reviewed: `docs/agent-runs/phase-02/proposed-amendment-02.diff`
 - Diff SHA-256 (agent-computed; verify before signing):
   `7aa0ff912199d92ce078cede9a9ad203f8a3f9b01f68c449e05f612ac5eb235a`
-- Accepted commit hash:
+- Accepted commit hash: 3c22e25fa15b9f7cf18613d9b759646efa74a9ff
 - Signature / initials: MN
 
 ## Exact ratification statement required
