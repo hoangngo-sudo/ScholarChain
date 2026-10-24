@@ -2,3 +2,24 @@ docs/ai
 docs/preflight
 .ai-devkit.json
 .github/skills/
+
+# Scala / sbt / JVM build outputs
+target/
+project/target/
+project/project/
+.bsp/
+.bloop/
+.metals/
+.scala-build/
+*.class
+
+# Test-run marker written by `sbt markTestRun`, plus Stop-hook state files.
+# Never committed: the marker must be produced by the approved test wrapper.
+# The active runtime is .github/**; .claude/** is the mirror and keeps its own
+# marker, because each control plane's hook reads its own path.
+.github/.last-test-run
+.github/.test-gate-*.count
+.github/.test-gate-*.failed
+.claude/.last-test-run
+.claude/.test-gate-*.count
+.claude/.test-gate-*.failed
