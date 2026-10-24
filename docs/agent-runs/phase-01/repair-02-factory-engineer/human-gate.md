@@ -25,7 +25,7 @@ Complete by hand. Do not accept any pre-filled value below as a decision.
     `df5cc8a94c4cef96dae1f9d4400990b7a994b624339ef0b316078a922371d2ca`
   - `docs/agents.md`
     `80a5403bbf496e8bebd1b05e1b97727158bf1e79b3332bdb79aa2888dc069890`
-- Accepted commit hash: ______________________
+- Accepted commit hash: b88c75a0da1ed88c2bdbca315347d624952e58fb
 - Signature / initials: MN
 - Conditions recorded: The four limits
 
