@@ -1,0 +1,139 @@
+diff --git a/.claude/hooks/verify-tests-ran.sh b/.claude/hooks/verify-tests-ran.sh
+index 8dc2412..5626f5a 100644
+--- a/.claude/hooks/verify-tests-ran.sh
++++ b/.claude/hooks/verify-tests-ran.sh
+@@ -15,6 +15,10 @@ if git -C "$root" rev-parse --show-toplevel >/dev/null 2>&1; then
+   root="$(git -C "$root" rev-parse --show-toplevel)"
+ fi
+ 
++# $root is resolved from this script's location and, inside a Git checkout, from
++# `git rev-parse --show-toplevel`. Every Git call below uses `git -C "$root"`, so
++# the gate does not depend on the caller's working directory.
++
+ marker="$root/$marker_rel"
+ state_dir="$(dirname -- "$marker")"
+ mkdir -p "$state_dir" 2>/dev/null || true
+@@ -35,10 +39,43 @@ if (( ${#existing[@]} == 0 )); then
+   exit 0
+ fi
+ 
++# Generated build state is not source. Rather than hard-code prune rules that
++# drift from .gitignore, candidates are enumerated with
++# `git ls-files --cached --others --exclude-standard`: tracked files plus
++# untracked-but-not-ignored files. `.gitignore` is therefore the single source
++# of truth, so target/, .bsp/, .metals/, .bloop/, .scala-build/, the test
++# markers, and other ignored artifacts never enter the freshness comparison,
++# while a new untracked source file still does. The pruned `find` fallback is
++# used only when $root is not a readable Git work tree, so an unpacked archive
++# cannot silently pass the gate.
++enumerate_candidates() {
++  if git -C "$root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
++    git -C "$root" ls-files -z --cached --others --exclude-standard \
++      -- "${source_paths[@]}" 2>/dev/null
++  else
++    find "${existing[@]}" -type d \
++      \( -name target -o -name .bsp -o -name .metals -o -name .bloop -o -name .scala-build \) \
++      -prune -o -type f -print0 2>/dev/null
++  fi
++}
++
++first_newer() {
++  local candidate abs
++  while IFS= read -r -d '' candidate; do
++    abs="$candidate"
++    [[ "$abs" == "$root"/* ]] || abs="$root/$abs"
++    if [[ "$abs" -nt "$marker" ]]; then
++      printf '%s' "$abs"
++      return 0
++    fi
++  done < <(enumerate_candidates)
++  return 1
++}
++
+ if [[ ! -f "$marker" ]]; then
+   newest="(test marker missing at $marker_rel)"
+ else
+-  newest="$(find "${existing[@]}" -type f -newer "$marker" -print -quit 2>/dev/null || true)"
++  newest="$(first_newer || true)"
+ fi
+ 
+ if [[ -z "$newest" ]]; then
+diff --git a/.github/hooks/verify-tests-ran.sh b/.github/hooks/verify-tests-ran.sh
+index 8dc2412..5626f5a 100644
+--- a/.github/hooks/verify-tests-ran.sh
++++ b/.github/hooks/verify-tests-ran.sh
+@@ -15,6 +15,10 @@ if git -C "$root" rev-parse --show-toplevel >/dev/null 2>&1; then
+   root="$(git -C "$root" rev-parse --show-toplevel)"
+ fi
+ 
++# $root is resolved from this script's location and, inside a Git checkout, from
++# `git rev-parse --show-toplevel`. Every Git call below uses `git -C "$root"`, so
++# the gate does not depend on the caller's working directory.
++
+ marker="$root/$marker_rel"
+ state_dir="$(dirname -- "$marker")"
+ mkdir -p "$state_dir" 2>/dev/null || true
+@@ -35,10 +39,43 @@ if (( ${#existing[@]} == 0 )); then
+   exit 0
+ fi
+ 
++# Generated build state is not source. Rather than hard-code prune rules that
++# drift from .gitignore, candidates are enumerated with
++# `git ls-files --cached --others --exclude-standard`: tracked files plus
++# untracked-but-not-ignored files. `.gitignore` is therefore the single source
++# of truth, so target/, .bsp/, .metals/, .bloop/, .scala-build/, the test
++# markers, and other ignored artifacts never enter the freshness comparison,
++# while a new untracked source file still does. The pruned `find` fallback is
++# used only when $root is not a readable Git work tree, so an unpacked archive
++# cannot silently pass the gate.
++enumerate_candidates() {
++  if git -C "$root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
++    git -C "$root" ls-files -z --cached --others --exclude-standard \
++      -- "${source_paths[@]}" 2>/dev/null
++  else
++    find "${existing[@]}" -type d \
++      \( -name target -o -name .bsp -o -name .metals -o -name .bloop -o -name .scala-build \) \
++      -prune -o -type f -print0 2>/dev/null
++  fi
++}
++
++first_newer() {
++  local candidate abs
++  while IFS= read -r -d '' candidate; do
++    abs="$candidate"
++    [[ "$abs" == "$root"/* ]] || abs="$root/$abs"
++    if [[ "$abs" -nt "$marker" ]]; then
++      printf '%s' "$abs"
++      return 0
++    fi
++  done < <(enumerate_candidates)
++  return 1
++}
++
+ if [[ ! -f "$marker" ]]; then
+   newest="(test marker missing at $marker_rel)"
+ else
+-  newest="$(find "${existing[@]}" -type f -newer "$marker" -print -quit 2>/dev/null || true)"
++  newest="$(first_newer || true)"
+ fi
+ 
+ if [[ -z "$newest" ]]; then
+diff --git a/docs/agents.md b/docs/agents.md
+index 501bc86..99fbd39 100644
+--- a/docs/agents.md
++++ b/docs/agents.md
+@@ -329,7 +329,13 @@ Phase 1 installs mirrored executable policy:
+   `build.sbt`, `project/**`, `modules/**`, `tests/**`, `datasets/**`,
+   `infra/**`, `experiments/**`, and root `src/**`, so a change to a build-policy
+   test source under `src/test/**` or `src/contract/**` also requires a fresh
+-  marker. Exhaustion records a failure marker; it never forges a pass.
++  marker. The hook enumerates candidates with
++  `git ls-files --cached --others --exclude-standard`, so `.gitignore` is
++  authoritative for the exclusion: generated build state such as `target/`,
++  `.bsp/`, `.metals/`, `.bloop/`, and `.scala-build/`, plus the gitignored test
++  markers and gate-state files, never counts as a source change, while a new
++  untracked source file still does. Exhaustion records a failure marker; it
++  never forges a pass.
+ - `validate-agent-files.sh` validates JSON, frontmatter, explicit tools, unique
+   names, the reviewer fence, dual-path parity, executable hooks, command
+   back-references, and the workspace-settings discovery suppression.

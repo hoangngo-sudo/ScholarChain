@@ -1,0 +1,43 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11994 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] Defining Test / javaOptions
+[info] The new value will be used by Test / bspBuildTargetJvmEnvironmentItem, Test / bspBuildTargetRun and 6 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] validateModuleGraph: declared edges: entityResolution->core[compile->compile], hadoop->core[compile->compile], rag->core[compile->compile], rag->storage[compile->compile], services->core[compile->compile], services->rag[compile->compile], services->storage[compile->compile], sparkAnalytics->core[compile->compile], sparkAnalytics->entityResolution[compile->compile], storage->core[compile->compile], tests->core[test->compile], tests->entityResolution[test->compile], tests->hadoop[test->compile], tests->rag[test->compile], tests->services[test->compile], tests->sparkAnalytics[test->compile], tests->storage[test->compile]
+[info] validateModuleGraph: declared edges and mappings conform to the one-way policy.
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:18 PM
+[info] validateVersionLedger: plugin pin matches the ledger.
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:18 PM
+[info] validateContractConfiguration: /home/mngo/projects/ScholarChain/src/contract -> /home/mngo/projects/ScholarChain/target/scala-3.3.9/contract-classes, 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+[success] Total time: 1 s, completed Oct 24, 2026, 2:42:19 PM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 2 s, completed Oct 24, 2026, 2:42:21 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:21 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:21 PM
+[success] Total time: 2 s, completed Oct 24, 2026, 2:42:23 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:24 PM
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m started
+[91m==> X [0m[91mdev.scholarchain.build.BuildDefinitionSpec[0m.[91mtests run on an exact Scala 3.3.x LTS compiler[0m [90m0.018s[0m munit.FailException: src/test/scala/dev/scholarchain/build/BuildDefinitionSpec.scala:83 expected an exact Scala 3.3.x LTS compiler version from build.sbt, found 3.4.0
+82:      s"expected an exact Scala 3.3.x LTS compiler version from build.sbt, found $version"
+[7m83:    )[0m
+84:  }
+[90m    at [0m[90mmunit.FunSuite.assert[0m[90m([0m[90mFunSuite.scala[0m:[90m12[0m[90m)[0m
+[1m    at [0m[1mdev.scholarchain.build.BuildDefinitionSpec.$init$$$anonfun$4[0m[1m([0m[1mBuildDefinitionSpec.scala[0m:[1m83[0m[1m)[0m
+[32mdev.scholarchain.build.BuildDefinitionSpec[0m: finished [90m0.13s[0m
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m finished: [91m1 failed[0m, 0 ignored, 4 total [90m0.16s[0m
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m started
+[32mdev.scholarchain.build.BuildPolicyContractSpec[0m: finished [90m0.096s[0m
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m finished: 0 failed, 0 ignored, 4 total [90m0.117s[0m
+[error] Failed: Total 4, Failed 1, Errors 0, Passed 3
+[info] Passed: Total 4, Failed 0, Errors 0, Passed 4
+[error] Failed tests:
+[error] 	dev.scholarchain.build.BuildDefinitionSpec
+[error] (Test / test) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 1 s, completed Oct 24, 2026, 2:42:25 PM

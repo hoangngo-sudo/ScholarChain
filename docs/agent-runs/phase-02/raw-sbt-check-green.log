@@ -1,0 +1,31 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11994 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] validateModuleGraph: declared edges: entityResolution->core[compile->compile], hadoop->core[compile->compile], rag->core[compile->compile], rag->storage[compile->compile], services->core[compile->compile], services->rag[compile->compile], services->storage[compile->compile], sparkAnalytics->core[compile->compile], sparkAnalytics->entityResolution[compile->compile], storage->core[compile->compile], tests->core[test->compile], tests->entityResolution[test->compile], tests->hadoop[test->compile], tests->rag[test->compile], tests->services[test->compile], tests->sparkAnalytics[test->compile], tests->storage[test->compile]
+[info] validateModuleGraph: declared edges and mappings conform to the one-way policy.
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:41 PM
+[info] validateVersionLedger: plugin pin matches the ledger.
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:41 PM
+[info] validateContractConfiguration: /home/mngo/projects/ScholarChain/src/contract -> /home/mngo/projects/ScholarChain/target/scala-3.3.9/contract-classes, 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+[success] Total time: 1 s, completed Oct 24, 2026, 2:42:42 PM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 2 s, completed Oct 24, 2026, 2:42:44 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:44 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:44 PM
+[success] Total time: 1 s, completed Oct 24, 2026, 2:42:45 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 2:42:46 PM
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m started
+[32mdev.scholarchain.build.BuildPolicyContractSpec[0m: finished [90m0.093s[0m
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m finished: 0 failed, 0 ignored, 4 total [90m0.113s[0m
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m started
+[32mdev.scholarchain.build.BuildDefinitionSpec[0m: finished [90m0.087s[0m
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m finished: 0 failed, 0 ignored, 4 total [90m0.109s[0m
+[info] Passed: Total 4, Failed 0, Errors 0, Passed 4
+[info] Passed: Total 4, Failed 0, Errors 0, Passed 4
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+[success] Total time: 1 s, completed Oct 24, 2026, 2:42:47 PM

@@ -1,0 +1,158 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index b339709d745c750b29f222b258ff76b3384c2be8..e49657eba662df5e379964c5b801ac21b3d8207a 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -20,27 +20,57 @@
+ family; that is not cross-model validation, and shared blind spots must be
+ disclosed.
+ 
+-## Module dependency boundaries
++## Module dependency boundaries and version compatibility
+ 
+-The sbt build is a one-way dependency graph. Cycles are forbidden. A production
+-module may depend only on the modules listed for it.
++The sbt build is a **cross-build**, not a single-Scala build. Its module graph is
++one-way and acyclic: a production module may depend only on the modules listed
++for it, and only when they can share a binary Scala version. Cycles are
++forbidden.
+ 
+-| Module | Directory (authority) | sbt project (Phase 2) | May depend on |
+-|---|---|---|---|
+-| `core` | `modules/core/**` | `core` | Nothing inside ScholarChain |
+-| `hadoop` | `modules/hadoop/**` | `hadoop` | `core` |
+-| `entity-resolution` | `modules/entity-resolution/**` | `entityResolution` | `core` |
+-| `spark` | `modules/spark/**` | `sparkAnalytics` | `core`, `entity-resolution` |
+-| `storage` | `modules/storage/**` | `storage` | `core` |
+-| `rag` | `modules/rag/**` | `rag` | `core`, `storage` |
+-| `services` | `modules/services/**` | `services` | `core`, `rag`, `storage` |
+-| `tests` | `tests/**` | test scope | All production modules, test scope only |
++| Module | Directory (authority) | sbt project (Phase 2) | Scala versions | May depend on |
++|---|---|---|---|---|
++| `core` | `modules/core/**` | `core` | 3.3.x and 2.12.x | Nothing inside ScholarChain |
++| `hadoop` | `modules/hadoop/**` | `hadoop` | 3.3.x | `core` |
++| `entity-resolution` | `modules/entity-resolution/**` | `entityResolution` | 3.3.x and 2.12.x | `core` |
++| `spark` | `modules/spark/**` | `sparkAnalytics` | 2.12.21 only | `core`, `entity-resolution` |
++| `storage` | `modules/storage/**` | `storage` | 3.3.x | `core` |
++| `rag` | `modules/rag/**` | `rag` | 3.3.x | `core`, `storage` |
++| `services` | `modules/services/**` | `services` | 3.3.x | `core`, `rag`, `storage` |
++| `tests` | `tests/**` | test scope | 3.3.x | All production modules **except `sparkAnalytics`**, test scope only |
++
++`core` and `entityResolution` compile for **both** Scala 3.3.x and Scala 2.12.x,
++because `sparkAnalytics` is Scala 2.12 only and depends on them.
++`sparkAnalytics` is fixed to Scala **2.12.21**; Spark 3.5.8 publishes no Scala 3
++artifacts. `hadoop`, `storage`, `rag`, `services`, and `tests` remain Scala
++3.3.x.
++
++**Source-compatibility law.** Source in a cross-built module must compile under
++both compilers: it uses no Scala 3-only construct (`enum`, `given`/`using`,
++union or intersection types, `*` varargs, `extension` methods) and no Scala
++2-only construct (for example procedure syntax, `do`/`while`, or existential
++types). Every library a cross-built module uses must publish for both binary
++versions. A cross-built module meets the definition of done only when it
++compiles and tests under both compilers.
++
++**Binary-version boundary law.** A Scala 3 module must never depend on a Scala
++2.12-only module, and a Scala 2.12 module must never depend on a Scala 3-only
++module. `sparkAnalytics` must not depend on `services`, `rag`, or `storage`.
++Shared code belongs in a cross-built module and must satisfy the
++source-compatibility law.
+ 
+ `spark` must not depend on `services`. `services` must not import Hadoop or Spark
+ job internals. `core` must not import AWS SDK clients, service routes, or
+ distributed execution code. `datasets/**`, `infra/**`, and `experiments/**` are
+ not production sbt modules and must not be imported by production code.
+ 
++**Tests/Spark edge exception.** `tests` stays on Scala 3.3.x and depends on
++`services`, which is Scala 3-only, so `tests` cannot be cross-built to Scala
++2.12; Scala 3 and Scala 2.12 artifacts are binary incompatible and cannot share
++one test classpath. `tests` therefore depends on all production modules
++**except `sparkAnalytics`**. Spark graph assertions live in
++`modules/spark/src/test/scala/**`, owned by `spark-engineer`, and run under Scala
++2.12.21.
++
+ The Phase 2 build-engineer must reconcile the authority paths
+ `modules/entity-resolution/**` and `modules/spark/**` with the sbt project names
+ `entityResolution` and `sparkAnalytics` without changing artifact ownership.
+diff --git a/docs/agents.md b/docs/agents.md
+index 41be2121c8ee576083d521118b76bb90d59233e1..823af9cb6d436920d049c55733df1c0c8f5f1427 100644
+--- a/docs/agents.md
++++ b/docs/agents.md
+@@ -9,9 +9,13 @@
+ by addendum 01 of the same order for the workspace-settings constitutional
+ fence, static denial of restore/patch mechanisms, and the documented
+ enforcement envelope; evidence in the same directory and **pending** human
+-ratification. Ratified rows are effective. Any further constitutional change
+-still requires a human ratification record and a session restart before it
+-takes effect.
++ratification. Amended again 2026-10-24 by amendment 02 for the cross-build
++version-compatibility rule, the Scala 2.12.21 `sparkAnalytics` pin, and the
++`tests`/Spark edge exception; evidence in
++`docs/agent-runs/phase-02/proposed-amendment-02.diff` and `human-gate-02.md`,
++**pending** human ratification. Ratified rows are effective. Any further
++constitutional change still requires a human ratification record and a session
++restart before it takes effect.
+ 
+ Phase 0 basis: the human gate at `docs/agent-runs/phase-00/human-gate.md` is
+ signed RATIFIED by Minh Ngo, dated 2026-10-19, accepting commit
+@@ -63,11 +67,11 @@
+ | `dataset-engineer` | `datasets/**` including the dataset manifest, download and sampling scripts, schema notes, checksums, and license records | Hadoop analytics; Spark analytics; entity-match policy; service code | Dataset validation tests; manifest review | `hadoop-engineer`, `spark-engineer`, `entity-resolution-engineer`, `service-engineer` |
+ | `hadoop-engineer` | `modules/hadoop/**`; MapReduce jobs; Hadoop integration tests; counters; rejected-record formats | Spark jobs; storage clients; service APIs; Terraform | Local or EMR sample run; deterministic output checks; counters | `spark-engineer`, `storage-engineer`, `service-engineer`, `infra-engineer` |
+ | `entity-resolution-engineer` | `modules/entity-resolution/**`; blocking keys; match features; thresholds; calibration tools; match-decision schemas | Graph analytics; API synthesis; infrastructure; dataset acquisition | Gold-set evaluation; match-policy review | `spark-engineer`, `service-engineer`, `infra-engineer`, `dataset-engineer` |
+-| `spark-engineer` | `modules/spark/**`; graph construction; graph analytics; evidence-path generation | Hadoop parser ownership; runtime API; Terraform; service routes | Spark tests; sample run; output invariants | `hadoop-engineer`, `service-engineer`, `infra-engineer` |
++| `spark-engineer` | `modules/spark/**`; graph construction; graph analytics; evidence-path generation; Spark graph assertions in `modules/spark/src/test/scala/**`; Scala 2.12-compatible source only | Hadoop parser ownership; runtime API; Terraform; service routes; depending on `services`, `rag`, or `storage` | Spark tests under Scala 2.12.21; sample run; output invariants | `hadoop-engineer`, `service-engineer`, `infra-engineer` |
+ | `storage-engineer` | `modules/storage/**`; loaders and adapters for S3, Neptune, DynamoDB, S3 Vectors, and optional OpenSearch | Terraform; answer synthesis; runtime HTTP routes; destructive data repair | Contract tests; bounded load test | `infra-engineer`, `rag-engineer`, `service-engineer`, `incident-responder` plus human for destructive work |
+ | `rag-engineer` | `modules/rag/**`; query plans; retrieval fusion; evidence bundles; prompts; claim verification | HTTP transport; cloud deployment; dataset acquisition; infrastructure | Retrieval and groundedness evaluation | `service-engineer`, `deploy-engineer`, `dataset-engineer`, `infra-engineer` |
+ | `service-engineer` | `modules/services/**`; REST models; routes; health checks; runtime composition | Hadoop and Spark algorithms; Terraform; agent constitution; build definitions | API tests; `sbt check`; code review | `hadoop-engineer`, `spark-engineer`, `infra-engineer`, `factory-engineer`, `build-engineer` |
+-| `test-engineer` | `tests/**` only; cross-module and adversarial tests. Designated test source trees are `tests/**` in Phase 1. Module owners retain `modules/*/src/test/**` for their own unit tests. | Production implementation; module unit tests; build or infrastructure files | Exact pass and fail report; no production edits | Owning module agent; `build-engineer`; `infra-engineer`; `code-reviewer` for a verdict |
++| `test-engineer` | `tests/**` only; cross-module and adversarial tests. Designated test source trees are `tests/**` in Phase 1. Module owners retain `modules/*/src/test/**` for their own unit tests. `tests` is Scala 3.3.x only and must not depend on `sparkAnalytics`, which is Scala 2.12-only. | Production implementation; module unit tests; build or infrastructure files; depending on `sparkAnalytics` from `tests` | Exact pass and fail report; no production edits | Owning module agent; `build-engineer`; `infra-engineer`; `code-reviewer` for a verdict |
+ | `code-reviewer` | No writable artifact. Read-only review reports returned through the report contract and assembled by the orchestrator. | Any write, edit, execute, terminal, MCP, or delegation action | Read-only verified verdict | Requesting owner for repairs; `test-engineer` for test execution; `factory-engineer` for constitutional text |
+ | `infra-engineer` | `infra/terraform/**`; `scripts/deploy/**`; `scripts/smoke/**`; `scripts/reproduce/**`; `scripts/cleanup/**`; optional `.github/workflows/**` | `terraform apply`; `terraform destroy`; live deployment; application source; mutating cloud calls | `terraform fmt`; `terraform validate`; `terraform plan`; script syntax checks; security scan; human approval | Human and `deploy-engineer` for apply/deploy; module owners for source; `incident-responder` and human for destructive cleanup |
+ | `deploy-engineer` | `docs/deployments/**`; deployment execution reports and release records | Authoring Terraform or deployment scripts; application source; mutating cloud calls outside approved scripts | Approved plan; clean tree; smoke tests; rollback gate; human approval | `infra-engineer` for authoring; module owners for source; human for unapproved environments |
+@@ -106,6 +110,47 @@
+   every role except `build-engineer`, `dependency-updater` on
+   `project/Dependencies.scala`, and the exempt human.
+ 
++## Cross-build version compatibility
++
++The sbt build is a **cross-build**, not a single-Scala build. This is a
++first-class rule alongside the module dependency boundaries in `CLAUDE.md`.
++
++- `core` and `entityResolution` compile for **both** Scala 3.3.x and Scala
++  2.12.x, because `sparkAnalytics` is Scala 2.12 only and depends on them.
++- `sparkAnalytics` is fixed to Scala **2.12.21**; Spark 3.5.8 publishes no
++  Scala 3 artifacts.
++- `hadoop`, `storage`, `rag`, `services`, and `tests` remain Scala 3.3.x.
++
++**Source-compatibility law.** Source in a cross-built module must compile under
++both compilers: no Scala 3-only construct (`enum`, `given`/`using`, union or
++intersection types, `*` varargs, `extension` methods) and no Scala 2-only
++construct (for example procedure syntax, `do`/`while`, or existential types).
++Every library a cross-built module uses must publish for both binary versions.
++A cross-built module meets the definition of done only when it compiles and
++tests under both compilers.
++
++**Binary-version boundary law.** A Scala 3 module must never depend on a Scala
++2.12-only module, and a Scala 2.12 module must never depend on a Scala 3-only
++module. `sparkAnalytics` must not depend on `services`, `rag`, or `storage`.
++Shared code belongs in a cross-built module and must satisfy the
++source-compatibility law.
++
++**Tests/Spark edge exception.** `tests` stays on Scala 3.3.x and depends on
++`services`, which is Scala 3-only, so `tests` cannot be cross-built to Scala
++2.12; Scala 3 and Scala 2.12 artifacts are binary incompatible and cannot share
++one test classpath. `tests` therefore depends on all production modules
++**except `sparkAnalytics`**. Spark graph assertions live in
++`modules/spark/src/test/scala/**` and are owned by `spark-engineer`; they run
++under Scala 2.12.21.
++
++### Cross-build ownership
++
++`project/Dependencies.scala` gains one version value, `scala212` (`2.12.21`).
++Version values remain owned by `dependency-updater`; the cross-build structure
++in `build.sbt` remains owned by `build-engineer`; source and tests under
++`modules/spark/**` remain owned by `spark-engineer`. This rule changes no
++role's tools, model, or routing and creates no new artifact class.
++
+ ## Dual-path control plane
+ 
+ Phase 1 installs two path sets under the human work order:

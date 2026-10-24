@@ -1,0 +1,57 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12027 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[warn] 
+[warn] 	Note: Unresolved dependencies path:
+[error] sbt.librarymanagement.ResolveException: Error downloading dev.scholarchain:scholarchain-core_2.12:0.1.0-SNAPSHOT
+[error]   Not found
+[error]   Not found
+[error]   not found: /home/mngo/.ivy2/localdev.scholarchain/scholarchain-core_2.12/0.1.0-SNAPSHOT/ivys/ivy.xml
+[error]   not found: https://repo1.maven.org/maven2/dev/scholarchain/scholarchain-core_2.12/0.1.0-SNAPSHOT/scholarchain-core_2.12-0.1.0-SNAPSHOT.pom
+[error] Error downloading dev.scholarchain:scholarchain-entity-resolution_2.12:0.1.0-SNAPSHOT
+[error]   Not found
+[error]   Not found
+[error]   not found: /home/mngo/.ivy2/localdev.scholarchain/scholarchain-entity-resolution_2.12/0.1.0-SNAPSHOT/ivys/ivy.xml
+[error]   not found: https://repo1.maven.org/maven2/dev/scholarchain/scholarchain-entity-resolution_2.12/0.1.0-SNAPSHOT/scholarchain-entity-resolution_2.12-0.1.0-SNAPSHOT.pom
+[error] 	at lmcoursier.CoursierDependencyResolution.unresolvedWarningOrThrow(CoursierDependencyResolution.scala:350)
+[error] 	at lmcoursier.CoursierDependencyResolution.$anonfun$update$40(CoursierDependencyResolution.scala:319)
+[error] 	at scala.util.Either$LeftProjection.map(Either.scala:573)
+[error] 	at lmcoursier.CoursierDependencyResolution.update(CoursierDependencyResolution.scala:319)
+[error] 	at sbt.librarymanagement.DependencyResolution.update(DependencyResolution.scala:60)
+[error] 	at sbt.internal.LibraryManagement$.resolve$1(LibraryManagement.scala:62)
+[error] 	at sbt.internal.LibraryManagement$.$anonfun$cachedUpdate$12(LibraryManagement.scala:146)
+[error] 	at sbt.util.Tracked$.$anonfun$lastOutput$1(Tracked.scala:74)
+[error] 	at sbt.internal.LibraryManagement$.$anonfun$cachedUpdate$11(LibraryManagement.scala:148)
+[error] 	at sbt.internal.LibraryManagement$.$anonfun$cachedUpdate$11$adapted(LibraryManagement.scala:135)
+[error] 	at sbt.util.Tracked$.$anonfun$inputChangedW$1(Tracked.scala:220)
+[error] 	at sbt.internal.LibraryManagement$.cachedUpdate(LibraryManagement.scala:210)
+[error] 	at sbt.Classpaths$.$anonfun$updateTask0$1(Defaults.scala:3887)
+[error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:49)
+[error] 	at sbt.internal.util.$tilde$greater.$anonfun$$u2219$1(TypeFunctions.scala:63)
+[error] 	at sbt.std.Transform$$anon$4.work(Transform.scala:69)
+[error] 	at sbt.Execute.$anonfun$submit$2(Execute.scala:283)
+[error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:24)
+[error] 	at sbt.Execute.work(Execute.scala:292)
+[error] 	at sbt.Execute.$anonfun$submit$1(Execute.scala:283)
+[error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$submitValid$1(ConcurrentRestrictions.scala:265)
+[error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:65)
+[error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+[error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+[error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+[error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+[error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+[error] 	at java.base/java.lang.Thread.run(Thread.java:840)
+[error] (sparkAnalytics / update) sbt.librarymanagement.ResolveException: Error downloading dev.scholarchain:scholarchain-core_2.12:0.1.0-SNAPSHOT
+[error]   Not found
+[error]   Not found
+[error]   not found: /home/mngo/.ivy2/localdev.scholarchain/scholarchain-core_2.12/0.1.0-SNAPSHOT/ivys/ivy.xml
+[error]   not found: https://repo1.maven.org/maven2/dev/scholarchain/scholarchain-core_2.12/0.1.0-SNAPSHOT/scholarchain-core_2.12-0.1.0-SNAPSHOT.pom
+[error] Error downloading dev.scholarchain:scholarchain-entity-resolution_2.12:0.1.0-SNAPSHOT
+[error]   Not found
+[error]   Not found
+[error]   not found: /home/mngo/.ivy2/localdev.scholarchain/scholarchain-entity-resolution_2.12/0.1.0-SNAPSHOT/ivys/ivy.xml
+[error]   not found: https://repo1.maven.org/maven2/dev/scholarchain/scholarchain-entity-resolution_2.12/0.1.0-SNAPSHOT/scholarchain-entity-resolution_2.12-0.1.0-SNAPSHOT.pom
+[error] Total time: 1 s, completed Oct 24, 2026, 3:30:40 PM

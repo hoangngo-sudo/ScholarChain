@@ -1,0 +1,108 @@
+PHASE 2 VALIDATION RECORD
+=========================
+Date: 2026-10-24
+Host: Linux x86_64, mngo@hoang
+Toolchain: Temurin JDK 17.0.21+9, sbt launcher 1.13.0
+Environment per run:
+  export PATH="$HOME/.local/bin:$PATH"
+  export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+
+Raw logs preserved in this directory:
+  raw-sbt-check-pre-repair.log   first green-but-vacuous check (Contract ran 0 tests)
+  raw-sbt-check-failing.log      deliberately failing check (gate hardness proof)
+  raw-sbt-check-green.log        final authoritative check (both suites execute)
+
+1. sbt Test/compile
+   $ sbt Test/compile
+   EXIT 0
+   [info] compiling 1 Scala source to .../target/scala-3.3.9/test-classes
+   completed Oct 24, 2026 2:25:00 PM (local, UTC-05:00)
+
+2. sbt check — PRE-REPAIR (defect state, preserved)
+   $ sbt check
+   EXIT 0
+   Only two Test run blocks, both BuildDefinitionSpec (Test/test and the
+   markTestRun re-run). Contract/definedTestNames == []; no contract compile.
+   Reading: the contract configuration was a no-op. See review finding M-1.
+
+3. sbt check — FINAL (authoritative)
+   $ rm -f .github/.last-test-run .claude/.last-test-run
+   $ sbt check
+   EXIT 0
+   [info] validateModuleGraph: declared edges and mappings conform to the one-way policy.
+   [info] validateVersionLedger: plugin pin matches the ledger.
+   [info] validateContractConfiguration: 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+   Test run dev.scholarchain.build.BuildPolicyContractSpec started
+   Test run dev.scholarchain.build.BuildPolicyContractSpec finished: 0 failed, 0 ignored, 4 total
+   Test run dev.scholarchain.build.BuildDefinitionSpec started
+   Test run dev.scholarchain.build.BuildDefinitionSpec finished: 0 failed, 0 ignored, 4 total
+   [info] Passed: Total 4, Failed 0, Errors 0, Passed 4
+   [info] Passed: Total 4, Failed 0, Errors 0, Passed 4
+   [info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+   [info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+   [success]
+   Error lines in log: 0. Success lines: 9.
+   Two distinct suites, each executed exactly once.
+
+4. Gate hardness (failing suite must not refresh the marker)
+   marker mtime before: 1792870921
+   $ sbt 'set Test / javaOptions := Seq("-Dscholarchain.scala.version=3.4.0")' check
+   EXIT 1
+   ==> X dev.scholarchain.build.BuildDefinitionSpec.tests run on an exact Scala 3.3.x LTS compiler
+       munit.FailException: expected an exact Scala 3.3.x LTS compiler version from build.sbt, found 3.4.0
+   [error] (Test / test) sbt.TestsFailedException: Tests unsuccessful
+   NO "markTestRun: recorded" line.
+   marker mtime after: 1792870921  (UNCHANGED)
+   Reading: the test gate is hard; a failing suite cannot forge a marker.
+
+5. Marker contents after the final green run
+   status=PASS
+   recorded_at=2026-10-24T19:52:16.827441293Z
+   scala_version=3.3.9
+   sbt_version=1.13.0
+   gate=Test/test+Contract/test (aggregated)
+   Both markers byte-identical.
+
+6. Static control-plane validation (unchanged by Phase 2)
+   $ bash .github/hooks/validate-agent-files.sh
+   EXIT 0 — 30 PASS / 1 WARN (documented factory-engineer adapted-mirror exception) / 0 FAIL
+
+7. Proposed amendment applicability
+   $ git apply --check docs/agent-runs/phase-02/proposed-amendment.diff
+   EXIT 0
+   diff sha256: 31137e8012755798d4fa2df7cdc0c92d731faef2f43ffd1535d96123ca8158f4
+
+8. Tracked-state hygiene
+   $ git ls-files | grep -c last-test-run
+   0
+   Neither marker nor any target/ output is tracked.
+   .gitignore retains: docs/ai, docs/preflight, .ai-devkit.json, .github/skills/
+   .gitignore adds: target/, project/target/, project/project/, .bsp/, .bloop/,
+   .metals/, .scala-build/, *.class, .claude/.last-test-run, .github/.last-test-run,
+   .claude/.test-gate-*.count, .claude/.test-gate-*.failed,
+   .github/.test-gate-*.count, .github/.test-gate-*.failed
+
+9. Module dependency graph as declared and enforced
+   core                  -> (none)
+   hadoop                -> core            [compile->compile]
+   entityResolution      -> core            [compile->compile]
+   sparkAnalytics        -> core, entityResolution [compile->compile]
+   storage               -> core            [compile->compile]
+   rag                   -> core, storage   [compile->compile]
+   services              -> core, rag, storage [compile->compile]
+   tests                 -> all seven       [test->compile]
+   validateModuleGraph now rejects both a forbidden edge and a wrong mapping.
+
+10. Version ledger (single source: project/Dependencies.scala)
+    scala3        3.3.9      (Scala 3.3.x LTS)
+    slf4jApi      2.0.20     Compile
+    logbackClassic 1.5.38    Runtime
+    munit         1.3.6      Test
+    upickle       4.4.3      Compile
+    hadoop        3.4.2      Provided (hadoop-common, hadoop-mapreduce-client-core)
+    spark         3.5.8      Provided (spark-core_2.13, spark-sql_2.13)
+    awsSdk        2.57.3     Compile (s3, dynamodb, neptunedata, s3vectors)
+    sbtScalafmt   2.6.2      build plugin (duplicated in project/plugins.sbt by
+                             compiler necessity, guarded by validateVersionLedger)
+    .scalafmt.conf version = 3.11.5 (formatter binary, build-owned)
+    project/build.properties sbt.version = 1.13.0

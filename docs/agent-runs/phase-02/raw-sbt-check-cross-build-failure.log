@@ -1,0 +1,15 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+/home/mngo/projects/ScholarChain/build.sbt:380: error: too many arguments (3) for method ifS: (x: sbt.Def.Initialize[sbt.Task[Boolean]])(t: sbt.Def.Initialize[sbt.Task[sbt.librarymanagement.UpdateReport]])(e: sbt.Def.Initialize[sbt.Task[sbt.librarymanagement.UpdateReport]])sbt.Def.Initialize[sbt.Task[sbt.librarymanagement.UpdateReport]]
+        sbt.Classpaths.updateTask,
+                       ^
+/home/mngo/projects/ScholarChain/build.sbt:1007: error: type mismatch;
+ found   : sbt.ResolvedProject
+ required: sbt.ProjectReference
+            thisProject.value,
+                        ^
+sbt.compiler.EvalException: Type error in expression
+[error] sbt.compiler.EvalException: Type error in expression
+[error] Use 'last' for the full log.
+[warn] Project loading failed: (r)etry, (q)uit, (l)ast, or (i)gnore? (default: r)
