@@ -22,7 +22,7 @@ count_file="$state_dir/.test-gate-${event}.count"
 fail_file="$state_dir/.test-gate-${event}.failed"
 max_blocks="${SCHOLARCHAIN_TEST_GATE_MAX_BLOCKS:-3}"
 
-source_paths=("build.sbt" "project" "modules" "tests" "datasets" "infra" "experiments")
+source_paths=("build.sbt" "project" "modules" "tests" "datasets" "infra" "experiments" "src")
 existing=()
 for rel in "${source_paths[@]}"; do
   if [[ -e "$root/$rel" ]]; then

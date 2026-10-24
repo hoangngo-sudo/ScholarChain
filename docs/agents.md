@@ -58,7 +58,7 @@ owner's artifact must decline and route to the owner named in the last column.
 | Agent | Creates and owns | Must not do | Primary gate | Route-out owner |
 |---|---|---|---|---|
 | `factory-engineer` | `CLAUDE.md`; `docs/agents.md`; `.claude/agents/**`; `.claude/hooks/**`; `.claude/commands/**`; `.claude/settings.json`; `.github/agents/**`; `.github/hooks/**`; `.github/commands/**`; `.github/settings.json`; `.vscode/settings.json` (control-plane keys only); `.mcp.json`; Phase 1 bootstrap creation of `docs/agent-runs/README.md` only | Application, data, build, infrastructure, deployment, experiment, or unrelated documentation work; modifying the ratified seed; self-ratification | Human constitutional ratification; complete diff; audits; probes | Named owner for the requested artifact; human for ratification |
-| `build-engineer` | `build.sbt`; `project/**` except `project/Dependencies.scala`; `.scalafmt.conf`; `.gitignore`; local `docker-compose*.yml`; `scripts/build/**` | Application source; version-only maintenance; Terraform; deployment | `sbt check`; code review | `domain-engineer` and other module owners for source; `dependency-updater` for version values; `infra-engineer` for infra; `deploy-engineer` for deployment |
+| `build-engineer` | `build.sbt`; `project/**` except `project/Dependencies.scala`; `.scalafmt.conf`; `.gitignore`; local `docker-compose*.yml`; `scripts/build/**`; root build-policy test sources `src/test/**` and `src/contract/**` only, which are explicitly outside the `tests/**` grant to `test-engineer`; generated, gitignored test markers `.github/.last-test-run` and `.claude/.last-test-run` written only by `markTestRun` (see the marker carve-out below) | Application source, including any root `src/main/**`; version-only maintenance; Terraform; deployment | `sbt check`; code review | `domain-engineer` and other module owners for source; `dependency-updater` for version values; `infra-engineer` for infra; `deploy-engineer` for deployment |
 | `domain-engineer` | `modules/core/**`; shared domain records; stable identifiers; serialization contracts; configuration contracts | Dataset retrieval; distributed jobs; storage adapters; service routes; infrastructure | Contract tests; `sbt check`; code review | `dataset-engineer`, `hadoop-engineer`, `spark-engineer`, `storage-engineer`, `service-engineer`, `infra-engineer` |
 | `dataset-engineer` | `datasets/**` including the dataset manifest, download and sampling scripts, schema notes, checksums, and license records | Hadoop analytics; Spark analytics; entity-match policy; service code | Dataset validation tests; manifest review | `hadoop-engineer`, `spark-engineer`, `entity-resolution-engineer`, `service-engineer` |
 | `hadoop-engineer` | `modules/hadoop/**`; MapReduce jobs; Hadoop integration tests; counters; rejected-record formats | Spark jobs; storage clients; service APIs; Terraform | Local or EMR sample run; deterministic output checks; counters | `spark-engineer`, `storage-engineer`, `service-engineer`, `infra-engineer` |
@@ -93,6 +93,23 @@ owner's artifact must decline and route to the owner named in the last column.
   `documentation-engineer`.
 - `tests/**` is owned by `test-engineer`. A module owner owns its own
   `modules/*/src/test/**`. No two agents write the same test file.
+- **Root build-policy test sources belong to `build-engineer`.** The root
+  project's build-policy assertions are `src/test/**` and `src/contract/**`.
+  They are explicitly outside the `tests/**` grant to `test-engineer` and
+  outside `test-engineer`'s designated test trees: they assert the build
+  definition (`build.sbt`), so their owner is the build definition's owner. Any
+  other path under root `src/**`, in particular production `src/main/**`, is
+  not granted by this bullet and requires a separate ownership amendment.
+- **Generated test state is a carve-out, not control-plane authorship.**
+  `.github/.last-test-run`, `.claude/.last-test-run`, and the gitignored
+  `.test-gate-*.count` / `.test-gate-*.failed` files are generated, gitignored,
+  non-authoritative runtime state, not control-plane artifacts. They record
+  test freshness or gate attempts, never authority. `build-engineer` may write
+  the two marker files only through the `markTestRun` task, because each
+  control plane's Stop and SubagentStop hook reads its own marker; the hook
+  scripts own the gate-state files. This carve-out implies no other authorship
+  of `.github/**` or `.claude/**` by `build-engineer`, and hand-editing any
+  marker is forbidden.
 - `.github/skills/**` and `.ai-devkit.json` are external AI DevKit tooling. They
   are not editable by any ScholarChain project agent.
 - **Build-definition paths are a path class, not a tree.** Any path whose
@@ -308,8 +325,11 @@ Phase 1 installs mirrored executable policy:
   when `scalafmt` or `sbt` is absent.
 - `verify-tests-ran.sh` requires a test marker newer than relevant source
   changes for Stop and SubagentStop, allows completion when no source changed,
-  and bounds hook-induced continuations. Exhaustion records a failure marker; it
-  never forges a pass.
+  and bounds hook-induced continuations. The monitored source envelope is
+  `build.sbt`, `project/**`, `modules/**`, `tests/**`, `datasets/**`,
+  `infra/**`, `experiments/**`, and root `src/**`, so a change to a build-policy
+  test source under `src/test/**` or `src/contract/**` also requires a fresh
+  marker. Exhaustion records a failure marker; it never forges a pass.
 - `validate-agent-files.sh` validates JSON, frontmatter, explicit tools, unique
   names, the reviewer fence, dual-path parity, executable hooks, command
   back-references, and the workspace-settings discovery suppression.
@@ -389,6 +409,14 @@ separate human-authorized step.
 9. Build-definition paths (`build.sbt`, `project/**` except
    `project/Dependencies.scala` version values, `.scalafmt.conf`) are a path
    class that overrides any tree-based grant, including `docs/**`.
+10. Root build-policy test sources `src/test/**` and `src/contract/**` are
+    owned by `build-engineer` as build-policy assertions and are explicitly
+    outside `test-engineer`'s `tests/**` grant; any other root `src/**` path,
+    including production `src/main/**`, is unassigned until a further ratified
+    amendment. The gitignored test markers `.github/.last-test-run` and
+    `.claude/.last-test-run` are generated, non-authoritative state that
+    `build-engineer`'s `markTestRun` may write without implying any other
+    authority over `.github/**` or `.claude/**`.
 
 ## Enforcement status
 
