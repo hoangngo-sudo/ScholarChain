@@ -1,0 +1,44 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12863 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] Setting Scala version to 3.3.9 on 8 projects.
+[info] Excluded 2 projects, run ++ 3.3.9 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m started
+[32mdev.scholarchain.core.config.ConfigLoaderSpec[0m: finished [90m0.194s[0m
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m finished: 0 failed, 0 ignored, 28 total [90m0.208s[0m
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m started
+[32mdev.scholarchain.core.validation.ValidationSpec[0m: finished [90m0.107s[0m
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m finished: 0 failed, 0 ignored, 20 total [90m0.108s[0m
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m started
+[32mdev.scholarchain.core.version.SchemaVersionSpec[0m: finished [90m0.016s[0m
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.017s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m started
+[32mdev.scholarchain.core.ids.StableIdSpec[0m: finished [90m0.01s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.01s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m started
+[32mdev.scholarchain.core.ids.StableIdentifiersSpec[0m: finished [90m0.035s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.035s[0m
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m started
+[32mdev.scholarchain.core.domain.CoauthorPairSpec[0m: finished [90m0.019s[0m
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.019s[0m
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[success] Total time: 2 s, completed Oct 24, 2026, 7:08:22 PM
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m started
+[32mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m: finished [90m0.191s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.208s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m started
+[32mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m: finished [90m0.036s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m finished: 0 failed, 0 ignored, 12 total [90m0.037s[0m
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m started
+[32mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m: finished [90m0.135s[0m
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m finished: 0 failed, 0 ignored, 24 total [90m0.136s[0m
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m started
+[32mdev.scholarchain.core.contract.JsonWireContractSpec[0m: finished [90m0.03s[0m
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.031s[0m
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[success] Total time: 1 s, completed Oct 24, 2026, 7:08:23 PM

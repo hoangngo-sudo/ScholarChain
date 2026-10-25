@@ -1,0 +1,30 @@
+PASS  C01  dataset-manifest.yaml parses under the documented YAML subset
+PASS  C02  manifest has every required top-level field
+PASS  C03  manifest selects exactly DBLP, OpenAlex, ORCID, Crossref, OpenCitations
+PASS  C04  DBLP is present and marked required: true (mandatory seed)
+PASS  C05  every dataset entry carries all required fields
+PASS  C06  every URL in the manifest is https
+PASS  C07  no selected dataset has an unverified or empty license (access date 2026-10-24)
+PASS  C08  evidence_status is declared, in range, and never promoted beyond its observation
+PASS  C09  every snapshot_date is a real partial date with an explicit precision
+PASS  C10  size labels match their values: measured implies a measurement, not_measured/not_documented imply none
+PASS  C11  every S3 raw prefix is one ${RAW_BUCKET} template, or a list of at most two (no bucket name is hardcoded)
+PASS  C12  linkage fields exist per dataset; DBLP carries dblp_key and doi
+PASS  C13  every dataset names dataset-engineer as owning agent
+PASS  C14  candidates.yaml lists arXiv, Semantic Scholar and Papers with Code as not selected, with reasons and verification needs
+PASS  C15  every committed sample and schema artefact has exactly one recorded sha256
+PASS  C16  every recorded sha256 matches the committed bytes
+PASS  C17  total committed sample payload is 23016 bytes (cap 1048576)
+PASS  C18  every committed payload artefact is documented with its sha256 or byte size in the README that owns it
+PASS  C19  fetch_sample.sh is dry-run by default, requires --confirm plus a bounded --max-bytes, and accepts no caller URL
+PASS  C20  no reachable URL is full-corpus: every allowlist URL is https, bounded and denylisted, and every curl call is https-only and size-capped
+PASS  C21  generate_sample.py is seeded, makes no nondeterministic or network call, and writes only under samples/generated
+PASS  C22  generated sample is byte-identical to a fresh deterministic rebuild (seed 20261024)
+PASS  C23  one license record per selected dataset, with a quoted statement, source and access date
+PASS  C24  one schema note per selected dataset plus the identifier normalisation note
+PASS  C25  no committed file under datasets/ exceeds 262144 bytes
+PASS  C26  no placeholder dates or TODO markers in the manifest or the candidate list
+PASS  C27  every script declares its interpreter
+
+SUMMARY passed=27 failed=0
+ALL CHECKS PASSED

@@ -1,0 +1,57 @@
+== ScholarChain bounded sample fetch ==
+mode:            dry run (nothing is fetched or written)
+planning cap:    65536 bytes (hard cap 262144)
+checksum file:   datasets/checksums/samples.sha256
+
+---- dblp_readme
+url:             https://dblp.org/xml/README.txt
+max_bytes:       65536
+target:          datasets/samples/raw/dblp-xml-readme.txt
+expected_sha256: a7ad1781b2e47b34ea393fcd93d02070583330357240d9797a6a66a56f2cb52f
+would fetch:     NO (dry run; needs --confirm --max-bytes N)
+
+---- dblp_dtd
+url:             https://dblp.org/xml/dblp.dtd
+max_bytes:       65536
+target:          datasets/schemas/dblp.dtd
+expected_sha256: 2d864498f9eef9298662df11e3874171ff24cd4a21ab5974f1369c90acdb1ef6
+would fetch:     NO (dry run; needs --confirm --max-bytes N)
+
+---- dblp_snapshot_md5
+url:             https://dblp.org/xml/dblp.xml.gz.md5
+max_bytes:       1024
+target:          datasets/samples/raw/dblp.xml.gz.md5
+expected_sha256: 5a4f9938161514db91bea73620d549cfd622245fbc3c67e596f57cc99d3ccec2
+would fetch:     NO (dry run; needs --confirm --max-bytes N)
+
+---- crossref_work
+url:             https://api.crossref.org/works?rows=1&sort=is-referenced-by-count&order=desc&select=DOI,title,type,issued,author
+max_bytes:       65536
+target:          datasets/samples/raw/crossref-work.json
+expected_sha256: e751c8c70c0d7b91d10785919c0b51feb4f24c8b7e7c89083d91bf224e77997c
+would fetch:     NO (dry run; needs --confirm --max-bytes N)
+
+---- openalex_work
+url:             https://api.openalex.org/works/doi:10.1016/s0021-9258(19)52451-6?select=id,doi,title,publication_year,type,authorships
+max_bytes:       131072
+target:          datasets/samples/raw/openalex-work.json
+expected_sha256: 8ed341d9ac8d3f5752bcab124bf94bbb5fd18588eb2f5f4795f2810023d68997
+would fetch:     NO (dry run; needs --confirm --max-bytes N)
+
+---- orcid_person
+url:             https://pub.orcid.org/v3.0/0000-0002-6814-660X/person
+max_bytes:       65536
+target:          datasets/samples/raw/orcid-person.xml
+expected_sha256: 3a0b530af04fd5021995e64f1a036719c8e5139d5b8709a473d207c7abc75a2e
+would fetch:     NO (dry run; needs --confirm --max-bytes N)
+
+---- opencitations_meta
+url:             https://opencitations.net/meta/api/v1/metadata/doi:10.1016/s0021-9258(19)52451-6
+max_bytes:       65536
+target:          datasets/samples/raw/opencitations-meta.json
+expected_sha256: 8782c6b1d246bd65fb9885853286d72c526b8ba522f04c0298804785d03b849e
+would fetch:     NO (dry run; needs --confirm --max-bytes N)
+
+dry run complete: 0 bytes fetched, 0 files written.
+to fetch one bounded sample:
+  sh datasets/scripts/fetch_sample.sh --confirm --max-bytes 65536 --only crossref_work

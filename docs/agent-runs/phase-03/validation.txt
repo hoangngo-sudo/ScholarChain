@@ -1,0 +1,111 @@
+# Phase 3 validation record
+
+Assembled by the orchestrator on 2026-10-24 (UTC) from deterministic command
+output. No item here is a human decision.
+
+## Environment
+
+- Repository: `/home/mngo/projects/ScholarChain`, branch `master`.
+- Base commit before Phase 3: `dd1b9dc` (`phase-02 evidence: record accepted
+  commit hashes for all four gates`), working tree clean.
+- Toolchain: Temurin JDK 17.0.21+9 at
+  `~/.local/share/scholarchain/toolchain/jdk17`; sbt launcher 1.13.0; wrapper
+  `~/.local/bin/sbt`. Both exported by `scripts/build/check.sh`.
+- Model: `deepseek-flash` only for every role. Same-family review; not
+  cross-model validation.
+
+## Commands and results
+
+| # | Command | Exit | Evidence file |
+|---|---|---|---|
+| 1 | `bash scripts/build/check.sh` | 0 | `raw/sbt-check.log` |
+| 2 | `sbt "++2.12.21" "core/Test/test" "core/Contract/test"` | 0 | `raw/core-tests-2.12.log` |
+| 3 | `sbt "++3.3.9" "core/Test/test" "core/Contract/test"` | 0 | `raw/core-tests-3.3.log` |
+| 4 | `sh datasets/scripts/validate_manifest.sh` | 0 | `raw/dataset-validate.log` |
+| 5 | `sh datasets/scripts/fetch_sample.sh` (no arguments, dry run) | 0 | `raw/dataset-fetch-dryrun.log` |
+| 6 | `git status --porcelain=v1` | 0 | `raw/git-status.txt` |
+| 7 | sha256 of every changed/untracked path | 0 | `raw/changed-files.sha256` |
+
+`raw/exit-codes.txt` records:
+
+```text
+CHECK_EXIT=0
+SCALA212_EXIT=0
+SCALA33_EXIT=0
+DATASET_EXIT=0
+FETCH_DRYRUN_EXIT=0
+```
+
+## Exact key results
+
+`bash scripts/build/check.sh` final line:
+
+```text
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-10-25T00:08:09.251Z)
+```
+
+Core suites, **identical on Scala 2.12.21 and Scala 3.3.9**:
+
+```text
+unit:     Passed: Total 88, Failed 0, Errors 0, Passed 88
+contract: Passed: Total 52, Failed 0, Errors 0, Passed 52
+```
+
+Suite breakdown on both lines:
+
+| Suite | Tests |
+|---|---|
+| `core.validation.ValidationSpec` | 20 |
+| `core.version.SchemaVersionSpec` | 7 |
+| `core.ids.StableIdSpec` | 9 |
+| `core.ids.StableIdentifiersSpec` | 14 |
+| `core.domain.CoauthorPairSpec` | 10 |
+| `core.config.ConfigLoaderSpec` | 28 |
+| `core.contract.RecordRoundTripContractSpec` | 24 |
+| `core.contract.JsonWireContractSpec` | 10 |
+| `core.contract.ConfigPrecedenceContractSpec` | 6 |
+| `core.contract.ConfigResourceContractSpec` | 12 |
+
+Build-policy suites (root, Scala 3 line): `BuildDefinitionSpec` 8,
+`BuildPolicyContractSpec` 6, both 0 failed.
+
+Dataset validation:
+
+```text
+SUMMARY passed=27 failed=0
+ALL CHECKS PASSED
+```
+
+Bounded-fetch dry run: `dry run complete: 0 bytes fetched, 0 files written.`
+
+## Freshness proof
+
+- Newest source file under `build.sbt`, `project/Dependencies.scala`,
+  `datasets/**`, `modules/core/src/**`: `JsonCodecs.scala`,
+  `2026-10-24 19:06:03.336` local.
+- Test markers and `raw/sbt-check.log` mtime: `2026-10-24 19:08:09.245`.
+
+The archived logs therefore postdate the final source edit of every repaired
+file. A later `find ... -newer .github/.last-test-run` over the gate envelope
+returned no path.
+
+## Scope of the evidence
+
+- `sbt check` proves the root build policy, the Scala 3 line, the Scala 2.12
+  compiler probe, and that `core`/`entityResolution` 2.12 sources compile.
+- `sparkAnalytics` has no sources in Phase 3, so its suites report
+  `unit=0, contract=0`. No Spark behaviour is claimed by this phase.
+- The Scala 2.12 execution of the `core` suites is command 2 above; the `check`
+  alias alone does not execute them.
+- The reviewer did not execute commands (read-only role); it read these logs.
+
+## Changed path inventory
+
+69 changed or untracked paths at capture time:
+
+- `M build.sbt` — Order B (core declares `com.typesafe:config`).
+- `M project/Dependencies.scala` — Order A (`typesafeConfig = "1.4.9"`).
+- `?? datasets/` — Order C.
+- `?? modules/core/src/{main,test,contract}/**` + `src/main/resources/**` —
+  Orders D1/D2.
+- `?? docs/agent-runs/phase-03/` — this evidence bundle.

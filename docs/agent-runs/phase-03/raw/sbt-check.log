@@ -1,0 +1,136 @@
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12863 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] clearTestEvidence: removed any stale evidence at /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:55 PM
+[info] validateModuleGraph: declared edges: entityResolution->core[compile->compile], hadoop->core[compile->compile], rag->core[compile->compile], rag->storage[compile->compile], services->core[compile->compile], services->rag[compile->compile], services->storage[compile->compile], sparkAnalytics->core[compile->compile], sparkAnalytics->entityResolution[compile->compile], storage->core[compile->compile], tests->core[test->compile], tests->entityResolution[test->compile], tests->hadoop[test->compile], tests->rag[test->compile], tests->services[test->compile], tests->storage[test->compile]
+[info] validateModuleGraph: binary versions: core=2.12/3, entityResolution=2.12/3, hadoop=3, rag=3, root=3, services=3, sparkAnalytics=2.12, storage=3, tests=3
+[info] validateModuleGraph: declared edges, mappings and binary versions conform to the one-way policy.
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:55 PM
+[info] validateVersionLedger: plugin pin matches the ledger.
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:55 PM
+[info] validateContractConfiguration: /home/mngo/projects/ScholarChain/src/contract -> /home/mngo/projects/ScholarChain/target/scala-3.3.9/contract-classes, 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+[success] Total time: 1 s, completed Oct 24, 2026, 7:07:56 PM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 2 s, completed Oct 24, 2026, 7:07:58 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:58 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:58 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:59 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:59 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:59 PM
+[info] scalaLine: core scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[success] Total time: 0 s, completed Oct 24, 2026, 7:07:59 PM
+[success] Total time: 1 s, completed Oct 24, 2026, 7:07:59 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:00 PM
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalaLine: core scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[info] scala212Evidence: core scala=2.12.21 sources=compile:14,test:7,contract:5 tests=unit:6,contract:4
+[info] scala212Evidence: entityResolution scala=2.12.21 sources=compile:0,test:0,contract:0 tests=unit:0,contract:0
+[info] scala212Evidence: sparkAnalytics scala=2.12.21 sources=compile:0,test:0,contract:0 tests=unit:0,contract:0
+[info] verifyScala212Line: 2.12 compiler line, Scala source counts and discovered tests are consistent.
+[success] Total time: 1 s, completed Oct 24, 2026, 7:08:02 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:02 PM
+[info] scala212Probe: generated /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/src_managed/main/dev/scholarchain/buildprobe/ScalacFlagProbe.scala with scalacOptions=-encoding utf-8 -deprecation -feature -unchecked -release 17 -Ywarn-value-discard
+[info] compiling 1 Scala source to /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/classes ...
+[info] done compiling
+[success] Total time: 2 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:04 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:05 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:05 PM
+[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=0,contract=0
+[info] verifyScala212Tests: recorded what ran in /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:05 PM
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:05 PM
+[info] Setting Scala version to 3.3.9 on 8 projects.
+[info] Excluded 2 projects, run ++ 3.3.9 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalaLine: core scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[success] Total time: 0 s, completed Oct 24, 2026, 7:08:05 PM
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m started
+[32mdev.scholarchain.build.BuildPolicyContractSpec[0m: finished [90m0.102s[0m
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.119s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m started
+[32mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m: finished [90m0.193s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.21s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m started
+[32mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m: finished [90m0.036s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m finished: 0 failed, 0 ignored, 12 total [90m0.036s[0m
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m started
+[32mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m: finished [90m0.121s[0m
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m finished: 0 failed, 0 ignored, 24 total [90m0.121s[0m
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m started
+[32mdev.scholarchain.core.contract.JsonWireContractSpec[0m: finished [90m0.029s[0m
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.031s[0m
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m started
+[32mdev.scholarchain.build.BuildDefinitionSpec[0m: finished [90m0.078s[0m
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m finished: 0 failed, 0 ignored, 8 total [90m0.093s[0m
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m started
+[32mdev.scholarchain.core.config.ConfigLoaderSpec[0m: finished [90m0.218s[0m
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m finished: 0 failed, 0 ignored, 28 total [90m0.235s[0m
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m started
+[32mdev.scholarchain.core.validation.ValidationSpec[0m: finished [90m0.098s[0m
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m finished: 0 failed, 0 ignored, 20 total [90m0.098s[0m
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m started
+[32mdev.scholarchain.core.version.SchemaVersionSpec[0m: finished [90m0.012s[0m
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.013s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m started
+[32mdev.scholarchain.core.ids.StableIdSpec[0m: finished [90m0.013s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.013s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m started
+[32mdev.scholarchain.core.ids.StableIdentifiersSpec[0m: finished [90m0.028s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.029s[0m
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m started
+[32mdev.scholarchain.core.domain.CoauthorPairSpec[0m: finished [90m0.014s[0m
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.014s[0m
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 8, Failed 0, Errors 0, Passed 8
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+[success] Total time: 3 s, completed Oct 24, 2026, 7:08:08 PM
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-10-25T00:08:09.251Z)
