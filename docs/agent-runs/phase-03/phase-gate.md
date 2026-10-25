@@ -14,7 +14,7 @@ Complete by hand. Do not accept any pre-filled value below as a decision.
 - Date of decision: 10/25/26
 - Human decision: RATIFIED
 - Statement recorded verbatim: I ratified phase 3 of the assignment work order
-- Accepted commit hash:
+- Accepted commit hash: c299e345e275964062f96f6293fa622be6612c8e
 - Signature / initials: MN
 
 ## What is being accepted
