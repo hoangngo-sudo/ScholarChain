@@ -1,0 +1,30 @@
+# Large and raw data never enters git.
+#
+# Everything under datasets/ that is not a small, reviewed sample is ignored
+# here, so an accidental `git add -A` cannot commit a corpus. The patterns are
+# deliberately broad: a late-bound rule is not a guard.
+local-cache/
+*.tmp
+.fetch.*
+
+# Compressed corpora and archives of any kind.
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.zip
+*.tar
+*.7z
+*.zst
+
+# Bulk record and dump file shapes, even uncompressed.
+*.xml.dump
+*.jsonl
+!samples/generated/linkage-sample.jsonl
+*.csv
+*.tsv
+*.parquet
+
+# Sidecars that only make sense next to a corpus we do not keep.
+*.part
+*.crdownload

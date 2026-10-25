@@ -1,0 +1,484 @@
+# datasets/dataset-manifest.yaml
+#
+# ScholarChain dataset manifest - Phase 3 Order C.
+# Owner: dataset-engineer. Scope: datasets/**.
+#
+# YAML subset used deliberately: block mappings, block sequences and
+# double-quoted single-line scalars only. No anchors, no aliases, no flow
+# collections, no block scalars, no multi-line strings. This keeps
+# datasets/scripts/validate_manifest.py dependency-free and deterministic.
+#
+# NO VALUE IN THIS FILE IS INVENTED. Every non-obvious value carries its
+# evidence class:
+#   evidence_status: observed     - dataset-engineer retrieved or measured it
+#                                   on access_date with a bounded request.
+#   evidence_status: documented   - read from the official page named in the
+#                                   entry, but not independently re-measured.
+#   evidence_status: unverified   - not confirmed. Only allowed in
+#                                   candidates.yaml, never for a selected
+#                                   dataset. validate_manifest.py fails a
+#                                   selected dataset whose license is
+#                                   unverified.
+# Full-corpus files are NEVER downloaded by this repository. Only bounded
+# samples and metadata are committed.
+
+manifest_version: "1"
+schema_version: "dataset-manifest-1.0.0"
+owner: "dataset-engineer"
+access_date: "2026-10-24"
+raw_bucket_template: "s3://${RAW_BUCKET}"
+integrity_note: "Full-snapshot checksums are recorded in the run manifest at ingest time. This file never asserts a checksum value that was not observed. Values that are published by the source (for example the DBLP md5 sidecar) are referenced by URL and, where small enough, committed under datasets/samples/raw/."
+fetch_policy: "datasets/scripts/fetch_sample.sh is dry-run by default; a real fetch needs --confirm and --max-bytes N with N at most 262144. Full-corpus files are on an explicit denylist and have no fetch path."
+scale_note: "The README minimum of 100000 DBLP works, 1000000 graph edges and 10000 embedded chunks is a target for later phases. Nothing in this manifest claims those volumes were reached in Phase 3; Phase 3 measured only the bounded samples listed under samples."
+
+required_dataset_order:
+  - "dblp"
+  - "openalex"
+  - "orcid"
+  - "crossref"
+  - "opencitations"
+
+datasets:
+  - id: "dblp"
+    name: "dblp computer science bibliography XML dump"
+    required: true
+    role: "mandatory seed corpus for publications, authors, venues, years and electronic edition links"
+    purpose: "Seed the coauthorship graph. Supplies record types article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www, person and data, with author names, titles, venues, years and ee links that may carry a DOI."
+    source_url: "https://dblp.org/xml/"
+    download_url: "https://dblp.org/xml/dblp.xml.gz"
+    documentation_urls:
+      - "https://dblp.org/xml/"
+      - "https://dblp.org/xml/README.txt"
+      - "https://dblp.org/xml/dblp.dtd"
+      - "https://dblp.org/db/about/copyright.html"
+    license:
+      status: "observed"
+      statement: "The metadata provided by dblp on its webpages, as well as their XML, JSON, RDF, RIS, BibTeX, and text export formats available at our website, is released under the CC0 1.0 Public Domain Dedication license. That is, you are free to copy, distribute, use, modify, transform, build upon, and produce derived works from our data, even for commercial purposes, all without asking permission."
+      secondary_statement: "To ensure compatibility with existing integrations of our data, all metadata is also released under Open Data Commons ODC-BY 1.0 license as a secondary license."
+      copyright_holder: "Schloss Dagstuhl - Leibniz Center for Informatics"
+      url: "https://dblp.org/xml/README.txt"
+      access_date: "2026-10-24"
+      verified_by: "dataset-engineer bounded fetch of https://dblp.org/xml/README.txt (3601 bytes) on 2026-10-24; committed verbatim at datasets/samples/raw/dblp-xml-readme.txt"
+      record: "licenses/dblp.md"
+    snapshot_date: "2026-10-24"
+    snapshot_precision: "day"
+    snapshot_basis: "Last modified 2026-10-24 01:53 as listed on the official directory index https://dblp.org/xml/, observed 2026-10-24. dblp regenerates the dump daily, so this date identifies the listing we saw, not an immutable release."
+    retrieval:
+      command: "NOT EXECUTED. Full corpus is denied by policy. Bounded metadata fetch: sh datasets/scripts/fetch_sample.sh --confirm --max-bytes 65536 --only dblp_readme"
+      script: "datasets/scripts/fetch_sample.sh"
+      bounded_only: true
+      ingestion_note: "Full-corpus ingestion is not performed by this repository's dataset scripts. It is a separate hadoop-engineer work order executed on Amazon EMR, and no such run has happened yet."
+    format:
+      container: "XML"
+      compression: "gzip"
+      encoding: "declared by the dump's own XML declaration; NOT verified because the dump was not retrieved. The DTD declares no encoding."
+      sidecar: "dblp.dtd (schema), dblp.xml.gz.md5 (integrity sidecar), CHANGES.txt (DTD changelog)"
+    size:
+      expected: "1.0G compressed, as listed on https://dblp.org/xml/ on 2026-10-24 01:53"
+      expected_label: "documented"
+      observed: "none - the full corpus was deliberately NOT retrieved in Phase 3"
+      observed_label: "not_measured"
+      observed_note: "Only bounded metadata was measured: README.txt 3601 bytes, dblp.dtd 13134 bytes, dblp.xml.gz.md5 46 bytes."
+      uncompressed_size: "unverified - not stated on the retrieved pages and not measured"
+    raw_prefix: "s3://${RAW_BUCKET}/raw/dblp/snapshot_date=2026-10-24/"
+    integrity:
+      policy: "DBLP publishes an md5 sidecar next to the dump. At ingest, verify the md5 sidecar, then compute sha256 of the downloaded object and record it in the immutable run manifest. The sidecar value is NOT restated in this manifest because it changes with every daily rebuild; the committed 46-byte sidecar is a point-in-time observation."
+      algorithm: "md5 published by the source; sha256 computed at ingest and stored in the run manifest; ETag not used because the object is served over HTTP, not S3, at the source"
+      location: "https://dblp.org/xml/dblp.xml.gz.md5"
+      committed_sidecar: "samples/raw/dblp.xml.gz.md5"
+      committed_sidecar_sha256: "recorded in checksums/samples.sha256"
+      staleness_warning: "The md5 sidecar corresponds to the dump built at 2026-10-24 01:53 and will not match a later daily rebuild."
+    schema_version: "dblp.dtd dated May 10, 2023 (13K, retrieved 2026-10-24), committed at schemas/dblp.dtd"
+    schema_note: "schemas/dblp.md"
+    selected_subset_rule: "PLAN, NOT YET EXECUTED. Keep record types article and inproceedings with year in [1980, 2026]. Then order candidates by sha256('20261024' + U+001F + key) and take the first 100000 works. The 100000 counts INPUT DBLP work records, not graph edges; it is not the README's 1000000 graph-edge scale target, which is a different unit produced later by the Spark graph build owned by spark-engineer. No scale target is claimed to be met. The seed 20261024 is recorded here and must be passed to the ingestion job so the subset is reproducible. Nothing in Phase 3 has run this rule against the full dump."
+    incremental_update_strategy: "The dump is regenerated daily with no delta file. Ingest each snapshot into a new snapshot_date partition, then reconcile by the mdate attribute and by the key primary key. Never overwrite a frozen partition that a published experiment cited."
+    linkage_fields:
+      - "dblp_key"
+      - "doi"
+      - "normalized_title"
+      - "normalized_author_sequence"
+      - "year"
+      - "venue"
+      - "dblp_person_pid"
+      - "ee_url"
+    privacy: "Author names, and nothing else, identify individuals. The dump carries no email addresses, no postal addresses and no user identifiers. Publication history of a named researcher is personal data under GDPR-style regimes: apply purpose limitation, do not enrich with private data, and disclose author-name disambiguation errors rather than presenting a match as fact."
+    limitations:
+      - "Coverage is computer science only; other fields are absent by construction."
+      - "A matching author name is not sufficient evidence of author identity; homonyms are common."
+      - "The ee element carries URLs, not guaranteed DOI values; DOI extraction is a parsing policy owned by hadoop-engineer, not a dataset property."
+      - "Records can be withdrawn or corrected between daily rebuilds; there is no tombstone feed."
+      - "The dump is a moving target: two fetches on different days are different corpora, so every downstream artefact must name its snapshot date."
+      - "No DBLP record sample is committed as observed data. The dblp search API returned an anti-bot challenge (HTTP 202 with an HTML body) on 2026-10-24, so the committed DBLP record fixture is explicitly SYNTHETIC."
+    validation_commands:
+      - "gzip -t dblp.xml.gz"
+      - "md5sum -c dblp.xml.gz.md5"
+      - "python3 -c \"import xml.etree.ElementTree as E; E.iterparse('dblp.xml')\""
+      - "sh datasets/scripts/fetch_sample.sh --verify-only"
+      - "python3 datasets/scripts/validate_manifest.py"
+    owning_agent: "dataset-engineer"
+    downstream_owner: "hadoop-engineer"
+    evidence_status: "observed"
+    evidence_observed:
+      - "https://dblp.org/xml/ directory index: dblp.xml.gz 1.0G last modified 2026-10-24 01:53, dblp.xml.gz.md5 46 bytes, dblp.dtd 13K, README.txt 3.5K (bounded fetch 2026-10-24)"
+      - "https://dblp.org/xml/README.txt legal text, committed verbatim as samples/raw/dblp-xml-readme.txt"
+      - "https://dblp.org/xml/dblp.dtd, committed as schemas/dblp.dtd"
+      - "https://dblp.org/xml/dblp.xml.gz.md5, committed as samples/raw/dblp.xml.gz.md5"
+      - "https://dblp.org/search/publ/api returned HTTP 202 with an anti-bot HTML page on 2026-10-24, so no record-level sample could be retrieved"
+    evidence_documented:
+      - "daily regeneration cadence and record-type list, from the DBLP site documentation referenced by the DTD header"
+    evidence_unverified:
+      - "uncompressed dump size"
+      - "exact record count in the 2026-10-24 dump"
+      - "whether every ee DOI is well formed"
+
+  - id: "openalex"
+    name: "OpenAlex snapshot"
+    required: false
+    role: "author, institution, topic and work enrichment plus citation data"
+    purpose: "Contribute canonical author candidates, institution and ROR identifiers, topics, source metadata and citation counts for works already present in the DBLP seed."
+    source_url: "https://openalex.org/"
+    download_url: "https://help.openalex.org/download-all-data/openalex-snapshot"
+    documentation_urls:
+      - "https://help.openalex.org/download-all-data/openalex-snapshot"
+      - "https://openalex.org/about"
+      - "https://docs.openalex.org/"
+    license:
+      status: "documented"
+      statement: "Our data is CC0, our code is open source, and our governance is transparent."
+      url: "https://openalex.org/about"
+      access_date: "2026-10-24"
+      verified_by: "Orchestrator-verified fact recorded in the Phase 3 work order. dataset-engineer attempted the same page on 2026-10-24 and received HTTP 403, so the sentence was NOT re-read in this session. The snapshot help page separately documents a LICENSE.txt at the bucket root, which is the authoritative per-release artefact."
+      secondary_evidence: "https://help.openalex.org/download-all-data/openalex-snapshot documents that the bucket root contains LICENSE.txt and RELEASE_NOTES.txt (observed 2026-10-24)."
+      record: "licenses/openalex.md"
+    snapshot_date: "2026-09"
+    snapshot_precision: "month"
+    snapshot_basis: "The Phase 3 work order appendix (docs/agent-runs/phase-03/work-order.md, 'Verified provenance facts', retrieved by the orchestrator on 2026-10-24) records that the snapshot documentation at https://help.openalex.org/download-all-data/openalex-snapshot (accessed 2026-10-24) states about 626 million records for the September 2026 release. That appendix entry does not give a release day, so only the month is recorded."
+    retrieval:
+      command: "NOT EXECUTED. The snapshot is roughly 745 GB compressed. Bounded observation only: sh datasets/scripts/fetch_sample.sh --confirm --max-bytes 65536 --only openalex_work"
+      script: "datasets/scripts/fetch_sample.sh"
+      bounded_only: true
+      snapshot_access_pattern: "Anonymous S3 access to s3://openalex with --no-sign-request is documented. That is an EMR/ingestion action owned by spark-engineer, not a dataset-script action, and it is denied to this repository's scripts by the fetch denylist."
+    format:
+      container: "JSON Lines, one entity type per folder, with a Parquet alternative"
+      compression: "gzip for JSON Lines"
+      encoding: "UTF-8 JSON"
+      sidecar: "manifest.json per entity per format, written last; combined manifest.json at the format root"
+    size:
+      expected: "approximately 745 GB compressed for JSON Lines (works alone approximately 615 GB) and approximately 770 GB for Parquet, September 2026 release; about 626 million records per format"
+      expected_label: "documented"
+      observed: "none - no snapshot part was retrieved"
+      observed_label: "not_measured"
+      observed_note: "Only one bounded work record was retrieved through the public API (3386 bytes). That is API output, not snapshot output, and is labelled as such."
+      uncompressed_size: "unverified"
+    raw_prefix: "s3://${RAW_BUCKET}/raw/openalex/snapshot_date=2026-09/"
+    integrity:
+      policy: "Each format publishes manifest.json which carries per-entity and overall content_length and is written last, so it acts as the release-complete marker. Verify manifest.json first, then compare downloaded part sizes against content_length, then compute sha256 per part and record it in the run manifest. ETag is not an integrity signal for multipart uploads."
+      algorithm: "content_length from manifest.json plus sha256 computed at ingest"
+      location: "s3://openalex/data/<format>/manifest.json (documented; not retrieved)"
+      committed_values: "none - no OpenAlex checksum value is asserted in this repository"
+    schema_version: "openalex-snapshot-2026-09 (entity JSON Lines, one record per line); API record schema as served on 2026-10-24"
+    schema_note: "schemas/openalex.md"
+    selected_subset_rule: "PLAN, NOT YET EXECUTED. Join to the DBLP seed on exact DOI after normalisation. Keep works whose DOI is present in the seed and whose publication_year is in [1980, 2026]. Where a work must be chosen without a DOI, order by sha256('20261024' + U+001F + OpenAlex work ID) and take the first 20000. The seed is recorded so the subset is reproducible."
+    incremental_update_strategy: "Quarterly public releases. Land each release in a release-dated partition, then reconcile by OpenAlex ID using updated_date. Retain superseded partitions for reproducibility of published runs."
+    linkage_fields:
+      - "doi"
+      - "openalex_work_id"
+      - "openalex_author_id"
+      - "openalex_institution_id"
+      - "ror"
+      - "orcid"
+      - "normalized_title"
+      - "publication_year"
+    privacy: "Works and authorships carry researcher display names, OpenAlex person identifiers, ORCID links where the researcher published one, and institution affiliations. No email addresses appear in the works or authors entities observed. Person identifiers are personal data: join only on public identifiers and do not infer attributes that OpenAlex does not publish."
+    limitations:
+      - "Author disambiguation errors are possible and propagate into coauthorship edges; OpenAlex IDs are not authoritative identity."
+      - "Abstracts are stored as an inverted index in snapshot records, not as plain text."
+      - "The snapshot is far too large for a laptop; local work must use the API or a bounded subset."
+      - "https://openalex.org/about returned HTTP 403 to this session on 2026-10-24, so the CC0 sentence is documented rather than re-observed."
+      - "The exact snapshot release day and per-file checksums were not retrieved."
+    validation_commands:
+      - "python3 -c \"import json; json.load(open('datasets/samples/raw/openalex-work.json'))\""
+      - "python3 -c \"import json; [json.loads(l) for l in open('works.jsonl')]\""
+      - "sha256sum -c openalex-parts.sha256"
+      - "sh datasets/scripts/fetch_sample.sh --verify-only"
+    owning_agent: "dataset-engineer"
+    downstream_owner: "spark-engineer"
+    evidence_status: "observed"
+    evidence_observed:
+      - "https://api.openalex.org/works/doi:10.1016/s0021-9258(19)52451-6 returned one work record with DOI, OpenAlex work and author IDs, ROR-linked institutions and authorships (3386 bytes, committed at samples/raw/openalex-work.json)"
+      - "https://openalex.org/about returned HTTP 403 on 2026-10-24"
+    evidence_documented:
+      - "Snapshot sizes and record count (approximately 745 GB JSON Lines, works alone approximately 615 GB, approximately 770 GB Parquet, about 626 million records per format, September 2026 release), and the manifest.json and LICENSE.txt layout: documented from the Phase 3 work order appendix (docs/agent-runs/phase-03/work-order.md, 'Verified provenance facts', retrieved by the orchestrator on 2026-10-24), which cites https://help.openalex.org/download-all-data/openalex-snapshot (accessed 2026-10-24)"
+      - "CC0 licence sentence quoted from https://openalex.org/about via the Phase 3 work order appendix (accessed 2026-10-24)"
+      - "quarterly release cadence"
+      - "anonymous --no-sign-request access to s3://openalex"
+    evidence_unverified:
+      - "exact snapshot release date within 2026-09"
+      - "per-part checksums for the September 2026 release"
+      - "whether every entity folder's manifest.json was written last in that release"
+
+  - id: "orcid"
+    name: "ORCID public data file"
+    required: false
+    role: "researcher identity evidence"
+    purpose: "Provide authoritative ORCID iDs, public names, public researcher URLs and public works/affiliations that anchor author identity across DBLP, Crossref and OpenAlex."
+    source_url: "https://info.orcid.org/documentation/integration-guide/working-with-bulk-data/"
+    download_url: "https://info.orcid.org/documentation/integration-guide/working-with-bulk-data/"
+    documentation_urls:
+      - "https://info.orcid.org/documentation/integration-guide/working-with-bulk-data/"
+      - "https://info.orcid.org/public-data-file-use-policy/"
+      - "https://pub.orcid.org/v3.0/"
+    license:
+      status: "observed"
+      statement: "The Public Data File is available under a Creative Commons CC0 1.0 Universal public domain dedication."
+      trademark_caveat: "Please note that the CC0 waiver does not apply to use of the ORCID, Inc. name, the ORCID service mark, and other ORCID marks and logos."
+      url: "https://info.orcid.org/public-data-file-use-policy/"
+      access_date: "2026-10-24"
+      verified_by: "dataset-engineer bounded fetch of https://info.orcid.org/public-data-file-use-policy/ (129105 bytes, HTML stripped locally, not committed) on 2026-10-24"
+      record: "licenses/orcid.md"
+      citation: "2025 ORCID Public Data File, DOI 10.23640/07243.30375589.v1, observed on the bulk-data page on 2026-10-24"
+    snapshot_date: "2025"
+    snapshot_precision: "year"
+    snapshot_basis: "The Phase 3 work order appendix (docs/agent-runs/phase-03/work-order.md, 'Verified provenance facts', retrieved by the orchestrator on 2026-10-24) records that the bulk-data page at https://info.orcid.org/documentation/integration-guide/working-with-bulk-data/ (accessed 2026-10-24) lists annual public data files; the current file at access time is the 2025 file with DOI 10.23640/07243.30375589.v1. Neither the appendix nor the page states a publication day for the 2025 archive, so only the year is recorded. Earlier file DOIs documented in the same appendix entry: 10.23640/07243.27151305.v1 (2024), 10.23640/07243.24204912.v1 (2023), 10.23640/07243.21220892.v6 (2022), 10.23640/07243.16750535.v1 (2021)."
+    retrieval:
+      command: "NOT EXECUTED. The archive is a multi-gigabyte tar.gz and is denied by the fetch denylist. Bounded observation only: sh datasets/scripts/fetch_sample.sh --confirm --max-bytes 65536 --only orcid_person"
+      script: "datasets/scripts/fetch_sample.sh"
+      bounded_only: true
+      archive_note: "The bulk archive is .tar.gz, split by the last three digits of the ORCID iD, with a separate activities archive. JSON requires the ORCID conversion library, so XML is the ingestion format."
+    format:
+      container: "tar archive containing one XML file per researcher"
+      compression: "gzip"
+      encoding: "UTF-8 XML with the ORCID namespace set"
+      sidecar: "separate activities archive; DOI for citation"
+    size:
+      expected: "not stated for the annual archive in the retrieved documentation; no size is asserted here"
+      expected_label: "not_documented"
+      observed: "none - the archive was not retrieved"
+      observed_label: "not_measured"
+      observed_note: "One bounded person record was measured at 3497 bytes through the public API. That is API output, not the bulk archive."
+      uncompressed_size: "unverified"
+    raw_prefix: "s3://${RAW_BUCKET}/raw/orcid/snapshot_date=2025/"
+    integrity:
+      policy: "The file DOI (10.23640/07243.30375589.v1 for 2025) is the citable version anchor. Whether ORCID publishes a checksum beside the archive is unverified. Compute sha256 per downloaded part at ingest and record it in the run manifest. Never assert a checksum value that was not observed."
+      algorithm: "DOI version anchor plus sha256 computed at ingest"
+      location: "unverified - no checksum publication was observed"
+      committed_values: "none"
+    schema_version: "ORCID public API v3.0 record schema (XML); bulk archive records are XML from 2018 onward"
+    schema_note: "schemas/orcid.md"
+    selected_subset_rule: "PLAN, NOT YET EXECUTED. Keep records whose public works carry a DOI that is present in the DBLP or Crossref seed. Then order by sha256('20261024' + U+001F + ORCID iD) and take the first 20000 researchers. The seed is recorded here."
+    incremental_update_strategy: "Annual public data file. Land each year in a year-dated partition and reconcile by ORCID iD. Because ORCID records are mutable by their owners, always keep the archive year that a published run used."
+    linkage_fields:
+      - "orcid"
+      - "doi"
+      - "normalized_title"
+      - "year"
+      - "affiliation_organization"
+      - "external_identifier"
+    privacy: "ORCID records are public by construction but remain personal data: names, public researcher URLs, public email addresses if the owner published one, employment and education. Read only fields the owner marked public; never join on private field values; never republish contact details in graph outputs or logs. The CC0 waiver does not license the ORCID name or marks."
+    limitations:
+      - "Opt-in coverage: researchers without an ORCID iD are invisible, which biases identity coverage towards certain communities."
+      - "Records are owner-edited and can change between annual files."
+      - "From 2018 onward the archive is XML only; JSON output needs the ORCID conversion library."
+      - "Activities live in a separate archive, so a single-file extraction is incomplete."
+      - "Archive size and any published checksum are unverified in this session."
+    validation_commands:
+      - "python3 -c \"import xml.etree.ElementTree as E; E.parse('orcid-person.xml')\""
+      - "sha256sum -c orcid-parts.sha256"
+      - "sh datasets/scripts/fetch_sample.sh --verify-only"
+    owning_agent: "dataset-engineer"
+    downstream_owner: "entity-resolution-engineer"
+    evidence_status: "observed"
+    evidence_observed:
+      - "https://info.orcid.org/public-data-file-use-policy/: CC0 1.0 Universal public domain dedication sentence and the trademark carve-out (bounded fetch 2026-10-24)"
+      - "https://pub.orcid.org/v3.0/0000-0002-6814-660X/person returned a 3497-byte XML person record, committed at samples/raw/orcid-person.xml"
+    evidence_documented:
+      - "Annual file DOIs 10.23640/07243.30375589.v1 (2025), 10.23640/07243.27151305.v1 (2024), 10.23640/07243.24204912.v1 (2023), 10.23640/07243.21220892.v6 (2022) and 10.23640/07243.16750535.v1 (2021), plus the XML-only statement from 2018: documented from the Phase 3 work order appendix (docs/agent-runs/phase-03/work-order.md, 'Verified provenance facts', retrieved by the orchestrator on 2026-10-24), which cites https://info.orcid.org/documentation/integration-guide/working-with-bulk-data/ (accessed 2026-10-24)"
+      - "records organised by the last three digits of the ORCID iD"
+      - "separate activities archive"
+      - "JSON requires the ORCID conversion library"
+    evidence_unverified:
+      - "annual archive byte size and record count"
+      - "whether ORCID publishes a checksum beside the archive"
+      - "publication day of the 2025 archive"
+
+  - id: "crossref"
+    name: "Crossref public data file"
+    required: false
+    role: "DOI-centred metadata, references, funders and licences"
+    purpose: "Strengthen work matching and supply author, reference, funder, licence and affiliation context for DOIs already in the DBLP seed."
+    source_url: "https://www.crossref.org/services/metadata-retrieval/public-data-file/"
+    download_url: "https://www.crossref.org/services/metadata-retrieval/public-data-file/"
+    documentation_urls:
+      - "https://www.crossref.org/services/metadata-retrieval/public-data-file/"
+      - "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+      - "https://api.crossref.org/"
+    license:
+      status: "observed"
+      statement: "almost none of the metadata is subject to copyright, and you may use it for any purpose. Some abstracts contained in the metadata may be subject to copyright by publishers or authors."
+      url: "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+      access_date: "2026-10-24"
+      verified_by: "dataset-engineer bounded fetch of https://www.crossref.org/documentation/retrieve-metadata/rest-api/ (70728 bytes, HTML stripped locally, not committed) on 2026-10-24"
+      record: "licenses/crossref.md"
+    snapshot_date: "2026-03"
+    snapshot_precision: "month"
+    snapshot_basis: "The public data file page states the current file contains metadata for records registered up to and including part of March 2026. The page does not give a day, so only the month is recorded."
+    retrieval:
+      command: "NOT EXECUTED. The file is 208 GB and is denied by the fetch denylist. Bounded observation only: sh datasets/scripts/fetch_sample.sh --confirm --max-bytes 65536 --only crossref_work"
+      script: "datasets/scripts/fetch_sample.sh"
+      bounded_only: true
+      file_doi: "10.13003/nggf-vt1j (documented by the orchestrator; not independently re-read on the page in this session)"
+      release_notes_doi: "10.64000/7s70g-drz77 (documented by the orchestrator; not independently re-read in this session)"
+    format:
+      container: "tar archive of JSON-lines files"
+      compression: "gzip"
+      encoding: "UTF-8 JSON Lines"
+      sidecar: "release notes; a sample torrent is offered on academictorrents.com per the page"
+    size:
+      expected: "208 GB compressed, 180 million records, registered up to and including part of March 2026"
+      expected_label: "documented"
+      observed: "none - the archive was not retrieved"
+      observed_label: "not_measured"
+      observed_note: "One bounded work record was retrieved through the REST API (885 bytes). The API's own total-results field read 187997881 at that moment; that is a moving API counter, not a snapshot record count, and both numbers are labelled accordingly."
+      uncompressed_size: "unverified"
+    raw_prefix: "s3://${RAW_BUCKET}/raw/crossref/snapshot_date=2026-03/"
+    integrity:
+      policy: "The file DOI and release-notes DOI are the version anchors. Compute sha256 per downloaded tar part at ingest and record it in the run manifest. No Crossref checksum value is asserted in this repository because none was observed."
+      algorithm: "DOI version anchor plus sha256 computed at ingest"
+      location: "unverified - no published checksum was observed"
+      committed_values: "none"
+    schema_version: "Crossref REST API message schema (message-version 1.0.0 observed in the 2026-10-24 API response); public data file records are the JSON-lines form of the same work objects"
+    schema_note: "schemas/crossref.md"
+    selected_subset_rule: "PLAN, NOT YET EXECUTED. Keep works whose DOI matches the DBLP seed after lowercasing, and order the remainder by sha256('20261024' + U+001F + DOI) taking the first 50000. The seed is recorded here."
+    incremental_update_strategy: "Annual public data file plus a continuous REST feed. Reconcile by DOI with the deposited timestamp; keep the annual file as the frozen reference for published runs and use the API only for bounded spot checks."
+    linkage_fields:
+      - "doi"
+      - "normalized_title"
+      - "author_given_name"
+      - "author_family_name"
+      - "author_orcid"
+      - "container_title"
+      - "issued_year"
+      - "reference_doi"
+      - "funder_doi"
+      - "ror"
+      - "license_url"
+    privacy: "Author names, ORCID iDs and affiliation strings are personal data. Abstracts may be publisher- or author-copyrighted even though the surrounding metadata may be used for any purpose, so abstracts must be handled under a separate rights review before storage or display."
+    limitations:
+      - "Metadata completeness varies by member and record; missing fields are common and must not be read as absence of the relationship."
+      - "Abstracts may be copyrighted by publishers or authors, unlike most of the metadata."
+      - "Reference lists are contributed by members and are uneven in coverage and form."
+      - "The REST single-work route does not support select, observed as HTTP 400 on 2026-10-24; only the list route can be field-projected."
+      - "Archive size is 208 GB, far beyond local capacity; retrieval must be an EMR-scale ingestion, not a dataset-script action."
+    validation_commands:
+      - "python3 -c \"import json; [json.loads(l) for l in open('crossref.jsonl')]\""
+      - "sha256sum -c crossref-parts.sha256"
+      - "sh datasets/scripts/fetch_sample.sh --verify-only"
+    owning_agent: "dataset-engineer"
+    downstream_owner: "entity-resolution-engineer"
+    evidence_status: "observed"
+    evidence_observed:
+      - "https://www.crossref.org/services/metadata-retrieval/public-data-file/: 208 GB, 180 million records, JSON-lines, tar.gz, records up to and including part of March 2026 (bounded fetch 2026-10-24)"
+      - "https://www.crossref.org/documentation/retrieve-metadata/rest-api/: the copyright sentence quoted above (bounded fetch 2026-10-24)"
+      - "https://api.crossref.org/works list route returned one work record with DOI 10.1016/s0021-9258(19)52451-6 (885 bytes, committed at samples/raw/crossref-work.json)"
+      - "https://api.crossref.org/works/{doi}?select=... returned HTTP 400 parameter-not-allowed on 2026-10-24"
+    evidence_documented:
+      - "public data file DOI 10.13003/nggf-vt1j and release notes DOI 10.64000/7s70g-drz77"
+      - "sample torrent availability on academictorrents.com"
+    evidence_unverified:
+      - "uncompressed archive size"
+      - "exact record count in the 2026 file beyond the stated 180 million"
+      - "any published checksum for the archive"
+
+  - id: "opencitations"
+    name: "OpenCitations Index and OpenCitations Meta dumps"
+    required: false
+    role: "open citation edges and bibliographic entity metadata"
+    purpose: "Supply citation edges and OMID-anchored bibliographic entities for evidence paths, citation-neighbourhood features and DOI/OMID linkage."
+    source_url: "https://download.opencitations.net/"
+    download_url: "https://download.opencitations.net/"
+    documentation_urls:
+      - "https://download.opencitations.net/"
+      - "https://opencitations.net/about"
+      - "https://opencitations.net/"
+    license:
+      status: "observed"
+      statement: "The data held in any of the OpenCitations datasets are available under a Creative Commons public domain dedication (CC0)"
+      website_and_code: "The text of the web pages that comprise the OpenCitations website is available under a Creative Commons Attribution 4.0 licence; the software is released under the ISC licence, per the same page."
+      url: "https://opencitations.net/about"
+      access_date: "2026-10-24"
+      verified_by: "dataset-engineer bounded fetch of https://opencitations.net/about (119364 bytes, HTML stripped locally, not committed) on 2026-10-24"
+      record: "licenses/opencitations.md"
+    snapshot_date: "2026-07-28"
+    snapshot_precision: "day"
+    snapshot_basis: "Index latest dump dated 2026-07-28 and Meta latest dump dated 2026-06-27, as listed on https://download.opencitations.net/ and verified by the orchestrator on 2026-10-24. dataset-engineer did not re-read the download listing in this session, so the two dump dates are documented rather than observed here. The Index date is recorded because it is the citation-edge source."
+    retrieval:
+      command: "NOT EXECUTED. The dumps are tens of gigabytes zipped and are denied by the fetch denylist. Bounded observation only: sh datasets/scripts/fetch_sample.sh --confirm --max-bytes 65536 --only opencitations_meta"
+      script: "datasets/scripts/fetch_sample.sh"
+      bounded_only: true
+      api_note: "The Index API resolves by OCI, not by DOI, for the citation route: /index/v2/citation/{oci}. The plural lookup route operates on a DOI. Both are bounded and neither was used to fetch a bulk dump."
+    format:
+      container: "CSV"
+      compression: "zip"
+      encoding: "UTF-8 CSV"
+      sidecar: "separate Meta and Index downloads, each with its own dump date"
+    size:
+      expected: "Meta latest dump 2026-06-27: 147M+ bibliographic entities, CSV 8.4 GB zipped and 56 GB uncompressed. Index latest dump 2026-07-28: 2.5 billion+ citations, CSV 36 GB zipped and 250 GB uncompressed."
+      expected_label: "documented"
+      observed: "none - no dump was retrieved"
+      observed_label: "not_measured"
+      observed_note: "One bounded Meta metadata record was retrieved through the API (716 bytes, committed at samples/raw/opencitations-meta.json)."
+      uncompressed_size: "documented from the download page; not measured"
+    raw_prefix:
+      - "s3://${RAW_BUCKET}/raw/opencitations/index/snapshot_date=2026-07-28/"
+      - "s3://${RAW_BUCKET}/raw/opencitations/meta/snapshot_date=2026-06-27/"
+    integrity:
+      policy: "The dump date in the filename is the version anchor. Compute sha256 per downloaded archive at ingest and record it in the run manifest. No OpenCitations checksum value is asserted here because none was observed."
+      algorithm: "dump-date anchor plus sha256 computed at ingest"
+      location: "unverified - no published checksum was observed"
+      committed_values: "none"
+    schema_version: "OpenCitations Index v2 (citation CSV) and OpenCitations Meta v1 metadata API response, as served on 2026-10-24"
+    schema_note: "schemas/opencitations.md"
+    selected_subset_rule: "PLAN, NOT YET EXECUTED. Keep citation edges whose citing and cited entities both resolve to DOIs present in the DBLP seed, then order edges by sha256('20261024' + U+001F + oci) and take the first 1000000. That 1000000 counts INPUT OpenCitations citation-edge records, so it is not the README's 1000000 graph-edge scale target and does not represent graph edges. The graph-edge target is produced later by the Spark graph build owned by spark-engineer. No scale target is claimed to be met. The seed is recorded here."
+    incremental_update_strategy: "Periodic dumps with date-stamped filenames. Land each dump in a date-dated partition, reconcile by OMID and OCI, and retain superseded partitions so citation counts in published runs stay reproducible."
+    linkage_fields:
+      - "doi"
+      - "omid"
+      - "openalex_id"
+      - "title"
+      - "pub_date"
+      - "venue_omid"
+      - "author_omid"
+      - "oci"
+      - "citing_doi"
+      - "cited_doi"
+    privacy: "Bibliographic entities and citation edges only. Author names appear inside the Meta author string with OMID person references; no contact data is published. OMID person identifiers are personal data and must not be joined to any private source."
+    limitations:
+      - "Citation coverage depends on the participating sources; absence of a citation edge is not evidence that no citation exists."
+      - "Entity clustering can merge or split authors and venues across releases, so OMIDs are not stable identity evidence on their own."
+      - "CSV quoting of multi-valued fields (author lists, venue identifiers) requires a real CSV parser, not field splitting."
+      - "The dumps are tens of gigabytes; retrieval is an EMR-scale action, not a dataset-script action."
+      - "The two dump dates and their sizes are documented from the orchestrator-verified download listing and were not re-measured in this session."
+    validation_commands:
+      - "python3 -c \"import json; json.load(open('opencitations-meta.json'))\""
+      - "sha256sum -c opencitations-parts.sha256"
+      - "sh datasets/scripts/fetch_sample.sh --verify-only"
+    owning_agent: "dataset-engineer"
+    downstream_owner: "spark-engineer"
+    evidence_status: "observed"
+    evidence_observed:
+      - "https://opencitations.net/about: the CC0 sentence for datasets, the CC BY 4.0 website licence and the ISC software licence (bounded fetch 2026-10-24)"
+      - "https://opencitations.net/meta/api/v1/metadata/doi:10.1016/s0021-9258(19)52451-6 returned one 716-byte JSON metadata record containing DOI, OpenAlex ID and OMID for the work, its venue and its authors"
+      - "https://opencitations.net/index/api/v2/citation/doi:... returned HTTP 400 stating the parameter must be an OCI on 2026-10-24"
+    evidence_documented:
+      - "Meta latest dump 2026-06-27, 147M+ entities, CSV 8.4 GB zipped / 56 GB uncompressed"
+      - "Index latest dump 2026-07-28, 2.5 billion+ citations, CSV 36 GB zipped / 250 GB uncompressed"
+    evidence_unverified:
+      - "per-dump checksums"
+      - "exact entity and citation counts read directly from those dump files"
+
+candidates_file: "candidates.yaml"
+samples_readme: "samples/README.md"
+checksums_file: "checksums/samples.sha256"
+integrity_policy: "checksums/integrity-policy.md"
+identifier_normalisation: "schemas/identifier-normalisation.md"
+validation_entrypoint: "sh datasets/scripts/validate_manifest.sh"

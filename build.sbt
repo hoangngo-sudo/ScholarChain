@@ -314,7 +314,15 @@ lazy val core = project
     // every library here must publish for both binary versions (`%%`).
     //
     // Single JSON library repo-wide.
-    libraryDependencies += "com.lihaoyi" %% "upickle" % Dependencies.upickle
+    libraryDependencies += "com.lihaoyi" %% "upickle" % Dependencies.upickle,
+    // Single HOCON parser repo-wide, and `core` is its only owner: `core` owns
+    // the configuration contracts, so the parser lives here and in no other
+    // module. `com.typesafe:config` is a pure-Java artifact whose name carries
+    // no Scala binary suffix, so this one coordinate resolves unchanged on both
+    // the 3.3.9 and 2.12.21 lines -- hence `%`, not `%%`. Dependent modules
+    // consume the configuration types and loader `core` exposes instead of
+    // declaring the parser themselves.
+    libraryDependencies += "com.typesafe" % "config" % Dependencies.typesafeConfig
   )
 
 lazy val hadoop = project

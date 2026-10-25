@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  SYNTHETIC FIXTURE - NOT AN OBSERVED DBLP RECORD.
+
+  This file contains no real bibliographic data. It exists only so that the
+  DBLP record anatomy can be exercised offline against the official
+  dblp.dtd (dated May 10, 2023) committed at datasets/schemas/dblp.dtd.
+
+  It is NOT a sample of dblp.xml.gz. The real DBLP dump is 1.0G (directory
+  listing, 2026-10-24 01:53) and was deliberately not retrieved. The key
+  uses the reserved "synthetic/" prefix and the venue and URL are visibly
+  fake ("example.invalid" is a reserved documentation domain).
+
+  Do not load this file into any pipeline as if it were observed data.
+-->
+<dblp mdate="2026-10-24">
+  <article key="synthetic/ScholarChain/2026/schema-conformance" mdate="2026-10-24" publtype="informal">
+    <author>Example, Alice</author>
+    <author>Example, Bob</author>
+    <title>Synthetic Example Record for DBLP Schema Conformance</title>
+    <year>2026</year>
+    <journal>ScholarChain Synthetic Venue</journal>
+    <volume>1</volume>
+    <number>1</number>
+    <pages>1-2</pages>
+    <ee>https://example.invalid/synthetic/dblp-record</ee>
+  </article>
+</dblp>

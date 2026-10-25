@@ -1,0 +1,100 @@
+# datasets/candidates.yaml
+#
+# Datasets considered for the ScholarChain portfolio but NOT selected in
+# Phase 3. Owner: dataset-engineer. Scope: datasets/**.
+#
+# Rule: a candidate stays NOT SELECTED until its licence, availability and
+# schema are all confirmed by a bounded, recorded observation. Nothing here
+# is evidence that the dataset is unusable; it is evidence that the licensing
+# and access questions are unanswered.
+#
+# A candidate entry is allowed to be unverified. A SELECTED dataset entry in
+# dataset-manifest.yaml is not: validate_manifest.py fails if the licence of a
+# selected dataset is unverified.
+
+schema_version: "dataset-candidates-1.0.0"
+owner: "dataset-engineer"
+access_date: "2026-10-24"
+selection_policy: "Select only datasets whose licence permits redistribution of derived bibliographic records, whose bulk access is reachable without credentials or quota failure, and whose schema is documented well enough to write a linkage rule. Unverified means not selected."
+
+candidates:
+  - id: "arxiv"
+    name: "arXiv bulk data and metadata access"
+    selected: false
+    phase_decision: "Phase 3 - not selected"
+    official_url: "https://info.arxiv.org/help/bulk_data.html"
+    analytical_value: "Preprint identifiers, titles, authors, categories, abstracts and versions would add pre-publication edges and arXiv ID linkage."
+    reason_not_selected: "The metadata licence is not stated on the bulk-data page, and arXiv states that it cannot grant redistribution rights for the articles. A portfolio entry cannot be selected while the licence for its metadata is unstated."
+    quoted_statement: "Most articles submitted to arXiv are submitted with the default arXiv license which grants arXiv a perpetual, non-exclusive license to distribute the article, but does not assign copyright to arXiv, nor grant arXiv the right to grant any specific rights to others. We are thus unable to grant others the right to distribute arXiv articles."
+    quoted_from: "https://info.arxiv.org/help/bulk_data.html"
+    quote_access_date: "2026-10-24"
+    quote_verified_by: "dataset-engineer bounded fetch, 84497 bytes, HTML stripped locally and not committed"
+    verification_required:
+      - "Identify a written licence for arXiv metadata (as distinct from the article full text) and quote it from an official page."
+      - "Confirm whether derived metadata records may be stored and redistributed inside a private research repository."
+      - "Record the bulk metadata access route, OAI-PMH or API, and its rate and size limits."
+      - "Record a snapshot date and byte size for whichever access route is chosen."
+      - "Decide whether abstract text is in scope, given the full-text redistribution restriction."
+    evidence_status: "unverified"
+    evidence_observed:
+      - "https://info.arxiv.org/help/bulk_data.html returned HTTP 200 with 84497 bytes on 2026-10-24; the article redistribution sentence above appears on it."
+      - "No metadata licence statement was found in the page text during that fetch."
+    evidence_unverified:
+      - "metadata licence"
+      - "bulk metadata size and snapshot date"
+      - "permitted redistribution of derived metadata records"
+
+  - id: "semantic_scholar"
+    name: "Semantic Scholar datasets API and S2ORC"
+    selected: false
+    phase_decision: "Phase 3 - not selected"
+    official_url: "https://api.semanticscholar.org/api-docs/datasets"
+    analytical_value: "Papers, authors, citations, references, venues, abstracts, and S2ORC machine-readable text would broaden matching and text coverage."
+    reason_not_selected: "The datasets API returned HTTP 429 on 2026-10-24, so availability could not be confirmed, and no licence could be read. Both availability and licence are unverified."
+    quoted_statement: "Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form"
+    quoted_from: "https://api.semanticscholar.org/api-docs/datasets"
+    quote_access_date: "2026-10-24"
+    quote_verified_by: "dataset-engineer bounded fetch, HTTP 429, 174-byte JSON error body"
+    verification_required:
+      - "Retrieve the datasets API documentation successfully and record the response size and date."
+      - "Quote the licence for each dataset, separating the Semantic Scholar academic graph from S2ORC text."
+      - "Confirm whether an API key or signed agreement is required for bulk access, and whether credentials are needed for the S3-hosted releases."
+      - "Record snapshot dates, per-release sizes and any published checksums."
+      - "Confirm that S2ORC full text may be stored, given publisher restrictions on the underlying articles."
+    evidence_status: "unverified"
+    evidence_observed:
+      - "https://api.semanticscholar.org/api-docs/datasets returned HTTP 429 with the rate-limit message quoted above on 2026-10-24"
+    evidence_unverified:
+      - "availability of the datasets documentation"
+      - "licence for any Semantic Scholar or S2ORC release"
+      - "bulk access requirements, sizes, snapshot dates and checksums"
+
+  - id: "papers_with_code"
+    name: "Papers with Code historical data"
+    selected: false
+    phase_decision: "Phase 3 - not selected"
+    official_url: "https://github.com/paperswithcode/paperswithcode-data"
+    analytical_value: "Paper-to-code, task, method, dataset and evaluation relationships would add a non-bibliographic relation type."
+    reason_not_selected: "Not retrieved in this work order. Availability, licence and schema are all unverified, so the dataset cannot be selected."
+    quoted_statement: "NO STATEMENT QUOTED. No page was retrieved, so no licence or availability text is asserted."
+    quoted_from: "none - not retrieved"
+    quote_access_date: "not applicable"
+    quote_verified_by: "not retrieved"
+    verification_required:
+      - "Confirm that the repository and the historical data release are both still reachable."
+      - "Quote the repository licence and state whether it covers the data files or only the code."
+      - "Record the data file list, per-file sizes and a snapshot date."
+      - "Confirm the schema for paper-to-repository, paper-to-task and evaluation records."
+      - "Confirm whether the project is still maintained, or record a documented staleness date."
+    evidence_status: "unverified"
+    evidence_observed:
+      - "none - no observation was made; no page was retrieved for this candidate on 2026-10-24"
+    evidence_unverified:
+      - "repository availability"
+      - "licence covering the data files"
+      - "file list, sizes, snapshot date and schema"
+
+summary:
+  selected_count: 5
+  not_selected_count: 3
+  note: "Selected: DBLP (required seed), OpenAlex, ORCID, Crossref, OpenCitations. Not selected: arXiv, Semantic Scholar and S2ORC, Papers with Code."

@@ -35,6 +35,12 @@ object Dependencies {
   /** uPickle, Compile scope. The single JSON library repo-wide. */
   val upickle: String = "4.4.3"
 
+  /** Typesafe Config, `com.typesafe:config`. The pure-Java HOCON parser consumed by `core`; its
+    * artifact name carries no Scala binary suffix, so one value serves both the Scala 3.3.9 and
+    * Scala 2.12.21 lines. The value is an exact coordinate: no ranges.
+    */
+  val typesafeConfig: String = "1.4.9"
+
   /** Hadoop, Provided, for hadoop-common and hadoop-mapreduce-client-core. */
   val hadoop: String = "3.4.2"
 
