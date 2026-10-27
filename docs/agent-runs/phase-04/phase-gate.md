@@ -14,7 +14,7 @@ Complete by hand. Do not accept any pre-filled value below as a decision.
 - Date of decision: 10/27/26
 - Human decision: RATIFIED
 - Statement recorded verbatim: I ratified the work order in phrase 4
-- Accepted commit hash:
+- Accepted commit hash: 6506a7a66138cd327d7c9c5b1396d3d049966f0b
 - Signature / initials: MN
 
 ## What is being accepted
