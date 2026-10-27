@@ -1,0 +1,316 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12865 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] running (fork) dev.scholarchain.hadoop.cli.LocalPipelineMain --output-base target/phase-04-pipeline --run-id phase04-local-001 --snapshot-id samples-2026-10-24 --snapshot-date 2026-10-24 --retrieved-at 2026-10-24T00:00:00Z --transform-version phase-4/1 --dblp target/phase-04-input/dblp --openalex target/phase-04-input/openalex --orcid target/phase-04-input/orcid --crossref target/phase-04-input/crossref --opencitations target/phase-04-input/opencitations --synthetic-dblp 200 --seed 7 --reducers 2 --max-block-size 64 --max-author-team-size 100 --overwrite
+[info] 18:20:07.311 [main] DEBUG org.apache.hadoop.util.Shell -- Failed to detect a valid hadoop home directory
+[info] java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset.
+[info] 	at org.apache.hadoop.util.Shell.checkHadoopHomeInner(Shell.java:521)
+[info] 	at org.apache.hadoop.util.Shell.checkHadoopHome(Shell.java:492)
+[info] 	at org.apache.hadoop.util.Shell.<clinit>(Shell.java:569)
+[info] 	at org.apache.hadoop.util.StringUtils.<clinit>(StringUtils.java:80)
+[info] 	at org.apache.hadoop.fs.FileSystem$Cache$Key.<init>(FileSystem.java:3883)
+[info] 	at org.apache.hadoop.fs.FileSystem$Cache$Key.<init>(FileSystem.java:3878)
+[info] 	at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3666)
+[info] 	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:557)
+[info] 	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:289)
+[info] 	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:541)
+[info] 	at org.apache.hadoop.fs.Path.getFileSystem(Path.java:366)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:410)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] 18:20:07.329 [main] DEBUG org.apache.hadoop.util.Shell -- setsid exited with exit code 0
+[info] 18:20:07.371 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field org.apache.hadoop.metrics2.lib.MutableRate org.apache.hadoop.security.UserGroupInformation$UgiMetrics.getGroups with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"GetGroups"})
+[info] 18:20:07.377 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field org.apache.hadoop.metrics2.lib.MutableRate org.apache.hadoop.security.UserGroupInformation$UgiMetrics.loginFailure with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"Rate of failed kerberos logins and latency (milliseconds)"})
+[info] 18:20:07.378 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field org.apache.hadoop.metrics2.lib.MutableRate org.apache.hadoop.security.UserGroupInformation$UgiMetrics.loginSuccess with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"Rate of successful kerberos logins and latency (milliseconds)"})
+[info] 18:20:07.378 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field private org.apache.hadoop.metrics2.lib.MutableGaugeInt org.apache.hadoop.security.UserGroupInformation$UgiMetrics.renewalFailures with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"Renewal failures since last successful login"})
+[info] 18:20:07.378 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field private org.apache.hadoop.metrics2.lib.MutableGaugeLong org.apache.hadoop.security.UserGroupInformation$UgiMetrics.renewalFailuresTotal with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"Renewal failures since startup"})
+[info] 18:20:07.382 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- UgiMetrics, User and group related metrics
+[info] 18:20:07.397 [main] DEBUG org.apache.hadoop.security.SecurityUtil -- Setting hadoop.security.token.service.use_ip to true
+[info] 18:20:07.439 [main] DEBUG org.apache.hadoop.security.Groups --  Creating new Groups object
+[info] 18:20:07.440 [main] DEBUG org.apache.hadoop.util.NativeCodeLoader -- Trying to load the custom-built native-hadoop library...
+[info] 18:20:07.440 [main] DEBUG org.apache.hadoop.util.NativeCodeLoader -- Failed to load native-hadoop with error: java.lang.UnsatisfiedLinkError: no hadoop in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+[info] 18:20:07.440 [main] DEBUG org.apache.hadoop.util.NativeCodeLoader -- java.library.path=/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+[info] 18:20:07.441 [main] WARN org.apache.hadoop.util.NativeCodeLoader -- Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[info] 18:20:07.441 [main] DEBUG org.apache.hadoop.util.PerformanceAdvisory -- Falling back to shell based
+[info] 18:20:07.441 [main] DEBUG org.apache.hadoop.security.JniBasedUnixGroupsMappingWithFallback -- Group mapping impl=org.apache.hadoop.security.ShellBasedUnixGroupsMapping
+[info] 18:20:07.456 [main] DEBUG org.apache.hadoop.security.Groups -- Group mapping impl=org.apache.hadoop.security.JniBasedUnixGroupsMappingWithFallback; cacheTimeout=300000; warningDeltaMs=5000
+[info] 18:20:07.470 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- Hadoop login
+[info] 18:20:07.470 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- hadoop login commit
+[info] 18:20:07.471 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- Using local user: UnixPrincipal: mngo
+[info] 18:20:07.473 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- Using user: "UnixPrincipal: mngo" with name: mngo
+[info] 18:20:07.473 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- User entry: "mngo"
+[info] 18:20:07.473 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- UGI loginUser: mngo (auth:SIMPLE)
+[info] 18:20:07.474 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Starting: Acquiring creator semaphore for file:///
+[info] 18:20:07.474 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Acquiring creator semaphore for file:///: duration 0:00.000s
+[info] 18:20:07.475 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Starting: Creating FS file:///
+[info] 18:20:07.475 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Loading filesystems
+[info] 18:20:07.482 [main] DEBUG org.apache.hadoop.fs.FileSystem -- file:// = class org.apache.hadoop.fs.LocalFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/73cf9d15/728ad92e/hadoop-common-3.4.2.jar
+[info] 18:20:07.486 [main] DEBUG org.apache.hadoop.fs.FileSystem -- viewfs:// = class org.apache.hadoop.fs.viewfs.ViewFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/73cf9d15/728ad92e/hadoop-common-3.4.2.jar
+[info] 18:20:07.487 [main] DEBUG org.apache.hadoop.fs.FileSystem -- har:// = class org.apache.hadoop.fs.HarFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/73cf9d15/728ad92e/hadoop-common-3.4.2.jar
+[info] 18:20:07.489 [main] DEBUG org.apache.hadoop.fs.FileSystem -- http:// = class org.apache.hadoop.fs.http.HttpFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/73cf9d15/728ad92e/hadoop-common-3.4.2.jar
+[info] 18:20:07.489 [main] DEBUG org.apache.hadoop.fs.FileSystem -- https:// = class org.apache.hadoop.fs.http.HttpsFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/73cf9d15/728ad92e/hadoop-common-3.4.2.jar
+[info] 18:20:07.494 [main] DEBUG org.apache.hadoop.fs.FileSystem -- hdfs:// = class org.apache.hadoop.hdfs.DistributedFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/1ca863aa/f2884acd/hadoop-hdfs-client-3.4.2.jar
+[info] 18:20:07.499 [main] DEBUG org.apache.hadoop.fs.FileSystem -- webhdfs:// = class org.apache.hadoop.hdfs.web.WebHdfsFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/1ca863aa/f2884acd/hadoop-hdfs-client-3.4.2.jar
+[info] 18:20:07.500 [main] DEBUG org.apache.hadoop.fs.FileSystem -- swebhdfs:// = class org.apache.hadoop.hdfs.web.SWebHdfsFileSystem from /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/1ca863aa/f2884acd/hadoop-hdfs-client-3.4.2.jar
+[info] 18:20:07.500 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Looking for FS supporting file
+[info] 18:20:07.500 [main] DEBUG org.apache.hadoop.fs.FileSystem -- looking for configuration option fs.file.impl
+[info] 18:20:07.516 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Looking in service filesystems for implementation class
+[info] 18:20:07.516 [main] DEBUG org.apache.hadoop.fs.FileSystem -- FS for file is class org.apache.hadoop.fs.LocalFileSystem
+[info] 18:20:07.516 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Jar location for class org.apache.hadoop.fs.LocalFileSystem : /home/mngo/projects/ScholarChain/target/bg-jobs/sbt_c58d7df2/target/73cf9d15/728ad92e/hadoop-common-3.4.2.jar
+[info] 18:20:07.518 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Checksum verification enabled=true
+[info] 18:20:07.518 [main] DEBUG org.apache.hadoop.fs.FileSystem -- Creating FS file:///: duration 0:00.043s
+[info] 18:20:07.580 [main] DEBUG org.apache.hadoop.fs.statistics.impl.IOStatisticsContextIntegration -- Created instance IOStatisticsContextImpl{id=1, threadId=1, ioStatistics=counters=();
+[info] gauges=();
+[info] minimums=();
+[info] maximums=();
+[info] means=();
+[info] }
+[info] SYNTHETIC records=200 articles=200 seed=7 path=target/phase-04-pipeline/phase04-local-001/samples-2026-10-24/_synthetic-input/dblp.xml
+[info] 18:20:07.641 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- PrivilegedAction [as: mngo (auth:SIMPLE)][action: org.apache.hadoop.mapreduce.Job$10@44c73c26]
+[info] java.lang.Exception
+[info] 	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1950)
+[info] 	at org.apache.hadoop.mapreduce.Job.connect(Job.java:1642)
+[info] 	at org.apache.hadoop.mapreduce.Job.submit(Job.java:1671)
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:645)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:446)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] 18:20:07.647 [main] DEBUG org.apache.hadoop.mapreduce.Cluster -- Trying ClientProtocolProvider : org.apache.hadoop.mapred.YarnClientProtocolProvider
+[info] 18:20:07.647 [main] DEBUG org.apache.hadoop.mapreduce.Cluster -- Cannot pick org.apache.hadoop.mapred.YarnClientProtocolProvider as the ClientProtocolProvider - returned null protocol
+[info] 18:20:07.647 [main] DEBUG org.apache.hadoop.mapreduce.Cluster -- Trying ClientProtocolProvider : org.apache.hadoop.mapred.LocalClientProtocolProvider
+[info] 18:20:07.652 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- from system property: null
+[info] 18:20:07.652 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- from environment variable: null
+[info] 18:20:07.706 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- Could not locate file hadoop-metrics2-jobtracker.properties
+[info] org.apache.commons.configuration2.ex.ConfigurationException: Could not locate: FileLocator [basePath=null, encoding=null, fileName=hadoop-metrics2-jobtracker.properties, fileSystem=null, locationStrategy=null, sourceURL=null, urlConnectionOptions=null]
+[info] 	at org.apache.commons.configuration2.io.FileLocatorUtils.locateOrThrow(FileLocatorUtils.java:508)
+[info] 	at org.apache.commons.configuration2.io.FileHandler.load(FileHandler.java:596)
+[info] 	at org.apache.commons.configuration2.io.FileHandler.load(FileHandler.java:569)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsConfig.loadFirst(MetricsConfig.java:120)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsConfig.create(MetricsConfig.java:99)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsSystemImpl.configure(MetricsSystemImpl.java:481)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsSystemImpl.start(MetricsSystemImpl.java:188)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsSystemImpl.init(MetricsSystemImpl.java:163)
+[info] 	at org.apache.hadoop.metrics2.lib.DefaultMetricsSystem.init(DefaultMetricsSystem.java:62)
+[info] 	at org.apache.hadoop.metrics2.lib.DefaultMetricsSystem.initialize(DefaultMetricsSystem.java:58)
+[info] 	at org.apache.hadoop.mapred.LocalJobRunnerMetrics.create(LocalJobRunnerMetrics.java:45)
+[info] 	at org.apache.hadoop.mapred.LocalJobRunner.<init>(LocalJobRunner.java:777)
+[info] 	at org.apache.hadoop.mapred.LocalJobRunner.<init>(LocalJobRunner.java:770)
+[info] 	at org.apache.hadoop.mapred.LocalClientProtocolProvider.create(LocalClientProtocolProvider.java:42)
+[info] 	at org.apache.hadoop.mapreduce.Cluster.initialize(Cluster.java:130)
+[info] 	at org.apache.hadoop.mapreduce.Cluster.<init>(Cluster.java:109)
+[info] 	at org.apache.hadoop.mapreduce.Cluster.<init>(Cluster.java:102)
+[info] 	at org.apache.hadoop.mapreduce.Job$10.run(Job.java:1646)
+[info] 	at org.apache.hadoop.mapreduce.Job$10.run(Job.java:1642)
+[info] 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+[info] 	at java.base/javax.security.auth.Subject.doAs(Subject.java:439)
+[info] 	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+[info] 	at org.apache.hadoop.mapreduce.Job.connect(Job.java:1642)
+[info] 	at org.apache.hadoop.mapreduce.Job.submit(Job.java:1671)
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:645)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:446)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] 18:20:07.708 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- Could not locate file hadoop-metrics2.properties
+[info] org.apache.commons.configuration2.ex.ConfigurationException: Could not locate: FileLocator [basePath=null, encoding=null, fileName=hadoop-metrics2.properties, fileSystem=null, locationStrategy=null, sourceURL=null, urlConnectionOptions=null]
+[info] 	at org.apache.commons.configuration2.io.FileLocatorUtils.locateOrThrow(FileLocatorUtils.java:508)
+[info] 	at org.apache.commons.configuration2.io.FileHandler.load(FileHandler.java:596)
+[info] 	at org.apache.commons.configuration2.io.FileHandler.load(FileHandler.java:569)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsConfig.loadFirst(MetricsConfig.java:120)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsConfig.create(MetricsConfig.java:99)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsSystemImpl.configure(MetricsSystemImpl.java:481)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsSystemImpl.start(MetricsSystemImpl.java:188)
+[info] 	at org.apache.hadoop.metrics2.impl.MetricsSystemImpl.init(MetricsSystemImpl.java:163)
+[info] 	at org.apache.hadoop.metrics2.lib.DefaultMetricsSystem.init(DefaultMetricsSystem.java:62)
+[info] 	at org.apache.hadoop.metrics2.lib.DefaultMetricsSystem.initialize(DefaultMetricsSystem.java:58)
+[info] 	at org.apache.hadoop.mapred.LocalJobRunnerMetrics.create(LocalJobRunnerMetrics.java:45)
+[info] 	at org.apache.hadoop.mapred.LocalJobRunner.<init>(LocalJobRunner.java:777)
+[info] 	at org.apache.hadoop.mapred.LocalJobRunner.<init>(LocalJobRunner.java:770)
+[info] 	at org.apache.hadoop.mapred.LocalClientProtocolProvider.create(LocalClientProtocolProvider.java:42)
+[info] 	at org.apache.hadoop.mapreduce.Cluster.initialize(Cluster.java:130)
+[info] 	at org.apache.hadoop.mapreduce.Cluster.<init>(Cluster.java:109)
+[info] 	at org.apache.hadoop.mapreduce.Cluster.<init>(Cluster.java:102)
+[info] 	at org.apache.hadoop.mapreduce.Job$10.run(Job.java:1646)
+[info] 	at org.apache.hadoop.mapreduce.Job$10.run(Job.java:1642)
+[info] 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+[info] 	at java.base/javax.security.auth.Subject.doAs(Subject.java:439)
+[info] 	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+[info] 	at org.apache.hadoop.mapreduce.Job.connect(Job.java:1642)
+[info] 	at org.apache.hadoop.mapreduce.Job.submit(Job.java:1671)
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:645)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:446)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] 18:20:07.708 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- Cannot locate configuration: tried [hadoop-metrics2-jobtracker.properties, hadoop-metrics2.properties]
+[info] 18:20:07.709 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: period
+[info] 18:20:07.710 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: periodMillis
+[info] 18:20:07.716 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field org.apache.hadoop.metrics2.lib.MutableCounterLong org.apache.hadoop.metrics2.impl.MetricsSystemImpl.droppedPubAll with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"Dropped updates by all sinks"})
+[info] 18:20:07.717 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field org.apache.hadoop.metrics2.lib.MutableStat org.apache.hadoop.metrics2.impl.MetricsSystemImpl.publishStat with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"Publish", "Publishing stats"})
+[info] 18:20:07.718 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field org.apache.hadoop.metrics2.lib.MutableStat org.apache.hadoop.metrics2.impl.MetricsSystemImpl.snapshotStat with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={"Snapshot", "Snapshot stats"})
+[info] 18:20:07.720 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: source.source.start_mbeans
+[info] 18:20:07.720 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'MetricsConfig' for key: source.start_mbeans
+[info] 18:20:07.720 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: *.source.start_mbeans
+[info] 18:20:07.809 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Updating attr cache...
+[info] 18:20:07.810 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Done. # tags & metrics=10
+[info] 18:20:07.810 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Updating info cache...
+[info] 18:20:07.810 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- [javax.management.MBeanAttributeInfo[description=Metrics context, name=tag.Context, type=java.lang.String, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of active metrics sources, name=NumActiveSources, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of all registered metrics sources, name=NumAllSources, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of active metrics sinks, name=NumActiveSinks, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of all registered metrics sinks, name=NumAllSinks, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Dropped updates by all sinks, name=DroppedPubAll, type=java.lang.Long, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of ops for publishing stats, name=PublishNumOps, type=java.lang.Long, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Average time for publishing stats, name=PublishAvgTime, type=java.lang.Double, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of ops for snapshot stats, name=SnapshotNumOps, type=java.lang.Long, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Average time for snapshot stats, name=SnapshotAvgTime, type=java.lang.Double, read-only, descriptor={}]]
+[info] 18:20:07.825 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Done
+[info] 18:20:07.825 [main] DEBUG org.apache.hadoop.metrics2.util.MBeans -- Registered Hadoop:service=JobTracker,name=MetricsSystem,sub=Stats
+[info] 18:20:07.825 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- MBean for source MetricsSystem,sub=Stats registered.
+[info] 18:20:07.830 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- Scheduled Metric snapshot period at 10 second(s).
+[info] 18:20:07.830 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- JobTracker metrics system started
+[info] 18:20:07.830 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: source.source.start_mbeans
+[info] 18:20:07.830 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'MetricsConfig' for key: source.start_mbeans
+[info] 18:20:07.830 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: *.source.start_mbeans
+[info] 18:20:07.831 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Updating attr cache...
+[info] 18:20:07.831 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Done. # tags & metrics=10
+[info] 18:20:07.831 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Updating info cache...
+[info] 18:20:07.831 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- [javax.management.MBeanAttributeInfo[description=Metrics context, name=tag.Context, type=java.lang.String, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Local hostname, name=tag.Hostname, type=java.lang.String, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of ops for getGroups, name=GetGroupsNumOps, type=java.lang.Long, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Average time for getGroups, name=GetGroupsAvgTime, type=java.lang.Double, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of ops for rate of failed kerberos logins and latency (milliseconds), name=LoginFailureNumOps, type=java.lang.Long, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Average time for rate of failed kerberos logins and latency (milliseconds), name=LoginFailureAvgTime, type=java.lang.Double, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Number of ops for rate of successful kerberos logins and latency (milliseconds), name=LoginSuccessNumOps, type=java.lang.Long, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Average time for rate of successful kerberos logins and latency (milliseconds), name=LoginSuccessAvgTime, type=java.lang.Double, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Renewal failures since last successful login, name=RenewalFailures, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Renewal failures since startup, name=RenewalFailuresTotal, type=java.lang.Long, read-only, descriptor={}]]
+[info] 18:20:07.831 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Done
+[info] 18:20:07.832 [main] DEBUG org.apache.hadoop.metrics2.util.MBeans -- Registered Hadoop:service=JobTracker,name=UgiMetrics
+[info] 18:20:07.832 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- MBean for source UgiMetrics registered.
+[info] 18:20:07.832 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- Registered source UgiMetrics
+[info] 18:20:07.834 [main] DEBUG org.apache.hadoop.metrics2.util.MBeans -- Registered Hadoop:service=JobTracker,name=MetricsSystem,sub=Control
+[info] 18:20:07.834 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field private org.apache.hadoop.metrics2.lib.MutableCounterInt org.apache.hadoop.mapred.LocalJobRunnerMetrics.numMapTasksCompleted with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={})
+[info] 18:20:07.835 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field private org.apache.hadoop.metrics2.lib.MutableCounterInt org.apache.hadoop.mapred.LocalJobRunnerMetrics.numMapTasksLaunched with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={})
+[info] 18:20:07.835 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field private org.apache.hadoop.metrics2.lib.MutableGaugeInt org.apache.hadoop.mapred.LocalJobRunnerMetrics.numReduceTasksCompleted with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={})
+[info] 18:20:07.836 [main] DEBUG org.apache.hadoop.metrics2.lib.MutableMetricsFactory -- field private org.apache.hadoop.metrics2.lib.MutableCounterInt org.apache.hadoop.mapred.LocalJobRunnerMetrics.numReduceTasksLaunched with annotation @org.apache.hadoop.metrics2.annotation.Metric(sampleName="Ops", always=false, valueName="Time", about="", interval=10, type=DEFAULT, value={})
+[info] 18:20:07.837 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- LocalJobRunnerMetrics--711955348, LocalJobRunnerMetrics
+[info] 18:20:07.837 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: source.source.start_mbeans
+[info] 18:20:07.837 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'MetricsConfig' for key: source.start_mbeans
+[info] 18:20:07.837 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsConfig -- poking parent 'PropertiesConfiguration' for key: *.source.start_mbeans
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Updating attr cache...
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Done. # tags & metrics=6
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Updating info cache...
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- [javax.management.MBeanAttributeInfo[description=Metrics context, name=tag.Context, type=java.lang.String, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=Local hostname, name=tag.Hostname, type=java.lang.String, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=NumMapTasksCompleted, name=NumMapTasksCompleted, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=NumMapTasksLaunched, name=NumMapTasksLaunched, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=NumReduceTasksCompleted, name=NumReduceTasksCompleted, type=java.lang.Integer, read-only, descriptor={}], javax.management.MBeanAttributeInfo[description=NumReduceTasksLaunched, name=NumReduceTasksLaunched, type=java.lang.Integer, read-only, descriptor={}]]
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- Done
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.util.MBeans -- Registered Hadoop:service=JobTracker,name=LocalJobRunnerMetrics--711955348
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSourceAdapter -- MBean for source LocalJobRunnerMetrics--711955348 registered.
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.metrics2.impl.MetricsSystemImpl -- Registered source LocalJobRunnerMetrics--711955348
+[info] 18:20:07.838 [main] DEBUG org.apache.hadoop.mapreduce.Cluster -- Picked org.apache.hadoop.mapred.LocalClientProtocolProvider as the ClientProtocolProvider
+[info] 18:20:07.839 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- PrivilegedAction [as: mngo (auth:SIMPLE)][action: org.apache.hadoop.mapreduce.Cluster$1@6941827a]
+[info] java.lang.Exception
+[info] 	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1950)
+[info] 	at org.apache.hadoop.mapreduce.Cluster.getFileSystem(Cluster.java:193)
+[info] 	at org.apache.hadoop.mapreduce.Job.submit(Job.java:1673)
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:645)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:446)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] 18:20:07.842 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- PrivilegedAction [as: mngo (auth:SIMPLE)][action: org.apache.hadoop.mapreduce.Job$11@3b7ff809]
+[info] java.lang.Exception
+[info] 	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1950)
+[info] 	at org.apache.hadoop.mapreduce.Job.submit(Job.java:1674)
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:645)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:446)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] 18:20:07.855 [main] DEBUG org.apache.hadoop.mapreduce.JobSubmitter -- Configuring job job_local1478904927_0001 with file:/tmp/hadoop/mapred/staging/mngo1478904927/.staging/job_local1478904927_0001 as the submit dir
+[info] 18:20:07.857 [main] DEBUG org.apache.hadoop.mapreduce.JobSubmitter -- adding the following namenodes' delegation tokens:[file:///]
+[info] 18:20:07.897 [main] WARN org.apache.hadoop.mapreduce.JobResourceUploader -- Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+[info] 18:20:07.897 [main] DEBUG org.apache.hadoop.mapreduce.JobResourceUploader -- default FileSystem: file:///
+[info] 18:20:07.937 [main] DEBUG org.apache.hadoop.mapreduce.JobSubmitter -- Creating splits at file:/tmp/hadoop/mapred/staging/mngo1478904927/.staging/job_local1478904927_0001
+[info] 18:20:07.939 [main] DEBUG org.apache.hadoop.fs.Globber -- Starting: glob file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp
+[info] 18:20:07.940 [main] DEBUG org.apache.hadoop.fs.Globber -- Filesystem glob /home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp
+[info] 18:20:07.940 [main] DEBUG org.apache.hadoop.fs.Globber -- Pattern: /home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp
+[info] 18:20:07.956 [main] DEBUG org.apache.hadoop.fs.Globber -- Component home, patterned=false
+[info] 18:20:07.956 [main] DEBUG org.apache.hadoop.fs.Globber -- Component mngo, patterned=false
+[info] 18:20:07.957 [main] DEBUG org.apache.hadoop.fs.Globber -- Component projects, patterned=false
+[info] 18:20:07.957 [main] DEBUG org.apache.hadoop.fs.Globber -- Component ScholarChain, patterned=false
+[info] 18:20:07.957 [main] DEBUG org.apache.hadoop.fs.Globber -- Component modules, patterned=false
+[info] 18:20:07.958 [main] DEBUG org.apache.hadoop.fs.Globber -- Component hadoop, patterned=false
+[info] 18:20:07.958 [main] DEBUG org.apache.hadoop.fs.Globber -- Component target, patterned=false
+[info] 18:20:07.958 [main] DEBUG org.apache.hadoop.fs.Globber -- Component phase-04-input, patterned=false
+[info] 18:20:07.958 [main] DEBUG org.apache.hadoop.fs.Globber -- Component dblp, patterned=false
+[info] 18:20:07.959 [main] DEBUG org.apache.hadoop.fs.Globber -- getFileStatus(file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp) failed; returning null
+[info] java.io.FileNotFoundException: File file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp does not exist
+[info] 	at org.apache.hadoop.fs.RawLocalFileSystem.deprecatedGetFileStatus(RawLocalFileSystem.java:980)
+[info] 	at org.apache.hadoop.fs.RawLocalFileSystem.getFileLinkStatusInternal(RawLocalFileSystem.java:1301)
+[info] 	at org.apache.hadoop.fs.RawLocalFileSystem.getFileStatus(RawLocalFileSystem.java:970)
+[info] 	at org.apache.hadoop.fs.FilterFileSystem.getFileStatus(FilterFileSystem.java:462)
+[info] 	at org.apache.hadoop.fs.Globber.getFileStatus(Globber.java:115)
+[info] 	at org.apache.hadoop.fs.Globber.doGlob(Globber.java:349)
+[info] 	at org.apache.hadoop.fs.Globber.glob(Globber.java:202)
+[info] 	at org.apache.hadoop.fs.FileSystem.globStatus(FileSystem.java:2243)
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.singleThreadedListStatus(FileInputFormat.java:313)
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.listStatus(FileInputFormat.java:281)
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.getSplits(FileInputFormat.java:445)
+[info] 	at org.apache.hadoop.mapreduce.JobSubmitter.writeNewSplits(JobSubmitter.java:311)
+[info] 	at org.apache.hadoop.mapreduce.JobSubmitter.writeSplits(JobSubmitter.java:328)
+[info] 	at org.apache.hadoop.mapreduce.JobSubmitter.submitJobInternal(JobSubmitter.java:201)
+[info] 	at org.apache.hadoop.mapreduce.Job$11.run(Job.java:1677)
+[info] 	at org.apache.hadoop.mapreduce.Job$11.run(Job.java:1674)
+[info] 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+[info] 	at java.base/javax.security.auth.Subject.doAs(Subject.java:439)
+[info] 	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+[info] 	at org.apache.hadoop.mapreduce.Job.submit(Job.java:1674)
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:645)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:446)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] 18:20:07.959 [main] DEBUG org.apache.hadoop.fs.Globber -- No matches found and there was no wildcard in the path file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp
+[info] 18:20:07.959 [main] DEBUG org.apache.hadoop.fs.Globber -- glob file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp: duration 0:00.020s
+[info] 18:20:07.959 [main] DEBUG org.apache.hadoop.fs.Globber -- Starting: glob file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-pipeline/phase04-local-001/samples-2026-10-24/_synthetic-input/dblp.xml
+[info] 18:20:07.960 [main] DEBUG org.apache.hadoop.fs.Globber -- Filesystem glob /home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-pipeline/phase04-local-001/samples-2026-10-24/_synthetic-input/dblp.xml
+[info] 18:20:07.960 [main] DEBUG org.apache.hadoop.fs.Globber -- Pattern: /home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-pipeline/phase04-local-001/samples-2026-10-24/_synthetic-input/dblp.xml
+[info] 18:20:07.960 [main] DEBUG org.apache.hadoop.fs.Globber -- Component home, patterned=false
+[info] 18:20:07.961 [main] DEBUG org.apache.hadoop.fs.Globber -- Component mngo, patterned=false
+[info] 18:20:07.961 [main] DEBUG org.apache.hadoop.fs.Globber -- Component projects, patterned=false
+[info] 18:20:07.961 [main] DEBUG org.apache.hadoop.fs.Globber -- Component ScholarChain, patterned=false
+[info] 18:20:07.962 [main] DEBUG org.apache.hadoop.fs.Globber -- Component modules, patterned=false
+[info] 18:20:07.962 [main] DEBUG org.apache.hadoop.fs.Globber -- Component hadoop, patterned=false
+[info] 18:20:07.962 [main] DEBUG org.apache.hadoop.fs.Globber -- Component target, patterned=false
+[info] 18:20:07.963 [main] DEBUG org.apache.hadoop.fs.Globber -- Component phase-04-pipeline, patterned=false
+[info] 18:20:07.963 [main] DEBUG org.apache.hadoop.fs.Globber -- Component phase04-local-001, patterned=false
+[info] 18:20:07.963 [main] DEBUG org.apache.hadoop.fs.Globber -- Component samples-2026-10-24, patterned=false
+[info] 18:20:07.964 [main] DEBUG org.apache.hadoop.fs.Globber -- Component _synthetic-input, patterned=false
+[info] 18:20:07.965 [main] DEBUG org.apache.hadoop.fs.Globber -- Component dblp.xml, patterned=false
+[info] 18:20:07.966 [main] DEBUG org.apache.hadoop.fs.Globber -- glob file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-pipeline/phase04-local-001/samples-2026-10-24/_synthetic-input/dblp.xml: duration 0:00.007s
+[info] 18:20:07.966 [main] INFO org.apache.hadoop.mapreduce.JobSubmitter -- Cleaning up the staging area file:/tmp/hadoop/mapred/staging/mngo1478904927/.staging/job_local1478904927_0001
+[info] 18:20:07.970 [main] DEBUG org.apache.hadoop.security.UserGroupInformation -- PrivilegedActionException as: mngo (auth:SIMPLE)
+[info] org.apache.hadoop.mapreduce.lib.input.InvalidInputException: Input path does not exist: file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.singleThreadedListStatus(FileInputFormat.java:342)
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.listStatus(FileInputFormat.java:281)
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.getSplits(FileInputFormat.java:445)
+[info] 	at org.apache.hadoop.mapreduce.JobSubmitter.writeNewSplits(JobSubmitter.java:311)
+[info] 	at org.apache.hadoop.mapreduce.JobSubmitter.writeSplits(JobSubmitter.java:328)
+[info] 	at org.apache.hadoop.mapreduce.JobSubmitter.submitJobInternal(JobSubmitter.java:201)
+[info] 	at org.apache.hadoop.mapreduce.Job$11.run(Job.java:1677)
+[info] 	at org.apache.hadoop.mapreduce.Job$11.run(Job.java:1674)
+[info] 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+[info] 	at java.base/javax.security.auth.Subject.doAs(Subject.java:439)
+[info] 	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+[info] 	at org.apache.hadoop.mapreduce.Job.submit(Job.java:1674)
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:645)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:446)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:211)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:191)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] Caused by: java.io.IOException: Input path does not exist: file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.singleThreadedListStatus(FileInputFormat.java:315)
+[info] 	... 17 common frames omitted
+[error] JOB DblpExtractJob FAILED error=Input path does not exist: file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-04-input/dblp
+[info] 18:20:07.974 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.FilterFileSystem.close(FilterFileSystem.java:529)); Key: (mngo (auth:SIMPLE))@file://; URI: file:///; Object Identity Hash: 4ccb42b
+[info] 18:20:07.974 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.RawLocalFileSystem.close(RawLocalFileSystem.java:960)); Key: null; URI: file:///; Object Identity Hash: a0b5ac2
+[info] 18:20:07.976 [Thread-2] DEBUG org.apache.hadoop.util.ShutdownHookManager -- Completed shutdown in 0.003 seconds; Timeouts: 0
+[info] 18:20:07.991 [Thread-2] DEBUG org.apache.hadoop.util.ShutdownHookManager -- ShutdownHookManager completed shutdown.
+[error] nonzero exit code returned from runner: 1
+[error] (hadoop / Test / runMain) nonzero exit code returned from runner: 1
+[error] Total time: 4 s, completed Oct 25, 2026, 6:20:08 PM
+PIPELINE_EXIT=1

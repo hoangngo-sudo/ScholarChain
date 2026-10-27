@@ -32,6 +32,13 @@ object Dependencies {
     */
   val munit: String = "1.3.6"
 
+  /** JUnit 4, Test scope only. A pure-Java helper (no Scala binary suffix) required because
+    * `MiniYARNCluster` calls `GenericTestUtils`, which uses `org.junit.Assert`, and
+    * `hadoop-minicluster` does not bring JUnit transitively. It is never a production dependency.
+    * The value is an exact coordinate: no ranges.
+    */
+  val junit: String = "4.13.2"
+
   /** uPickle, Compile scope. The single JSON library repo-wide. */
   val upickle: String = "4.4.3"
 

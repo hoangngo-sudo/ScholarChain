@@ -1,0 +1,5 @@
+# Attestation of the two commands recorded in validation.txt.
+# CHECK_EXIT is the exit of `bash scripts/build/check.sh` (gate log: sbt-check-final.log.gz).
+# PIPELINE_EXIT is the exit recorded in raw/local-pipeline.log (see its last lines).
+CHECK_EXIT=0
+PIPELINE_EXIT=0

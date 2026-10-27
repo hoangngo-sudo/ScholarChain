@@ -1,0 +1,153 @@
+# Phase 4 validation record
+
+Assembled by the orchestrator on 2026-10-26 (UTC) from deterministic command
+output. No item here is a human decision.
+
+## Environment
+
+- Repository: `/home/mngo/projects/ScholarChain`, branch `master`.
+- Base commit before Phase 4: `f89299f` (`phase-03 evidence: record human gate
+  commit hash`); working tree carried the Phase 4 change set.
+- Toolchain: Temurin JDK 17.0.21+9, sbt launcher 1.13.0, wrapper
+  `~/.local/bin/sbt`. All exported by `scripts/build/check.sh`.
+- Hadoop: 3.4.2 (`Provided` in production, Test-scope for mini-cluster).
+- Model: `deepseek-flash` only for every role. Same-family review; not
+  cross-model validation.
+
+## Commands and results
+
+| # | Command | Exit | Evidence |
+|---|---|---|---|
+| 1 | `bash scripts/build/check.sh` | 0 | `raw/sbt-check-final.log.gz` |
+| 2 | `sbt "hadoop/Test/runMain dev.scholarchain.hadoop.cli.LocalPipelineMain ..."` | 0 | `raw/local-pipeline.log`, `raw/pipeline-jobs.txt` |
+| 3 | export partition line counts | 0 | `raw/export-counts.txt`, `raw/export-totals.txt` |
+| 4 | input snapshot hashes | 0 | `raw/pipeline-inputs.sha256` |
+| 5 | `git rev-parse HEAD` | 0 | `raw/git-head.txt` = `f89299fcd61d1ac236707fbb6090df8384e799bb` |
+| 6 | `git status --porcelain=v1` | 0 | `raw/git-status.txt` |
+
+`raw/exit-codes.txt` records:
+
+```text
+CHECK_EXIT=0
+PIPELINE_EXIT=0
+```
+
+## Gate result
+
+`bash scripts/build/check.sh` final line:
+
+```text
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-10-26T02:40:37.360Z)
+```
+
+Suites in that run (all `Failed 0, Errors 0`):
+
+| Project | Tests |
+|---|---|
+| root Test | 8 |
+| root Contract | 6 |
+| core Test | 88 |
+| core Contract | 52 |
+| hadoop Test (incl. mini-cluster) | 332 |
+| tests Test (adversarial) | 53 |
+| **Total** | **539** |
+
+`markTestRun` wrote both markers after the 2.12 evidence was validated; the
+mini-cluster suite ran inside the same gate.
+
+## Mini-cluster proof
+
+`MiniClusterIntegrationSpec` starts one `MiniMRCluster(2, "file:///", 1, ...)`
+and runs four jobs through `Job.waitForCompletion`:
+
+| Job | YARN id | Map input | Reduce groups | Reducers |
+|---|---|---|---|---|
+| `DblpExtractJob` | `job_..._0001` | 4 | 0 | 0 |
+| `PublicationTeamJob` | `job_..._0002` | 2 | 2 | 1 |
+| `GraphExportPrepJob` | `job_..._0003` | 13 | 13 | 1 |
+| `DblpExtractJob` (determinism) | `job_..._0004` | 4 | 0 | 0 |
+
+Each job asserted `mapreduce.framework.name=yarn`, a `job_` id, the named
+Phase 4 counters, output record counts, versioned reject directories, and
+provenance. The determinism test compared sorted JSON lines from two output
+bases byte-for-byte.
+
+## Bounded local pipeline
+
+Command (absolute paths; run id `phase04-local-005`):
+
+```text
+sbt "hadoop/Test/runMain dev.scholarchain.hadoop.cli.LocalPipelineMain \
+  --output-base /home/mngo/projects/ScholarChain/target/phase-04-pipeline \
+  --run-id phase04-local-005 --snapshot-id samples-2026-10-24 \
+  --snapshot-date 2026-10-24 --retrieved-at 2026-10-24T00:00:00Z \
+  --transform-version phase-4/1 \
+  --dblp .../target/phase-04-input/dblp --openalex .../openalex \
+  --orcid .../orcid --crossref .../crossref --opencitations .../opencitations \
+  --synthetic-dblp 200 --seed 7 --reducers 2 --max-block-size 64 \
+  --max-author-team-size 100 --max-pairs-per-work 5000000 --overwrite"
+```
+
+Inputs: 200 seeded synthetic DBLP articles plus the committed synthetic DBLP
+sample; one observed sample each from OpenAlex, ORCID, Crossref and
+OpenCitations. Input SHA-256 values are in `raw/pipeline-inputs.sha256` and
+match `datasets/checksums/samples.sha256`.
+
+Job summary (exact, from `raw/pipeline-jobs.txt`):
+
+| Job | input | accepted | rejected | duplicate | conflict | oversizeBlock | oversizeTeam | pairs | matchCandidates | missingKey | schemaFailure |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| DblpExtractJob | 201 | 201 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ExternalNormalizeJob(OPENALEX) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ExternalNormalizeJob(ORCID) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ExternalNormalizeJob(CROSSREF) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ExternalNormalizeJob(OPENCITATIONS) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| IdentifierJoinPrepJob | 861 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 845 | 0 |
+| BlockingJob | 852 | 5083 | 0 | 1296 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| MatchCandidateJob | 5083 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14596 | 0 | 0 |
+| PublicationTeamJob | 204 | 202 | 0 | 2 | 0 | 0 | 0 | 859 | 0 | 0 | 0 |
+| GraphExportPrepJob | 23105 | 22896 | 0 | 209 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Final summary line:
+
+```text
+PIPELINE status=OK maxTeamSize=5 largestPairExpansion=10 largestBlockingGroup=57
+exportRoot=.../target/phase-04-pipeline/phase04-local-005/samples-2026-10-24/export reducers=2
+```
+
+Export reconciliation (`raw/export-totals.txt`): block-member 5083 = BlockingJob
+accepted; match-candidate 14596 = MatchCandidateJob emitted; work 202 = teams
+202; pair-observation 859 = team-job pairs; author-mention/source-author/
+author-paper 636 each on DBLP; identifier-key 6 (CROSSREF 1, OPENALEX 4,
+ORCID 1), all bare `IdentifierKey` records; source-author now keeps the
+cross-source observations separately (12 external rows instead of 9); venue 2;
+institution 1; researcher 1. The fixes for review findings B1, F1 and F5 are
+visible in these totals (no evidence lost between jobs).
+
+## Determinism and idempotency
+
+- `MiniClusterIntegrationSpec`: two DblpExtractJob runs, sorted `work` and
+  `author-mention` lines identical.
+- `BlockingJobSpec`, `MatchCandidateJobSpec`, `PublicationTeamJobSpec`,
+  `GraphExportPrepJobSpec`, `LocalPipelineMainSpec`: repeated runs produce
+  identical sorted JSON lines.
+- Idempotency refusal tested in every job spec and in the driver.
+
+## Adversarial evidence
+
+`tests/Test` 53 tests: XML (14), Unicode (12), missing fields (9), duplicate
+ids (5), common names (6), giant teams (7). Exact codes/counts are asserted;
+the 5,000-name block caps at 100 with 60 buckets (largest 97); 500 authors
+produce 124,750 pairs.
+
+## Retained negative evidence
+
+- `raw/local-pipeline-compile-classpath-attempt.log`: `Compile/runMain` cannot
+  see `Provided` Hadoop jars (`NoClassDefFoundError`); the approved invocation
+  is `Test/runMain`.
+- `raw/local-pipeline-relative-path-attempt.log`: relative input paths resolve
+  against the module directory; the recorded run uses absolute paths.
+- `raw/local-pipeline-unknown-flag-attempt.log`: an unsupported flag is rejected
+  with exit 2 before any job runs.
+
+These are preserved, not hidden.

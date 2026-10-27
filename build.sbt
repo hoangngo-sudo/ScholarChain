@@ -339,6 +339,29 @@ lazy val hadoop = project
     libraryDependencies ++= Seq(
       "org.apache.hadoop" % "hadoop-common" % Dependencies.hadoop % Provided,
       "org.apache.hadoop" % "hadoop-mapreduce-client-core" % Dependencies.hadoop % Provided
+    ),
+    // Test-scope Hadoop runtime, mini-cluster, HDFS and JUnit. These are Test
+    // scope ONLY: the EMR runtime supplies the Hadoop production classes, so
+    // none of them is ever packaged or shipped. They exist so `hadoop` tests can
+    // start a real mini YARN cluster locally instead of only exercising
+    // `LocalJobRunner`. Versions come from the ledger; no literal appears here.
+    libraryDependencies ++= Seq(
+      "org.apache.hadoop" % "hadoop-minicluster" % Dependencies.hadoop % Test,
+      "org.apache.hadoop" % "hadoop-mapreduce-client-jobclient" % Dependencies.hadoop % Test,
+      "org.apache.hadoop" % "hadoop-hdfs" % Dependencies.hadoop % Test,
+      // `hadoop-minicluster` does not bring JUnit transitively, and
+      // `MiniYARNCluster` calls `GenericTestUtils`, which uses `org.junit.Assert`.
+      "junit" % "junit" % Dependencies.junit % Test
+    ),
+    // Hadoop's mini YARN cluster reflects into JDK internals that JDK 17 no
+    // longer opens by default, so the forked test JVM needs these four opens.
+    // `++=` APPENDS to the `-Dscholarchain.scala.version` option that
+    // `commonSettings` already added to `Test / javaOptions`; both survive.
+    Test / javaOptions ++= Seq(
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.nio=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED"
     )
   )
 

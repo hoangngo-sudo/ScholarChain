@@ -1,0 +1,12 @@
+# Read-only extract of the gate log. This is a re-ordered excerpt: the two
+# markTestRun lines are shown first for readability; execution order is
+# preserved in sbt-check-final.log.gz. Generated 2026-10-26.
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 8, Failed 0, Errors 0, Passed 8
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] Passed: Total 53, Failed 0, Errors 0, Passed 53
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-10-26T02:40:37.360Z)

@@ -1,0 +1,13 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12865 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] running (fork) dev.scholarchain.hadoop.cli.LocalPipelineMain --output-base /home/mngo/projects/ScholarChain/target/phase-04-pipeline --run-id phase04-local-004 --snapshot-id samples-2026-10-24 --snapshot-date 2026-10-24 --retrieved-at 2026-10-24T00:00:00Z --transform-version phase-4/1 --dblp /home/mngo/projects/ScholarChain/target/phase-04-input/dblp --openalex /home/mngo/projects/ScholarChain/target/phase-04-input/openalex --orcid /home/mngo/projects/ScholarChain/target/phase-04-input/orcid --crossref /home/mngo/projects/ScholarChain/target/phase-04-input/crossref --opencitations /home/mngo/projects/ScholarChain/target/phase-04-input/opencitations --synthetic-dblp 200 --seed 7 --reducers 2 --max-block-size 64 --max-author-team-size 100 --max-pairs-per-work 5000000 --overwrite
+[error] usage: LocalPipelineMain --output-base <dir> --run-id <id> --snapshot-id <id> --snapshot-date <yyyy-mm-dd> --retrieved-at <iso-instant> --transform-version <version> --reducers <n> --max-block-size <n> --max-author-team-size <n> [--dblp <dir>[,<dir>...]] [--synthetic-dblp <n>] [--openalex <dir>] [--orcid <dir>] [--crossref <dir>] [--opencitations <dir>] [--seed <n>] [--max-records <n>] [--overwrite]
+[error] error: unknown flag '--max-pairs-per-work'
+[error] nonzero exit code returned from runner: 2
+[error] (hadoop / Test / runMain) nonzero exit code returned from runner: 2
+[error] Total time: 2 s, completed Oct 25, 2026, 9:21:13 PM
+PIPELINE_EXIT=1
