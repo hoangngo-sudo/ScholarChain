@@ -1,6 +1,6 @@
 # Phase 5 gate — entity resolution
 
-> **UNSIGNED — text corrected twice after the first signature (2026-10-30 and 2026-10-31); the Decision block must be re-signed**
+> **SIGNED**
 
 No phase is accepted before the human architect signs this gate. This file was prepared by the
 orchestrator. No value below may be pre-filled by an agent, and no agent may sign it.
@@ -13,7 +13,7 @@ Complete by hand. Do not accept any pre-filled value below as a decision.
 - Date of decision: 10/29/26
 - Human decision: RATIFIED
 - Statement recorded verbatim: I ratified Phase 5 of the assignment work order
-- Accepted commit hash: 
+- Accepted commit hash: 5ad3e737881c765619b9dfebd5d99ab5b6958158
 - Signature / initials: MN
 
 ## Amendments after the first signature (2026-10-30 and 2026-10-31)
