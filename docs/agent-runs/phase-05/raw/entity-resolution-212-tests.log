@@ -1,0 +1,63 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12865 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+Test run [36mdev.scholarchain.entityresolution.eval.ReviewQueueSpec[0m started
+[32mdev.scholarchain.entityresolution.eval.ReviewQueueSpec[0m: finished [90m0.718s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.ReviewQueueSpec[0m finished: 0 failed, 0 ignored, 11 total [90m0.74s[0m
+Test run [36mdev.scholarchain.entityresolution.input.Phase4WireSpec[0m started
+[32mdev.scholarchain.entityresolution.input.Phase4WireSpec[0m: finished [90m0.181s[0m
+Test run [36mdev.scholarchain.entityresolution.input.Phase4WireSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.181s[0m
+Test run [36mdev.scholarchain.entityresolution.json.StrictJsonSpec[0m started
+[32mdev.scholarchain.entityresolution.json.StrictJsonSpec[0m: finished [90m0.025s[0m
+Test run [36mdev.scholarchain.entityresolution.json.StrictJsonSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.025s[0m
+Test run [36mdev.scholarchain.entityresolution.features.WorkFeaturesSpec[0m started
+[32mdev.scholarchain.entityresolution.features.WorkFeaturesSpec[0m: finished [90m0.044s[0m
+Test run [36mdev.scholarchain.entityresolution.features.WorkFeaturesSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.045s[0m
+Test run [36mdev.scholarchain.entityresolution.features.AuthorFeaturesSpec[0m started
+[32mdev.scholarchain.entityresolution.features.AuthorFeaturesSpec[0m: finished [90m0.036s[0m
+Test run [36mdev.scholarchain.entityresolution.features.AuthorFeaturesSpec[0m finished: 0 failed, 0 ignored, 16 total [90m0.037s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.Phase5EvaluationMainSpec[0m started
+[32mdev.scholarchain.entityresolution.eval.Phase5EvaluationMainSpec[0m: finished [90m0.128s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.Phase5EvaluationMainSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.129s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.EvaluationSpec[0m started
+[32mdev.scholarchain.entityresolution.eval.EvaluationSpec[0m: finished [90m0.175s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.EvaluationSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.176s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.AdjudicationSchemaSpec[0m started
+[32mdev.scholarchain.entityresolution.adjudication.AdjudicationSchemaSpec[0m: finished [90m0.024s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.AdjudicationSchemaSpec[0m finished: 0 failed, 0 ignored, 18 total [90m0.024s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.TextNormalizerSpec[0m started
+[32mdev.scholarchain.entityresolution.normalize.TextNormalizerSpec[0m: finished [90m0.019s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.TextNormalizerSpec[0m finished: 0 failed, 0 ignored, 19 total [90m0.02s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.GoldSetSpec[0m started
+[32mdev.scholarchain.entityresolution.eval.GoldSetSpec[0m: finished [90m0.015s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.GoldSetSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.015s[0m
+Test run [36mdev.scholarchain.entityresolution.cli.EntityResolutionMainSpec[0m started
+[32mdev.scholarchain.entityresolution.cli.EntityResolutionMainSpec[0m: finished [90m0.108s[0m
+Test run [36mdev.scholarchain.entityresolution.cli.EntityResolutionMainSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.108s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.PersonNameNormalizerSpec[0m started
+[32mdev.scholarchain.entityresolution.normalize.PersonNameNormalizerSpec[0m: finished [90m0.017s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.PersonNameNormalizerSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.018s[0m
+Test run [36mdev.scholarchain.entityresolution.cluster.IdentityClustererSpec[0m started
+[32mdev.scholarchain.entityresolution.cluster.IdentityClustererSpec[0m: finished [90m0.013s[0m
+Test run [36mdev.scholarchain.entityresolution.cluster.IdentityClustererSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.014s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.ScoringSpec[0m started
+[32mdev.scholarchain.entityresolution.policy.ScoringSpec[0m: finished [90m0.019s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.ScoringSpec[0m finished: 0 failed, 0 ignored, 21 total [90m0.02s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.BoundedAdjudicationSpec[0m started
+[32mdev.scholarchain.entityresolution.adjudication.BoundedAdjudicationSpec[0m: finished [90m0.073s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.BoundedAdjudicationSpec[0m finished: 0 failed, 0 ignored, 28 total [90m0.073s[0m
+Test run [36mdev.scholarchain.entityresolution.identifiers.IdentifierRulesSpec[0m started
+[32mdev.scholarchain.entityresolution.identifiers.IdentifierRulesSpec[0m: finished [90m0.042s[0m
+Test run [36mdev.scholarchain.entityresolution.identifiers.IdentifierRulesSpec[0m finished: 0 failed, 0 ignored, 121 total [90m0.042s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.DecisionEngineSpec[0m started
+[32mdev.scholarchain.entityresolution.policy.DecisionEngineSpec[0m: finished [90m0.041s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.DecisionEngineSpec[0m finished: 0 failed, 0 ignored, 24 total [90m0.042s[0m
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[success] Total time: 3 s, completed Oct 31, 2026, 2:46:40 PM

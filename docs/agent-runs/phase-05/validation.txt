@@ -1,0 +1,266 @@
+# Phase 5 validation — commands and results
+
+Environment for every command below: Temurin JDK 17.0.21+9 at
+`~/.local/share/scholarchain/toolchain/jdk17`, sbt launcher 1.13.0 at `~/.local/bin/sbt`,
+repository `/home/mngo/projects/ScholarChain`, session of 2026-10-27.
+
+## Definition of done
+
+| # | Command | Result |
+|---|---|---|
+| 1 | `bash scripts/build/check.sh` | **PASS**, `sbt exit 0`, `recorded_at=2026-10-31T19:46:32.768Z`; log in `raw/sbt-check.log.gz`; `Passed: Total` lines 350, 332, 88, 68, 52, 8, 6 — 0 failed, 0 errors |
+| 2 | `sbt "entityResolution/Test/test"` | 350 passed, 0 failed |
+| 3 | `sbt "++2.12.21" "entityResolution/Test/test"` | 350 passed, 0 failed; raw log `raw/entity-resolution-212-tests.log` |
+| 4 | `sbt "entityResolution/scalafmtAll" "entityResolution/Test/scalafmt" "entityResolution/Contract/scalafmt" "tests/Test/scalafmt"` | formatted; the gate's `scalafmtCheckAll` step then passed |
+| 5 | `sbt "tests/Test/testOnly dev.scholarchain.tests.entityresolution.*"` | 15 passed, 0 failed |
+
+Command 3 is not part of `sbt check`: the gate compiles `entityResolution` under 2.12.21 but only
+runs `sparkAnalytics` tests there. The explicit run above is what closes the cross-build
+definition of done, and its raw output is preserved.
+
+## The run (matching stage)
+
+```
+sbt "entityResolution/runMain dev.scholarchain.entityresolution.cli.EntityResolutionMain \
+  --export-base  target/phase-04-pipeline/phase04-local-005/samples-2026-10-24 \
+  --output-base  target/phase-05-er/phase05-local-001 \
+  --run-manifest docs/agent-runs/phase-05/raw/run-manifest-input.json \
+  --dataset-license <the five datasets/licenses/*.md paths> \
+  --code-revision b622969+uncommitted-phase-05"
+```
+
+```
+ER status=OK pairs=11436 authorPairs=11103 workPairs=333 accepted=9 rejected=74
+unresolved=11347 conflict=6 clusters=9 conflictedClusters=0 rejects=0
+```
+
+Raw output: `raw/er-run.log`. Run manifest: `raw/run-manifest.json`.
+
+## The evaluation harness
+
+```
+sbt "entityResolution/runMain dev.scholarchain.entityresolution.eval.Phase5EvaluationMain \
+  --decided-pairs  target/phase-05-er/phase05-local-001/decided-pairs/part-00000.jsonl \
+  --output-base    target/phase-05-er/phase05-local-001 \
+  --gold-labels    docs/agent-runs/phase-05/gold-set/gold-labels.tsv \
+  --review-per-stratum 80"
+```
+
+```
+ER-EVAL status=OK pairs=11436 reviewRows=480 evaluation=OK reason="469 labelled pairs"
+```
+
+Raw output: `raw/er-eval-labelled.log`. Metrics: `raw/metrics.json`.
+
+The same command was run once **before** any label existed; that earlier record is kept in
+`raw/er-eval.log` and reports `evaluation=INSUFFICIENT_GOLD_SET reason="only 0 labelled pairs; at
+least 200 are required"`. It is the pre-label state of the same harness, not a failed run.
+
+## Post-change re-verification (decision E18)
+
+The adjudication contract was extended from seven to ten required fields after the first round of
+Phase 5 evidence was recorded, so the whole definition of done was repeated on the changed tree. All
+their raw outputs are preserved; nothing here is asserted from memory.
+
+| Check | Command | Result |
+|---|---|---|
+| Gate | `bash scripts/build/check.sh` | PASS, `recorded_at=2026-10-31T19:46:32.768Z`, 0 errors; `raw/sbt-check.log.gz` |
+| Scala 3.3.9 module suite | `sbt "entityResolution/Test/test"` | 350 passed, 0 failed (332 before the change) |
+| Scala 2.12.21 module suite | `sbt "++2.12.21" "entityResolution/Test/test"` | 350 passed, 0 failed; `raw/entity-resolution-212-tests.log` |
+| Harness behaviour | the `Phase5EvaluationMain` command above, re-run | `ER-EVAL status=OK pairs=11436 reviewRows=480 evaluation=OK reason="469 labelled pairs"`; `raw/er-eval-labelled.log` |
+| No behavioural change | `diff target/phase-05-er/phase05-local-001/evaluation/metrics.json docs/agent-runs/phase-05/raw/metrics.json` | identical, and **preserved** with the code revision, the full uncommitted-path list and both digests in `raw/eval-metrics-diff.txt`: `git_head b6229695…`, both files `sha256 5da71343999fcda7…`, `identical: yes` |
+| Freshness | `find build.sbt project modules tests src -type f -newer .github/.last-test-run -not -path '*/target/*'` | no files — the marker is newer than every source file |
+
+This closes condition 1 of the `code-reviewer` round on E18 (the earlier plan had no post-change run
+preserved: the 2.12 log recorded 332 tests, which predates the change), and it closes the round-3
+finding M5 (the re-run and its diff are now attributable to a recorded code revision instead of being
+an overwritten log plus a claim).
+
+## Determinism
+
+Both stages were run twice, into `target/phase-05-er/phase05-local-001` and
+`.../phase05-local-002`, from the same export and the same manifest.
+
+```
+diff -r target/phase-05-er/phase05-local-001 target/phase-05-er/phase05-local-002
+```
+
+Result: no differences — the whole output tree, including the 11,436-row `decided-pairs` file, the
+480-row review queue, the metrics and the run manifest, is byte-identical.
+
+The check was **repeated after the gold labels existed**, with the harness run against the same
+`gold-labels.tsv` in both directories: `diff -r` again reports no differences. Determinism is
+recorded here for the matching stage and the evaluation stage together.
+
+## Output inventory (run `phase05-local-001`)
+
+| Path | Lines |
+|---|---|
+| `decided-pairs/part-00000.jsonl` | 11,436 |
+| `match-decision/entity=author/outcome=ACCEPTED/part-00000.jsonl` | 9 |
+| `match-decision/entity=author/outcome=REJECTED/part-00000.jsonl` | 0 |
+| `match-decision/entity=author/outcome=UNRESOLVED/part-00000.jsonl` | 11,088 |
+| `match-decision/entity=author/outcome=CONFLICT/part-00000.jsonl` | 6 |
+| `match-decision/entity=work/outcome=ACCEPTED/part-00000.jsonl` | 0 |
+| `match-decision/entity=work/outcome=REJECTED/part-00000.jsonl` | 74 |
+| `match-decision/entity=work/outcome=UNRESOLVED/part-00000.jsonl` | 259 |
+| `match-decision/entity=work/outcome=CONFLICT/part-00000.jsonl` | 0 |
+| `identity-cluster/part-00000.jsonl` | 9 |
+| `review-queue/review-queue.jsonl` | 480 (the harness rebuild; the documented human queue in `../review-queue/` is 580, E15) |
+| `review-queue/review-queue.csv` | 481 (header + 480) |
+| `evaluation/metrics.json` | 1 |
+| `run-manifest.json` | 1 |
+
+## Review queue composition
+
+Counts are **per entity kind**, because each kind is stratified on its own (decision E11); the
+weight is `band size / sampled in band` within the kind.
+
+| Entity kind | Band | Pairs available | Sampled | Weight |
+|---|---|---|---|---|
+| author | high (`score >= 0.86`) | 9 | 9 | 1.000000 |
+| author | mid (`0.45 <= score < 0.86`) | 2,485 | 116 | 21.422414 |
+| author | low (`score < 0.45`) | 8,609 | 115 | 74.860870 |
+| author | low, second phase (E15) | 8,494 of the remainder | 100 | 84.940000 |
+| work | high | 0 | 0 | - |
+| work | mid | 259 | 166 | 1.560241 |
+| work | low | 74 | 74 | 1.000000 |
+
+The documented queue therefore holds **580 rows: 340 author (9 high, 116 mid, 215 low) and 240
+work (0 high, 166 mid, 74 low).** The harness rebuilds only the primary 480 at
+`--review-per-stratum 80`, which is why `raw/metrics.json` reports `reviewRows=480` and
+`unweightedLabels=100`; the pooled low-band weight across both phases is `8609 / 215 =
+40.041860`, and the difference moves only the weighted true-negative count (decision E16).
+
+The queue is stratified per entity kind and band (decision E11), so each kind has its own 240 rows
+and can reach the 200-label minimum the evaluation enforces per kind. Every row carries the full
+feature vector with availability: 10 author features, 6 work features.
+
+## Gold set and measured quality
+
+| Step | Command | Result |
+|---|---|---|
+| promote | `python3 promote-gold-labels.py` | 469 rows written to `gold-labels.tsv`; author 229 labelled / 111 excluded (32.6%), work 240 labelled / 0 excluded |
+| check | `python3 check-gold-labels.py --labels gold-labels.tsv` | `OK author: 229 usable labels (minimum 200)`, `OK work: 240 usable labels (minimum 200)`, `RESULT: OK` |
+| harness | the `Phase5EvaluationMain` command above | `evaluation=OK`, `researcherStatus OK`, `workStatus OK` |
+
+The working file `gold-labels.work.tsv` holds 580 rows (E15); `gold-labels.tsv` holds the 469
+completed ones. Reviewer `Minh Ngo`, date `2026-10-29`.
+
+| Entity kind | SAME | DIFFERENT | Excluded (blank) |
+|---|---|---|---|
+| author | 9 | 220 | 111 |
+| work | 0 | 240 | 0 |
+
+The 111 excluded author rows are undecidable, not unfinished: each holds two records with the same
+normalised name, no identifier, no affiliation, a different publication and no shared coauthor.
+
+The reviewer's own caveat is confirmed by the records and is part of the result: of the 220
+`DIFFERENT` author labels, **194 are pairs on different publications** with no identifier (0 of 220)
+and no affiliation (0 of 220) to confirm them, so an alias or a name change cannot be excluded; the
+remaining 26 share one publication and 39 share at least one coauthor. Those caveats are carried as
+limitation 17 in `phase-gate.md`, and they are already allowed for by the recall interval below.
+
+### Feature availability on the accepted run (why the score domain is smaller than the policy)
+
+| Feature | Available on author pairs | Published weight |
+|---|---|---|
+| `name-similarity` | 11,103 / 11,103 | 0.20 |
+| `initial-agreement` | 11,103 / 11,103 | 0.05 |
+| `author-order-proximity` | 11,103 / 11,103 | 0.02 |
+| `coauthor-overlap` | 11,086 / 11,103 | 0.15 |
+| `year-proximity` | 11,103 / 11,103 | 0.05 |
+| `venue-compatibility` | 11,094 / 11,103 | 0.03 |
+| `source-reliability` | 11,103 / 11,103 | 0.01 |
+| `identifier-agreement` | **9 / 11,103** | 0.30 |
+| `affiliation-compatibility` | **9 / 11,103** | 0.08 |
+| `citation-neighbourhood` | **0 / 11,103** | 0.01 |
+
+The nine pairs that do carry identifiers are the Lowry 1951 *protein measurement* coauthors seen
+from two sources; on those the identifiers **disagree** and the hard rule records `CONFLICT`, which
+is why `exact-id` predicts nothing anywhere. Combined weight tied to the three near-always-missing
+features is `0.39` of the published `0.90`, so the scoring denominator ceilings at `0.51` and
+`Scoring` normalises by available weight (gate limitation 18).
+
+### Researcher metrics (229 evaluated pairs)
+
+| | TP | FP | TN | FN | precision | recall | F1 |
+|---|---|---|---|---|---|---|---|
+| raw | 9 | 0 | 220 | 0 | 1.000000 | 1.000000 | 1.000000 |
+| weighted | 9.0 | 0.0 | 8816.112120 | 0.0 | 1.000000 | 1.000000 | 1.000000 |
+
+By path: `deterministic-bibliographic` 3 predicted positives, 3 true positives, precision 1.0;
+`probabilistic` 6 predicted positives, 6 true positives, precision 1.0.
+
+**The 1.0 figures must not be read at face value** (decision E16):
+
+- Precision is a **census**, not an estimate. The 9 accepted pairs are the whole high band, all 9
+  were sampled at weight 1.0, and all 9 are labelled `SAME`. Precision is therefore exactly 1.0.
+- Recall is **not identified**. 111 pairs are excluded because no evidence can decide them, and
+  they could in principle all be true positives the policy missed. Bounds, recomputable from the
+  recorded inputs:
+
+  ```
+  upper = 1.000000                    (every excluded pair is two different people)
+  lower = 9 / (9 + 111 * 21.422414)   (every excluded pair is the same person, missed)
+        = 9 / 2386.887954
+        = 0.003771
+  ```
+
+So the supportable statement is `researcher precision = 1.000000 (census of the 9 accepted pairs);
+recall = 1.000000 over the 229 evaluated pairs, bounded in [0.003771, 1.000000] once the 111
+undecidable pairs are accounted for`.
+
+### Work metrics are undefined, not zero
+
+| | TP | FP | TN | FN | precision | recall |
+|---|---|---|---|---|---|---|
+| raw | 0 | 0 | 240 | 0 | undefined | undefined |
+| weighted | 0.0 | 0.0 | 333.000006 | 0.0 | undefined | undefined |
+
+`metrics.json` prints `0.0` because the figure function divides `0/0`, but there are **no predicted
+positives** (the policy accepts 0 of 333 work pairs) and **no actual positives** (0 of 240 work
+labels are `SAME`). Precision and recall are undefined. The reason no `SAME` work pair could be
+labelled is measured: the export holds 202 distinct work titles and **no title appears in more than
+one source**, so cross-source duplicate works do not exist in this snapshot.
+
+## Consolidated Phase 5 report
+
+`report.md` answers the seven items the order asks to be reported (policy version, feature definitions,
+thresholds, model and prompt versions, confusion matrix, unresolved rate, representative errors) and adds
+the two analyses the order lists separately. Two of its sections supersede the raw harness output and
+should be read instead of it:
+
+- **§7 error analysis.** `metrics.json` carries empty `errorAnalysis` lists on both kinds. That is the
+  result, not an omission: `FP = 0` by enumeration of the complete accepted set and `FN = 0` in the 229
+  evaluated pairs. The report tabulates the 111 undecidable author pairs, which are the only candidate
+  false negatives, and states that work false negatives cannot exist on this snapshot.
+- **§8 threshold sensitivity.** The harness sweep is degenerate — 20 `(accept, reject)` combinations all
+  yield `(predictedPositive 9, truePositive 9)` for researchers and `(0, 0)` for works — because it
+  re-bands only the 229 labelled pairs, whose highest non-accepted score is `0.512418` against an accept
+  threshold of `0.86`. The report replaces it with the population curve: `9` at `0.86`, `15` at `0.75`,
+  `89` at `0.70`, `1,838` at `0.60`.
+
+`report.md` §3 and `decisions.md` E17 record that no model endpoint is invoked: `adjudicationEnabled =
+false` in `MatchPolicy.V1`, so LLM abstention is demonstrated structurally, not empirically.
+
+## Freshness
+
+```
+find build.sbt project modules tests src -type f -newer .github/.last-test-run -not -path '*/target/*'
+```
+
+returns no files: no source file is newer than the marker `scripts/build/check.sh` wrote at
+`2026-10-29T15:15:27.451Z`. The same command **without** `-not -path '*/target/*'` lists only
+`project/target/streams/**`, which sbt rewrites a few milliseconds after the marker is stamped; that
+is the target-tree residue already recorded in Phase 2, not a source change.
+
+## Evidence hashes
+
+| Artifact | SHA-256 (first 16) |
+|---|---|
+| `review-queue/review-queue.jsonl` (580 rows) | `a55b794986d79349` |
+| `gold-set/gold-labels.tsv` (469 rows) | `de451b9b28fa8aa7` |
+| `raw/metrics.json` | `5da71343999fcda7` |
+| `raw/er-eval-labelled.log` | `dd4f1aa630c3dec0` |
+| Export content digest (recorded in `raw/run-manifest.json`) | `49c78804e0c72d38` |

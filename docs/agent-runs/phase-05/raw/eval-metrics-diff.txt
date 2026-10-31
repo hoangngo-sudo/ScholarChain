@@ -1,0 +1,14 @@
+verified_at_utc: 2026-10-31T19:46:48Z
+git_head_at_verify: b6229695fce268b4505f099f82a33021de7c1897 (Phase 5 tree uncommitted at verification time)
+uncommitted_paths:
+?? docs/agent-runs/phase-05/
+?? docs/agent-runs/phase-06/
+?? modules/entity-resolution/src/main/scala/dev/
+?? modules/entity-resolution/src/test/resources/
+?? modules/entity-resolution/src/test/scala/dev/
+?? tests/src/test/scala/dev/scholarchain/tests/entityresolution/
+--- sha256 ---
+5da71343999fcda7c743bc20a951785a7012188b986b76b872f1e0e7021791b5  target/phase-05-er/phase05-local-001/evaluation/metrics.json
+5da71343999fcda7c743bc20a951785a7012188b986b76b872f1e0e7021791b5  docs/agent-runs/phase-05/raw/metrics.json
+--- diff ---
+identical: yes

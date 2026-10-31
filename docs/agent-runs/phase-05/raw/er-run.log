@@ -1,0 +1,9 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12865 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] running dev.scholarchain.entityresolution.cli.EntityResolutionMain --export-base /home/mngo/projects/ScholarChain/target/phase-04-pipeline/phase04-local-005/samples-2026-10-24 --output-base /home/mngo/projects/ScholarChain/target/phase-05-er/phase05-local-001 --run-manifest /home/mngo/projects/ScholarChain/docs/agent-runs/phase-05/raw/run-manifest-input.json --dataset-license datasets/licenses/crossref.md,datasets/licenses/dblp.md,datasets/licenses/openalex.md,datasets/licenses/opencitations.md,datasets/licenses/orcid.md --code-revision b622969+uncommitted-phase-05
+ER status=OK pairs=11436 authorPairs=11103 workPairs=333 accepted=9 rejected=74 unresolved=11347 conflict=6 clusters=9 conflictedClusters=0 rejects=0
+[success] Total time: 4 s, completed Oct 27, 2026, 12:00:21 PM
