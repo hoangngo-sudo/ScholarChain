@@ -1,10 +1,9 @@
 # Phase 6 precondition gate (H7) — widened inputs
 
-> **DRAFT — decisions recorded, signature and commit hash left blank for the
-> human architect.** This file was prepared by the orchestrator. The decision
-> statements below are recorded from the human architect's in-session answers on
-> 2026-11-01; the signature and accepted commit hash are deliberately empty and
-> must be filled by hand. No agent may sign this gate.
+> **SIGNED.** The decision statements and the `MN` initials were entered by the
+> human architect on 2026-11-01; the accepted commit hash below records the
+> commit the signature covers. The surrounding text was prepared by the
+> orchestrator and records the human's stated decisions verbatim.
 
 ## Decision
 
@@ -12,7 +11,7 @@
 - Date of decision: 2026-11-01
 - Human decision: **APPROVED** for the widened inputs as the Phase 6 basis
 - Signature / initials: MN
-- Accepted commit hash: (fill after commit)
+- Accepted commit hash: b92ec8e87a64f2c33e96aa9cb1e426cb5c04e4c3
 
 ## Decisions required by the review
 
