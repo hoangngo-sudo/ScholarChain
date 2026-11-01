@@ -1,0 +1,34 @@
+P4 identifier-stratum gold set - H9 rule applied mechanically
+sheet: identifier-stratum-label-sheet-200.tsv (9 columns, human_label/human_note empty)
+rule: decisions.md H9 (human-authored); applied by entity-resolution-engineer
+reviewer of record: Minh Ngo; reviewedAt: 2026-11-01
+
+rows selected: 250
+SAME: 100
+DIFFERENT: 150
+UNDECIDABLE skipped: 0
+gold rows written: 250
+
+evidence shape of the selected rows:
+  rows citing at least one both-sided scheme: 250
+  rows citing a one-sided identifier only: 0
+
+per-kind split (rows / SAME / DIFFERENT / UNDECIDABLE):
+  author: 200 / 100 / 100 / 0
+  work: 50 / 0 / 50 / 0
+
+policy outcome of the selected rows (kind/outcome: rows):
+  author/ACCEPTED: 100
+  author/CONFLICT: 100
+  work/CONFLICT: 50
+
+deciding scheme by (kind/outcome/label/scheme: rows):
+  author/ACCEPTED/SAME/orcid: 100
+  author/CONFLICT/DIFFERENT/openalex: 14
+  author/CONFLICT/DIFFERENT/orcid: 86
+  work/CONFLICT/DIFFERENT/doi: 50
+
+UNDECIDABLE rows (excluded from the gold file):
+
+Excluded rows are not labelled DIFFERENT and are not scored. The label
+vocabulary of GoldSet is closed to SAME and DIFFERENT (H9).

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<person:person path="/0000-0001-9649-1358/person" xmlns:internal="http://www.orcid.org/ns/internal" xmlns:education="http://www.orcid.org/ns/education" xmlns:distinction="http://www.orcid.org/ns/distinction" xmlns:deprecated="http://www.orcid.org/ns/deprecated" xmlns:other-name="http://www.orcid.org/ns/other-name" xmlns:membership="http://www.orcid.org/ns/membership" xmlns:error="http://www.orcid.org/ns/error" xmlns:common="http://www.orcid.org/ns/common" xmlns:record="http://www.orcid.org/ns/record" xmlns:personal-details="http://www.orcid.org/ns/personal-details" xmlns:keyword="http://www.orcid.org/ns/keyword" xmlns:email="http://www.orcid.org/ns/email" xmlns:external-identifier="http://www.orcid.org/ns/external-identifier" xmlns:funding="http://www.orcid.org/ns/funding" xmlns:preferences="http://www.orcid.org/ns/preferences" xmlns:address="http://www.orcid.org/ns/address" xmlns:invited-position="http://www.orcid.org/ns/invited-position" xmlns:work="http://www.orcid.org/ns/work" xmlns:history="http://www.orcid.org/ns/history" xmlns:employment="http://www.orcid.org/ns/employment" xmlns:qualification="http://www.orcid.org/ns/qualification" xmlns:service="http://www.orcid.org/ns/service" xmlns:person="http://www.orcid.org/ns/person" xmlns:activities="http://www.orcid.org/ns/activities" xmlns:researcher-url="http://www.orcid.org/ns/researcher-url" xmlns:peer-review="http://www.orcid.org/ns/peer-review" xmlns:bulk="http://www.orcid.org/ns/bulk" xmlns:research-resource="http://www.orcid.org/ns/research-resource">
+    <common:last-modified-date>2020-11-18T12:18:12.681Z</common:last-modified-date>
+    <person:name visibility="public" path="0000-0001-9649-1358">
+        <common:created-date>2016-10-20T16:03:00.012Z</common:created-date>
+        <common:last-modified-date>2016-10-20T16:03:00.012Z</common:last-modified-date>
+        <personal-details:given-names>Sandeep</personal-details:given-names>
+        <personal-details:family-name>Kaushik</personal-details:family-name>
+    </person:name>
+    <other-name:other-names path="/0000-0001-9649-1358/other-names"/>
+    <researcher-url:researcher-urls path="/0000-0001-9649-1358/researcher-urls">
+        <common:last-modified-date>2017-10-10T15:38:36.376Z</common:last-modified-date>
+        <researcher-url:researcher-url put-code="858311" visibility="public" path="/0000-0001-9649-1358/researcher-urls/858311" display-index="2">
+            <common:created-date>2016-10-21T16:46:10.083Z</common:created-date>
+            <common:last-modified-date>2017-10-10T15:38:36.376Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Publications</researcher-url:url-name>
+            <researcher-url:url>https://scholar.google.co.in/citations?user=y0BVHqEAAAAJ&amp;hl=en</researcher-url:url>
+        </researcher-url:researcher-url>
+    </researcher-url:researcher-urls>
+    <email:emails path="/0000-0001-9649-1358/email">
+        <common:last-modified-date>2020-11-18T12:18:12.681Z</common:last-modified-date>
+        <email:email visibility="public" verified="true" primary="true">
+            <common:created-date>2020-11-18T12:16:46.574Z</common:created-date>
+            <common:last-modified-date>2020-11-18T12:18:12.681Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <email:email>sandeep.kaushik.nii2012@gmail.com</email:email>
+        </email:email>
+    </email:emails>
+    <address:addresses path="/0000-0001-9649-1358/address">
+        <common:last-modified-date>2016-10-20T16:03:59.915Z</common:last-modified-date>
+        <address:address put-code="557140" visibility="public" path="/0000-0001-9649-1358/address/557140" display-index="1">
+            <common:created-date>2016-10-20T16:03:59.915Z</common:created-date>
+            <common:last-modified-date>2016-10-20T16:03:59.915Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <address:country>IN</address:country>
+        </address:address>
+    </address:addresses>
+    <keyword:keywords path="/0000-0001-9649-1358/keywords">
+        <common:last-modified-date>2017-08-31T15:35:37.591Z</common:last-modified-date>
+        <keyword:keyword put-code="553179" visibility="public" path="/0000-0001-9649-1358/keywords/553179" display-index="7">
+            <common:created-date>2016-10-21T16:45:14.013Z</common:created-date>
+            <common:last-modified-date>2017-08-31T15:35:37.591Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <keyword:content>Genomics</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="553180" visibility="public" path="/0000-0001-9649-1358/keywords/553180" display-index="6">
+            <common:created-date>2016-10-21T16:45:14.027Z</common:created-date>
+            <common:last-modified-date>2017-08-31T15:35:37.591Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <keyword:content>Bioinformatics</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="553181" visibility="public" path="/0000-0001-9649-1358/keywords/553181" display-index="5">
+            <common:created-date>2016-10-21T16:45:14.031Z</common:created-date>
+            <common:last-modified-date>2017-08-31T15:35:37.591Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <keyword:content>Bioconductor</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="553182" visibility="public" path="/0000-0001-9649-1358/keywords/553182" display-index="4">
+            <common:created-date>2016-10-21T16:45:14.034Z</common:created-date>
+            <common:last-modified-date>2017-08-31T15:35:37.591Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <keyword:content>R language</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="553183" visibility="public" path="/0000-0001-9649-1358/keywords/553183" display-index="3">
+            <common:created-date>2016-10-21T16:45:14.037Z</common:created-date>
+            <common:last-modified-date>2017-08-31T15:35:37.591Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <keyword:content>Perl Language</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="553184" visibility="public" path="/0000-0001-9649-1358/keywords/553184" display-index="2">
+            <common:created-date>2016-10-21T16:45:35.245Z</common:created-date>
+            <common:last-modified-date>2017-08-31T15:35:37.591Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <keyword:content>Molecular Dynamics Simulations</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="774710" visibility="public" path="/0000-0001-9649-1358/keywords/774710" display-index="1">
+            <common:created-date>2017-08-31T15:35:37.589Z</common:created-date>
+            <common:last-modified-date>2017-08-31T15:35:37.589Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Sandeep Kaushik</common:source-name>
+            </common:source>
+            <keyword:content>Agent Based Modeling</keyword:content>
+        </keyword:keyword>
+    </keyword:keywords>
+    <external-identifier:external-identifiers path="/0000-0001-9649-1358/external-identifiers">
+        <common:last-modified-date>2019-04-25T13:43:28.680Z</common:last-modified-date>
+        <external-identifier:external-identifier put-code="644178" visibility="public" path="/0000-0001-9649-1358/external-identifiers/644178" display-index="2">
+            <common:created-date>2017-02-08T15:11:17.484Z</common:created-date>
+            <common:last-modified-date>2017-07-25T11:32:03.778Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/0000-0002-5982-8983</common:uri>
+                    <common:path>0000-0002-5982-8983</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Scopus - Elsevier</common:source-name>
+                <common:assertion-origin-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:assertion-origin-orcid>
+                <common:assertion-origin-name>Sandeep Kaushik</common:assertion-origin-name>
+            </common:source>
+            <common:external-id-type>Scopus Author ID</common:external-id-type>
+            <common:external-id-value>56970619500</common:external-id-value>
+            <common:external-id-url>http://www.scopus.com/inward/authorDetails.url?authorID=56970619500&amp;partnerID=MN8TOARS</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+        <external-identifier:external-identifier put-code="766626" visibility="public" path="/0000-0001-9649-1358/external-identifiers/766626" display-index="1">
+            <common:created-date>2017-07-25T11:30:51.767Z</common:created-date>
+            <common:last-modified-date>2017-07-25T11:32:03.778Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/0000-0003-1377-5676</common:uri>
+                    <common:path>0000-0003-1377-5676</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>ResearcherID</common:source-name>
+                <common:assertion-origin-orcid>
+                    <common:uri>https://orcid.org/0000-0001-9649-1358</common:uri>
+                    <common:path>0000-0001-9649-1358</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:assertion-origin-orcid>
+                <common:assertion-origin-name>Sandeep Kaushik</common:assertion-origin-name>
+            </common:source>
+            <common:external-id-type>ResearcherID</common:external-id-type>
+            <common:external-id-value>M-3840-2017</common:external-id-value>
+            <common:external-id-url>http://www.researcherid.com/rid/M-3840-2017</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+        <external-identifier:external-identifier put-code="1296932" visibility="public" path="/0000-0001-9649-1358/external-identifiers/1296932" display-index="0">
+            <common:created-date>2019-02-08T12:40:55.289Z</common:created-date>
+            <common:last-modified-date>2019-02-08T12:40:55.290Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/APP-CO5OJTH11SC6AXRX</common:uri>
+                    <common:path>APP-CO5OJTH11SC6AXRX</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>CIÊNCIAVITAE</common:source-name>
+            </common:source>
+            <common:external-id-type>Ciência ID</common:external-id-type>
+            <common:external-id-value>8914-D444-D58E</common:external-id-value>
+            <common:external-id-url>http://www.cienciavitae.pt//8914-D444-D58E</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+        <external-identifier:external-identifier put-code="1378922" visibility="public" path="/0000-0001-9649-1358/external-identifiers/1378922" display-index="0">
+            <common:created-date>2019-04-25T13:43:28.679Z</common:created-date>
+            <common:last-modified-date>2019-04-25T13:43:28.680Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/APP-4DPEW6SVSNQHKC8G</common:uri>
+                    <common:path>APP-4DPEW6SVSNQHKC8G</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Loop</common:source-name>
+            </common:source>
+            <common:external-id-type>Loop profile</common:external-id-type>
+            <common:external-id-value>727341</common:external-id-value>
+            <common:external-id-url>http://loop.frontiersin.org/people/727341/overview?referrer=orcid_profile</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+    </external-identifier:external-identifiers>
+</person:person>

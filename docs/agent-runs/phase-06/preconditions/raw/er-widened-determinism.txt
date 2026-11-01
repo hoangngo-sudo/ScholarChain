@@ -1,0 +1,151 @@
+Phase 6 preconditions - repair order R1 (review finding m2)
+Entity-resolution widened re-run determinism evidence
+Owner: entity-resolution-engineer
+Date: 2026-10-31
+Measured on: this checkout, /home/mngo/projects/ScholarChain
+
+PURPOSE
+-------
+m2 said P3 determinism was asserted, not evidenced: there was no committed
+diff and no per-part hashes (unlike P2). This file records the measurement.
+No matcher execution and no evaluation was re-run for R1; the two existing
+run trees were compared byte-for-byte.
+
+TREES COMPARED
+--------------
+  A: target/phase-05-er/phase05-widened-001
+     (runId sch1:50619faa149d15b1e10fc4e8518b54f3ad9e81e0a99e675052e2edc0165aa1e4,
+      pipelineRunId phase05-widened-001)
+  B: target/phase-05-er/phase05-widened-002
+     (runId sch1:65d7f7d1c0beb22e2c1c7b43aeb6e474d8bd20a435e3ff86f6bb8e4a328f4536,
+      pipelineRunId phase05-widened-002)
+
+SCOPE
+-----
+Run A additionally holds two post-run artefacts that run B never produced:
+  evaluation/metrics.json
+  review-queue/review-queue.csv
+  review-queue/review-queue.jsonl
+These are grading/queue outputs, not pipeline outputs, so they are excluded
+from the comparison. The comparison covers the three shared pipeline trees plus
+the run manifest:
+  decided-pairs/
+  identity-cluster/
+  match-decision/ (both entity kinds, all four outcomes)
+  run-manifest.json
+
+Both manifests agree on every field except runId and pipelineRunId:
+  exportDigest=b6eb4a428fbe61a41f80a7cbc28fa6719bf601382396d5d43612509e1cc34796
+  blockMembers=2025 candidateRows=2817 decidedPairs=1544 clusters=20
+  exportFilesRead=32 exportRejects=0
+  codeRevision=7c399bb7d520b0816d03c7a2cb27120176092ce8+uncommitted-phase-06-preconditions
+
+METHOD
+------
+1. Copy the shared subtrees of both runs to a scratch directory.
+2. In both copies, replace the two full run-id tokens with SCH1_RUNID and the
+   two pipeline run-id strings with PIPELINE_RUN_ID:
+     sch1:50619faa149d15b1e10fc4e8518b54f3ad9e81e0a99e675052e2edc0165aa1e4 -> SCH1_RUNID
+     sch1:65d7f7d1c0beb22e2c1c7b43aeb6e474d8bd20a435e3ff86f6bb8e4a328f4536 -> SCH1_RUNID
+     phase05-widened-001 -> PIPELINE_RUN_ID
+     phase05-widened-002 -> PIPELINE_RUN_ID
+   (Only those exact tokens are replaced; sourceRecordId's sch1: member ids are
+   not touched because they are not the run-id values.)
+3. diff -r the two normalised copies.
+4. sha256sum every part-* file (and run-manifest.json) before normalisation,
+   then again after normalisation.
+
+NORMALISED DIFF
+---------------
+Command shape (paths shown relative to the scratch copies):
+
+  find "$tmp" -type f -exec sed -i \
+      -e 's/sch1:50619faa.../SCH1_RUNID/g' \
+      -e 's/sch1:65d7f7d1.../SCH1_RUNID/g' \
+      -e 's/phase05-widened-001/PIPELINE_RUN_ID/g' \
+      -e 's/phase05-widened-002/PIPELINE_RUN_ID/g' {} +
+  diff -r "$tmp/001" "$tmp/002"
+
+Measured result:
+
+  NORMALISED_DIFF_EXIT=0
+  diff line count = 0
+
+PER-PART SHA-256
+----------------
+Format: path, then the sha256 of the raw file in each run, then the sha256 of
+the same file after run-id normalisation. "raw differ" is expected wherever a
+record embeds runId/pipelineRunId; it is not a determinism failure.
+
+path: decided-pairs/part-00000.jsonl
+  raw 001     2a77deea32dfc8b7e6a3a42b45b8168ff8ee5deae01b0128a007a382bcfb7efa
+  raw 002     a912805c9b650dd0cf658d786e375c09f5f24aa2c225bb79089cb7b8a811d6a5
+  norm        958a3696bf2520d1b743e521d4cd69d77d36910560ecb01da9163505e3daa9db
+
+path: identity-cluster/part-00000.jsonl
+  raw 001     a428ad43863cf2de742c4c04066647a671aee7ac11fd8bc1c254a9a5be66b681
+  raw 002     24e30a48ccc9af66d1f999d02cd63e8ea0c842d991d8adb347a6a3ef20f64084
+  norm        806bc151d19798c5657248546b4ea58cdd42fffd4baa80e2795eef19711fd60a
+
+path: match-decision/entity=author/outcome=ACCEPTED/part-00000.jsonl
+  raw 001     0af37e38c41235567a266cf1cf10c935b3c31c294269d8e57ed8f3f5c34c28cb
+  raw 002     b640ef2d9daafce52c0ce1abda92f5d26d4a9295863fd47395d60d19d8d0912c
+  norm        e782f18eb5500863a51b31f15e5df3e1b8777b8fc87dfa92f2e2e1c1c33fd046
+
+path: match-decision/entity=author/outcome=CONFLICT/part-00000.jsonl
+  raw 001     305d9bae744ca0b0dbbbb5b4aa38ce1dd6ca57cf275e57aaf12640cf96cc5794
+  raw 002     79764f4f02c4fced0bfc59723fc3d8fa5681ecaa6ad11b24d264c2b7b3bf03f2
+  norm        ae8034d6e39f646d2b8389741094b5e2d13fcf9083ebc07997e35a55bf4adf84
+
+path: match-decision/entity=author/outcome=REJECTED/part-00000.jsonl
+  raw 001     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  raw 002     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  norm        e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  note        empty file (0 bytes) in both runs; SHA-256 is the empty-string hash
+
+path: match-decision/entity=author/outcome=UNRESOLVED/part-00000.jsonl
+  raw 001     f974b92404a50ed005b39f2ba99d5bd84b9acf4098029a4b72edede5ce4e4436
+  raw 002     942e61b59d3c2494bad4a2976a1eeaa2676565f21a2bfa8174e24f37b51c6710
+  norm        e663b84261fd9a38b9fdfd4d91c87740c269a691265535c165f7c6eaf6f70a0c
+
+path: match-decision/entity=work/outcome=ACCEPTED/part-00000.jsonl
+  raw 001     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  raw 002     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  norm        e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  note        empty file (0 bytes) in both runs
+
+path: match-decision/entity=work/outcome=CONFLICT/part-00000.jsonl
+  raw 001     5d125acbc49171c1326b9c2b3f16b1698c388b2e124bf0befdb3e3e86a024c14
+  raw 002     265e93816113a97c4c2bdb22f3b4f1a6d33fab78675ac0a7f423043779d5c5db
+  norm        db246c72681afdb707b0941a99face0439111bfcf606f2160fc0fd25eb04d0f9
+
+path: match-decision/entity=work/outcome=REJECTED/part-00000.jsonl
+  raw 001     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  raw 002     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  norm        e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  note        empty file (0 bytes) in both runs
+
+path: match-decision/entity=work/outcome=UNRESOLVED/part-00000.jsonl
+  raw 001     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  raw 002     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  norm        e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  note        empty file (0 bytes) in both runs
+
+path: run-manifest.json
+  raw 001     a85cc4cbfed09af3d3165cba3fa1136782c767949a4b2e8a4eafd4c145bbbca6
+  raw 002     f553b94b8c896f62b317eb743b85956a4ebdbb218e126152247c17392f3f6f11
+  norm        31c252c7a2ca51ad5279a97a05b64e6e1a43de75b442a6d7c3345c1eb38aa3d7
+
+RESULT
+------
+Determinism is measured, not asserted. After normalising the two run-id tokens,
+every shared pipeline file is byte-identical: diff -r exit 0 with zero lines,
+and every per-part normalised SHA-256 matches between the two runs. The only
+raw-byte differences are the run identifiers themselves, which are inputs and
+therefore differ by construction.
+
+CAVEAT
+------
+This establishes reproducibility of the pipeline outputs for the same export
+and code revision. It does not establish correctness of the policy, and it does
+not make 1.0/1.0 a measurement (see raw/metrics-widened-CAVEATS.md).

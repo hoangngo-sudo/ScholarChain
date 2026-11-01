@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<person:person path="/0000-0003-2123-8221/person" xmlns:internal="http://www.orcid.org/ns/internal" xmlns:education="http://www.orcid.org/ns/education" xmlns:distinction="http://www.orcid.org/ns/distinction" xmlns:deprecated="http://www.orcid.org/ns/deprecated" xmlns:other-name="http://www.orcid.org/ns/other-name" xmlns:membership="http://www.orcid.org/ns/membership" xmlns:error="http://www.orcid.org/ns/error" xmlns:common="http://www.orcid.org/ns/common" xmlns:record="http://www.orcid.org/ns/record" xmlns:personal-details="http://www.orcid.org/ns/personal-details" xmlns:keyword="http://www.orcid.org/ns/keyword" xmlns:email="http://www.orcid.org/ns/email" xmlns:external-identifier="http://www.orcid.org/ns/external-identifier" xmlns:funding="http://www.orcid.org/ns/funding" xmlns:preferences="http://www.orcid.org/ns/preferences" xmlns:address="http://www.orcid.org/ns/address" xmlns:invited-position="http://www.orcid.org/ns/invited-position" xmlns:work="http://www.orcid.org/ns/work" xmlns:history="http://www.orcid.org/ns/history" xmlns:employment="http://www.orcid.org/ns/employment" xmlns:qualification="http://www.orcid.org/ns/qualification" xmlns:service="http://www.orcid.org/ns/service" xmlns:person="http://www.orcid.org/ns/person" xmlns:activities="http://www.orcid.org/ns/activities" xmlns:researcher-url="http://www.orcid.org/ns/researcher-url" xmlns:peer-review="http://www.orcid.org/ns/peer-review" xmlns:bulk="http://www.orcid.org/ns/bulk" xmlns:research-resource="http://www.orcid.org/ns/research-resource">
+    <common:last-modified-date>2021-04-16T16:16:08.722Z</common:last-modified-date>
+    <person:name visibility="public" path="0000-0003-2123-8221">
+        <common:created-date>2016-05-09T09:27:14.231Z</common:created-date>
+        <common:last-modified-date>2016-05-09T09:27:14.231Z</common:last-modified-date>
+        <personal-details:given-names>Barbara</personal-details:given-names>
+        <personal-details:family-name>Calabrese</personal-details:family-name>
+    </person:name>
+    <other-name:other-names path="/0000-0003-2123-8221/other-names"/>
+    <researcher-url:researcher-urls path="/0000-0003-2123-8221/researcher-urls"/>
+    <email:emails path="/0000-0003-2123-8221/email"/>
+    <address:addresses path="/0000-0003-2123-8221/address"/>
+    <keyword:keywords path="/0000-0003-2123-8221/keywords"/>
+    <external-identifier:external-identifiers path="/0000-0003-2123-8221/external-identifiers">
+        <common:last-modified-date>2021-04-16T16:16:08.722Z</common:last-modified-date>
+        <external-identifier:external-identifier put-code="474754" visibility="public" path="/0000-0003-2123-8221/external-identifiers/474754" display-index="0">
+            <common:created-date>2016-05-09T09:27:16.900Z</common:created-date>
+            <common:last-modified-date>2016-05-09T09:27:16.900Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/0000-0003-1377-5676</common:uri>
+                    <common:path>0000-0003-1377-5676</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>ResearcherID</common:source-name>
+                <common:assertion-origin-orcid>
+                    <common:uri>https://orcid.org/0000-0003-2123-8221</common:uri>
+                    <common:path>0000-0003-2123-8221</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:assertion-origin-orcid>
+                <common:assertion-origin-name>Barbara Calabrese</common:assertion-origin-name>
+            </common:source>
+            <common:external-id-type>ResearcherID</common:external-id-type>
+            <common:external-id-value>H-2938-2016</common:external-id-value>
+            <common:external-id-url>http://www.researcherid.com/rid/H-2938-2016</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+        <external-identifier:external-identifier put-code="2045762" visibility="public" path="/0000-0003-2123-8221/external-identifiers/2045762" display-index="0">
+            <common:created-date>2021-04-16T16:16:08.722Z</common:created-date>
+            <common:last-modified-date>2021-04-16T16:16:08.722Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/0000-0002-5982-8983</common:uri>
+                    <common:path>0000-0002-5982-8983</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Scopus - Elsevier</common:source-name>
+                <common:assertion-origin-orcid>
+                    <common:uri>https://orcid.org/0000-0003-2123-8221</common:uri>
+                    <common:path>0000-0003-2123-8221</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:assertion-origin-orcid>
+                <common:assertion-origin-name>Barbara Calabrese</common:assertion-origin-name>
+            </common:source>
+            <common:external-id-type>Scopus Author ID</common:external-id-type>
+            <common:external-id-value>35277153500</common:external-id-value>
+            <common:external-id-url>http://www.scopus.com/inward/authorDetails.url?authorID=35277153500&amp;partnerID=MN8TOARS</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+    </external-identifier:external-identifiers>
+</person:person>

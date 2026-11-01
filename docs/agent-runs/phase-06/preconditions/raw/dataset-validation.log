@@ -1,0 +1,300 @@
+# Phase 6 precondition P1 — raw validation evidence
+
+- **Order:** `docs/agent-runs/phase-06/preconditions/work-order-dataset-engineer.md`
+- **Measured facts read:** `docs/agent-runs/phase-06/preconditions/decisions.md`
+- **Owner:** `dataset-engineer`
+- **Recorded:** 2026-10-31
+- **Repository root:** `/home/mngo/projects/ScholarChain`
+- **Outcome:** **BLOCKED-ON** — the observed ORCID ranking differs from the five
+  ORCIDs fixed by the order. The order requires the run to stop at that point
+  and forbids substituting identifiers or caps.
+
+Every command below was run from the repository root with:
+
+```sh
+export PATH="$HOME/.local/bin:$PATH" JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+```
+
+## 0. Summary of what happened
+
+1. `datasets/scripts/fetch_widened_corpus.py` was written with dry-run default,
+   `--confirm` and `--check`, and its DBLP extraction rule was unit-tested
+   offline against synthetic gzip prefixes before any network contact.
+2. The script was run with `--confirm`. The single permitted DBLP range request
+   was made and satisfied every transport requirement (HTTP 206, `Content-Range`
+   beginning `bytes 0-1048575/`, exactly 1048576 bytes, gzip prefix
+   decompressible to at least 9000000 bytes — all four are hard preconditions on
+   the code path that produced the message in §1).
+3. The extraction computed the ORCID ranking and found that the observed
+   top five differs from the five ORCIDs fixed by the work order. The script
+   raised `OrderError`, wrote **no** sample file and contacted **no** other
+   endpoint (the gate runs inside the DBLP step, before the OpenAlex, ORCID and
+   Crossref steps).
+4. Because the ranking gate stopped the run, no widened corpus exists, so no
+   provenance record was changed: `datasets/dataset-manifest.yaml`,
+   `datasets/samples/README.md`, `datasets/checksums/samples.sha256`,
+   `datasets/checksums/integrity-policy.md` and `datasets/licenses/**` are
+   byte-identical to commit `7c399bb`. Nothing was invented to fill them.
+
+## 1. Acquisition attempt — the one permitted DBLP range request
+
+Command, script revision `sha256 8351bb02f739ea2211bce7b1a7cf75d34ce1d4dc9153771b576db9e7ee7ada05`:
+
+```sh
+$ python3 datasets/scripts/fetch_widened_corpus.py --confirm
+ORDER VIOLATION: observed ORCID ranking does not match the five ORCIDs fixed by the work order; refusing to substitute identifiers.
+  expected: 0000-0002-9669-5067, 0000-0001-9199-2110, 0000-0002-7380-5876, 0000-0001-8202-285X, 0000-0001-9649-1358
+  observed: 0000-0002-9669-5067, 0000-0001-9199-2110, 0000-0002-7380-5876, 0000-0001-9649-1358, 0000-0003-2123-8221
+  full ranking: 0000-0002-9669-5067(14), 0000-0001-9199-2110(13), 0000-0002-7380-5876(12), 0000-0001-9649-1358(10), 0000-0003-2123-8221(10), 0000-0002-1145-1283(9), 0000-0002-7165-5499(8), 0000-0002-8290-813X(8), 0000-0003-4275-4663(8), 0000-0001-6872-8821(7), 0000-0002-0165-7421(7), 0000-0002-6761-8521(7)
+STATUS: STOPPED - nothing was substituted and no cap was relaxed
+EXIT=2
+```
+
+Requests made by that run: **1** (the DBLP range). The gate is evaluated inside
+the DBLP step, before the OpenAlex, ORCID and Crossref steps, so no other host
+was contacted.
+
+What that run established, and what it did not print:
+
+| Item | Value | Basis |
+|---|---|---|
+| DBLP HTTP status | 206 | code path: the `!= 206` check precedes the gate |
+| `Content-Range` | begins `bytes 0-1048575/` | code path: the prefix check precedes the gate |
+| gzip bytes | 1048576 | code path: the `len(body) != 1048576` check precedes the gate |
+| decompressed bytes | >= 9000000 (exact value not printed) | code path: `dblp_measure` gate found no shortfall |
+| complete records | not printed by that revision | gap — see §5 |
+| kept records | not printed by that revision | gap — see §5 |
+| ORCID occurrences / distinct / repeated / max | not printed by that revision | gap — see §5 |
+| ORCID ranking | printed in full, §1 above | observed |
+| `ETag`, `Last-Modified` | not printed by that revision | gap — see §5 |
+
+## 2. State immediately after the attempt
+
+```sh
+$ git status --porcelain=v1
+?? datasets/scripts/fetch_widened_corpus.py
+?? docs/agent-runs/phase-06/preconditions/
+
+$ ls datasets/.cache
+ls: cannot access 'datasets/.cache': No such file or directory
+
+$ ls -la datasets/samples/raw/
+total 36
+drwxr-xr-x 2 mngo mngo 4096 Oct 24 18:06 .
+drwxr-xr-x 4 mngo mngo 4096 Oct 24 18:10 ..
+-rw------- 1 mngo mngo  885 Oct 24 18:06 crossref-work.json
+-rw-r--r-- 1 mngo mngo 1174 Oct 24 18:06 dblp-record.synthetic.xml
+-rw------- 1 mngo mngo 3601 Oct 24 18:06 dblp-xml-readme.txt
+-rw------- 1 mngo mngo   46 Oct 24 18:06 dblp.xml.gz.md5
+-rw------- 1 mngo mngo 3386 Oct 24 18:06 openalex-work.json
+-rw------- 1 mngo mngo  716 Oct 24 18:06 opencitations-meta.json
+-rw------- 1 mngo mngo 3497 Oct 24 18:06 orcid-person.xml
+```
+
+No widened file was written. The 1 MiB range cache was removed on exit, because
+a 1048576-byte file under `datasets/**` would break check C25 of
+`datasets/scripts/validate_manifest.py` ("no committed file under datasets/
+exceeds 262144 bytes"). `datasets/scripts/fetch_sample.sh`, every Scala source,
+`build.sbt` and every other owner's file are untouched.
+
+## 3. The five required commands, in the order given by the order
+
+### 3.1 `python3 datasets/scripts/fetch_widened_corpus.py --check`
+
+```sh
+$ python3 datasets/scripts/fetch_widened_corpus.py --check
+== fetch_widened_corpus.py --check (offline, no network) ==
+CHECK: sha256 samples/raw/dblp-xml-readme.txt PASS
+CHECK: sha256 samples/raw/dblp.xml.gz.md5 PASS
+CHECK: sha256 samples/raw/dblp-record.synthetic.xml PASS
+CHECK: sha256 samples/raw/crossref-work.json PASS
+CHECK: sha256 samples/raw/openalex-work.json PASS
+CHECK: sha256 samples/raw/orcid-person.xml PASS
+CHECK: sha256 samples/raw/opencitations-meta.json PASS
+CHECK: sha256 samples/generated/linkage-sample.jsonl PASS
+CHECK: sha256 schemas/dblp.dtd PASS
+CHECK: selection N/A (no cached range)
+CHECK: checked=9 failures=0
+CHECK: PASS
+EXIT=0
+```
+
+### 3.2 `sh datasets/scripts/fetch_sample.sh --verify-only`
+
+```sh
+$ sh datasets/scripts/fetch_sample.sh --verify-only
+== verify-only (offline, no network) ==
+PASS sha256 samples/raw/dblp-xml-readme.txt
+PASS sha256 samples/raw/dblp.xml.gz.md5
+PASS sha256 samples/raw/dblp-record.synthetic.xml
+PASS sha256 samples/raw/crossref-work.json
+PASS sha256 samples/raw/openalex-work.json
+PASS sha256 samples/raw/orcid-person.xml
+PASS sha256 samples/raw/opencitations-meta.json
+PASS sha256 samples/generated/linkage-sample.jsonl
+PASS sha256 schemas/dblp.dtd
+checked=9 failures=0
+PASS verify-only
+EXIT=0
+```
+
+### 3.3 `sh datasets/scripts/validate_manifest.sh`
+
+```sh
+$ sh datasets/scripts/validate_manifest.sh
+PASS  C01  dataset-manifest.yaml parses under the documented YAML subset
+PASS  C02  manifest has every required top-level field
+PASS  C03  manifest selects exactly DBLP, OpenAlex, ORCID, Crossref, OpenCitations
+PASS  C04  DBLP is present and marked required: true (mandatory seed)
+PASS  C05  every dataset entry carries all required fields
+PASS  C06  every URL in the manifest is https
+PASS  C07  no selected dataset has an unverified or empty license (access date 2026-10-24)
+PASS  C08  evidence_status is declared, in range, and never promoted beyond its observation
+PASS  C09  every snapshot_date is a real partial date with an explicit precision
+PASS  C10  size labels match their values: measured implies a measurement, not_measured/not_documented imply none
+PASS  C11  every S3 raw prefix is one ${RAW_BUCKET} template, or a list of at most two (no bucket name is hardcoded)
+PASS  C12  linkage fields exist per dataset; DBLP carries dblp_key and doi
+PASS  C13  every dataset names dataset-engineer as owning agent
+PASS  C14  candidates.yaml lists arXiv, Semantic Scholar and Papers with Code as not selected, with reasons and verification needs
+PASS  C15  every committed sample and schema artefact has exactly one recorded sha256
+PASS  C16  every recorded sha256 matches the committed bytes
+PASS  C17  total committed sample payload is 23016 bytes (cap 1048576)
+PASS  C18  every committed payload artefact is documented with its sha256 or byte size in the README that owns it
+PASS  C19  fetch_sample.sh is dry-run by default, requires --confirm plus a bounded --max-bytes, and accepts no caller URL
+PASS  C20  no reachable URL is full-corpus: every allowlist URL is https, bounded and denylisted, and every curl call is https-only and size-capped
+PASS  C21  generate_sample.py is seeded, makes no nondeterministic or network call, and writes only under samples/generated
+PASS  C22  generated sample is byte-identical to a fresh deterministic rebuild (seed 20261024)
+PASS  C23  one license record per selected dataset, with a quoted statement, source and access date
+PASS  C24  one schema note per selected dataset plus the identifier normalisation note
+PASS  C25  no committed file under datasets/ exceeds 262144 bytes
+PASS  C26  no placeholder dates or TODO markers in the manifest or the candidate list
+PASS  C27  every script declares its interpreter
+
+SUMMARY passed=27 failed=0
+ALL CHECKS PASSED
+EXIT=0
+```
+
+### 3.4 `python3 datasets/scripts/generate_sample.py --check`
+
+```sh
+$ python3 datasets/scripts/generate_sample.py --check
+PASS generated sample reproducible (byte-identical)
+sha256 f0b7948d15f1e89ef67ade3eed97b444551a00eae5162d675348f576bb66bd92
+EXIT=0
+```
+
+### 3.5 `bash scripts/build/check.sh`
+
+See §5.
+
+## 4. Dry-run and unit-test evidence for the script itself
+
+```sh
+$ python3 datasets/scripts/fetch_widened_corpus.py
+WIDENED CORPUS DRY RUN - nothing is fetched, nothing is written
+snapshot_id:      samples-2026-10-31-widened
+retrieval date:   2026-10-31
+total byte cap:   400000 bytes under datasets/samples/raw/
+per-file cap:     262144 bytes
+user agent:       ScholarChain-dataset-engineer/1.0 (bounded Phase-6 precondition fetch; no contact address published)
+delay:            1 s between requests
+
+---- DBLP: exactly ONE range request
+url:              https://dblp.org/xml/dblp.xml.gz
+range header:     Range: bytes=0-1048575
+required status:  206 with Content-Range starting 'bytes 0-1048575/'
+response bytes:   exactly 1048576
+max_bytes:        262144
+records:          <= 200, >= 20
+target:           datasets/samples/raw/dblp-widened-2026-10-31.xml
+cache (optional): datasets/.cache/dblp-range-0-1048575.gz
+
+---- OpenAlex: at most 5 requests
+... (five https://api.openalex.org/works?filter=authorships.author.orcid:<orcid>&per-page=5&select=id,doi,title,publication_year,type,authorships)
+
+---- ORCID: at most 5 requests
+... (five https://pub.orcid.org/v3.0/<orcid>/person)
+
+---- Crossref: at most 25 requests, at most 10 files kept
+url:              https://api.crossref.org/works/<url-encoded doi>
+note:             no committed openalex-widened-*.json yet, so the DOI
+                  list is only known after the OpenAlex step
+
+drop rule:        when the total cap would be exceeded, drop Crossref
+                  files in reverse DOI order, never below 5
+EXIT=0
+```
+
+(`--dry-run` printed the five OpenAlex URLs, the five ORCID URLs and their target
+paths in full; they are elided here only to keep this file readable. The complete
+text is reproduced by re-running the no-argument command, which touches nothing.)
+
+The extraction rule was unit-tested offline, before any network contact, against
+a synthetic gzip prefix built to mirror the DBLP DTD shape. Results:
+
+```text
+decompressed: 11139 full: 11262 truncated: True
+complete records: 63 tags: ['article', 'incollection']
+kept: 61 rejected_named_entity: 1
+ranking: [...(14), ...(13), ...(12), ...(11), ...(10)]
+matched: 61 selected: 61 bytes: 10845
+payload head: b'<?xml version="1.0" encoding="ISO-8859-1"?>\n<dblp>\n<inco'
+payload tail: b'itle></article>\n</dblp>\n'
+DOCTYPE present: False
+record-cap selected: 30
+byte-cap OrderError: only 4 records survive the sample caps; at least 20 are required
+```
+
+The same unit fixture, rebuilt with exactly the counts recorded in
+`decisions.md` (14 / 13 / 12 / 11 / 10), produced `complete=60 kept=60 occ=60
+distinct=5 repeated=5 max=14`, `SELECTED=60 bytes=9779`, and passed the gate. The
+implementation therefore reproduces the intended decision when the range holds
+those counts; the stop in §1 is a property of the observed range, not of the
+selection code.
+
+## 5. Definition of done — `bash scripts/build/check.sh`
+
+```sh
+$ bash scripts/build/check.sh
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] verifyScala212Line: 2.12 compiler line, Scala source counts and discovered tests are consistent.
+[info] scala212Probe: generated /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/src_managed/main/dev/scholarchain/buildprobe/ScalacFlagProbe.scala with scalacOptions=-encoding utf-8 -deprecation -feature -unchecked -release 17 -Ywarn-value-discard
+[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=0,contract=0
+[info] verifyScala212Tests: recorded what ran in /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 8, Failed 0, Errors 0, Passed 8
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+[success] Total time: 217 s (0:03:37.0), completed Oct 31, 2026, 8:39:36 PM
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T01:39:37.167Z)
+EXIT=0
+```
+
+The full stream is 393008 lines because the Hadoop suites emit DEBUG logging.
+Counts measured over that stream: `[error]` lines = 0, suite totals = 6 + 8 + 88
++ 52 + 350 + 68 + 332 = 904 tests, 0 failed, 0 errors.
+
+## 6. What was NOT produced, and why
+
+The order's Deliverable 2 (manifest entry, `samples/README.md` rows, new
+`checksums/samples.sha256` lines, `integrity-policy.md` exception note) is not
+done, because it must record observed values for files that were never written.
+Recording them would mean inventing byte sizes and checksums, which the order,
+`datasets/checksums/integrity-policy.md` ("a checksum value is recorded only if
+it was observed") and the manifest header ("NO VALUE IN THIS FILE IS
+INVENTED") all forbid.
+
+Consequently, at the moment of this record:
+
+- new files under `datasets/samples/raw/`: **0**
+- new bytes under `datasets/samples/raw/`: **0** (cap 400000)
+- total committed sample payload: **23016 bytes** (unchanged; cap 1048576)
+- widened snapshot `samples-2026-10-31-widened`: **does not exist**

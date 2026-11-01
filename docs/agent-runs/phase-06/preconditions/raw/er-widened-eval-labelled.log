@@ -1,0 +1,9 @@
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12865 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] running dev.scholarchain.entityresolution.eval.Phase5EvaluationMain --decided-pairs /home/mngo/projects/ScholarChain/target/phase-05-er/phase05-widened-001/decided-pairs/part-00000.jsonl --output-base /home/mngo/projects/ScholarChain/target/phase-05-er/phase05-widened-001 --gold-labels /home/mngo/projects/ScholarChain/docs/agent-runs/phase-06/preconditions/gold-set/gold-labels-identifier-stratum.tsv --review-per-stratum 80
+ER-EVAL status=OK pairs=1544 reviewRows=315 evaluation=OK reason="250 labelled pairs"
+[success] Total time: 2 s, completed Oct 31, 2026, 10:46:31 PM

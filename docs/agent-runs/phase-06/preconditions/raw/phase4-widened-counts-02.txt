@@ -1,0 +1,773 @@
+P2 - Phase 4 re-run on the widened corpus, RUN 02 - counts and invariants
+Owner: hadoop-engineer | Order: docs/agent-runs/phase-06/preconditions/work-order-hadoop-engineer-phase4-rerun.md
+Model: deepseek-flash | Host clock: 2026-10-31 21:57 - 22:06 local (UTC-5), 2026-11-01 02:57 - 03:06 UTC
+Status: COMPLETE - 0 rejects on DBLP, OpenAlex, ORCID and Crossref; PIPELINE
+        status=OK on both runs; data outputs byte-identical after normalising
+        the run id, which is embedded in every record's Provenance.
+Sources of every figure below:
+  /tmp/phase4-widened-run-002.log   (plain log of run 002; verbatim copy is
+                                     raw/phase4-widened-run-002.log)
+  /tmp/phase4-widened-run-003.log   (plain log of run 003; verbatim copy is
+                                     raw/phase4-widened-run-003.log)
+  target/phase-04-pipeline/phase04-widened-002/**  (git-ignored run tree)
+  target/phase-04-pipeline/phase04-widened-003/**  (git-ignored run tree)
+Run 01 evidence (report-hadoop-engineer.md, raw/phase4-widened-run-001.log,
+raw/phase4-widened-counts.txt) is preserved unmodified; it is not superseded.
+
+This file is generated evidence. The hash blocks in sections 1 and 8 were
+written by redirecting the measured files themselves, not retyped:
+  section 1  <- find target/phase-06-input -type f -print0 | sort -z |
+                xargs -0 sha256sum
+  section 8  <- a python3 walk of both run trees computing sha256 of every
+                part-* file, raw and run-id-normalised
+
+================================================================================
+1. STAGED INPUT (Step 1) - target/phase-06-input rebuilt from scratch, 42 files
+================================================================================
+`target/phase-06-input/` was deleted, then re-created and re-populated. Nothing
+under datasets/ was modified, moved or deleted by this run; the staged files are
+byte copies (cp -p) of the committed dataset-engineer payloads.
+
+  dblp 1 + openalex 25 + orcid 5 + crossref 10 = 41 widened files
+  + opencitations 1                            = 42 staged files
+
+NOT staged, and verified absent from the list below: dblp-record.synthetic.xml,
+dblp.xml.gz.md5, dblp-xml-readme.txt, openalex-work.json, crossref-work.json,
+orcid-person.xml, generated/linkage-sample.jsonl. No synthetic record entered
+this run and --synthetic-dblp / --max-records were not passed.
+
+sha256, relative to /home/mngo/projects/ScholarChain (42 lines):
+
+05f8c22b84f35bffa1dba99bfe6ad5ba5d0282c82d5b271638559141dbf5d26a  target/phase-06-input/crossref/crossref-worklist-widened-10.1002_widm.1333.json
+3917e8adac5ac4ae69fba96f25f1c8cc8476eaaa1e299ea483f92e224712fe5c  target/phase-06-input/crossref/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json
+6ee20dbdade9eea858c612c6df3386f1027b3ff1bce49e39f3af8a9ca15d9c08  target/phase-06-input/crossref/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json
+d3cdbfb3b7256d8a34295e7f3243bb66d2584e81eb36d8e44256282436eb056c  target/phase-06-input/crossref/crossref-worklist-widened-10.1007_bfb0034833.json
+e731d67fbaf330a0ab25419070c83db05c5e104130d777c632c56096c66b78bc  target/phase-06-input/crossref/crossref-worklist-widened-10.1109_jiot.2022.3191951.json
+a15ee31a70ea2f8d0cdb84857c6b0ea59323350598acbe0c8dda59f1edaad7b6  target/phase-06-input/crossref/crossref-worklist-widened-10.1371_journal.ppat.1008762.json
+573202d036c4ee506ccb7c8fc29263fb47881908de09567e951fb3a080465a8a  target/phase-06-input/crossref/crossref-worklist-widened-10.1529_biophysj.108.134601.json
+8d8403a3c7af17d416bc2fa6e1df5a634f86dcdeb3db13e4392bec6d578a2ecb  target/phase-06-input/crossref/crossref-worklist-widened-10.3390_applmech1020007.json
+d27598fac83164590ddd42ba3b01609efe1f193e5d4c77114d4389aa9dd0a89a  target/phase-06-input/crossref/crossref-worklist-widened-10.3390_s21186285.json
+a11d92ee172fe411038aaf5a8edafb5507f541ea5da6a765b2bebb497b397a60  target/phase-06-input/crossref/crossref-worklist-widened-10.3390_s21217172.json
+fd93e58a1478d2f3fe143d2bfeacd0eb23773f3dc5c52190a6e5acbcb4e2ad41  target/phase-06-input/dblp/dblp-widened-2026-10-31.xml
+1947528e186f9b3a8fac8043ea89bf7be712cef7399ce45bc13a9cec04b97549  target/phase-06-input/openalex/openalex-work-widened-W1527104720.json
+f7aaed7ee7ba215b4eeacc4e05c2dd4be3ce5e668ae397c21b17ae1b06979a29  target/phase-06-input/openalex/openalex-work-widened-W1556784394.json
+13f4dc8d1d8937be7c1de0b5d2a5530d61a4dfc00ec697e96f707dfab5ff849b  target/phase-06-input/openalex/openalex-work-widened-W1566273181.json
+a11872aedd92b5b8820afaa26886ca07bdca3aadca7e008c56157fa6a1b3de77  target/phase-06-input/openalex/openalex-work-widened-W1758159151.json
+eae1f1672d282f95797b16b3da9dbc00e2168dbf1191e6c7c804a91538017562  target/phase-06-input/openalex/openalex-work-widened-W1970926764.json
+c73d80d12c34759d1313fb54a68712b6a573c94e773a18d7440de9f9e7641b36  target/phase-06-input/openalex/openalex-work-widened-W1999298106.json
+4a5633527fbb06c6e39caf94f982d407a9867d1f8bdbbc20d9819fd9add7cce5  target/phase-06-input/openalex/openalex-work-widened-W2021685712.json
+f0aaf26423e4efa37d88f551ffc9578901dcb323a21cfb783449e836427ca0d7  target/phase-06-input/openalex/openalex-work-widened-W2050141867.json
+d11a74f02f08a54cf8a2026a52541c30550483f939411581ddf5f6fa2dcafcee  target/phase-06-input/openalex/openalex-work-widened-W2058539995.json
+e2edd780814688e0dfa0eb19a218c1be78cb093154c0e5b96a7b25a65d265b17  target/phase-06-input/openalex/openalex-work-widened-W2113936660.json
+ed46606c694d70445b9007a5df0db63106b8430343c2819223fbb0f297f75a64  target/phase-06-input/openalex/openalex-work-widened-W2124862004.json
+9e8fe3704c1126a8877654ba8bd6d747b631aa79b3d54a4cbf0969f97f340cf8  target/phase-06-input/openalex/openalex-work-widened-W2165301438.json
+8f0fd8a97198b4d4e4f97cd43c8f3789f31741c18da6d3ffaf000c75258a4f73  target/phase-06-input/openalex/openalex-work-widened-W2178761808.json
+3b37e3beea8def2e6176b52304e65a78807d3bd3e0867f0ad98ac3ca18c5d413  target/phase-06-input/openalex/openalex-work-widened-W2761321544.json
+db807cde832fb52dc4e1a24eba3c12aaf5aff74e09552085e9f1cdffa0a12aa8  target/phase-06-input/openalex/openalex-work-widened-W2762050160.json
+cd1f62d708679c16d1428170c7824c7517c160cb7bce0730b13fbd63a3ca6aff  target/phase-06-input/openalex/openalex-work-widened-W2771498260.json
+ba55151a62f45f4e275c6f3362d5c104e202ed97937f893d71797fa38e739fec  target/phase-06-input/openalex/openalex-work-widened-W2945867520.json
+a224016557aa93422104f094933dbca16e3e495644a539f260ccf104bf8c3e52  target/phase-06-input/openalex/openalex-work-widened-W2951635356.json
+df38c4313ee9b7820011c48c9477cf76ee05db6ee65ada8f9114dc2970e2e4fb  target/phase-06-input/openalex/openalex-work-widened-W2970660110.json
+d2d714ce695e8c9546acaa7fa46efa81943e4519e065823f82fe464802630daa  target/phase-06-input/openalex/openalex-work-widened-W3015015751.json
+5482749aa5a983da3cc8486e46a8d52dc9a1ddacef1ce2f5af7583bf8c83de87  target/phase-06-input/openalex/openalex-work-widened-W3024072922.json
+17c2ed467dec63f87ce2e3684a7352a060047ce6571e7fe754f70bc7591a7693  target/phase-06-input/openalex/openalex-work-widened-W3192069909.json
+e479c9f40836347259912f3d5445ce7ce8049b08b4108089b55bdd9d9d17674d  target/phase-06-input/openalex/openalex-work-widened-W3206111957.json
+e4f81cdde1a267783a633f7044ea2f424704d18a93ddb0e780cdef57789d3a86  target/phase-06-input/openalex/openalex-work-widened-W3211093741.json
+5b6714f6c64451f418ac6ddc3c7ec367de3bbe815a41211d8cc9bd5f440b4837  target/phase-06-input/openalex/openalex-work-widened-W4304775299.json
+8782c6b1d246bd65fb9885853286d72c526b8ba522f04c0298804785d03b849e  target/phase-06-input/opencitations/opencitations-meta.json
+b71e81430a235591bba28b740a6650706ee391d3142cb4e2fd1d27539559bb06  target/phase-06-input/orcid/orcid-widened-0000-0001-9199-2110.xml
+569a3a7f28a2e543203ec2ab6d3a8a342d5222785e7c3f632386f6cd7f151799  target/phase-06-input/orcid/orcid-widened-0000-0001-9649-1358.xml
+a008bab48944eb04792475b8bbcd2b343c5e826c3794da296a869d2b643f3877  target/phase-06-input/orcid/orcid-widened-0000-0002-7380-5876.xml
+30c44ede6bb01bc98e026ab0bbd432b5f6b40585b7fb3a6a077b5ad2d2715cf0  target/phase-06-input/orcid/orcid-widened-0000-0002-9669-5067.xml
+d410f693d71e9922ae7e4052b5e4ae3b2b475b703080a48e03ca441e0a48fc7b  target/phase-06-input/orcid/orcid-widened-0000-0003-2123-8221.xml
+
+Count by source: dblp 1, openalex 25, orcid 5, crossref 10, opencitations 1.
+
+================================================================================
+2. RUNS (Step 2) - two runs, same driver invocation except --run-id
+================================================================================
+Environment: JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17,
+openjdk 17.0.21 (Eclipse Adoptium), sbt launcher 1.13.0, PATH had
+$HOME/.local/bin and $JAVA_HOME/bin prepended.
+
+Invocation (absolute paths; no --synthetic-dblp, no --max-records):
+
+  sbt -Dsbt.log.noformat=true "hadoop/Test/runMain \
+    dev.scholarchain.hadoop.cli.LocalPipelineMain \
+    --output-base /home/mngo/projects/ScholarChain/target/phase-04-pipeline \
+    --run-id phase04-widened-002 \
+    --snapshot-id samples-2026-10-31-widened --snapshot-date 2026-10-31 \
+    --retrieved-at 2026-11-01T02:14:48Z --transform-version phase-4/1 \
+    --dblp /home/mngo/projects/ScholarChain/target/phase-06-input/dblp \
+    --openalex /home/mngo/projects/ScholarChain/target/phase-06-input/openalex \
+    --orcid /home/mngo/projects/ScholarChain/target/phase-06-input/orcid \
+    --crossref /home/mngo/projects/ScholarChain/target/phase-06-input/crossref \
+    --opencitations /home/mngo/projects/ScholarChain/target/phase-06-input/opencitations \
+    --reducers 2 --max-block-size 64 --max-author-team-size 100 \
+    --max-pairs-per-work 50000"
+
+Run 002 exit status: sbt printed `[success] Total time: 33 s, completed Oct 31,
+2026, 9:58:07 PM`; the wrapper's `echo EXIT=$?` line was not captured by the
+terminal integration for this invocation, so the success evidence is sbt's own
+[success] line plus the complete `JOB ...`/`PIPELINE` output below. No [error]
+line exists in either run log.
+
+Run 003: identical command with `--run-id phase04-widened-003`.
+Run 003 exit status: `[success] Total time: 32 s, completed Oct 31, 2026,
+9:59:03 PM`, same supporting evidence.
+
+An earlier attempt used `sbt -batch ...`; this launcher rejected it with
+`Not a valid command: -` (exit 1) and no run tree was created. The flag was
+dropped, exactly as in run 01.
+
+PIPELINE lines, verbatim (both runs identical):
+
+  PIPELINE status=OK maxTeamSize=19 largestPairExpansion=171 \
+    largestBlockingGroup=33 \
+    exportRoot=/home/mngo/projects/ScholarChain/target/phase-04-pipeline/phase04-widened-002/samples-2026-10-31-widened/export \
+    reducers=2
+  PIPELINE status=OK maxTeamSize=19 largestPairExpansion=171 \
+    largestBlockingGroup=33 \
+    exportRoot=/home/mngo/projects/ScholarChain/target/phase-04-pipeline/phase04-widened-003/samples-2026-10-31-widened/export \
+    reducers=2
+
+================================================================================
+3. PER-JOB COUNTERS (Step 3.1, 3.2) - verbatim, both runs identical
+================================================================================
+Counter names: INPUT_RECORDS, ACCEPTED_RECORDS, REJECTED_RECORDS,
+MISSING_KEY_RECORDS, DUPLICATE_RECORDS, CONFLICT_RECORDS (+ SCHEMA_FAILURE and
+the oversize/pair counters the driver also prints).
+
+job                                  input accepted rejected missing duplicate conflict schemaFail
+DblpExtractJob                          59       59        0       0         0        0          0
+ExternalNormalizeJob(OPENALEX)          25       25        0       0         0        0          0
+ExternalNormalizeJob(ORCID)              5        5        0       0         0        0          0
+ExternalNormalizeJob(CROSSREF)          10       10        0       0         0        0          0
+ExternalNormalizeJob(OPENCITATIONS)      1        1        0       0         0        0          0
+IdentifierJoinPrepJob                  619      397        0      54       267       26          0
+BlockingJob                            347     2025        0       0       504        0          0
+MatchCandidateJob                     2025        0        0       0         0        0          0
+PublicationTeamJob                      95       85        0       0        10        0          0
+GraphExportPrepJob                    7202     7013        0       0       189        0          0
+
+Notes on reading these:
+* ACCEPTED_RECORDS counts rows the job emitted, not rows it consumed, so a
+  multi-output job legitimately reports accepted > input (BlockingJob 2025
+  block-member rows from 347 inputs; GraphExportPrepJob 7013 export rows from
+  7202 inputs).
+* REJECTED_RECORDS is 0 for every job: no record was dropped.
+* MISSING_KEY_RECORDS=54 in IdentifierJoinPrepJob counts join inputs that carry
+  no identifier claim at all (IdentifierJoinPrepJob mapper increments it when
+  decoded.claims.isEmpty). It is not a reject and writes no reject record.
+* MatchCandidateJob reports emittedMatchCandidate=2817 (see JOB line below);
+  its ACCEPTED_RECORDS is 0 because it emits match candidates, not accepted
+  entities.
+
+Full `JOB ...` lines as printed by the driver (run 002; run 003 printed the same
+counters with the 003 paths):
+
+JOB DblpExtractJob status=OK input=59 accepted=59 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB ExternalNormalizeJob(OPENALEX) status=OK input=25 accepted=25 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB ExternalNormalizeJob(ORCID) status=OK input=5 accepted=5 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB ExternalNormalizeJob(CROSSREF) status=OK input=10 accepted=10 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB ExternalNormalizeJob(OPENCITATIONS) status=OK input=1 accepted=1 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB IdentifierJoinPrepJob status=OK input=619 accepted=397 rejected=0 duplicate=267 conflict=26 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=54 schemaFailure=0
+JOB BlockingJob status=OK input=347 accepted=2025 rejected=0 duplicate=504 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB MatchCandidateJob status=OK input=2025 accepted=0 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=2817 missingKey=0 schemaFailure=0
+JOB PublicationTeamJob status=OK input=95 accepted=85 rejected=0 duplicate=10 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=425 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB GraphExportPrepJob status=OK input=7202 accepted=7013 rejected=0 duplicate=189 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+
+================================================================================
+4. OUTPUT FILE AND LINE COUNTS (Step 3.3) - run 002, export/entity=<type>/source=<code>
+================================================================================
+files = number of part-* files, lines = number of JSONL records.
+
+entity=author-mention/source=CROSSREF       files=1  lines=3
+entity=author-mention/source=DBLP           files=2  lines=101
+entity=author-mention/source=OPENALEX       files=2  lines=111
+entity=author-mention/source=OPENCITATIONS  files=2  lines=4
+entity=author-paper/source=CROSSREF         files=2  lines=36
+entity=author-paper/source=DBLP             files=2  lines=101
+entity=author-paper/source=OPENALEX         files=2  lines=75
+entity=author-paper/source=OPENCITATIONS    files=2  lines=4
+entity=block-member/source=CROSSREF         files=2  lines=289
+entity=block-member/source=DBLP             files=2  lines=920
+entity=block-member/source=OPENALEX         files=2  lines=786
+entity=block-member/source=OPENCITATIONS    files=2  lines=30
+entity=identifier-key/source=CROSSREF       files=2  lines=26
+entity=identifier-key/source=DBLP           files=2  lines=70
+entity=identifier-key/source=OPENALEX       files=2  lines=148
+entity=identifier-key/source=OPENCITATIONS  files=1  lines=1
+entity=identity-link/source=CROSSREF        files=2  lines=48
+entity=identity-link/source=DBLP            files=2  lines=130
+entity=identity-link/source=OPENALEX        files=2  lines=395
+entity=identity-link/source=OPENCITATIONS   files=1  lines=1
+entity=identity-link/source=ORCID           files=2  lines=10
+entity=institution/source=CROSSREF          files=2  lines=7
+entity=institution/source=OPENALEX          files=2  lines=38
+entity=match-candidate/source=CROSSREF      files=2  lines=183
+entity=match-candidate/source=DBLP          files=2  lines=1728
+entity=match-candidate/source=OPENALEX      files=2  lines=894
+entity=match-candidate/source=OPENCITATIONS files=2  lines=12
+entity=pair-observation/source=CROSSREF     files=2  lines=54
+entity=pair-observation/source=DBLP         files=2  lines=83
+entity=pair-observation/source=OPENALEX     files=2  lines=282
+entity=pair-observation/source=OPENCITATIONS files=2 lines=6
+entity=researcher/source=ORCID              files=2  lines=5
+entity=source-author/source=CROSSREF        files=2  lines=36
+entity=source-author/source=DBLP            files=2  lines=101
+entity=source-author/source=OPENALEX        files=2  lines=111
+entity=source-author/source=OPENCITATIONS   files=2  lines=4
+entity=team/source=CROSSREF                 files=2  lines=10
+entity=team/source=DBLP                     files=2  lines=59
+entity=team/source=OPENALEX                 files=2  lines=15
+entity=team/source=OPENCITATIONS            files=1  lines=1
+entity=venue/source=DBLP                    files=2  lines=10
+entity=work/source=CROSSREF                 files=2  lines=10
+entity=work/source=DBLP                     files=2  lines=59
+entity=work/source=OPENALEX                 files=2  lines=15
+entity=work/source=OPENCITATIONS            files=1  lines=1
+
+Export totals: 45 (entity, source) partitions, 7013 records. All partitions are
+present for all four external sources, which is the visible difference from run
+001 (where entity=*/source=OPENALEX and source=CROSSREF did not exist at all).
+
+Per-entity totals (sum over sources), run 002:
+  author-mention 219, author-paper 216, block-member 2025, identifier-key 245,
+  identity-link 584, institution 45, match-candidate 2817, pair-observation 425,
+  researcher 5, source-author 252, team 85, venue 10, work 85.
+  Sum = 7013 = GraphExportPrepJob accepted=7013.
+
+Artifact note: three zero-byte files sit at the snapshot root
+(`part-m-00000`, `part-r-00000`, `part-r-00001`) and their `.crc` siblings. They
+are a LocalJobRunner artifact, are empty, exist identically in run 001 and in
+both new runs, and carry no records.
+
+================================================================================
+5. IDENTIFIER COVERAGE (Step 3.4) - the number this precondition exists to move
+================================================================================
+                                      run 002     Phase 4 baseline    delta
+export/entity=identifier-key/**          245              6          +239  (40.83x)
+export/entity=identity-link/**           584             11          +573  (53.09x)
+
+Baseline source: docs/agent-runs/phase-04/phase-gate.md item 18 states the
+accepted Phase 4 run carried exactly 6 identifier-key records; the same tree
+(target/phase-04-pipeline/phase04-local-005) carries 11 identity-link records.
+
+identifier-key by scheme (245 rows, 245 distinct (scheme, normalizedKey) pairs -
+no key is duplicated in the export):
+  run 002      : doi 85, openalex 80, orcid 80            = 245
+  Phase 4 base : doi 1,  openalex 4,  orcid 1             =   6
+The baseline's `openalex` stratum (4 keys) was 0 in run 001 because every
+OpenAlex input was rejected; it is 80 here, and `doi` grew from 1 to 85.
+
+identifier-key by (source, scheme):
+  (CROSSREF, doi) 10, (CROSSREF, orcid) 16,
+  (DBLP, doi) 59, (DBLP, orcid) 11,
+  (OPENALEX, doi) 15, (OPENALEX, openalex) 80, (OPENALEX, orcid) 53,
+  (OPENCITATIONS, doi) 1                                  = 245
+
+Attribution note (explains why the DBLP partition is 70 here and 74 in run 001,
+without any key being lost): the identifier-key export holds one row per key,
+attributed to one source. Four ORCID keys that run 001 attributed to DBLP are
+attributed to CROSSREF in run 002, because Crossref now supplies the same ORCID
+claims. Measured set comparison:
+  run-001 keys = 75, run-002 keys = 245,
+  keys in 001 but not in 002 = 0,
+  keys in 002 but not in 001 = 170,
+  keys whose source attribution changed = 4, all DBLP -> CROSSREF:
+    0000-0001-9199-2110, 0000-0001-9649-1358, 0000-0002-9669-5067,
+    0000-0003-2123-8221
+So every run-001 key survives; 70 = 74 - 4 + 0.
+
+identity-link by (source, scheme), 584 rows:
+  (CROSSREF, doi) 10, (CROSSREF, orcid) 38,
+  (DBLP, doi) 59, (DBLP, orcid) 71,
+  (OPENALEX, doi) 15, (OPENALEX, openalex) 216, (OPENALEX, orcid) 164,
+  (OPENCITATIONS, doi) 1, (ORCID, orcid) 10                = 584
+
+identity-link by entityKind: work 85, author 285, researcher 5,
+author-mention 209 = 584.
+
+Raw job-level outputs behind the export, for reconciliation:
+  IdentifierJoinPrepJob/identifier-key  245 rows (one per key)
+  IdentifierJoinPrepJob/identity-link   397 rows (distinct claims; the job
+    counted 267 duplicate claims and wrote 397 accepted rows)
+  GraphExportPrepJob expands those into the 584 export/entity=identity-link
+  rows above (work 85, author 285, researcher 5, author-mention 209).
+
+================================================================================
+6. REJECT INVENTORY (Step 3.5) - 0 rejects, no reject directory exists
+================================================================================
+DBLP         rejected=0  accepted=59   -> PASS
+OPENALEX     rejected=0  accepted=25   -> PASS  (was 5 rejected / 0 accepted)
+ORCID        rejected=0  accepted=5    -> PASS
+CROSSREF     rejected=0  accepted=10   -> PASS  (was 9 rejected / 0 accepted)
+OPENCITATIONS rejected=0 accepted=1    -> PASS
+
+`find target/phase-04-pipeline/phase04-widened-002 -type d -name rejects`
+returns nothing: no `rejects/` directory was created for any source, and the
+reject-file count under the run tree is 0. The two run-01 reason codes
+(OPENALEX_UNSUPPORTED_TYPE, CROSSREF_EMPTY_DOCUMENT) do not occur in either new
+run because the payload shapes now match the normalizers:
+  * each openalex-work-widened-W*.json is one bare work object with a top-level
+    `type`, handed to OpenAlexNormalizer.normalize as one record;
+  * each crossref-worklist-widened-*.json is `{"message":{"items":[work]}}`,
+    which CrossrefNormalizer.items() expands to one item.
+No parser, test, dataset or run record was edited to reach this result.
+
+================================================================================
+7. CONFLICT EXPLANATION (Step 3.5, second sentence) - 26 keys, all author
+================================================================================
+IdentifierJoinPrepJob conflict=26 counts KEYS. 162 flagged claim rows were
+written to IdentifierJoinPrepJob/conflict (all entityKind=author); after
+GraphExportPrepJob's export dedupe, 151 rows carry conflict=true in
+export/entity=identity-link.
+
+Per key (claims = flagged rows, entities = distinct entityIds):
+
+  openalex A5004845138  claims=3  entities=3
+  openalex A5020763202  claims=5  entities=5
+  openalex A5023372839  claims=5  entities=5
+  openalex A5037048837  claims=5  entities=5
+  openalex A5037399554  claims=2  entities=2
+  openalex A5039636897  claims=5  entities=5
+  openalex A5046581302  claims=2  entities=2
+  openalex A5050368609  claims=2  entities=2
+  openalex A5057403059  claims=2  entities=2
+  openalex A5068260363  claims=2  entities=2
+  openalex A5076610730  claims=5  entities=5
+  openalex A5078020905  claims=2  entities=2
+  orcid    0000-0001-5542-2997  claims=3   entities=3
+  orcid    0000-0001-9199-2110  claims=20  entities=20
+  orcid    0000-0001-9649-1358  claims=17  entities=16
+  orcid    0000-0002-1554-9210  claims=3   entities=2
+  orcid    0000-0002-5238-753X  claims=3   entities=3
+  orcid    0000-0002-7313-8882  claims=4   entities=2
+  orcid    0000-0002-7380-5876  claims=18  entities=18
+  orcid    0000-0002-7769-726X  claims=2   entities=2
+  orcid    0000-0002-9669-5067  claims=21  entities=20
+  orcid    0000-0003-0048-0457  claims=3   entities=2
+  orcid    0000-0003-1502-2387  claims=4   entities=3
+  orcid    0000-0003-2123-8221  claims=19  entities=16
+  orcid    0000-0003-2868-7732  claims=3   entities=2
+  orcid    0000-0003-4344-0957  claims=2   entities=2
+
+Interpretation: these are shared identifiers, not contradicting values. Phase 4
+does not merge author mentions, so one real author who appears on several works
+(and, for ORCID, in the ORCID researcher record) legitimately produces several
+entityIds for one identifier. One OpenAlex `A...` id appearing on 5 works gives
+5 entities; one ORCID appearing on 20 records gives 20 entities. No pair of
+claims on the same key carries two different *values* for the identifier; they
+carry the same value attached to different entities, which is exactly the
+deduplication Phase 5 exists to do. Nothing here is a Phase 4 defect.
+
+================================================================================
+8. DETERMINISM (Step 3.6) - raw diff, run-id-normalised diff, per-part sha256
+================================================================================
+8.1 Raw `diff -r` between the two run trees
+
+Command:
+  diff -r --exclude='run-manifest.json' \
+    target/phase-04-pipeline/phase04-widened-002 \
+    target/phase-04-pipeline/phase04-widened-003
+
+Result: exit 1, 26,852 diff lines; 96 files compared as different, 38 "Only in"
+entries (all `_mapred-local/localRunner/mngo/job_local*` directories, whose
+names embed the Hadoop job id).
+
+Measured cause, not assumed: every differing byte is the `pipelineRunId` field
+inside `Provenance` (`...-002` vs `...-003`). Every record carries the run id,
+so whole files differ line by line even where all other fields are identical.
+Example (DblpExtractJob/work part-m-00000, `diff` reports 1,59c1,59): the only
+changed token is `"pipelineRunId":"phase04-widened-002"` vs `...-003`.
+
+No `run-manifest.json` exists anywhere in either run tree
+(`find phase04-widened-00{2,3} -maxdepth 6 -name '*manifest*'` returns nothing),
+so the order's exclusion is vacuous here. The `RunManifest` type in
+`modules/hadoop/src/main/scala/dev/scholarchain/hadoop/config/RunManifest.scala`
+is a typed view over job Configuration keys; it is not persisted as a file by
+the local driver. `.crc` files are Hadoop local-FS checksums of the same part
+files, so they differ exactly when their part file differs.
+
+8.2 Run-id-normalised `diff -r` (the real determinism test)
+
+Command (copies of both trees, every regular file except `.crc` and
+`_mapred-local` had `phase04-widened-002`/`-003` rewritten to `RUNID`, and the
+four `external/<SOURCE>/<runId>/` directories renamed to `RUNID`):
+  diff -r --exclude='_mapred-local' --exclude='*.crc' \
+          --exclude='run-manifest.json' /tmp/det/run002 /tmp/det/run003
+
+Result: exit 0, zero output lines. The two runs are byte-identical once the run
+id (the only intended difference) is normalised away.
+
+8.3 Per-part sha256
+
+333 `part-*` files exist in each run tree (identical relative path sets).
+Columns: relative_path | sha256 run 002 | sha256 run 003 | raw equal |
+normalised sha256 (both runs) | normalised equal.
+
+Summary of the table below:
+  files = 333
+  raw sha256 identical      = 53   (the zero-byte part files)
+  raw sha256 differing      = 280  (only because of pipelineRunId)
+  normalised sha256 identical = 333
+  normalised sha256 differing = 0
+
+rel_path	sha256_002	sha256_003	raw_equal	sha256_normalised	normalised_equal
+relative_path	raw_002	raw_003	raw_equal	normalized	normalized_equal
+samples-2026-10-31-widened/BlockingJob/block-member/part-r-00000	3c296768c0caa55ede0f9420f3767eb07186fa4e53ee5f92a55ce3c9b1eb23f0	4daa9bd3f7e0436e5981480a54df916343e4fe4770b93b9b3514a3c8f5af785e	NO	1a8b30112d15208557cf7cbdf31634abf41a229d7d113ddb9412fbe0f338be16	YES
+samples-2026-10-31-widened/BlockingJob/block-member/part-r-00001	3cc59cc1cac59453834258ea97e0fd21f65693f762a5c8f6e6e97cff9ce9b953	76c4f004e46d1ac2ad05eec54d96fc29ce9784ae749698d70935002141472349	NO	e9ec17b5640fbd75db073a237399d5f8bfc9960851f68e8c6d18f3e0dc0842ee	YES
+samples-2026-10-31-widened/DblpExtractJob/author-mention/part-m-00000	e1bf7da90223eef9369b548a686a4a6c8198bbaef67ec235b4d756f9465f1bb0	019af12d436c98fc3f3b03e1b955b476d1389d7778d5bc8cb604dc52d6227417	NO	ae894fea674704f9b8d6133e834e6422d0b5ceee934af4ff09075d965c2b9cf8	YES
+samples-2026-10-31-widened/DblpExtractJob/source-author/part-m-00000	c01a3dd6f445abaa437af596e49f5742fa87f97eebdb146cec42b0d11eb5aff5	b8ab8c609aa137bef3ede5894859bc5078f4ef433b527162894104a1c68263be	NO	3b0efe9a4022c31920bbb0d05d1e4bfe080d498d43537e937bdb3f57eb3ddf0d	YES
+samples-2026-10-31-widened/DblpExtractJob/venue/part-m-00000	5948abdfcb627b26382cecd70da9225339e61447990be242be7b57e772f7ada6	34fe3ababc59649c516ba19a4f01e9367b6518532c3c791e72efb73af213ef90	NO	e9613fb9b7e8b87110341bb8a272efc1181ac536eb0b63db5c18664f40a7fef9	YES
+samples-2026-10-31-widened/DblpExtractJob/work/part-m-00000	88f67eb5d386c2bb5864fa21649260ec239ff1a2bfd23946ed2afde6f90aa12d	e57588f78e0dbfd164b817000c959eea3cebbbdc40c6af1446568ad959a09209	NO	ddf983eaa3bce40c0a992a3171b5aa5907ed0804fd0f294ba05cdaae8448f710	YES
+samples-2026-10-31-widened/IdentifierJoinPrepJob/conflict/part-r-00000	1c51406acb9ff95af5d51967803540154d8a3572fc038d1553af183e1eb32c4c	b702ab088638ed65a92ca40a663df60f11477c338a4478898ae04ad9827dafb1	NO	0ac5ac4c21abf15e28aeebc3762c6d7434de70c881febd0ac13fab040d46d559	YES
+samples-2026-10-31-widened/IdentifierJoinPrepJob/conflict/part-r-00001	a6bae7ea92fb5649ced857728613e80e25b691da23aedec87d6759d6e70da9f6	82bfdac9ad7ae393962a389059241e34631fb79dc26caaf137dd1238b5fd48a1	NO	67830fb201fc4c7e44e3babca3e717eea798d4eaf07646fd8d5d53ee3902fb9d	YES
+samples-2026-10-31-widened/IdentifierJoinPrepJob/identifier-key/part-r-00000	7e282af68a721f5ccb51ff6975cc808855b8f9883719918545dc12c41c81f534	7e282af68a721f5ccb51ff6975cc808855b8f9883719918545dc12c41c81f534	YES	7e282af68a721f5ccb51ff6975cc808855b8f9883719918545dc12c41c81f534	YES
+samples-2026-10-31-widened/IdentifierJoinPrepJob/identifier-key/part-r-00001	0d9a96056f8318b258527d3e8e9fc82b94b0fa87b6d40d8c5da13ded469744e6	0d9a96056f8318b258527d3e8e9fc82b94b0fa87b6d40d8c5da13ded469744e6	YES	0d9a96056f8318b258527d3e8e9fc82b94b0fa87b6d40d8c5da13ded469744e6	YES
+samples-2026-10-31-widened/IdentifierJoinPrepJob/identity-link/part-r-00000	d1e1fc59eea13eaab3ce6d4a5290064cfb685bb7c26059e221c8ac519d5ef93f	25c3462de32bf5b3c569e00fd8a799f2a903fd4fd97710d518110007be6dac35	NO	ffa19b045150dfa2236b64cc23ca70888b930d44da0dd639bfca5514c3296b3f	YES
+samples-2026-10-31-widened/IdentifierJoinPrepJob/identity-link/part-r-00001	9e8e0f47e7688a9f3db650dfffd95645d2f6c6ba79b7d4995f51bead1ec2736f	a5c73f0270107553dce8364be58c042d1662e703546169cfe87159379348993e	NO	28ac769051a39f3f8aed00cf76b29f8b9398126e2103d6f873896992a9251143	YES
+samples-2026-10-31-widened/MatchCandidateJob/match-candidate/part-r-00000	bd175b50a173ad2981016a4dac512afe51c6afe9b2d65dd13ec9826911ce7fd8	de4c278a41e7792d342925af7cc19da3819b69840580367d6fbb9de0848a1bc4	NO	e1737c43a4c0f2b1c127a739f17738c885b1242d33e61ef9f719836d7ea2fdff	YES
+samples-2026-10-31-widened/MatchCandidateJob/match-candidate/part-r-00001	5fd1ab3bb5b44ae3561bb60a1d384dda2edf5cbcf403ef1d9617fa6d58ff3c1d	bf05c4909137b48f0195f240c7bd17cfa45e29577924357672dd3ca3d6a407ec	NO	cf5cf2d4250d0806e799a18a9934e7ecd2ee3b2e4e61fa1449da158943a20500	YES
+samples-2026-10-31-widened/PublicationTeamJob/author-paper/part-r-00000	18f6db0720331416f20d9c09418b185f5740e35d297684ac111bd4b4aad57244	031f76ce20cd81256522f4fdcb182bc0466e88b53ef27fd2ea0368c35f789001	NO	48b603af0251d5e31d932a09a7b559a60f1ca8ab787de24fd1ed1c211660ff67	YES
+samples-2026-10-31-widened/PublicationTeamJob/author-paper/part-r-00001	0bfee9e1737482aea0ac187dcedaa6a59a9f27ae3ab610038fa3890e2a8d7cfe	f0e8d661ec97383b89677dcd7f60fbba28081a12043b3983b7d3509edcb894d1	NO	b7ddc77a2aaaf8e306351d2514d740df36ffa12ebde8e0c57669a83b01ff352a	YES
+samples-2026-10-31-widened/PublicationTeamJob/pair-observation/part-r-00000	7fa18add25e1a58258236e45341ce39cd363789c0e333838c167d4671291edd4	96bc5f1f1b3d497db044f98809db08d7e0f9ccf7c3968d42cfca758d55a4cf7b	NO	f19854ca9157e392dfb2b6de29e38ec3591c7d4b27c9ba104f56a0d7badab6de	YES
+samples-2026-10-31-widened/PublicationTeamJob/pair-observation/part-r-00001	fecf5fa5c058e015421d06bca29e32053621bfce281b8d116f3f036764f09ecb	d6522fe167970a58e764cb69b3ef618ff228eae7f00dcd5c5a6a438e7e55343a	NO	4efcc9a91623606af091920720bcc71233bb646bc0724803266893073a9c995d	YES
+samples-2026-10-31-widened/PublicationTeamJob/team/part-r-00000	423c934fd3a870b58619a6eb798ac20fa0832656fa298574c36ea74c39cf79dd	3f43715080fb5f85cec5d24ba3b1cb19215af584487e8a98f024000a284b349c	NO	5ef2f1d49fbb41548d1b7d1e4339fab2ff1b5fdc0100d17b65a5fc7170e5af7a	YES
+samples-2026-10-31-widened/PublicationTeamJob/team/part-r-00001	85c81ac419b91faa9f7768e615359cbf5f08795e511817ed9e5926fdc5f97a6c	37926edae2c06506fa4f09cfe08d380df18b9cd48654a2ffd14d1d228f9c4f82	NO	a86ef656426ac5357cc071e9d1561d05b6bbb4583ffdfc7e8c9e1fa37f6100aa	YES
+samples-2026-10-31-widened/export/entity=author-mention/source=CROSSREF/part-r-00001	197bd62342fd205c197be84cb14a6bb24290ceca52b9b3ed9b02511e7f6fa36f	f8c74fb75bb4322aceb264c11b6910105749c2c6071189b937558e12e39eb01f	NO	35328464edf089bdfc2fcce4fb84c2c76f42da1d9464145ea52620a7bcc400a2	YES
+samples-2026-10-31-widened/export/entity=author-mention/source=DBLP/part-r-00000	2a74e4276037d968702e279f9e98d5776238247e8a02142a51a5a4af6bebd65c	7458c5ab301451cf637c8d6dcdc3ae043c1d828e4463a2999d062708b09b506f	NO	0763493818e49fee6bf10b9e7d48336b5c38321a37b615b92585bc364d493197	YES
+samples-2026-10-31-widened/export/entity=author-mention/source=DBLP/part-r-00001	6d85486093a5012797afb983f20f28ac74ae56470234d063ba0bfbfd41baf86a	46c2ae8a940005802f4dfc585ee5496b32dc1e34d7611c65f087762947f9a2fc	NO	226f5b550119b766e60359cc9e389850d215704760934098b409dbc29cfcaf4d	YES
+samples-2026-10-31-widened/export/entity=author-mention/source=OPENALEX/part-r-00000	f943872ac9d72be8f5000a8b70dae3ac72a0272bfca80e973ca6f6461326a732	cb57f039b0242b15e09261674602d6a2872273aed130d239e4bbe33a4e2f0fa8	NO	f52db8357562bc8fdfa6b7141d3e68b3b96cdc3ed2c43fe4e412c2dca0fb9979	YES
+samples-2026-10-31-widened/export/entity=author-mention/source=OPENALEX/part-r-00001	d4ea155d84cfdc7713335908bb26c3bf6a1102a099e5c4f6a8b1c7c5df373f8e	6cd85154fa39f920737b19615918a2b58112730d52168062a5206d76a009f035	NO	91736da892d80ff5d7aba241efa26beeda3d1d07f602680c8192996738cf453c	YES
+samples-2026-10-31-widened/export/entity=author-mention/source=OPENCITATIONS/part-r-00000	9c8f6c8c36c4acc5f654514957d5ac5c28c63e748416084736a2ec23ded30405	8962ed3f5d038e9b7feddb7e58220cb8adcc473154611588e2172206935ca0b3	NO	34bae67fdad83346f6d3e607ab7e1e906d9e0811b8611293471794e11a3c5586	YES
+samples-2026-10-31-widened/export/entity=author-mention/source=OPENCITATIONS/part-r-00001	b00217d8146390c6cf0787e48446c9a9204cd8bca440ce96035668338de2b197	11bac5a6025d02166c8c138ba84eac4949a96ae0b74b1d2b7030a01541c317b0	NO	8572f6dadec00fd1151dc92bc53187199932e760f110ccb3a70e3b036fdddb54	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=CROSSREF/part-r-00000	e942d4104709dffa0926e1799f17d17352cbde730016e54e03b7244a93dd3bbb	0b222d4f1cec7fdcaba24a42e27a871a8db463b75a1326084ad10461f3206157	NO	8d788b655498a9332db1acec2076a6608b77ae8616a1b44de17ed203ceaefcb1	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=CROSSREF/part-r-00001	6c443c4103795b9d225c6cba1a230c43ebf5d4bc9ac3b961219be161a2245d9d	43a193025dd3972467b9b95ff779e8e16e5163d9e55b1c60d5dbe339a31f8ac9	NO	7cfb8f62009ba00a8f52a5b40e98ac7b2f827b614c79b3cdf8b1724248f962f6	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=DBLP/part-r-00000	d86b60893745fa2d3c07a5b0c7e2ff0ccaeed9fcc9381021bc2a3ffc1f523498	8513357aec7cea637c473e8375412b6988a55c6f56722b2206da5de323eb8cf3	NO	6629276ccde10d2e14b32de04b82be9909c5c2bd557d29e5338807591d0f5bd8	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=DBLP/part-r-00001	cdc1b9bb2690f74ec2eee75d2a8ca98b172c0cc7e0b757bb03e8883e912de871	96afe9e42709622e0055a68477725d583e31cd6721af5c715d60a043b1822ee1	NO	839260e8237835a0bf6948c4e25e7e4e06a89ebfa4104763dae12c41712ebd4f	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=OPENALEX/part-r-00000	dc42decbf52321268914bb0a7542c5161d5efb022aded01d716b9708d302381a	dc6367fb62e63b2610c17f5a38afa16fda364ed5872798f1a658c9d9856fc21c	NO	797790f5061dd159f321e5b78c604909214026d8b6d0556fd09055a090ab51d7	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=OPENALEX/part-r-00001	3cb0b67d1272bbd6c0fab9a9ecdb375be470efddc798217ab786221907bf9111	c56bd485fee5d09da68a996e8bfdc47b02eec8c2d8db65fb740c9781439b92fe	NO	5e253cd2252928978176d823ad1655000e761a85cb808bec784758603966d7c5	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=OPENCITATIONS/part-r-00000	430da1bf2045043a40244dc16116611ba53871725b72bb89adec4f5afd4d05e2	57e1d47bd7017372aba8324f02c47c0e1bd6088485b7ca96f9fe0eed73d60d5a	NO	2d246cb27d783d69c5fe779a3e84650aad4fb2318c3178defe154f158ab2f8d3	YES
+samples-2026-10-31-widened/export/entity=author-paper/source=OPENCITATIONS/part-r-00001	468ccf583287c0712735dbd4c0f009c376aadc59ed546fa02a35701fb85f79a3	ef6216d1ef3f777fdfb0de37df785f6a182df9815ebc55ca1893ad9c19403cad	NO	a7910e09161356cb2f2ba0cf44ba0cfe47c884ca5865ba58df3640da3cdc9a81	YES
+samples-2026-10-31-widened/export/entity=block-member/source=CROSSREF/part-r-00000	24d376717b4fa2d315a743467eebe1a9b22942e46ab73e5a1fc73d2bbd9263b4	374ab1a791bf45680f9c0712b43255994744d2a252d496a2bb4147585ef88558	NO	d1cf37d7cac9a1526f82b4661333aaa4266256fb50625196adfabe5f5f3eac0f	YES
+samples-2026-10-31-widened/export/entity=block-member/source=CROSSREF/part-r-00001	b90d5b44c1ac8ca1a210a388208b516085a64023630b56f44f3d325069a8367c	d96287a044a94ae6017c2ae587ea7954df3fc382d8b0195e1e81dc734e20d7ac	NO	6d97fa8dfa4628163b727bd8b6da4a97b69b9cccc821f4721ca6f648890dead6	YES
+samples-2026-10-31-widened/export/entity=block-member/source=DBLP/part-r-00000	76cf02636ffdabd3843319672500fa2499718e429b95374f6d1d6ca9ea8e570d	1fb7a63e47b893c3349866c16e3cd508e2ffae1d30754d1787d0edb163b69764	NO	878c49eabf3362f6deda6c6a1913d792d9ea619a33b76c892c8cf389955d2d03	YES
+samples-2026-10-31-widened/export/entity=block-member/source=DBLP/part-r-00001	c46d3301f1f04081b45b7ad75f9684d647b252827ae7fb3088c5533c388b829f	1d8fee1a1f5a51dd359cb508facec338d90c68f7389221b70695b501f80f8928	NO	fddebf9f82f629be12b8b29de97a55497f7c9091d9e336ec3257bd8415cf1464	YES
+samples-2026-10-31-widened/export/entity=block-member/source=OPENALEX/part-r-00000	9cc8b6d039df4c971b498d99cede47cba336a736f095ec6da25b6ed9e2aa7303	f0d41c91fe59979d5df34910c2d3c6c9a8dcc005b84ac8eb8331b4ffc20e1287	NO	234920aa1c90ff53ce54bbf6062451f72be97a01074dd34f492b1c48294c1a8e	YES
+samples-2026-10-31-widened/export/entity=block-member/source=OPENALEX/part-r-00001	f5229b77c2bcd026b8993ad5594a581d570815424ea381e1579a18610fe0337d	de134d5e3c65d9c680c9e0af181a412c2df27a9c32ee4a99a9a5ba1e77ec1ed8	NO	6ebef522088397dd05fa79b73b0533baa3d52669d4a9ecaad00e08012591416a	YES
+samples-2026-10-31-widened/export/entity=block-member/source=OPENCITATIONS/part-r-00000	1db151196bd0ca5a7bb317f2a3482f311129bbb620b37b7f38776394f2929595	fa8bf5813d73926e5ab40bf4038dfede1f4c82d35121c13983367a7045f8f229	NO	24eae81e4eee34a1b90cd5cfe02506d8743448b6410150e8b94d69dd0f0f0695	YES
+samples-2026-10-31-widened/export/entity=block-member/source=OPENCITATIONS/part-r-00001	d85a140eed3a7f2ae35e3193c1f0120f1de76fb72c9f8d29b02a7ad3b57985be	0e94cad9809dec5552991d92c3fa25662d86c2b6cafee53e5cb2e4ccf734aae7	NO	a1d313baa041885a97574044e65afe73e8da2c86ce20d53c083daa36e3946f1f	YES
+samples-2026-10-31-widened/export/entity=identifier-key/source=CROSSREF/part-r-00000	b378d4d1b27747f62bb14fcf3deb173a76e6078c49c2871f89199ecbc16edfd9	b378d4d1b27747f62bb14fcf3deb173a76e6078c49c2871f89199ecbc16edfd9	YES	b378d4d1b27747f62bb14fcf3deb173a76e6078c49c2871f89199ecbc16edfd9	YES
+samples-2026-10-31-widened/export/entity=identifier-key/source=CROSSREF/part-r-00001	72dc3f3c06eaa458cbfdf4755126d7b59a0de2afd536737089b5f8c390785e20	72dc3f3c06eaa458cbfdf4755126d7b59a0de2afd536737089b5f8c390785e20	YES	72dc3f3c06eaa458cbfdf4755126d7b59a0de2afd536737089b5f8c390785e20	YES
+samples-2026-10-31-widened/export/entity=identifier-key/source=DBLP/part-r-00000	84fd4152fc70a1cc920f77673b08ecef1109e1648c44cc5b26813bd5cc1a6a8b	84fd4152fc70a1cc920f77673b08ecef1109e1648c44cc5b26813bd5cc1a6a8b	YES	84fd4152fc70a1cc920f77673b08ecef1109e1648c44cc5b26813bd5cc1a6a8b	YES
+samples-2026-10-31-widened/export/entity=identifier-key/source=DBLP/part-r-00001	ff358468cfb1eb429cf6e957dcb7f1dc00c82be257200958a5d63085ddc55987	ff358468cfb1eb429cf6e957dcb7f1dc00c82be257200958a5d63085ddc55987	YES	ff358468cfb1eb429cf6e957dcb7f1dc00c82be257200958a5d63085ddc55987	YES
+samples-2026-10-31-widened/export/entity=identifier-key/source=OPENALEX/part-r-00000	51be0750abc4b777739c8ee2edca38c68500eac6e97b1cb9447c39c43bc51ade	51be0750abc4b777739c8ee2edca38c68500eac6e97b1cb9447c39c43bc51ade	YES	51be0750abc4b777739c8ee2edca38c68500eac6e97b1cb9447c39c43bc51ade	YES
+samples-2026-10-31-widened/export/entity=identifier-key/source=OPENALEX/part-r-00001	f051a561e0f9fb85bd984c96006e1ab31d80c2561f3dcfa4044e503443e2e148	f051a561e0f9fb85bd984c96006e1ab31d80c2561f3dcfa4044e503443e2e148	YES	f051a561e0f9fb85bd984c96006e1ab31d80c2561f3dcfa4044e503443e2e148	YES
+samples-2026-10-31-widened/export/entity=identifier-key/source=OPENCITATIONS/part-r-00000	c5242a1f96add17804fbf37ab4c0cb1eb033b7d9517de8767edb9a8d30bdf690	c5242a1f96add17804fbf37ab4c0cb1eb033b7d9517de8767edb9a8d30bdf690	YES	c5242a1f96add17804fbf37ab4c0cb1eb033b7d9517de8767edb9a8d30bdf690	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=CROSSREF/part-r-00000	96b6e417c08e6271727516a390955b0f55b25ff32c97575db415b564b7fb03a2	63edaa3e1a212848740e71ac34a922496d23413571bfe54c1e950de775e15f17	NO	58505d138791340c14483405e51123a8f7dbc514bbb072fcb4762424bec69900	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=CROSSREF/part-r-00001	e62c407211c200f7df7f3e4d360e5e1ca6b2b9ae60a723d2904ff633fdcdbfb1	8726f8e7b149741f274b3c0b16aaa0c3ed03ee89801115acb927cdd9194bf817	NO	2e8570ad912f854d659f81f1d0f91096afd278155679216728fe025605ad2857	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=DBLP/part-r-00000	0774c5cdf99d9f19fcc685600a877ed43bcfd7edfceadb0ca87b56b58eb16c2e	765f265c9207f2e323c5db668cdff0938b29eb5d7b44fece3d6f4222949c5865	NO	4627e3d7a23c3b77a66272c32d2c582ec3c8b8207286c50744ef314e1934451c	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=DBLP/part-r-00001	a16b07b6c34a40b3682fe188cb0e8cbcf8a1fc38567b67f2beed9382b39da33d	0ad7bc807c9e2701f11a1cf08560a93da7656a8cdfdb9382b5cceb99f6198747	NO	db6f4b25cbf00d59eecc27e853abd2d5abef78bbd93fe48717fc0cd71f662950	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=OPENALEX/part-r-00000	1bb4a53002058114176c3e4d7f22ae8f3bf7159d7df543b8f6c567b72c3b9736	99ddc640be82fb351987fcc74a7e056fc609018baae2297979e32f27848828aa	NO	9091a5d7257537a89f24d5dc027b8db636a5f89050995b5353d90374182b8f6c	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=OPENALEX/part-r-00001	0d42158d4e9013696c9ec1d96e39854c493fdf06307caed702594a2ad6c21c1f	0b58b2ff5e5c420273aa3643fc090c42038542aab64c04ec9af60a12b7592049	NO	6aacb5d8f90c8c040053a0f56d91f40cbe5a615a1333bcfa02b8a0b010458db8	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=OPENCITATIONS/part-r-00000	9e1f8544c92308ad9f01fc51153ae64a5549daacac72de3c1ac25b96f05136ea	f747887aa01f84922f2b13b2312d00a38156015f89a96835972a4ceccf385d0a	NO	6e08009111556dce2376b11815492e57d759e747a8b8fc886b0b4c9a4ce387b8	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=ORCID/part-r-00000	c729e876850a82da0479de8bdce1734429f7ef5ac2b6e1de5cfd401a1176cf6e	a15a156db66c754df2cee4bae2bca13e72aab55e1d1781dcf9a39441794f3898	NO	35ca770903d01c8e7763713961656c0791b5546f7d1c5a826150b23670801569	YES
+samples-2026-10-31-widened/export/entity=identity-link/source=ORCID/part-r-00001	56755a6166523c3712080cb248f56d51e348240ca5cf95aec2c680c564a1d490	38a64198980e84e59d613ab5d10556e2a94af85eca42dfdffb203105c3be6aea	NO	88b99bb0a995b4dcf2ba98999751b62c8f80b9eff1a2d8e921eef1f9531dba22	YES
+samples-2026-10-31-widened/export/entity=institution/source=CROSSREF/part-r-00000	5c08c900e4c734fa46af4be49c7104631c2d279f37b7d99b2af2c7541373cad8	8c2b31954eaffe24fd59f13511f8eac12e2fb7e8474339d4effdff84037e4c0f	NO	b549e138f6c59a96b31e107b6fa1f2c982556e5245a2d72d433fe693a0ef205f	YES
+samples-2026-10-31-widened/export/entity=institution/source=CROSSREF/part-r-00001	1946cae7e65f892387dc9c439212278e130472ebab9d6e7ce60a57dea5003db2	1a41b5c8ece64d565c9db4a5f843b8c827e4acef19075281badef7663944c3c5	NO	9c06854218087b2e45c1fc134d01be4ae52914436b3c22c33749d3e747e88180	YES
+samples-2026-10-31-widened/export/entity=institution/source=OPENALEX/part-r-00000	a35f82f824443b0b063db3242ac07d7c76c6876e815137975a4faeef3e2c65fe	a6015a653cc9404e1aa54de8a462b4da5e4182358b67b54761af1e2d07764f29	NO	b0cabc9dc81ac414f98aca3424c4f480d4a2ae96ad8154b4c715baa9f03702f3	YES
+samples-2026-10-31-widened/export/entity=institution/source=OPENALEX/part-r-00001	6e73d9872a8ff8c0357fa3a1a0d7e6f1d99586d675e197e379365902f6efde6a	325b2dd614c8b2cd20c431968555990f326fc71e450871de3da23bc711872cdf	NO	fbd46b9b5b8954991b42625678f7b21bc581beafac429198324a1e82aac2fd20	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=CROSSREF/part-r-00000	8e4ceec3878c35e65557ae498540bb6612cc7fc436ef2d75ee2f0ccaf46fffa3	d4e95af312cbe49ab086de58c2ef0653009745a0b516d1d1d1f48cedacb268e5	NO	dd4595c618b78fbbf5a238f2a34fc422450024df6e76ea48b86a8c7c75e3892d	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=CROSSREF/part-r-00001	7e567f8542a1c75ca2d12cb8037fb53d99f6b46f1db9f1e7f89e58339253c6cf	da688f638035a13073c4edb43d61ab2e0072b8b4774f0bb126eabb0c263e52f6	NO	418b583dfe015cf0c70b4c3e266a97f271cccac2691b9f21889c0aef43367ec5	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=DBLP/part-r-00000	2608d32e5a9ee68fe99d414257d1af4e13a1a5b9072bb66a98b6403090bef0f1	eecb816268a094c23eccc1ed7118018a14900b050da53648f9e23f216a364525	NO	5bf9a89f8c5bd37f15a9e875da1f507b53799f5c30ccb834ecdd87cfbeb907c7	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=DBLP/part-r-00001	727d022ce91cc7d62618740d9ef8318678d072e578146e02e517f9db63626463	fc4384b128cadd4bee90ada64c3a540aeddbb61b0af75544bb9639f35a0bdb5a	NO	eef9f846a6d7e9cbb9f5dd26a206f98441a0384af2bbba927c994f5319cc8003	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=OPENALEX/part-r-00000	0b82be4f02ef8bd9e9c0ccdf1248f1bb9f7fcbde880879dba8921296a596fc24	a7fffdd96dc422631a4e8ca35c219487f80e5d115ce72036ece0b864f112d854	NO	69b616c72c915337930efbb4871bdde19d14481eb903af7575d37c0ba8fc6b41	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=OPENALEX/part-r-00001	e6e9330d18cc6a272b91fe4c9a183d4bda0a89e1e472d2f130368a11c4df3fd8	bb41a5231d3d29bddb181519379444a96bad574b2d419f4b50ad2a07338cbb57	NO	c739090fea5e692c2f051762d11bcb9fffa1affae6c58d00c99447c3dc1cba4b	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=OPENCITATIONS/part-r-00000	548fd206a04390644e3dfc88ab0f6e42a19e1def0a862b2952243c69f00308b5	c9182d21f60cc1dee8b80f9a0060d42c6cbee77992c1c1a3748cc27c208857c2	NO	6e01a51c39a8375a4e033ad0c0c424c1a04ca3a7e8bdb4b648dde966763455fb	YES
+samples-2026-10-31-widened/export/entity=match-candidate/source=OPENCITATIONS/part-r-00001	ff6baafae1c57a7f9fd25969a0f8eb0ed0c24e32ebbe214701ad72271639eb2a	4b2b02285c30ba57da876f3bf07fa8a79b646c9efb3274605b985d1c76a636c2	NO	a2bfcc7d66e7e5515c4034fb9854129e459c0901c5fea503a28cd4a70d941985	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=CROSSREF/part-r-00000	1e6a952268d5e54214ba0eda73e642181ed6679cf3ae8f4f5c1565ede9be9049	daaea45e1545f0a4d5b1abf836c233bb7755d838484942505b95c37c90bfe26d	NO	624cc0bf63610b14a8ad8233118ec8c513457d69f84da986caf7d8ab44e61513	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=CROSSREF/part-r-00001	cd855f0453792832ab2750eeeb7388e0b05d529df03057045cd21c87a3276ad5	3db995cc5b52af473ed2a2325ba3dd3a1d45ef4553ee79fcc1a24e456474a93e	NO	561ad0070b01c20971702812acac5cbde0b5b9558c9d2f8e8c78c6050b6267cd	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=DBLP/part-r-00000	21c0841cbd41bd5d6e34864a920bca7b5641d9edbc213ace2a4e596134a2c5ba	c4d02e0f81a5df7a14f9974dde4296616253fbc7e2d00233e82e9235a69d7386	NO	b16979db75077808fa47a177fe4b0855d85f62dac175167009e6ab3a298a8b20	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=DBLP/part-r-00001	9158cb253f465048f3f3af8bd1d48c346f0b1591a6086933367222e574cde362	0f9fe75903ff0bcf2609e235803d3668347b5bd20afd7450734a72aa2f180af4	NO	d60edb0fbad939ba0178f7d66fb1d1bc0f74bb69e55bd2bdaf323299ef693f48	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=OPENALEX/part-r-00000	3f601dc56572f966f1229e897c90c3f29559b2dfe40c6e880c33216624dd6c23	05a342db9b8ac8ede3a27a69c07383f18d433e431faa910b02863b91d615d4ac	NO	ca92b8476c416412c50f8424049285dbcc648bb25c7daf045c4e2cad315c6a44	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=OPENALEX/part-r-00001	5a27ebb90d6e2960efa28a3c473c5c0959ef66c21976d62cac81f5762fd63741	b4b88225faf7a4273bbc7ec3efbeaad4f03a5e2006c0ecf1aa9212e8ab4016d8	NO	08d97138b44cbc388c606805e4376deda682775f2f797267f04449cdbeb6fd34	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=OPENCITATIONS/part-r-00000	25eb1c3019e770f95d58b13feced1128258b6255e51ab06a305b0feb16b94480	51957c086233671b15f93baa3439b201985d65ae5d4c9ce3d201e70e35ffac49	NO	b7736c83e3453b64d4aa062c4de2b003bb56ddd42cb00c46307af04649bbe4cb	YES
+samples-2026-10-31-widened/export/entity=pair-observation/source=OPENCITATIONS/part-r-00001	71719a280c02935aaaa854e94f815c18baeb3e647dc68428e562f74cc906b558	bc32c77222bb924d36fa01d4c41d86be56d1ad0693d764e97ac7c9fa094e15a6	NO	923022840e78613fdad184dbb2d937cdbc5b2ebe91147723adfd436adc200a19	YES
+samples-2026-10-31-widened/export/entity=researcher/source=ORCID/part-r-00000	96cf4a715519b2b040aa83ddd3fb61c84c18fbdd112be9195330437787d9153e	e65965da7b2ef3906502318b9493a5010e3c036391c0d414493178384e14d663	NO	942b8518c705517bdcaa64beb1f761dad880d7148fc300ff7021bff313d70531	YES
+samples-2026-10-31-widened/export/entity=researcher/source=ORCID/part-r-00001	1451f198cf61765fad6bcc5756f8cc9b534f70df77e9ebd620eed535b757415d	4778cdd773a3dfd37e61e855f73717d840f57914aa5c058d6fafcacf1bdf74c7	NO	70bb5b3b76ca0eece17291ac08e436c2c22d1a9243c38659f5a8b2334a2e82d0	YES
+samples-2026-10-31-widened/export/entity=source-author/source=CROSSREF/part-r-00000	0db58d4f3e2beb3ec9d9377d5cdbe4e3daa8c879db17ad161b60c9392e9e3c1b	3041dd2c3c22af7afc1c19b29995d104f6d7360f3e62a950722f9285b5ef2045	NO	f4cf47ce8b6c8429671b63bdc5bda02d3c0dfcef2edf6dc1ff442ae4e1022a25	YES
+samples-2026-10-31-widened/export/entity=source-author/source=CROSSREF/part-r-00001	236297223985a87c09a5c878b70cf3e4d235a93ae263c2e87c3f0d390c201d97	5cf1d87187b5237ba1d2a7d04519ae2994a34d981bcf44ca877dfd36131fb51d	NO	c764dd885a6f57bd2e27cf04decb1d6a434cdd422a45ba1989fb430214769a01	YES
+samples-2026-10-31-widened/export/entity=source-author/source=DBLP/part-r-00000	e9b8e97855a8f620480cdaead1c34126ff011506c038296c4eeccc359918a292	7cee7359f77b5b2fd21d3ca65daa4498e3cf9fdc333df146bc436c88100b776c	NO	07cb92ed4795843e7b305a2e5a564da20db1c13f3677c0500d4fbafb5debe295	YES
+samples-2026-10-31-widened/export/entity=source-author/source=DBLP/part-r-00001	2a4766372fb08736b146fcbfdc2f6a1607e1aec4cf16aea84109ecdb24219f0a	1d07d6446071760cacf0636b18749dd50ca4c633aa642728afed159fde1be26f	NO	f4da6e08b0512ccc70515e4c387df23b8a8ac662d6f6201e599feddefadc4f4e	YES
+samples-2026-10-31-widened/export/entity=source-author/source=OPENALEX/part-r-00000	702ef542706ef93ddc0e3c24274ff2e0a0787a16768a8c1e0b6ddbf313a0a210	8270f528de6c7b696541af1cc74a372ec24b2c6863e78b1aec9e957ebebd47f7	NO	e8cef6b405b3d5216817987d601ed9b72edd88261a151f667a12957caca05410	YES
+samples-2026-10-31-widened/export/entity=source-author/source=OPENALEX/part-r-00001	16b58e5b37861ac608e13b1134d0c4539ce11da4597548c8545d64273ee8932d	e98b1b3203ef4606f4a59d4bad08a4d5078a3ac82a152042e207ddb2f6713fd8	NO	5826c645ae65fc73c1fed3ff95134c0050c5717a559e07fbdfe55c7d224b439b	YES
+samples-2026-10-31-widened/export/entity=source-author/source=OPENCITATIONS/part-r-00000	e66e842d9ee5f81b1612a0ea44c7333ca728059d19280b57497e87a4bf8d0b3f	13540de4c4ecd8337b44a01a1d012a882aa39ae4de77294f8ecb88ea4630ad19	NO	a44f02a6bf8e8361570079ccd9dd060d3f2fb983f536c92c257ed767240ccc30	YES
+samples-2026-10-31-widened/export/entity=source-author/source=OPENCITATIONS/part-r-00001	79c45bf981ad4b1cca61b5e9191e9fe0d21ef135f55f1fbf2f67fa729b1b762e	69c1e63d3e933a37e6f0be3e5f34ad8ae3a7aedd7576e5e5b089ed929f1c1d74	NO	4138dd60635b56a9ce5b4237ae4aa513a378668888bba8836d861bd3121259ec	YES
+samples-2026-10-31-widened/export/entity=team/source=CROSSREF/part-r-00000	1f1cb91dc4d54d992af3298531450400387c2a56c46905ff54be017faa43a767	3c646f63a166a09b2f820b4e8d9e2c1fc6cd4ef5d5829642eb99487aa3a406ff	NO	349f8407407883ad0d44fbd22b8645b021755e340f407de564af1aae9e7e80bc	YES
+samples-2026-10-31-widened/export/entity=team/source=CROSSREF/part-r-00001	f33938147bc612aef802e5abf43ded1f99319710597c8e58bce8d0ebff117391	754aa1073f5123b2816f94ed1e284a9f83549836e630ff0d3607488f0f8c37ab	NO	9ba3630eb40e6b7d375162cc46904b7f67762a54e28fe42583be44f84030c381	YES
+samples-2026-10-31-widened/export/entity=team/source=DBLP/part-r-00000	171ea5d1f8d5e36d17de6fa10e7df151d55a10142ec36f7c7c6f0b1fb7a29ec4	6b1fb968d65a5c216f9e23db96095a65eb59a2eb983e47031d2c8fb0e11e5615	NO	4142dd403d77d7785c8bdb8f39e4dc2360f0166b692ec6e4767b2e3f38ffc442	YES
+samples-2026-10-31-widened/export/entity=team/source=DBLP/part-r-00001	3763f201349bc0d81bf444d19bfb75ee6212ed6251fac8bdff87f4f468fcfb93	9bab4dfaf37018b36aa66e0bb94f77c8372a5d7df4499e2aa3658721b0fe0009	NO	5c3d04ac5c8134459f40d9853a9850438141b04baf8e7a62079752c8c1b8d6ef	YES
+samples-2026-10-31-widened/export/entity=team/source=OPENALEX/part-r-00000	6494af9d1a4aaadc59d0068ee47b84a9285e20fc52a7d5a4615e40ce7a81f803	f1a873b6f660cace20a9f7b657d82f74a49a5a0a78f61de47daba58d24987f45	NO	fe011b54c14d01d86f70261ca4c704b004f62ac89ca41d601079353df72ab83e	YES
+samples-2026-10-31-widened/export/entity=team/source=OPENALEX/part-r-00001	769a8145819418e318337a6dd91f01130f7138d6b8dc0e5f4299c8ff7572412b	4b1f8660c764a458c1e79951bec52c466dcbceab605c502fefb9fbfacab87238	NO	1e89969aaad237d9220125dd15c00580676489fd0bba5585501144655348a1c5	YES
+samples-2026-10-31-widened/export/entity=team/source=OPENCITATIONS/part-r-00001	1692fed1956e68ac18eb7a62c14750b742d98f258c0e724de9f0f93916545311	7c6ebd8347253583e59ddd100ef8b7329aac960d84b0c994b08d0407adbb6257	NO	998b7d54f6c6e12b8c3a61ca79627e18d776862bfeecc36c007c7213f5a151e3	YES
+samples-2026-10-31-widened/export/entity=venue/source=DBLP/part-r-00000	964770074a4756772d979e690509aa2a6229d5be8016a91453fbe7eada79b5c8	9e7972be52f5eb363038057087c8fda23ae894a5e685e81cdd588db20ffeeb34	NO	fd5230223bc03d6b95cd2cd8c7647a97c9f068a2688618d7b8ae25264d951ff2	YES
+samples-2026-10-31-widened/export/entity=venue/source=DBLP/part-r-00001	cc9334d57d687de1d9c483d340e47396d235f57e2a63cc9b73067c3d18ad1d85	3280ec4b53b511d2d0f5bf37b9108585a39d4953dd22117c3cb6a0819c3e087f	NO	57258ae7d1bb56d58a80a329ea55d851034d83b1b514a1e473e41437e104e61f	YES
+samples-2026-10-31-widened/export/entity=work/source=CROSSREF/part-r-00000	0560879bf02ffe123f7bedc83cb8fd77fb779ba45b3cf35de8fccd086ec4c541	f709abaeea5a69cd5eeebfb9ad4aac2a3fe8496b0df1ee1828ca062973793a45	NO	2fc0c706c35fd245d13e3aa7c5b811e6049968580a97079f50b87ea2192411c4	YES
+samples-2026-10-31-widened/export/entity=work/source=CROSSREF/part-r-00001	46811002eb0e7d7fba1d770ceff8fdd3090dbd8fc27aa86635fd3681843089a4	a6e2a09eb7350a0b27df0b25032781b2db117f5b3f84e84a6906f9d3bc060a6b	NO	ba52f24a81169e7b0a3dad1c7f00e902170a237644266209eb4c1f47095a8fb5	YES
+samples-2026-10-31-widened/export/entity=work/source=DBLP/part-r-00000	a9b6499b67642a59df9feb0cc8953a2bdad00b826398262f6a947387b3ee497e	6cc9983c9a5e6960b4c6589b8c84a9dffc9860a107bc85cf403ffcbf890477df	NO	297636d00e63a5092eb0ddaef4f1f25029e74fe06bf816cca567e3f31d989162	YES
+samples-2026-10-31-widened/export/entity=work/source=DBLP/part-r-00001	d083258faa78700e9f981c472dd48dab7a7dfb74c13c8169434b52088d1b43e4	7f45048d5dc2fa98f1faced1e080348cba30b7d2def8eaa67b9754f07d12b913	NO	4ce133a3aa979597a31fb7caa1fa5976e7e3e1801fe025a90e4fe04f49c9162f	YES
+samples-2026-10-31-widened/export/entity=work/source=OPENALEX/part-r-00000	0806ab79ed5b9c087d67c5843cbe48c3d32164e3ff84b652aa8e2937f0683b6a	7b77cf2369d9e1e466f85a03156e98c6ccea46b38543370022461e83e546a16d	NO	7630cf701b4a2777d9d74b12bdac588a71559b25194e0e60cc86201fd871aca7	YES
+samples-2026-10-31-widened/export/entity=work/source=OPENALEX/part-r-00001	0136ae6e775e510391d8c7b585289a07b78010ca2d08c23e1f8a21ceaaa15ecd	d2124907c7caea747643ecf8316d61646087e39527bd2d8b7516c6d9bcb128ae	NO	09bd434cfc0cbc29f3351a799d94413d62a0d70b44c1dbedd6ce288942df769d	YES
+samples-2026-10-31-widened/export/entity=work/source=OPENCITATIONS/part-r-00001	78a2182f6da6f44a520d22bf874d6f1ade8dec0b693576346c6b1ad0d923c3e6	8645893031ca057aa35d855ab3e18428484d6e71e9e8af59cead00af3fe172a4	NO	2000ebfac27e003fa125b2563ce0ffb9c46fca3c66772c20785eb6055cb1fc1d	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00000	297b945f79220c2b9f67a245e30a0309a085142ae6786128a093531cb14b1f25	bc80922e0163bef05ef822b8d6a411ea537e8fbdff0e03740301976e026a4931	NO	169c22fd6ea08023779e9c8abe0bc45903b0fd4097a3967319f5cb5f1943d188	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00001	c4f5831ea89c34f0cb8f9a766fbd97870f7145fbb0fa6529334f2457c8cf74ab	cd7fc32d159db397edb7714447149f19a17deaa852e87f80e2e9d8805b36831d	NO	4521c5ff0fbc69a16899d97cad02f8d2c063fe4219ccba738886812b5a55e9c5	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00002	21144ffad0b8057c9551f457a725116744d640deb56fdcca5243ee6859c9e30a	3071e9c634e8c7bd984f416251e4a77025e7e80cc95ea2cbebfc7563c0df009a	NO	48cf510fd8f99003e2438d487c3c821aecac11b76c84b656bd7a4a6e5f8d3f37	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00003	fc274c942a2904010d16538129c66f7a4b8ff5f5e95394bc564ceeaca6930947	069d111c0e2670e0d5907178ba47a99993ecb5a13a20912c014d1a187f6ddec1	NO	f49cb4f5692dcf02077ebfc6036efa60d3941980e03e4b44fd4b82663a3529fa	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00004	a7c480ed7ec2f98a434f610264d0f091e059a3547165229e580ff4d60405f4f7	d48c5e870307ec297f13ad1142c7affb45a35378ede744f398de2cf32957db65	NO	028f46b696765c5d080631cdcd38c2267a62e4ddba9e8f9c2683bedfad332212	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00005	85ff7c46dfe962b7eb4e60ab315c80c70e31c59ef3e5944f1c5c00ab623e4603	91339d698397ed8d79755402cbe2b72226fb314a00e207d00e785cccb44c88a1	NO	f4a90d6f59d90ade5616452bf5030f428b3a6f77158ca755d6fbfd895221d7d1	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00006	6d5c66a8fed875298a23dbc3690091fd799fbc0e9666d98bc348db3c7ea73669	c79b03d465b6c104ef024c5df02e0974aa571795467b605d5039a716d8cbad03	NO	2ffd5e8b3247f16bbe7f926509e62fb7eae64a4b9621a036f8f6742b1216c79a	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00007	42842a900e063e5dfb3187d0da286166a647a2edf19accb05bf7dae283e070af	9ec8939a4db6de7eb682be33454a776dd39c71d8685742c898c3608569964a6b	NO	b581b038a145ad40b3eaacb34ac22cdf7efe6eb58c6655321d04b99a649530e6	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00008	5c0a52cd1697cc11e1557f700821d98562e135988da2e1d14489d98b54f95cee	3cfb3c3f9304c6ea8a51369f060cf7a1f68e713bfcfda001c6fb444ed60e7e71	NO	988fa1f602ffec733adf754bcc5ee960331d3096ced907e6f959e6579ac50215	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00009	fca00fe4c4f19b5ca7505e3367d15a85054178d1694cf845993609d3707b6747	ad9b275261497d9a2d6909460c77c0404605e4d7629708a9b3e18b9aabfaeeb4	NO	69bb4b83db0a58384eb3f94677e7a35fa902edf146484006ceb968bef1033bf7	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00000	99b31b031a93eeccd9896f4e4b170d8ef2114f46d64d67bc75c58845633af622	8f81ac1381470098c8da2772cffbcf1aafd7c0dca419c3b92b2357ca3970bf41	NO	882ad17e03e6c76edd90f0c8321af6ae1224b4bffb8ef8bc5f1faeffde4842a5	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00001	63bf278252edf2e57909c996581d325d305778399f821c1156a71cfa04f689e1	1659eec4a492341dd979f56ffdf58af5d02e2cf9f1f943a962fbdc5215f99383	NO	de48e404ee3f6e0df49d8eeff0feb8f63cc73d3c77c7d839c224e8880204c27e	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00002	230e6d272f77b50cbef40aad0392d18408a25380f5598475ccb70804df41b713	cd8d7be2d59a076149d689c71c2e4e4ccb78cdc5eb882827c430fdc328765256	NO	c22e08c4cdcdfeac24e2d85bf6df2ff843a33a9bd4fd5566affc709bf9894208	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00003	d8a3ee19b9158d10aac69711b30af3f854f86ec0d344e697f0f297c7237094eb	28a3dfbf9b20cb8a449e7cda77132c315f7c473df157bb6dc1145e8d648aff29	NO	016b3d6cc34700f8eddebb289128d959c0fa24052ac7f14f8a925765a245f6fa	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00004	b2c41ca07ba768694a28c66a05d892fa0d123d50cad040abc6574b104a633cbd	ceafdd008948ff7286e932daa4742aa07725e07eaf81fe305dc18dec50ec129c	NO	44d1d3931af15a4f8555e8d838b0c34e790412b3ce196aba34a66061721b9152	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00005	299341a222c73fde77fcb7a560d1946a055ea5d10074c827cfcf38ea5ff2bedb	27a5ac803523c3c0da05d54c41feb556ce434cbae86c28dc5f76a427eda892f5	NO	94039921e94819f8ea3eee77e033ef5052cf162309e8e56e6f2b110d544e7498	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00006	c66e0056f2b9b4d9e2d0fccd514dbac720844520c69ced8b6779c98f326379e4	09e7319b46c1b6fc40d8a9a90034ceb337a314c14e0f0b5e906f1799b0776567	NO	bdde00d79dc2fe357e8edbbf35830f208b5cd225b81a27d6405911d2dfc4c0d6	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00007	a070e05471099d9c94110f4acf1a5589443a5ba96ee76b2f94c98ad5bd84c1a9	fe09b8aa82e8376d109c5564474e470e4431503f0f90dcad4d83ab8657da92fa	NO	673fd77d9ec7021ee008c0c6ff81434683c1075b358f3a85cacf04a9eff020eb	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00008	8c201337f849af8d05689ab50db3c8f5ab7ecad079507af255f367423f02ad37	c75dab232ae2f02fd2c21f3f3a3653b5d96c8a30b0258692b1f24b32fb4cc273	NO	940e261494c3650de89dc5d146149f2ee243c62f63bf58f54adce1b0408838c4	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00009	1feaae07829a6391f98c65535d0069a8497b7612b437593e966c2db8ccbb811e	ed0fe54c035193ea5198887eb3b37234e0a277a0b8a38e335750d4ffdb664209	NO	2337eebf99d36e66be8e62a0d075d76578381f153c22ed8ca95c3e11a2baa29a	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00000	2436ae850825a026f2889b6c368334a7ab955f375c6ead336fb5a000f422feae	6cede1b36680a9ccbe7b6141c3008fc1dee5beb26d16ebdac941b0c28ee5b122	NO	decaf4f36cc4aa099061a95109db52b59980ea80605d1274c4ccad59575551bd	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00001	687292a94c7fbef609ae152214e4c469646f2d0d1fc0a4edc088a78549109f35	87c1d5a11f9d2d75841437e1607d592a731739765e52fdbfc4ed5306eec3fb9b	NO	9a153b6a79bbd8ebfe4a9b193ec36a0caa60c1cf70f797721813d6e6dd3a9fce	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00002	750394e30261eeb0c24ef0df700f65fa7db8bd967b919cba2f3bdec82983e137	0e7ad28b1d69ef94a36d95ee61f2ad55e0b3cac4596b880c053d22dfc4827d4b	NO	38ebfcbac15806426b68a5ff4b020ef7822a1a899337a9b01e6a1d8aa987554a	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00004	c099dccb18931c78b481ca86f4e7e4faf872dd5214c2ed7db69e8e75dda089a0	3fbef0f5904b8976aaefaff3f7a3cb991cda357e771f00c9044016368c92f4e3	NO	f72a497c7861242d4d955c4f713a3ee9e1b6a0d26ab782fc0f5acb4ff58b8dbf	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00005	35ba512c2db4cfd5e71b31d1a4a690a836076af5be3519b38b2b34129acc3ff9	13cf175781f1c39899e0a377d4f842fb638e4fc47af3443114f75fa285e9435f	NO	3c6409bc7f421b42e31cf95afdd8172c8f653037441ab1c05859be246f747dbf	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00000	6a7685c56b2720a7352a4c1a70f5beb6c3ad5e0e3d5d985d1ae213a0c4177cfb	93e8cf2ca855133f6719eb85e23be0de1f45ac82901388595d8338fa4bc7c16d	NO	1e8cf4794985d24be8f4aad6b2ffdeed8afbfabdd18cffb3995c168d260466d7	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00001	ed8a282efdda853b04993a2f57011ef91b33eaf5ac9f9e90a4502872a196ad22	6a37c4f763d87844f67c3b3252d452335de24d680958f2cecba357a5e340c8f3	NO	2ffadbceec13031a7d9251e141c231a7dc11bbc92bd2a745912b3258128c92f0	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00002	27c14c5570086a1c7a50c971502c7eb7cb65aa1d966855b3ba6878bfd9b232e0	a47cf90c0b4b7b9dcaf2d4849ce519b7b83c7503226b34755655ed54131dd671	NO	fbe0ba2b807b182d2a2fa8b0bb9b56f48e67084a27f7aaf56dc8574757d42838	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00003	8beeba38242878a865a64fbb166367212e775ba731fdd717c07591bfa1172b62	6ccb071e4df9d328fca06ca70dcefd8b39babfb3003c6b26e048ff9a3caabe65	NO	3da75de45515880deb91ac35213fc8afac6ce9ea8c57ca2959d31107347af5a5	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00004	f9be28c25caa3fc0735e27610e18f6091a9a83f3ee52450089119c35945ce794	f585e2a63a5fd0d3424faba3a8d0b596c5a9e57ef6d9bda153dd9ec4a78f77c8	NO	81ebc69ce0eb685a1dd1a81f232627a9a70d21620911be9ce9b7667fd041b3ed	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00005	9f28121c6bf3b7c0821e05d732710aa39fc840d4cf2d2e376807c074d5646002	979743021886cfc051668b62f0aab01149b4d258c3aad0be306e16e4ab58d12d	NO	10bf4a798db121677ca51de6e6e6e36224d8d27269540fa92966386620e87f31	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00006	bc66ec0dc817df79460276008de59905dfe4a89d4e84a3d5df5146370e731c4a	51db6bf23671a7f230c1cec4cfed98fc9369669d0b45a4772319640af4884824	NO	14bbb83e304a94769e24886ee2ecd1f8c16d3aad8c6664b4dce491c3d5749010	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00007	879d95ce5f7b48c23a51f86d3f80c049093a8abfe406eddc80f500d5ea7935b5	f214eb000da25fb3ea6ee8f7add16a56d2661d65dded7d2ac8df90460b8f257a	NO	6f88383e42fcad54d24e592d10885f65ad7f71e7b6a625e7282fafb3fae56813	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00008	20f7f26d2dadffde37f81e94f7d3eb57f3062f20633ad145d13f7d86dfa1792a	08bbe1a1e6e2ea6e1b8edb75706422ef23464c61bc5fe7d5ea7457337cc47ea7	NO	be2ddd721592354245d24550c479faec911fb9512f5b491e67ee1357693d1a08	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00009	0290f1dbb432e0cf54648249b5ff94e3785631092f5fbb6cebeef905906460df	5ab4233fd70554a15fe0bcc42b2ee89cc5fd96551e90473ba94df919f56965b9	NO	bb28c883b3a8be6b8eb35588950ec0fab107d5a44b2c130ceb40fe453594f2fe	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00000	0e7afb641f46ac109591f1437202045e8c7c09f1a6606173adb05d17515c63e9	d87c1b332932884a0325ec66965c775646fa7e7e833f07814cf184dcee609e67	NO	da5d5a3f51fc5603a5a425496971ec82688c799f8b83cb3da19a59947668d6ad	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00001	21157683f44e9f5836529173bf4d32d5e99fbba598904badc33a002350b6205f	328b34f7b40cba7e995f1c4190b56da0c6e3699c4dddcb4c010401aa8f746558	NO	267235bb3f867d6749434d97cff68cfe9724702bf8fc7303293372877d834523	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00002	b5ab5f3b3e9e9971a68123cb883ea7443c2ad7224f8bb39f781fb2851603fb01	c1822bb51c6eb189517b18fd88b21699268dcc031b5561669a6ae6157907d905	NO	364236de304f76ab9334b0caeddcfb3ab67b39fdb67e593fe81c0e207a260b03	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00003	80799be943da4459a2e1ec8e6ff8137dc90778e7f1ec2af0603c4639c88c17ba	25ecd1cb265070b88cabdc2f7193ce4ac2d8ec04ec37e3728b573be3f16905bc	NO	b28cc39f69e6069ff599d1de63cf1cbb99a38a34abd32edef1ba6caf9c52d78a	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00004	f606b24705f588d92b009c0333d6becc481c5370958775d03a354452f911d1c5	2f97301d9e9e490bc2a96b80b571a2da777ffef73f1fcee8b87fc7d8d4c76dc5	NO	b91826940b92de5d8fb373e48c30383c5acde0ccb6e84281425c927ebfb31211	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00005	afe8dd522a5667dff5ba4d909f6dc8dd0f7d328c36ed33bb2258c300114de9dc	c17270714292c78278c4b3208db1fdd780a342ca61b7d891a1ca3c7bb78772a1	NO	4920334623bc90374d6b0aab1d822c6bdf023b29897a842254647ca235021e0a	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00006	4ddff3a597735972f1a860baf34b3caf8924ffe1f5d1fb41c9cda7d385b66741	11a92f671fc2165f63423c7598f86b9599f3d19cc6d354f97f4f71e961c08c56	NO	8834bcb72aba3c152bd77ae3f51b8d806455cd2ff5987f79dec48e4f93aa68a8	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00007	a50138781dd75dc9c75f21118a2b66ba2eb5c6126e63300d7c88fe72a76ce92b	ddf310461e06eccc57e545d09bc10a0617004fc8e9ad0115443d6331c1c90098	NO	03deedbec908ee185d2eb9111d5288c3e8b07688ea038308f6acf0b019ee2ca1	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00008	ce7020522b045606171f15c814705234e19f1dbf40101776bf6518e23561fd89	8f99a4de07b3eccadfea13f1f4539d8c2b245e84f34343ab31569564f3b70009	NO	537d84ed902626e728a58c1f7fd69d799003acdd65bb5dd3246a2326fae9c3ec	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00009	f862bdef715e196101415009ce006c46a9a3ae4c9ed81b803feb74064904b349	3284fbd30503b60da4ee98f3f409ff4edabd366e11d441b464f3d3a7bfeb13e1	NO	3dddc38c6246dc80526b1e55f8714678be4a379a86e483eb81f61c1b0e2f1c51	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00000	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00001	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00002	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00003	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00004	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00005	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00006	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00007	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00008	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/CROSSREF/RUNID/samples-2026-10-31-widened/part-m-00009	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00000	a318f73acd26b95af31ff70a507074abc2f2c74d63bbf5ff9a69ecb9cc1859b7	03836b5a1f84293dcfbb562b5ee87de1c65620d43ef05ae7ef660664508e47ce	NO	040da8cc06f8943372c8d22e11ab1b3c5e6a0ce5333aeba5d432233e3fdd586c	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00001	4fc6e14cfa48f0e12b0c1dabddc31be2d413ae078ef12c199708cd53a213a4fe	e1c95587328843fe49f43f6350aeda5427295e0a08f8e49a8d278263425dca8a	NO	169d05354f125877e393578f33b8ca2900a75a4886accc3f677be133e2b7d809	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00002	0226f1e0bc403da6aad091e060c17180ef5299b2c935ee7f7d26139fd73f5703	49fb1f8325fc0d0b5e626726a399f2ba476e96ef5783ac4130354579fcb65658	NO	bf820d460e4343be914cc2218fbea8ef9f0a490743566fcd45ec426b1887b7ca	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00003	aab89507aada11d413ae6f2190233019624abd45ba7d30e0f79577047d1866e9	49c8b6416efd949b58939e3555cfa0ee2458ad124ca0512bcbc4ed7995913fd8	NO	981673b5507d32263c33d0aa40eeccb3a3e19f42708765ac326e81c9cdc98db2	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00004	4a6965c948bdb76bf9d236182c6be10ae84dd4f0316674c5e04b3c1eaae26c6a	e18feb79b445008d8ad33a51fe97b79de2914487a0f85698140f72137ae563ba	NO	71e3e4cdf58ef4080985f3fb0ba2a4c75d715c812dd20e6f88f01c0fbcc7606e	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00005	dfb811118af1f0a17bfbdbf26686b2cc1b61c164a97549dd25e68296cfa4b07a	4e5d93b6ea782ed415ead65fe375b6d35625528aebe4397981cc36f76b6cd7cc	NO	4a3754d2753f8dc6511cdad97d251e892ba20819b7bb1db44584c4fa6ff33f59	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00006	cf9788fca1a6e9025fe4317b09e920343b73e1b0d27bd0fc31e8fb5f4b7a00e4	0a3a8e05f7b4b51ddb1678770c189e56aead4bd5b271fd4ead9a72df9bb83ff1	NO	4942b2d8eee7a9c43c27ba6ca75dba0f35eb7b04b569e56e7361c31e5a27177d	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00007	7dd71958092c2205360f125e14a5229aae6c9b84487e1f0f391de7c436b934a5	74f933c928900ab489a94f0974e1e5414cd1aef371251ff1ba04f064f9623c42	NO	763c328e2b7e9b3c5e2b7659e0675da8aec2460d09b79ee373612d8069c5c122	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00008	0c7cc5715425a122299afa191ee366ebbdfc9ec7e37be607df2af7f3e2344d74	65a646da8e9af247699f72991d81be209f0ede7c65894ca31bfa55c19c2e4dec	NO	c8566c446a4d59769992a267ea00975a09bc1b44f88ff58e72a16f2ca251f080	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00009	94b4d1a66864189aa3b3e22d7f3c9337721012b00c38e783dc78b2233fe82e6f	16bf4216dcfdeb3fd1009f7ef903a033c773819b051b1299c386c8c6ea68bc7f	NO	d6a8893720738279f8774ca595468a329f26f86dc9aa5c119f524ff9065733aa	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00010	eaf18fb9b4652baeb004ba762c0b9a8e2a21361619eca274660695252576d91f	f6572aa22837efc6639fb2dc6d17eb74fcdee799c87e6193302c3f65ece1e82a	NO	77d53a1c1b96f36fd051723e2e521213595174b77cf77237f7a782becc8c5aca	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00011	347bdd4ecec10af719fee646d0fea14a5de1efcce6e65ca15b43d961fb5a54e4	5106c60c5f03efe4fa619380d7c4ecc8cf2661719eda01b30ed670f1fd9786e8	NO	3527a9f2dcd1127cb837b358f6dea888bfd95b99d54b784a1222cc76c5f2e474	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00012	dd0f72124113c308c68081ea9e6496dfdb358351122ee202980584e544ebbfb0	d5d7a9631d1b5afb5ab43e1a6ef127a3e3fefccc329a3bd449c83183d44b8f65	NO	9c623692b1a2ed252ae7999926e0aadaf5eb5cde00d73e054cdc96ba164ae127	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00013	30cb6469d9763df34a0d5909661616568e3c236a5128b29e9b602403794a8367	5607b37dd0bdaa7ea35f60e4cb55c02224ecaa94ef25591fe8279f0874a292ee	NO	34f5f97841063a819946aa7727d738aaba56c4e8acbbcbbdc54bbf4c63ea1ea4	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00014	0c933acd2b7aff854eea9fb61db66a1ddb1d86301a8c09d3a584fa3b36e6dd22	b96aefab8312657359c5e3083b8f61a24c6309ca258015a73a09836184ff239f	NO	54c7b87bca5e82fa165e28db49a62f341932c08da870916dda109a025b748369	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00015	21d1b23ee4bdbece8c13427be4a0c9671a28e359a6eaa1fd567bc798769310c1	9b80ecf0cd203fde84973273de0de38c61432813ff7df2bcebb158dc760418ce	NO	754370d850f7a3a179b1ac33882bfa78c6fb8236ea1e7682c48b345bcc84d366	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00016	28b1772f368ed93e5242ad60a2105deab1823ccf49aa8ad7e09c40f60dec4b99	67836ee913720a702fad6b46ac8f57437038fdb9bf49f8701051c91254fb08fe	NO	f340e2ef7cff3147cb873daa9823ebe1fef6c1bd020686bf0f156c791abd64a9	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00017	c3d1be242bd31ad8954720438abcbae35f42ad445e5458226898acbfcc40daa6	6328073d9fd7171859aaacf37c049bddcd9beb5e9ff11bb3b5e1d5fa687bad46	NO	952fd1a851e179c351970d9b23666c6ec59e789aaac826ac388a8841fbfa4ebd	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00018	5de083e06dd13cd05574ed7a20e6e316961decaa948aea023ee25ea4a6f0968e	ac954288fcd3ffba6b2051a37cf95fdf081809a1620d60544a3d9ea80dc84afc	NO	519f917ef61bae170f0fd4513df58a0abd6ad873172cd12019263497913f36b5	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00019	f270a2165919923ea10a40cf88b1ae08dca60246b945d47f47ea95f0d31c87fd	36fcd27c1744ea1c8de244d513bf9c37463495f725c6d29b2a4aca6245e94bf5	NO	e7fe329eeb62aa1813d74772e02b085f5577870111ca89f29ea8506c0ffbf006	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00020	ea61247b6b716b871ed1d1377e75d941b38fa6f59bc5611254e8f3c8f6e695ac	d542a12e484c21255c1156309c90e8953157cce79d2009e1c4df1a805d1bf290	NO	d393484f72c184cd56b0d3edfa401cccd83074ad20a4b910444374b7ba021a20	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00021	e44b1fe3f1d15703010d56fc9b938a6db780ee432e4d515ca9c90c51555f8322	37217e5e9125984341556b50913593c46402a1e2a0169d754c1b45621df2ac85	NO	f677b142018d8b0fb6a9569ca3d7671fb7e76bc0bf1c3130cb4d45fbc49ea8b8	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00022	9fdc05d576362a1f297f36ac79656604e844a62b01e310f676a518f164c93c21	bdd8860d1008f3e84fe2e7b25fc23befac13c51f80e741fb8331923d281f60d8	NO	dabb91e1cf5ad2451616b4779e116a9173ed777a74e47ff6c91001bb1c0cc5b9	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00023	027bf795ceae2e2666f95c0c004726945bb845d1946d43c913277337b653e749	978cc12f67db974a3efb353261200654e9bad5b7e3ae17003f20f6fc0aecb597	NO	7d771d6297a14ae7ebc36023f6bc874b88a71464caad4e599056b1c0a206d19f	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00024	7c3bcdd5791bf61ac2808cb09091e5d7a097b7d93a81ad7642ea0df9d9023da3	47653617025a8027277d0ab58a2fba226cdca4200a860f97c1148cfd76415046	NO	40510bf927c208963fff30e0e6520fa7c8e1ae621e847b511944fda5d17fba87	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00000	091be5b2bd80d7de75e7cb2be83ee39b3e103576fee3087fc74bdb2bb27cd797	2ef11bc13f60ee43bd098346903d077bb3ff1aba2e25436cbd1470c3a919ffc3	NO	a1ab2adefd837e3c4314454f2fd298f2e015b18e4d8e3dc2130a825d1ddfb37c	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00001	a158716ee22be85b2e886efb285ce6c842a291d44f38f66e7f07a87b52872b67	51795fcbe58dbb8cda5e4f67b185ec3a3a2175a5c8a44c761e062ca9be916b98	NO	1b0aff5f8b54d368102b3f56f01346fc00ccca608a5b4206784d3de4171d6d81	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00002	1a03e45a0b76b2d2a84fe18e56cebbb0b631c5f95ac8c31bc6f645d2b0aaeacf	4b04de4f2eb337d37942470e97b39a3586c8898fc3a0c795d4279a6ed740b49f	NO	010356d8cd467dbcff033038df0c52b7d788591525a474b39f5b87c372affac1	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00003	5b54f0c0e45cf54702c9db314165a022ea8fc7624b929f2f0664a84c96982ffa	16a6865c0bf4fda30b1d9bcc08e198329df0bf38b4073bf6a0e0ff5ff71c39c2	NO	459b4b308972899889b736e19e015494bce42ff973b9840dd52fd80db1ffe8dd	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00004	09418a9cb61dc2c11c97ff9f2707166c23c8b535302fea6125bc83c8159815b2	83d3b435c1116e5044a5cffa8604b4b306a1c32245280f2c3a1f334392ec1f89	NO	01d533541d2fbe38976fc88e2498ae8b65a6035d167f45d6dce93dc09af97c32	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00005	44d33e6569e27996ea22b797122677f8e4c264ab6452bc1f277aea39b8c1a5a4	810df0329198fe30feaffa380889bbabf4eb704dd2165dd49bf95d8a7b8006b7	NO	f924c029bf93e9fea488612782b39ccdda475afb680dc6874ffabc3f59f7f108	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00006	7384167c4003dea3331ab505361a6f8a1c3171e03568f180ccc0499da1cefa20	5b4062462748a0a59e3de46457ea76a69b855954154b7e8c66d0dbb198d65d9e	NO	1285ea83ecc55a5cc3b78b99de2854aeb8f34e55b9463269b9282d5ad3a35c2c	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00007	a02c89743ba48d8efb4d2446a434b1e6492ce81817c35d985ab7f705b95742d6	159ed83946677b73608709f1f342223b219e15637e7480b4e6c1b739e7f39495	NO	1cbe502467d84d795673b9d4250722fa6e86c108ffc84f400e960b4b7dc814c8	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00008	da9dbea5d2ee3397646c64bc4df5552fdc730ab0f404d5a2a38036c4234033cd	47d9132a43c73d0ed84441b8ac9b833167f52913f865c513b56b563f264090c7	NO	20a3bcae26e6aa551541a70685bc7221917f81674e59cd12d489b6b9e7754a98	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00009	7046542542355e3dedee8d6ad3ffec8be0ad915d43fdb3d2119d20ab99e8d6e1	a75d79c5d506b494a271d37fa6d583c212e5e7da8847e7c110dc7dbc52ee2a18	NO	e0bea4492f8ed3f86a5c31c6dde9d682ecf9db7b269b4a38f5cea1648c859e73	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00010	7f8b8005be754ea1faa42f651ad766a3d5ec3a1f052459b41d4338acbd626ccf	497894b83e9903365e6ac96b27c9af6d68b1512e9b72fed776c44d024c738bea	NO	a5a6cda3a1be4293b74cc318ccce6c798c1a4b03b5a0c6c2356076fa66f04f4e	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00011	ab93e04b452660ed367161671d3b81297229bfc775b44e6e30286c3569a65c6e	f6d07be3232766d743b1913249165be3ca15550f4cfadd5e1d1eee4fcc579431	NO	35a846836a261fd15449c8b7ddc65651097892af4d95f45d0a9091d48e61394d	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00012	1cba7a87719590c1807046ad54a68f5d0c77e164c69a653e98b2f5e08ae050c8	7f6c8808d32f0dcfe4bb71a63be51ced5670a823f468db3d68bcc15eed5a3ec1	NO	c4cebb1cbde1550772cf21bd914b75e91b091b80c0cb69e0d24993baa82bef6c	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00013	5b172564b7cabb6af96ad69009ff3d4f2566ce64fd4eff533c5687f51bea3856	9f68806e0460b5c16ca4e22f0fff008a0caad17d9ce2cfc3904665f3263c19f9	NO	aabc395c491facb1ee401fdea0928dc0f122f885767606c43ced231bce7036c6	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00014	ef4c32b8d807ef73de6c9fcfb79e90772b6bac4776b2670c851b8ca2ad03fb7b	06c61c47df5e306070dbb786ec68bd5ea665f0207e8e9964472600b7f00c645b	NO	8ea23c13ac137e3dd42055c7e0d16aed32c95de777d4c42dc9a46ab7b6982442	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00015	d853be05a4323e4a2b6694717aafe07de9e54d51c357667cbac844bd70adf4f1	03f569b3b68a47b81d8af4c31d7a77f498f366b798140f5b02e2dc78e8e60dca	NO	2091e2173f5205a6899fa6caa09dfada6035592351b552ed899e675be61a393e	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00016	61982bad2698c48eec0aee2cd9ba2faaced1767b291acf95908419ff801f7bb6	f2cdf86a9421badd630f726060ada39fe67ca2d1e1945a31bb1b9b5bef9f9dc5	NO	4d7d0a1cf140c58885f5506b59fb4feb13f6014973872f03cbde26a1929607fd	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00017	f5e771f719f73f4bbba4f5432617469462bf5d8982a9064507d2220c579b91c6	26a463991274bc96de41fe3ce970b48ababf4b05f159f9891f72bd64b6c13dcf	NO	01c9368754de25f93f7f34c3bad23f54d5ff00a98af8ac980b90dcf3ac7240e7	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00018	138032d2edba8e473cd0b586e43f0cc5af4f9951684f786ec61e9dca865c7ddc	54b3e1aac4227ab6fa050e01f89b0555b9a2b22332387bb2cc4b1e100e7e463d	NO	18ef078be4f1a42275b08a204eb4845adc4b05206968c8130d81ce7e71682860	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00019	abd31c647fb753521773bec6368458422135602e464b2524c7022c6629bb4969	8f62be20be021a77d2cee554408f6cd0584755244a7c302d4ea5ec81bec5d4f9	NO	877767bd9acc59fcc596e7542fcfc9100f965ada85f382e75fadb2f05ab9497c	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00020	a59c8099cca286ec2ee9a3670dc57e111b2958486f8ba54d1d178add55011f29	00f9b0005739194c72875773c0892db395901ba54c98961de56c218c5c70c8b2	NO	eadda85faa6bbb623f27101ec226fc9680a3c6691fb9b26988c0aab7cc27d423	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00021	d73d5e8895c6d3c121c9a85a6d7b0e52f3c33fb3ce72fcd4e37cae81271600a3	c08c666314aad08f8b1712f421a423e92b72d7a16e196b101bfc4f851ac0b6ad	NO	ad61c7640a5077b081fe624f4af26badc511b443dab4b808e6c338e05e126ac1	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00022	38e23e20a6d5fbc26db40ac86949ea9772984e7dbac21654fbcbd12367f30e96	f0cc34640d272de595ae9ec8f44f3f7147908f906a40c688a6328d7fb2833f19	NO	6acfb9dbae5bea9264796aecd8156f70c72af18fad4dbe26a39c30a4bc2cac71	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00023	2a2941355c4a0e2d40a3bfc1864ef3fbc7442b0d70914dea8d98238fcfb13178	a562dfee84905c094c2f90a1c20e45ebc7da31514fa4d075babfd2c32f0ad086	NO	c9c169b97c1eced712700887f7426f6ce2b6d2c76f950d999f81d36f83da70a2	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00024	9a7e6ea4d13fd33b62ed375a00b062445a757a5fc7c4eaece309c03045fa4562	c35e7741e83cd6c8a95956c5775c437a135178265fa37d1e8166a2700e872a9e	NO	e56b99593ba01ff78111ca92fd7b9f0a6c7ea76a5f5189a0a8fae0f858b04403	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00000	badaf7d1bfb8cf606f074a7297e9ee5f4fc7072f716c322bd255b03de836b730	bfdedc3b2ac2e14b0a4dec442c7d518f0399039201a03ba3d84acde7081b6502	NO	09c111f51eefdd8b2fb23bef74c8ec2099d1b2cfce210a9369e2943271c24120	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00001	be028ebb45227895884be0a14342b9fab41fb113e8d66295ae2d45f2ff410247	274e58fcb7b241ae7a6483edd93e39659b5f084b1665c3de9202eb3595b30654	NO	ac36cbe552f63e832355fb8058c1469331873f340ced7ec932fa85c5671a6510	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00002	5068e9b94d0499f05be5237df488f1ac0cc94683fe93eb222ea3e46e66e78944	73da0b00e01cfda57fe84b529b5d04c60d43aad3b5fa9e1ce5744f66ece6c1e1	NO	17a3c5541b0a23c744b33f887e9f84d9e793e0990c97b1653dd3f7e275ad0423	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00003	7c44b631ad041aafebb2f853763b1ebc94b3b83252d2f14f593d0b1e766c031d	b872c626eec710e89fc27fd33509fae447052d80fb741b1541ca6eb04980494b	NO	6f03a8d538a8e96c64e1602665f2f18fad128e1e73bf28b60cc132a43c9a1261	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00004	edb057fc8c19046cd0c1b659c84c18aa0a0f536212c41942be5dd224bf137470	e85e1d28b19e7f65a6b83d5c9b0d7774da55abcccf8c18088a716dcec59d4b48	NO	6439dcf6578fbbba73c8ee2d67061ac35b3d16f94763dd07f02d542ac25a47d2	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00005	1fec16fa1d93dbf658b666ca9faca499451308890dab339833cb0bd02f1b4127	3b6562bccdefc46ac3c35daf6d159900f28fe24b252414ffbfd9d566803d00bc	NO	9b0a066d5b335028e5a529152f60d0f2ac6fe49a83520af551aeddf404a16685	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00006	dac6bbfaaa341c55597438f03a09cba1cb443e81b3dc804554f5e75793e36d9c	54343467a04a05a24fe924cf7e407d42644aaa93277aec4ea3a8635b2e8db6fc	NO	6081d65769a481f42e43f963eea5d7174522010f28a3d469b6e616ef886c1bcc	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00007	1656ccbcf73398968e6fbf7b8661a603dd79b2f44410c2fd3e68b1f629f26ce5	8268f7af5a92c38450c7b10425cf46d7a8e5e11b0e5e2422fd01c24ad5860791	NO	5dcc2177366d9f47a7ad22136a6e4a9998f8bd791e65be95ae361891e7146634	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00008	b23baa4d60334a9d28a7758b6812ab3439b2de7d92d276250a2695d6b32c62e8	85f5d0094983927dfb29d3a963072b5b94f6dfdc524bb4d53852631a9fc79cb6	NO	53b6a76a49752566efdfd1cbe123071319f9503a2e4f1c0082d1ccf4b38c54f9	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00009	7c2c9b69bc70d42483232434d3486af1dc5594543f225e06bbf57d047c23912b	8cbce30390b17b5e269f76ab6f1e9287e35307557e44762b35aa962871a3b32e	NO	0ccc8a0f9721321bc469f91a72cc55476fedaa3d70e5d794d331f90b8967deda	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00010	25672a70320e4ebcf759e6d5fb647f534bc0d79d5df48cc7d72538045c644a8e	a4f340e4ec4131ddee41445566ece747f03f8c0ebf6e764987d5b0120cd8725d	NO	03fed0f8c320c77d8b06b462e40cc9fd162fc01712be16b7d372aed703b65038	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00011	19340be4391ecaaa301b743dcc98c1282c8581b71420bc45e3da6a26246053f9	f7d55071f1e9fc19ff4b2148e9f08bb0ab22cfb1b91f040b64c8324444e04dee	NO	77a6eb19c1169db64f6c733923e29632902da6bcd3e4fe1aa5d0e75735f22bb4	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00012	96a9109358487541dd52b5ec28bcb7131400ac4cf506f7aeb3ef09688888f6bc	d56f1b55995a1bcd87a809e859bfbcdeb599362c05694a01a553a5ebb16d4f32	NO	d9164273b77965538222b87b01e29bfc2a557885b4b2ff749d379180d8a84db1	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00013	e61da1c26a518f2c359f58f3d4b7846a14ab028bdc5425d0bdc7b194c9fed2a0	ac7f6751de27b778dc95253f8dd87e513de57ea1e3de71b7533c516b30e144f0	NO	2b94fb75929f904e094d7e10352b5617576ec84c8af26444237ab56ad37c97e9	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00014	25ddb16e87f4cc76d2e01615c12b7f3ce85fc0e543e712defa5400ecc900b42d	69286016850d40ff2f2cfc9079a9074a387704c076997eba1ac4dc1399d91562	NO	db507026dc78dcac6693559ea3f2a171b2795d50fe497f54d9137557a03cdc6e	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00015	ffc457db8ba63e1a1967eab9a87451025f48d14cce2d26c788e27b7519bc0252	692626032605ba00f619be52bc99931dcd77fdb64a5c09925b922ff0399fd4ed	NO	0d72af64ff2fed0c89294383805fe0a4aca168bfb8a4ab81a62c487ecc9b77df	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00016	fd4bdb3d0270e610650eae99910110f8df01c67da403bed9c009a22ceb235a98	b9c906cbc6ff193bf65dccdced2b8262d97f14a3aa7c852762507d2fcff7584d	NO	0380cc5820a30b505f59ab399080d96900fe7497ca178cb88d1ac7917598a360	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00017	221a0741fa521358fb4ca5dd4c5dfff24be9c830b66b373988d80d70475a03e1	6adb5f6885eb2170f3271657565dfd8c052d66538f22571a2589b1e418a92d52	NO	4a561892d9371958cf3e6bfe9c27cadb91f27d763dffbac3bfe7cbb5c5b364b5	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00018	604684325471b0d85f4b9cb586b99f2061cd7c7155a5d848df14cb2b3ed945f9	a4a49e00de45a1d7dafd02d539e963eb645bb4fa88ed88809a4714ce747f86b6	NO	5786a5b8dfdd5be91f4fc7349ee61be9a42ddf5edb57b40379d5b570df0f8242	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00019	fed58da48af46c407a9ec5abac96a8a67b5fd04382ea73fa5e75bdd12cb84966	fc81a1bffc4beb5b835627dcbd3801f5c3adf8e672d7c28c15cb4b38ee8f4275	NO	aa6145b3723aa26ad5ff9f3f74a6418d61fe3fbce8c59141503ede3ad68874d5	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00020	e7f7969ea385219dc7941eeb4148f1930435facad7b1277d5b3fb21b6916bdf8	45babd0332bd2582c644ad84b63d651207795c8bdf7635d8cfdbcfff290aa305	NO	1393ff461c6c404949686c20cf2e31fa379cf7ce0c30525a091becce2d04072f	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00021	f23c4648ba1ee4d85daab1007e8aa15f44445ead9fbe69c2980e7efc42bc08aa	d1b2719e4072b7730867cb8a9808785a54e9bb2756fdaae3c25931e248c96ba2	NO	b4f5c7a6f66f0b83c7e3878a3e4bec56c4033f8a5c14022dc5723c9bb743fa58	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00022	dbf3bcfdcf75b5c131fc2bc954dcb537651dc37a2ecbb98727fbcb37ee9e1a3f	8529018b7e99eb1e0a5fda114a83827a1b99c92ac995d32310a7bb3c96c004c8	NO	f4416be6f44a6f48f51689e989b3ee6db597c2fad9074d06470d33378a1c60c3	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00023	ae76cc779cf6a4f8787be0a9bef6712dbf49f250ab76bae7b829d96a5ded060c	a0ebdfbd2b8928060c25b9b42033aa48378006302e1689f1a2d945a216887242	NO	a8f708dfff99a433568be0847145fc084c238e3d3e1b9204b4f415eb3acbfd28	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/institution/part-m-00024	ffbb6a0d001be7fd193e33509beb1ea3c6e8f4cb5fc580e47ecbad809d02260f	fcc2bf7fde41a54e7ba9b10fa90a5eb8e7737f91c66b9c1f5850e88edb76ce10	NO	b26f709ffc5290cfcbcfec7524cfa35ab8830c847a0ded63f36b66820b6ffefe	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00000	26d3b5b3c254ffd2c9720b98bf51d91a372abd23f52e135cfbb36a62b84cd39d	2210a03d182dfb5d34180ed26500e00761422934350e58904e8d2d938c5a709b	NO	a63621ab12d0d3f3bcf023aba076c85c1a8b106688fa70c50ae7cd8749175d62	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00001	79bcbdbad608cd052a493f233d12bd0a1d1fb52a998e30d884fd3d37b149d820	cab759ee37032fd72d57e730285775b6f15ed31dde1b259e166dfa329d1cd0ae	NO	dc868ce571ea5424f990b8ba1d98fac50997ed1592074143d67165a3ece8a970	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00002	2b6d77959090ce135b345c34b22e3b6c98f3b4540c7863a8c78c613a7ac3cc40	5918fbf6566273bb186e871df273850f58ec56af94ab7c106532b264d47da60a	NO	98bc6adb62a961bf2e762ab55528cc802f33df9c265b0feccc3dce6727c56a0d	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00003	f77d0b92ac198a957ff5c28ab3fbfdc492e8100e3056d8946df04e564fdc5605	e1e55e073a38a1e0b89c7314e811641f3ab29279a9cbaef3bcb842cf87a62953	NO	b2bd6360dc0d7d864d8903a329e252e0b0e0a1429a2c5f8aeff34d26af36d1a7	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00004	c6297e172fa0f8c7fe7324c518a7073fd71b814f32ed3dd748984e684c6e2fa4	a920e8186d867e418365268d4cdfe8d5fc002de8c29b2c83f0f00f7137912003	NO	678ceb4bb9717ff971019266ad9362c7ccebd73e53d8778c141624087004a999	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00005	1b84be4b086aa7bc3950020cff24fe1a1f26c2503c16e267f8e8ec9d24717080	84d48fafbc53845c6b08376d469e673ebec5a9e299ed064c2d303269936a4b9f	NO	b4ec7a66be0d2c73c38ebb5e5b67f39d68920c36733def1fcb7b045c3843d2f2	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00006	6f1b2876008ab788ad6f54d49d800af44371cc4b276206e13f4adf0db714cb70	bdbcce4e5ebc27239d777e25caa9652ccc2de0c9fb02b8cb33b692de22632422	NO	00747c46510f66dab1d7df9c6a5d4c7cb3462febf5049a93ca29a5408d19004f	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00007	524da5fc423eef991246bfc544900a1aad13dec7719b43112b0b3d7675ff5e9b	14adb2545f75d691226c1e3ac213ef310d56b91681c347f56a248cb8f343887e	NO	de2d2fd25ea884d302115cb8c5495aa9709e36f8f24a32a34fbe0a8f6f282fc5	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00008	d5d10ac00dc1b36ddf60ea930566aebbf1511c62fb9fcc8b59a935d7f4fccb4a	2959bc095b87deebfdab1f84c21eee1dc6d7ac4115fa828840ac15b8b9c87e2e	NO	48e0a00bff1cfa1d6605cb5a2f00f7c6aba812443ec4c26c6c587138e5d9c93d	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00009	f9a4d516a2faa4965011d7e34439a2ad9c69d0270199e8643cb201776c60cc19	1d6838c512fec9e9130f38624cf5c50d983ee632a3188f40b37f92c482256e04	NO	a58fe11414b87726215f3fe9f368813c0fd023735b2e02d2565f2587cb513a45	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00010	61437bf5c0039e6961a6c2180339b5ee5445fad5b60880b4a2dd37929bec36f0	afed708b1fe9decf51c6152c906ccddb0e318649fa292229574c4cd221f9c82a	NO	20790312c667e1ee16ae3c89c8dbfc2c6624b9136c524ac7681ee4ef6e431e27	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00011	a44aabbb0619545c0d526a5aa9e55c5a127413aec22a965b25ae5d395bdea07e	3d575b0f00cec982eab51504cf391e31282b2dfe0a7e590c7972c389a2295804	NO	06048556070819e9dc0bcd81ffb7be29d4c5340f52ba67f689447fdea4f6d32b	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00012	23212dd4457f6466cff365df85f2e5907dde41c1ef925cfec8cbeda1b779b2ad	28ccaca1217c34fcd56c6ddf3e351cfff3ab00d164d70965f58e902334bc8067	NO	bf5336b881944dfc51a07ae41ad96cf03a91ed464c0cabcc64dfd5958f90d0f6	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00013	dcf61550f1ad2f6a02f69793fd287d20beec23fbfd54af01e598744fe3c090e7	cdab8ce90dccd9e28bb15862fb8c581ddf98666184fe8b732a0ed77e06007a24	NO	1e644f31b6b94982854eef80eae2d08f94c2b060406f9edac48b44e53bb226fa	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00014	076bd3686ec795236def3b8e24174fa8e3b1c8da8f8e684631af9c5db50486c5	cd69ce78a85671c9b58a3254a3a3535ee809561e67892419890708f1d235777b	NO	73607742435c8d3fe60b729e85ee24abc4e3362a256d9a2a6b5de5e3f127a186	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00015	6af06c8472f4abc82183b94d83bb87fec013df2117601f98075e0bff41896b18	52607328b53d6ac41e2b1060889cc5180f810f018f7e827ebd3759fbbed3b834	NO	114796853741492fa221223f5431b21b3f69267e07815d6f5cf32ca21683cf09	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00016	bffdd3c15fd7202f4d33e441f7554931c477a1e0c197446745ef0c790475ec87	4d9e8ad9bbedf8c64e124d9f594001931312e436745a17750ed05141428aea6f	NO	d2baff42ab2183d1f6d81c18ba7a2883da3211611db8d42317c5731a6c253c38	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00017	6f4e509c9391a99b0fdaa9b3b9fbcef3e6f677d9372bbbb30000cc4ca76d8d4c	4b61a913f29bedccdd64410b82fa91c16d785b3729c045b7b477520d140972a9	NO	d329eb75dc9516ffbb4d79e90500434d7c524d9bdec32f533c9fa195749936c1	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00018	9f86f6c57e96836f403e25babbfb0b043745b910be8659708d41269d24578363	1741d16347c317c95fed1fda36242bc28faa339a4bf266cf80e2511100f2cc1c	NO	cf7f81692d3334d785a78448f28cac43b95d2b1f518d69711c1feb06fac4f9ab	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00019	48ea043f3b1130f6efcd111c1296e49c743bd9a900ea88bc9d2625a20100ac7e	094ab1f56cb38579eb6162eec57b9ec60d8a9294ac235609bc232090946a3ef9	NO	7f0cfb036bbfa63acdea68732b3363b0b8f36f960593a956af6c0879d3966d37	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00020	d0c2f4f32b70c1fc88c8387465e4f21ba47dd5a977004c82a6faf702c985aea6	94ea375cea54d565cda807a3b83a1b5e0aa3d8ad47cc772541d3e3190e81614a	NO	7c099e2a49aa4ef8043e68b5318f0d2d6cabd66fd44a03cf7ed1c6751498b474	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00021	2379ae465e682a2f93a95e1a10a57bd8ddb3b29876dbc09ac54e91ec89113e35	566f419021bd41d15454bc66e77ef1e12aaa844a0ad1f264a2fa908037aea617	NO	e4115054f1a18ac3c181994409200e527754a5cf7b815511f3182caeac8d0f5c	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00022	04b8918c71ea00272d79d7518bca6821a9a97b8d099e6e6c57261ebfa575dfa4	d95e39e817c9970935d5dd7b31c637ad26f1715f447d9862bbb01c0e4ab3f877	NO	5c90dc1b3932406539a9a356c1b61ff0c766dbb2b373c6600fe2985819325688	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00023	e2340d242e9ae07f463112483e2841f66f42b25553f05683b346e2cc670b0e05	2bbfa8ba64acd06a35adf5c3b0fd98356c0abcd628fda9d6c2b16d19528de185	NO	35186e9c90aeae05a17cd37f93efa4ea46fbd93f35c3d9345e682acf675d52a4	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00024	31d363aa43ed3160ed3b65ec3e22df28302448f1dba9e693e9b3f685f673b446	42b9b15073d547f9b40295a09685f78b3c151eb7f8e463eef779f01e74bdf5d9	NO	aa43a6a4619035c2943b33ae5825ce84ae9aad12e6afc0623829c93dc83fc45b	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00000	bff9904a71e2931c7ff69b29b5949737fcde75f5225633e13b497ce1f5164ab9	953d240cee4dd02dcd90593c9f42ef303ff0762dc6a066b4f2e155e95a6be81e	NO	46e8675cbfbe5c8eb7997744b45b82351de7c69cc315160062a82e01dcce6a18	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00001	8d2824bc80b5364dae901fb049101d22e90ac2eea72c7adba2ddd9198e65c1d1	3682bf8d6d154a09d346cd1af2047c451f10f5b7df8972de157bbb76d4e5296d	NO	cc4b3f861e7eff69ac80d7abe9179c561ed16f4da542340c236c84e1bce138b8	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00002	c34777826b014169f3daaad5e9a95fda5de76e9a478eb1580e4dd27334dc8de2	b46a351e5d725c24e1fd04c34db6cb32556e5680c76897bbb8f56cc57495e7b8	NO	633dbdb6b3c69b11ff179e6e93894036c9d40693343b10cb324f720850c97fc1	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00003	0b56f61327a1b8780a3e75cacd131c2f39bc34f26caf420dad8aded46d1866b1	903308d1d09ecd180227762c693b5576f5c3eb71406408267cb0e98b77edb9ea	NO	50587e2830132bc3318c4d140ea3a3ca1f2c51f49b005df55fd274b687fc847b	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00004	c418e33faab7e219e24f79232cf6a1e95d140fd5caebe0b4610f2a9af7d12371	466f9a7e968bcce27d9f57556f60fd1f05526ae324ec2acce83b2cc051c6d77a	NO	d144529d834dc1d9618379454ea368f11a26702ffed79baefe9bded1fff49478	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00005	26c2659be37c756845359a759e1263e903740eba9ba7f724d3e30d818abb9cc4	d9f5bfd89bc591d906a6ba0c5893102a7ca334e3517b2d27f8d55880d0eeff05	NO	b4b5d30c7edfd25b7cd93d531de093bf4353d1d5efb2b66e14887b1c86a57a5f	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00006	44693e075bc4021abf9db8b1e818be7d073ed459d7094e1fb10fd2d04b2aa77c	f7a9cdf8bb84bbb426ef485d1266bd85e9a1b6f55deeded2a3653c6c2c414234	NO	2a0225b249c48b1743adab7cc53cd9286451f62b498f62b5e0de6f9436246b00	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00007	3332065144eb04f6e80a7fa11254ca11e036a4a71505bb72cd7d7db27bb7b97c	61460509287a407770e8d173f9cd6f46f31f43099df51ec4aee4097ef800cc96	NO	a57799beac5bb64173dc8072da84be5ce88e3ae4fe2fde1ee858ece557a7ef31	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00008	3a0642f523470ee1dc352a747ae36e40631dc46bf48e13bb39a7700a4d58723a	4ab3bf6b0473c03f9d54798833ad0c196665f84d8ea1fa5cf4e53490037a0ad0	NO	9270421062ebd9c46578f212e6fa8ed8c0440073f4f2d243f1e6f076038bc98d	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00009	7ae4d29c044461e36d8e15d207e07c00f715ea716ac42cb88f716acc49b2be74	a479f83e8924d94d12810148ae4aa2704285915ee6c4ff316681efa92b3e30e2	NO	86b1767a37827e05fef0587814f1c29926c49753ac91f555f94f0ef43dc8873d	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00010	887ef70ea5c72b87ab33b42309c4f3f21369ac659050909a84ba3afd43c2b42b	253eaaf17a87335a4d282fcaca03436d8eed4c5ad4e3e7d76d7c8f4e4a84ff18	NO	c335da977e9bd3e84875e362901042b365aabb2fe4711ac4509e4490312781cc	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00011	54651036a4ee1763ebbccddc59d4449a6fded9d40004734a140b3e4057713808	9f445e6bcb2a8e55565f341fecd2d9a043f03a8adc5f02719fc2ea4011cd13e5	NO	edc487fdc543d4273956b7c23a688b0e2acb2c84ce574d02f0a166aa0cb3265a	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00012	7c7388b5d1f3aa2403ed4af657ca112f843eb8341b1033c0ca8141b6ee7d7a03	a35f6d990337668a1054f9c476ac0f99a78feeec5b76475105760d0b48634c3a	NO	2da6298aed424cbb3f6bc5ad2d6a8110c196b377b3e2e230201b9f641e405192	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00013	b965d00656d033492a4dd4208bd8ed80bb53b3eb285ff83f6ba16d7f9092da8e	901a14ade8c45a146755246554f409b139126e2c13f438b20a2ee55724401181	NO	1b545657032b98b50821b17905a200837c6ae4f6fe3fc98e30c72fede44c595b	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00014	866e80276c0fb6b3b213fd68e058c2e525a9b4342a478ab978b4602890d720d9	02a904709711b7c2850f311e3e2a83b31760c93f4703baff10ac10f299d6aa12	NO	72bc458c908e27b73012e44ab20559948cceefdb96cb71360ad8350aa67630fa	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00015	47a81566b7c025909e62e0239b530d049bc7993b92cffa208ed75511a9606ce5	8e305c0ab4f205c0df412dec05c7c282d38df50f82b3e13a9e92d41f05e86bbd	NO	382ee077ee1a40caef9b89698fe0b836f177d6030cb1bf2d63ee61bc43fccfa1	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00016	9a0747dcb5b76ee676e87ac7487690956c29d0bd559843776ddb629645012b34	6936facf49441b5741a4dd4e077aa3c46728c7ca32956e508f3e60dfb6050ae7	NO	c5ea27cb75e054edbe04529b78421a00a9b622434d845095a8601574d19a10c3	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00017	ff9e9b3590b5e84e1e54f0c85c0315e4e5e9bea4ec3f9fb401e26f9385bc137a	d88d08479947530724f3ff44feef98122ab757fb9b0acf6358310414a2f7dd28	NO	1ba9182b0c1f7896f034bf1ad9a9bec9267091db7d109c92ea79f1cfa82021a7	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00018	7472c3eb4ab512b5d7fdb9303579bcb36e66ee7d31ab8b91ab09f840629acc7e	d43b03587b8b8329f12aead82bd1eb9795c2e1b1ce05ed3d00f38fb64e29101c	NO	6fc01a72d7b74b6bc3b0a0818a5cc5f71871fb08c4d260ac1b143a7035a34489	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00019	e767e73f1508d90d8a50404e1b5cadd909bcd6f7679da2e3540d383fb72a00f2	9b8f040984d4ff9afd5257d553f3584404435bb0e55a982997fa6519f2a97d82	NO	0391c26902e866a2c9cecf3c3d7be7115d442cf0bc2b1a8469851c8198e4554b	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00020	9507e0b507d75a1636bf8aed2aa7ca6766149789231183828ea1a4a868ae231f	2f4556bf90380f4c1ff398c2c310c83fc190b21f3c8b7a68f6808ee0f9ec93bc	NO	05533c40ec39e64754617682adf93eeceeb0bc03613014d7184e4c644de35d8b	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00021	84499d39f89e8b216603d97c801b6de6e1e65f0de002ff321e74a351e9ff659a	d79c518dbe8d268b28104dbe12f3042768793b55cfed0cef4eba9746366d5103	NO	f4168838935ccfe40c17addcdbd35c0c52a4c070cf5fa07d63466e24c8d8f9f9	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00022	0f8606a10fbee6fe7fc5d07ca75d8d9f789006be94359ee3d05791582b1dac4f	415f705dc1344341fabca84353a725356e89cb5ce29e020099d0fc926011ae33	NO	fd225c51ce3c8d573b6ec4aa540185ed72fc37916b8ac4aed2c7df20f3ddba82	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00023	d8d073adf33c192531669631f796241fd584b57dd8025e31f58ef9ca73218308	e824ecf38d69427e3667308e362c1b8fe15a09b688fac605c3d95da89c70111d	NO	a57dc0bedb70d18a18a62bdf17b9e2c51d5e73e5be0954f55d91b8aadcd1cfc0	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00024	8b24ab40727bf5face2c18bf9c79191bc21733251eb78e8e0bd9179dffa0ac96	6b857fc670f9e072f0e3f3ba3476c69f1d5329cecf9f4739cc954c81857cf724	NO	123a6928c3d8cef95e93586530d2aa72a727169ca4b468a0ba08b1231cce7eb6	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00000	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00001	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00002	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00003	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00004	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00005	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00006	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00007	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00008	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00009	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00010	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00011	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00012	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00013	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00014	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00015	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00016	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00017	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00018	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00019	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00020	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00021	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00022	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00023	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENALEX/RUNID/samples-2026-10-31-widened/part-m-00024	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/OPENCITATIONS/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/author-mention/part-m-00000	202f0bb33f4757bd354313ef5702bd20f2e4244f34fc680410b84cffac9001c3	946c9ffbd7400de8c14d6326dcc9246d96130293e55c7b2c7f6f2e1f7b6395ab	NO	6e5d8108074f650a21152eff9cd37871e816a4e54abc67190ba3b51a7149a4f9	YES
+samples-2026-10-31-widened/external/OPENCITATIONS/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00000	9e1f8544c92308ad9f01fc51153ae64a5549daacac72de3c1ac25b96f05136ea	f747887aa01f84922f2b13b2312d00a38156015f89a96835972a4ceccf385d0a	NO	6e08009111556dce2376b11815492e57d759e747a8b8fc886b0b4c9a4ce387b8	YES
+samples-2026-10-31-widened/external/OPENCITATIONS/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/source-author/part-m-00000	f97a77750fde583d51d17760d61c126f1fd75916c201868524a8d929962144f5	b697e83428e5fddf4863a3dcf4d5e17ac75edb847f59c865fbca8f238c737988	NO	f4144039e3694bd82ba8cc1791500d633d2416b0a5855fb228acf548edfe1231	YES
+samples-2026-10-31-widened/external/OPENCITATIONS/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/work/part-m-00000	78a2182f6da6f44a520d22bf874d6f1ade8dec0b693576346c6b1ad0d923c3e6	8645893031ca057aa35d855ab3e18428484d6e71e9e8af59cead00af3fe172a4	NO	2000ebfac27e003fa125b2563ce0ffb9c46fca3c66772c20785eb6055cb1fc1d	YES
+samples-2026-10-31-widened/external/OPENCITATIONS/RUNID/samples-2026-10-31-widened/part-m-00000	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00000	4f374a1559d720529419435824401df536d802035db80a48045fe8b9db4ae1a2	d1787254740f45526662afb8a5eea9670c01d7037d8f2d8177050f1c1b340b4a	NO	0446ca043f5465e7c943fc02e117639824ef07b1aee7e7c32b10c96449d931d5	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00001	901a390fb0d419644fd9acaa2fa89b9c0a6e589404b4a81baff18a992728faff	9a6e61e4cc1efa836b68e2cac8fb7ced3c0b9e222d7dbe5ab31918d9890bc70f	NO	e663ac96d77ec01616c04cd14b9d3b0bf69a6f2a7ff9763cd741500709e052b6	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00002	60caf3f73f57a46f7a585c3e7e8e2f7a65b724a0d708b4fc5cc4209929278735	443d2d4a6e92c8429f168ad48f2b93f68077c82a393236c92c890f22d189e347	NO	e13cc3aa05fd6906391e486c51673413f237958cc84afac2015838b212a42dd7	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00003	66c683a454a39e331f6ab94b4e284e9064d456b51cd55f6ccb1e4469769186d2	22b07b615ac8a37eb42a19d8296d2c54077dfb14a555f82f5f4dae06047b627f	NO	0e89b81615d1408c165378b11eea8557a30acb56d2018a6f28a1853d5aa791bb	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/identity-link/part-m-00004	f9b78a9767de75ed47c2132fba024315748e1975039b95bb6de099d542a54b21	77fe3de444c5c0f6e58ccfac2611a4d7b39be5811817742b5cf7a85fc977863f	NO	867a2d7484cd213794c82aa3d0c1a5d6d9c818f0ef18b1526af5a7a2aca39ee8	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/researcher/part-m-00000	0d8a9e223d2de4715739107ddb852a7299e7dbe8537140184623ef449cd92740	2fde4d49536f62ed58732a55658c3817a24ca5ab53ab607135361ff5079c058f	NO	ae202fb9e92e7c403c26172adf002a3a09a769a804ac8c1f0ff72ba7d078c61d	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/researcher/part-m-00001	93be688dc490eab68e3313aefd310e68d008d69a9c6f249b089c5013d4251f6b	508bebcccd78db3dfd9ab06686c105edf2016e6dde12148f0d7ca1df767c051b	NO	1bec847131cb8c1bed0a44bfcd249669b1bb49b774a46aaaec43b4ddbc713fa2	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/researcher/part-m-00002	a598761d7095e69dcd1a49a08da480ae573962e0e49e840860a13b76fb3123ce	307949cc5af4862c1a3703a7bda62946504e506ad8229d318b5c189f78bf126e	NO	15f8137e714a663cbe7a190b130d3913fbf5e238a00604fcab71f6f8da2a1078	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/researcher/part-m-00003	b97f39989ba2615a8a46f5251f7e67803e7500f85502d6e93c83a6d66497c338	4aaa31622f616389dd1014d6421283162c7a8612f7df713b060bd3876f5e2877	NO	0b8464ae6eaf45b79a63684559e9aecc122bfc953277cd8173d1604f53f713bc	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/ExternalNormalizeJob/researcher/part-m-00004	7e5014362fd7059035cee3e407491b4a821cb28a62e8a86b3970bc1d393b7f13	b6484f43f4e75d6ca38294fc99b55e41b4af6e431fb747042e9366cd61239936	NO	b9326c5510779e3e1426b86f5c16f3728f685131e142d032e30abd094cc03fdf	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/part-m-00000	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/part-m-00001	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/part-m-00002	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/part-m-00003	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/external/ORCID/RUNID/samples-2026-10-31-widened/part-m-00004	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/part-m-00000	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/part-r-00000	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+samples-2026-10-31-widened/part-r-00001	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	YES
+# files=333 raw_identical=53 raw_differing=280 normalized_identical=333 normalized_differing=0
+
+================================================================================
+9. REPOSITORY GATE (Step 4)
+================================================================================
+Command:
+  export PATH="$HOME/.local/bin:$JAVA_HOME/bin:$PATH"
+  export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+  bash scripts/build/check.sh
+
+Result: PASS, sbt exit 0.
+  scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T03:06:17.930Z)
+  [success] Total time: 202 s (0:03:22.0), completed Oct 31, 2026, 10:06:17 PM
+  Test totals: 88 + 52 + 8 + 6 + 350 + 332 + 68 = 904, Failed 0, Errors 0.
+  `[error]` line count in the check log: 0.
+  Markers refreshed: .github/.last-test-run and .claude/.last-test-run.
+  Scala 2.12 evidence: verifyScala212Tests recorded
+  target/scala212-suite-evidence.txt (core and entityResolution cross-compiled,
+  sparkAnalytics 2.12.21).
+
+No source change was made by this run, so the gate re-validates the tree as it
+stands with the new (git-ignored) run trees and staging area present.

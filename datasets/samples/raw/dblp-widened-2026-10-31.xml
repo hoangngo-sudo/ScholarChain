@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<dblp>
+<incollection mdate="2019-10-19" key="reference/algo/Bader08" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<title>Engineering Algorithms for Computational Biology.</title>
+<year>2008</year>
+<booktitle>Encyclopedia of Algorithms</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-30162-4_124</ee>
+<crossref>reference/algo/2008</crossref>
+<url>db/reference/algo/algo2008.html#Bader08</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/algo/Bader08a" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<title>High Performance Algorithm Engineering for Large-scale Problems.</title>
+<year>2008</year>
+<booktitle>Encyclopedia of Algorithms</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-30162-4_178</ee>
+<crossref>reference/algo/2008</crossref>
+<url>db/reference/algo/algo2008.html#Bader08a</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/algo/Bader08b" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<title>Sorting Signed Permutations by Reversal (Reversal Distance).</title>
+<year>2008</year>
+<booktitle>Encyclopedia of Algorithms</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-30162-4_383</ee>
+<crossref>reference/algo/2008</crossref>
+<url>db/reference/algo/algo2008.html#Bader08b</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/algo/Bader16" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<title>Engineering Algorithms for Computational Biology.</title>
+<pages>628-630</pages>
+<year>2016</year>
+<booktitle>Encyclopedia of Algorithms</booktitle>
+<ee>https://doi.org/10.1007/978-1-4939-2864-4_124</ee>
+<url>db/reference/algo/algo2016.html#Bader16</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/algo/Bader16a" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<title>High Performance Algorithm Engineering for Large-Scale Problems.</title>
+<pages>914-918</pages>
+<year>2016</year>
+<booktitle>Encyclopedia of Algorithms</booktitle>
+<ee>https://doi.org/10.1007/978-1-4939-2864-4_178</ee>
+<url>db/reference/algo/algo2016.html#Bader16a</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/algo/Bader16b" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<title>Sorting Signed Permutations by Reversal (Reversal Distance).</title>
+<pages>2026-2028</pages>
+<year>2016</year>
+<booktitle>Encyclopedia of Algorithms</booktitle>
+<ee>https://doi.org/10.1007/978-1-4939-2864-4_383</ee>
+<url>db/reference/algo/algo2016.html#Bader16b</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Experimental Platforms for Extracting Biological Data: Mass Spectrometry, Microarray, Next Generation Sequencing.</title>
+<pages>126-129</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20412-3</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19a" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Standards and Models for Biological Data: Common Formats.</title>
+<pages>130-136</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20418-4</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19a</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19b" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Standards and Models for Biological Data: FGED and HUPO.</title>
+<pages>137-141</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20416-0</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19b</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19c" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Cloud-Based Bioinformatics Tools.</title>
+<pages>252-256</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20376-2</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19c</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19d" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Cloud-Based Bioinformatics Platforms.</title>
+<pages>257-260</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20377-4</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19d</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19e" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Cloud-Based Molecular Modeling Systems.</title>
+<pages>261-264</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20378-6</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19e</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19f" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Data Cleaning.</title>
+<pages>472-476</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20458-5</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19f</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19g" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Data Integration and Transformation.</title>
+<pages>477-479</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20459-7</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19g</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19h" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Data Reduction.</title>
+<pages>480-485</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20460-3</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19h</url>
+</incollection>
+<incollection mdate="2021-10-14" key="reference/bioinf/Calabrese19i" publtype="encyclopedia">
+<author orcid="0000-0003-2123-8221">Barbara Calabrese</author>
+<title>Linkage Disequilibrium.</title>
+<pages>763-765</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (1)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20234-3</ee>
+<crossref>reference/bioinf/2019-1</crossref>
+<url>db/reference/bioinf/ebcb2019-1.html#Calabrese19i</url>
+</incollection>
+<incollection mdate="2025-12-07" key="reference/bioinf/ChandrasekaranAK19" publtype="encyclopedia">
+<author orcid="0000-0003-4198-8679">Balakumar Chandrasekaran</author>
+<author orcid="0000-0002-5365-6332">Nikhil Agrawal</author>
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<title>Pharmacophore Development.</title>
+<pages>677-687</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20276-8</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#ChandrasekaranAK19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/KaushikBM19" publtype="encyclopedia">
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<author orcid="0000-0002-3382-4941">Priyanka Baloni</author>
+<author>Charu K. Midha</author>
+<title>Text Mining Resources for Bioinformatics.</title>
+<pages>1083-1092</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20499-8</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#KaushikBM19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/KaushikKS19" publtype="encyclopedia">
+<author>Shalini Kaushik</author>
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<author>Deepak Sharma</author>
+<title>Functional Genomics.</title>
+<pages>118-133</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20222-7</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#KaushikKS19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/KaushikPS19" publtype="encyclopedia">
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<author>Chakrawarti Prasun</author>
+<author>Deepak Sharma</author>
+<title>Translational and Disease Bioinformatics.</title>
+<pages>1046-1057</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20302-6</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#KaushikPS19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/KaushikR19" publtype="encyclopedia">
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<author orcid="0000-0003-0767-3016">Soumya Lipsa Rath</author>
+<title>Protein Structure Visualization.</title>
+<pages>520-538</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20283-5</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#KaushikR19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/MeherVKPK19" publtype="encyclopedia">
+<author orcid="0000-0003-0519-9074">Biswa Ranjan Meher</author>
+<author>Megha Vaishnavi</author>
+<author orcid="0000-0002-5238-753X">Mattaparthi Venkata Satish Kumar</author>
+<author orcid="0000-0002-4377-0756">Seema Patel</author>
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<title>Mutation Effects on 3D-Structural Reorganization Using HIV-1 Protease as a Case Study.</title>
+<pages>706-721</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (3)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20279-3</ee>
+<crossref>reference/bioinf/2019-3</crossref>
+<url>db/reference/bioinf/ebcb2019-3.html#MeherVKPK19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/PooniaCKS19" publtype="encyclopedia">
+<author>Sarita Poonia</author>
+<author>Smriti Chawla</author>
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<author>Debarka Sengupta</author>
+<title>Pathway Informatics.</title>
+<pages>796-804</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20288-4</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#PooniaCKS19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/SanjeevKK19" publtype="encyclopedia">
+<author>Airy Sanjeev</author>
+<author orcid="0000-0002-5238-753X">Mattaparthi Venkata Satish Kumar</author>
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<title>Nucleic-Acid Structure Database.</title>
+<pages>567-574</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20285-9</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#SanjeevKK19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/SarmaPKK19" publtype="encyclopedia">
+<author orcid="0000-0001-9125-6156">Himakshi Sarma</author>
+<author>Sushmita Pradhan</author>
+<author orcid="0000-0002-5238-753X">Mattaparthi Venkata Satish Kumar</author>
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<title>Phylogenetic Analysis: Early Evolution of Life.</title>
+<pages>938-952</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (3)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20171-4</ee>
+<crossref>reference/bioinf/2019-3</crossref>
+<url>db/reference/bioinf/ebcb2019-3.html#SarmaPKK19</url>
+</incollection>
+<incollection mdate="2025-03-03" key="reference/bioinf/ThakurROK19" publtype="encyclopedia">
+<author>Prasoon Kumar Thakur</author>
+<author orcid="0000-0002-2727-9721">Hukam C. Rawal</author>
+<author>Mina Obuca</author>
+<author orcid="0000-0001-9649-1358">Sandeep Kaushik</author>
+<title>Bioinformatics Approaches for Studying Alternative Splicing.</title>
+<pages>221-234</pages>
+<year>2019</year>
+<booktitle>Encyclopedia of Bioinformatics and Computational Biology (2)</booktitle>
+<ee>https://doi.org/10.1016/b978-0-12-809633-8.20228-8</ee>
+<crossref>reference/bioinf/2019-2</crossref>
+<url>db/reference/bioinf/ebcb2019-2.html#ThakurROK19</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just05" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Challenge-Response Identification.</title>
+<year>2005</year>
+<booktitle>Encyclopedia of Cryptography and Security</booktitle>
+<ee>https://doi.org/10.1007/0-387-23483-7_56</ee>
+<crossref>reference/crypt/2005</crossref>
+<url>db/reference/crypt/crypt2005.html#Just05</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just05a" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Diffie-Hellman Key Agreement.</title>
+<year>2005</year>
+<booktitle>Encyclopedia of Cryptography and Security</booktitle>
+<ee>https://doi.org/10.1007/0-387-23483-7_111</ee>
+<crossref>reference/crypt/2005</crossref>
+<url>db/reference/crypt/crypt2005.html#Just05a</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just05b" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Key agreement.</title>
+<year>2005</year>
+<booktitle>Encyclopedia of Cryptography and Security</booktitle>
+<ee>https://doi.org/10.1007/0-387-23483-7_218</ee>
+<crossref>reference/crypt/2005</crossref>
+<url>db/reference/crypt/crypt2005.html#Just05b</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just05c" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Needham-Schroeder Protocols.</title>
+<year>2005</year>
+<booktitle>Encyclopedia of Cryptography and Security</booktitle>
+<ee>https://doi.org/10.1007/0-387-23483-7_270</ee>
+<crossref>reference/crypt/2005</crossref>
+<url>db/reference/crypt/crypt2005.html#Just05c</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just05d" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Schnorr Indentification Scheme.</title>
+<year>2005</year>
+<booktitle>Encyclopedia of Cryptography and Security</booktitle>
+<ee>https://doi.org/10.1007/0-387-23483-7_370</ee>
+<crossref>reference/crypt/2005</crossref>
+<url>db/reference/crypt/crypt2005.html#Just05d</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Challenge-Response Identification.</title>
+<pages>198-199</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_73</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11a" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Diffie-Hellman Key Agreement.</title>
+<pages>341-342</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_75</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11a</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11b" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Identity Management.</title>
+<pages>586-587</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_78</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11b</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11c" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Key Agreement.</title>
+<pages>677-678</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_82</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11c</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11d" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Key Escrow.</title>
+<pages>681-682</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_84</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11d</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11e" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Needham-Schroeder Protocols.</title>
+<pages>829-831</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_87</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11e</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11f" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Nonrepudiation of Digital Signatures.</title>
+<pages>852-854</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_88</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11f</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11g" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>PKI Trust Models.</title>
+<pages>936-939</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_97</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11g</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/crypt/Just11h" publtype="encyclopedia">
+<author orcid="0000-0002-9669-5067">Mike Just</author>
+<title>Schnorr Identification Protocol.</title>
+<pages>1083</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Cryptography and Security (2nd Ed.)</booktitle>
+<ee>https://doi.org/10.1007/978-1-4419-5906-5_95</ee>
+<crossref>reference/crypt/2011</crossref>
+<url>db/reference/crypt/crypt2011.html#Just11h</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/MistakidisS09" publtype="encyclopedia">
+<author>Euripidis Mistakidis</author>
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Hemivariational Inequalities: Applications in Mechanics.</title>
+<pages>1476-1483</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_259</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#MistakidisS09</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization.</title>
+<pages>3171-3175</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_541</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09a" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Algorithms for Hypodifferentiable Functions.</title>
+<pages>3175-3178</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_542</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09a</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09b" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Applications.</title>
+<pages>3184-3187</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_544</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09b</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09c" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Applications to Thermoelasticity.</title>
+<pages>3187-3190</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_545</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09c</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09d" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Calculus of Quasidifferentials.</title>
+<pages>3190-3194</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_546</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09d</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09e" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Codifferentiable Functions.</title>
+<pages>3194-3197</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_547</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09e</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09f" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Dini Derivatives, Clarke Derivatives.</title>
+<pages>3197-3200</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_548</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09f</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09g" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Stability of Dynamic Systems.</title>
+<pages>3213-3217</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_551</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09g</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09h" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasidifferentiable Optimization: Variational Formulations.</title>
+<pages>3217-3221</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_552</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09h</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/Stavroulakis09i" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<title>Quasivariational Inequalities.</title>
+<pages>3221-3226</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_553</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#Stavroulakis09i</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/StavroulakisM09" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<author>Euripidis Mistakidis</author>
+<title>Nonconvex Energy Functions: Hemivariational Inequalities.</title>
+<pages>2571-2578</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_442</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#StavroulakisM09</url>
+</incollection>
+<incollection mdate="2017-07-12" key="reference/opt/StavroulakisMP09" publtype="encyclopedia">
+<author orcid="0000-0001-9199-2110">Georgios E. Stavroulakis</author>
+<author>Euripidis Mistakidis</author>
+<author>Olympia Panagouli</author>
+<title>Multilevel Optimization in Mechanics.</title>
+<pages>2428-2437</pages>
+<year>2009</year>
+<booktitle>Encyclopedia of Optimization</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-74759-0_417</ee>
+<crossref>reference/opt/2009</crossref>
+<url>db/reference/opt/opt2009.html#StavroulakisMP09</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/parallel/BaderC11" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<author>Guojing Cong</author>
+<title>Graph Algorithms.</title>
+<pages>796-805</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Parallel Computing</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-09766-4_102</ee>
+<crossref>reference/parallel/2011</crossref>
+<url>db/reference/parallel/parallel2011.html#BaderC11</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/parallel/BaderC11a" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<author>Guojing Cong</author>
+<title>Spanning Tree, Minimum Weight.</title>
+<pages>1870-1877</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Parallel Computing</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-09766-4_104</ee>
+<crossref>reference/parallel/2011</crossref>
+<url>db/reference/parallel/parallel2011.html#BaderC11a</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/parallel/BaderC11b" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<author>Guojing Cong</author>
+<title>SWARM: A Parallel Programming Framework for Multicore Processors.</title>
+<pages>1966-1971</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Parallel Computing</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-09766-4_52</ee>
+<crossref>reference/parallel/2011</crossref>
+<url>db/reference/parallel/parallel2011.html#BaderC11b</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/parallel/CongB11" publtype="encyclopedia">
+<author>Guojing Cong</author>
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<title>Hybrid Programming With SIMPLE.</title>
+<pages>851-860</pages>
+<year>2011</year>
+<booktitle>Encyclopedia of Parallel Computing</booktitle>
+<ee>https://doi.org/10.1007/978-0-387-09766-4_82</ee>
+<crossref>reference/parallel/2011</crossref>
+<url>db/reference/parallel/parallel2011.html#CongB11</url>
+</incollection>
+<incollection mdate="2019-10-19" key="reference/snam/BaderKM00W18" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<author>Andrea Kappes</author>
+<author>Henning Meyerhenke</author>
+<author>Peter Sanders 0001</author>
+<author>Christian Schulz 0003</author>
+<author>Dorothea Wagner</author>
+<title>Benchmarking for Graph Clustering and Partitioning.</title>
+<year>2018</year>
+<booktitle>Encyclopedia of Social Network Analysis and Mining. 2nd Ed.</booktitle>
+<ee>https://doi.org/10.1007/978-1-4939-7131-2_23</ee>
+<crossref>reference/snam/2018</crossref>
+<url>db/reference/snam/snam2018.html#BaderKM00W18</url>
+</incollection>
+<incollection mdate="2025-12-25" key="reference/snam/BaderMS0KW14" publtype="encyclopedia">
+<author orcid="0000-0002-7380-5876">David A. Bader</author>
+<author orcid="0000-0002-7769-726X">Henning Meyerhenke</author>
+<author>Peter Sanders 0001</author>
+<author>Christian Schulz 0003</author>
+<author>Andrea Kappes</author>
+<author>Dorothea Wagner</author>
+<title>Benchmarking for Graph Clustering and Partitioning.</title>
+<pages>73-82</pages>
+<year>2014</year>
+<booktitle>Encyclopedia of Social Network Analysis and Mining</booktitle>
+<ee>https://doi.org/10.1007/978-1-4614-6170-8_23</ee>
+<url>db/reference/snam/snam2014.html#BaderMS0KW14</url>
+</incollection>
+</dblp>

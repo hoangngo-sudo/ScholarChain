@@ -1,0 +1,103 @@
+# Phase 6 preconditions — working-tree change inventory (orchestrator, 2026-11-01)
+
+## git status --short
+ M datasets/checksums/integrity-policy.md
+ M datasets/checksums/samples.sha256
+ M datasets/dataset-manifest.yaml
+ M datasets/samples/README.md
+?? datasets/samples/raw/crossref-worklist-widened-10.1002_widm.1333.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1007_bfb0034833.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1109_jiot.2022.3191951.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1371_journal.ppat.1008762.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1529_biophysj.108.134601.json
+?? datasets/samples/raw/crossref-worklist-widened-10.3390_applmech1020007.json
+?? datasets/samples/raw/crossref-worklist-widened-10.3390_s21186285.json
+?? datasets/samples/raw/crossref-worklist-widened-10.3390_s21217172.json
+?? datasets/samples/raw/dblp-widened-2026-10-31.xml
+?? datasets/samples/raw/openalex-work-widened-W1527104720.json
+?? datasets/samples/raw/openalex-work-widened-W1556784394.json
+?? datasets/samples/raw/openalex-work-widened-W1566273181.json
+?? datasets/samples/raw/openalex-work-widened-W1758159151.json
+?? datasets/samples/raw/openalex-work-widened-W1970926764.json
+?? datasets/samples/raw/openalex-work-widened-W1999298106.json
+?? datasets/samples/raw/openalex-work-widened-W2021685712.json
+?? datasets/samples/raw/openalex-work-widened-W2050141867.json
+?? datasets/samples/raw/openalex-work-widened-W2058539995.json
+?? datasets/samples/raw/openalex-work-widened-W2113936660.json
+?? datasets/samples/raw/openalex-work-widened-W2124862004.json
+?? datasets/samples/raw/openalex-work-widened-W2165301438.json
+?? datasets/samples/raw/openalex-work-widened-W2178761808.json
+?? datasets/samples/raw/openalex-work-widened-W2761321544.json
+?? datasets/samples/raw/openalex-work-widened-W2762050160.json
+?? datasets/samples/raw/openalex-work-widened-W2771498260.json
+?? datasets/samples/raw/openalex-work-widened-W2945867520.json
+?? datasets/samples/raw/openalex-work-widened-W2951635356.json
+?? datasets/samples/raw/openalex-work-widened-W2970660110.json
+?? datasets/samples/raw/openalex-work-widened-W3015015751.json
+?? datasets/samples/raw/openalex-work-widened-W3024072922.json
+?? datasets/samples/raw/openalex-work-widened-W3192069909.json
+?? datasets/samples/raw/openalex-work-widened-W3206111957.json
+?? datasets/samples/raw/openalex-work-widened-W3211093741.json
+?? datasets/samples/raw/openalex-work-widened-W4304775299.json
+?? datasets/samples/raw/orcid-widened-0000-0001-9199-2110.xml
+?? datasets/samples/raw/orcid-widened-0000-0001-9649-1358.xml
+?? datasets/samples/raw/orcid-widened-0000-0002-7380-5876.xml
+?? datasets/samples/raw/orcid-widened-0000-0002-9669-5067.xml
+?? datasets/samples/raw/orcid-widened-0000-0003-2123-8221.xml
+?? datasets/scripts/fetch_parser_shape_corpus.py
+?? datasets/scripts/fetch_widened_corpus.py
+?? docs/agent-runs/phase-06/preconditions/
+
+## tracked modifications diff
+ datasets/checksums/integrity-policy.md |  58 +++++++++
+ datasets/checksums/samples.sha256      |  41 ++++++
+ datasets/dataset-manifest.yaml         | 232 +++++++++++++++++++++++++++++++++
+ datasets/samples/README.md             | 109 +++++++++++++++-
+ 4 files changed, 438 insertions(+), 2 deletions(-)
+
+## untracked file sizes
+685 datasets/samples/raw/crossref-worklist-widened-10.1007_bfb0034833.json
+804 datasets/samples/raw/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json
+848 datasets/samples/raw/crossref-worklist-widened-10.1529_biophysj.108.134601.json
+951 datasets/samples/raw/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json
+969 datasets/samples/raw/openalex-work-widened-W1999298106.json
+1210 datasets/samples/raw/crossref-worklist-widened-10.3390_applmech1020007.json
+1296 datasets/samples/raw/crossref-worklist-widened-10.1109_jiot.2022.3191951.json
+1466 datasets/samples/raw/crossref-worklist-widened-10.1371_journal.ppat.1008762.json
+1552 datasets/samples/raw/crossref-worklist-widened-10.3390_s21186285.json
+1671 datasets/samples/raw/openalex-work-widened-W2113936660.json
+1729 datasets/samples/raw/crossref-worklist-widened-10.3390_s21217172.json
+1766 datasets/samples/raw/openalex-work-widened-W1758159151.json
+1794 datasets/samples/raw/openalex-work-widened-W2165301438.json
+2189 datasets/samples/raw/crossref-worklist-widened-10.1002_widm.1333.json
+2308 datasets/samples/raw/openalex-work-widened-W3015015751.json
+2522 datasets/samples/raw/openalex-work-widened-W1566273181.json
+2561 datasets/samples/raw/openalex-work-widened-W2058539995.json
+2731 datasets/samples/raw/openalex-work-widened-W3206111957.json
+2824 datasets/samples/raw/openalex-work-widened-W2771498260.json
+2949 datasets/samples/raw/openalex-work-widened-W1970926764.json
+3108 datasets/samples/raw/openalex-work-widened-W2124862004.json
+3165 datasets/samples/raw/openalex-work-widened-W1527104720.json
+3786 datasets/samples/raw/openalex-work-widened-W3192069909.json
+3997 datasets/samples/raw/openalex-work-widened-W1556784394.json
+4076 datasets/samples/raw/openalex-work-widened-W2945867520.json
+4219 datasets/samples/raw/openalex-work-widened-W3211093741.json
+4456 datasets/samples/raw/openalex-work-widened-W2021685712.json
+4619 datasets/samples/raw/openalex-work-widened-W3024072922.json
+5025 datasets/samples/raw/openalex-work-widened-W2970660110.json
+5064 datasets/samples/raw/openalex-work-widened-W2951635356.json
+5559 datasets/samples/raw/openalex-work-widened-W2050141867.json
+5818 datasets/samples/raw/orcid-widened-0000-0003-2123-8221.xml
+7064 datasets/samples/raw/openalex-work-widened-W4304775299.json
+7793 datasets/samples/raw/orcid-widened-0000-0001-9199-2110.xml
+10504 datasets/samples/raw/openalex-work-widened-W2762050160.json
+11826 datasets/samples/raw/orcid-widened-0000-0002-9669-5067.xml
+16727 datasets/samples/raw/orcid-widened-0000-0001-9649-1358.xml
+18010 datasets/samples/raw/openalex-work-widened-W2761321544.json
+23546 datasets/samples/raw/orcid-widened-0000-0002-7380-5876.xml
+24497 datasets/samples/raw/openalex-work-widened-W2178761808.json
+30576 datasets/samples/raw/dblp-widened-2026-10-31.xml
+33508 datasets/scripts/fetch_parser_shape_corpus.py
+50208 datasets/scripts/fetch_widened_corpus.py

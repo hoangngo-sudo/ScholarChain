@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<person:person path="/0000-0002-9669-5067/person" xmlns:internal="http://www.orcid.org/ns/internal" xmlns:education="http://www.orcid.org/ns/education" xmlns:distinction="http://www.orcid.org/ns/distinction" xmlns:deprecated="http://www.orcid.org/ns/deprecated" xmlns:other-name="http://www.orcid.org/ns/other-name" xmlns:membership="http://www.orcid.org/ns/membership" xmlns:error="http://www.orcid.org/ns/error" xmlns:common="http://www.orcid.org/ns/common" xmlns:record="http://www.orcid.org/ns/record" xmlns:personal-details="http://www.orcid.org/ns/personal-details" xmlns:keyword="http://www.orcid.org/ns/keyword" xmlns:email="http://www.orcid.org/ns/email" xmlns:external-identifier="http://www.orcid.org/ns/external-identifier" xmlns:funding="http://www.orcid.org/ns/funding" xmlns:preferences="http://www.orcid.org/ns/preferences" xmlns:address="http://www.orcid.org/ns/address" xmlns:invited-position="http://www.orcid.org/ns/invited-position" xmlns:work="http://www.orcid.org/ns/work" xmlns:history="http://www.orcid.org/ns/history" xmlns:employment="http://www.orcid.org/ns/employment" xmlns:qualification="http://www.orcid.org/ns/qualification" xmlns:service="http://www.orcid.org/ns/service" xmlns:person="http://www.orcid.org/ns/person" xmlns:activities="http://www.orcid.org/ns/activities" xmlns:researcher-url="http://www.orcid.org/ns/researcher-url" xmlns:peer-review="http://www.orcid.org/ns/peer-review" xmlns:bulk="http://www.orcid.org/ns/bulk" xmlns:research-resource="http://www.orcid.org/ns/research-resource">
+    <common:last-modified-date>2020-12-15T23:53:50.462Z</common:last-modified-date>
+    <person:name visibility="public" path="0000-0002-9669-5067">
+        <common:created-date>2016-05-04T15:01:50.483Z</common:created-date>
+        <common:last-modified-date>2017-07-11T09:46:02.311Z</common:last-modified-date>
+        <personal-details:given-names>Mike</personal-details:given-names>
+        <personal-details:family-name>Just</personal-details:family-name>
+        <personal-details:credit-name>Mike Just</personal-details:credit-name>
+    </person:name>
+    <other-name:other-names path="/0000-0002-9669-5067/other-names"/>
+    <person:biography visibility="public" path="/0000-0002-9669-5067/biography">
+        <common:created-date>2016-05-25T10:15:25.545Z</common:created-date>
+        <common:last-modified-date>2016-05-25T10:15:25.546Z</common:last-modified-date>
+        <personal-details:content>I earned my PhD in Computer Science from Carleton University (Ottawa, Canada) in 1998 under the direction of Paul Van Oorschot and Evangelos Kranakis. From 1998 till 2002 I was a Research Scientist at Entrust, a security software company, where I performed code security reviews, contributed to new product developments and created new IETF and W3C standards, primarily related to authentication and key management. From 2002 till 2008 I worked for the Government of Canada. In 2003, I designed the "account recovery" interface for the Government Online portal, used by more than six million citizens. I also contributed to design of the portal's "epass" authentication service. In 2008 I made the leap to full-time academic work, where I continue to build on my usable security research, as well as applying machine learning to security. I started as a Research Fellow at the University of Edinburgh in 2008, then in 2010 I became a Lecturer and then Senior Lecturer at Glasgow Caledonian University, and in 2015 I moved to Heriot-Watt University as an Associate Professor.</personal-details:content>
+    </person:biography>
+    <researcher-url:researcher-urls path="/0000-0002-9669-5067/researcher-urls">
+        <common:last-modified-date>2020-12-15T23:53:50.462Z</common:last-modified-date>
+        <researcher-url:researcher-url put-code="744721" visibility="public" path="/0000-0002-9669-5067/researcher-urls/744721" display-index="2">
+            <common:created-date>2016-05-25T10:13:39.294Z</common:created-date>
+            <common:last-modified-date>2017-07-11T09:46:02.311Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-9669-5067</common:uri>
+                    <common:path>0000-0002-9669-5067</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Mike Just</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Personal homepage</researcher-url:url-name>
+            <researcher-url:url>http://www.justmikejust.co.uk/</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="744722" visibility="public" path="/0000-0002-9669-5067/researcher-urls/744722" display-index="1">
+            <common:created-date>2016-05-25T10:14:15.289Z</common:created-date>
+            <common:last-modified-date>2017-07-11T09:46:02.311Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-9669-5067</common:uri>
+                    <common:path>0000-0002-9669-5067</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Mike Just</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Work homepage</researcher-url:url-name>
+            <researcher-url:url>http://www.macs.hw.ac.uk/staff-directory/mike-just.htm</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="2352641" visibility="public" path="/0000-0002-9669-5067/researcher-urls/2352641" display-index="0">
+            <common:created-date>2020-12-15T23:53:50.462Z</common:created-date>
+            <common:last-modified-date>2020-12-15T23:53:50.462Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/APP-G7QN73B3OLI30QKW</common:uri>
+                    <common:path>APP-G7QN73B3OLI30QKW</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Heriot-Watt University</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Heriot-Watt University profile page</researcher-url:url-name>
+            <researcher-url:url>https://researchportal.hw.ac.uk/en/persons/9ab12618-9f9f-4710-a54a-a02ea2a50c53</researcher-url:url>
+        </researcher-url:researcher-url>
+    </researcher-url:researcher-urls>
+    <email:emails path="/0000-0002-9669-5067/email"/>
+    <address:addresses path="/0000-0002-9669-5067/address">
+        <common:last-modified-date>2016-05-25T10:13:15.941Z</common:last-modified-date>
+        <address:address put-code="474999" visibility="public" path="/0000-0002-9669-5067/address/474999" display-index="0">
+            <common:created-date>2016-05-25T10:13:15.941Z</common:created-date>
+            <common:last-modified-date>2016-05-25T10:13:15.941Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-9669-5067</common:uri>
+                    <common:path>0000-0002-9669-5067</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Mike Just</common:source-name>
+            </common:source>
+            <address:country>GB</address:country>
+        </address:address>
+    </address:addresses>
+    <keyword:keywords path="/0000-0002-9669-5067/keywords">
+        <common:last-modified-date>2016-05-25T10:58:12.614Z</common:last-modified-date>
+        <keyword:keyword put-code="456068" visibility="public" path="/0000-0002-9669-5067/keywords/456068" display-index="0">
+            <common:created-date>2016-05-25T10:58:12.614Z</common:created-date>
+            <common:last-modified-date>2016-05-25T10:58:12.614Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-9669-5067</common:uri>
+                    <common:path>0000-0002-9669-5067</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>Mike Just</common:source-name>
+            </common:source>
+            <keyword:content>Computer security, human-computer interaction (HCI), usable security (HCISec)</keyword:content>
+        </keyword:keyword>
+    </keyword:keywords>
+    <external-identifier:external-identifiers path="/0000-0002-9669-5067/external-identifiers">
+        <common:last-modified-date>2018-04-22T14:57:36.150Z</common:last-modified-date>
+        <external-identifier:external-identifier put-code="774718" visibility="public" path="/0000-0002-9669-5067/external-identifiers/774718" display-index="0">
+            <common:created-date>2017-08-06T20:29:17.035Z</common:created-date>
+            <common:last-modified-date>2017-08-06T20:29:17.035Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/0000-0002-5982-8983</common:uri>
+                    <common:path>0000-0002-5982-8983</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Scopus - Elsevier</common:source-name>
+                <common:assertion-origin-orcid>
+                    <common:uri>https://orcid.org/0000-0002-9669-5067</common:uri>
+                    <common:path>0000-0002-9669-5067</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:assertion-origin-orcid>
+                <common:assertion-origin-name>Mike Just</common:assertion-origin-name>
+            </common:source>
+            <common:external-id-type>Scopus Author ID</common:external-id-type>
+            <common:external-id-value>55636364700</common:external-id-value>
+            <common:external-id-url>http://www.scopus.com/inward/authorDetails.url?authorID=55636364700&amp;partnerID=MN8TOARS</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+        <external-identifier:external-identifier put-code="1010040" visibility="public" path="/0000-0002-9669-5067/external-identifiers/1010040" display-index="0">
+            <common:created-date>2018-04-22T14:57:36.150Z</common:created-date>
+            <common:last-modified-date>2018-04-22T14:57:36.150Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/APP-G7QN73B3OLI30QKW</common:uri>
+                    <common:path>APP-G7QN73B3OLI30QKW</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Heriot-Watt University</common:source-name>
+            </common:source>
+            <common:external-id-type>Scopus Author ID</common:external-id-type>
+            <common:external-id-value>55636364700</common:external-id-value>
+            <common:external-id-url>http://www.scopus.com/authid/detail.url?authorId=55636364700</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+    </external-identifier:external-identifiers>
+</person:person>

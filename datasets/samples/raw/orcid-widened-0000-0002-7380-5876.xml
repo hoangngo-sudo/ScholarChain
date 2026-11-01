@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<person:person path="/0000-0002-7380-5876/person" xmlns:internal="http://www.orcid.org/ns/internal" xmlns:education="http://www.orcid.org/ns/education" xmlns:distinction="http://www.orcid.org/ns/distinction" xmlns:deprecated="http://www.orcid.org/ns/deprecated" xmlns:other-name="http://www.orcid.org/ns/other-name" xmlns:membership="http://www.orcid.org/ns/membership" xmlns:error="http://www.orcid.org/ns/error" xmlns:common="http://www.orcid.org/ns/common" xmlns:record="http://www.orcid.org/ns/record" xmlns:personal-details="http://www.orcid.org/ns/personal-details" xmlns:keyword="http://www.orcid.org/ns/keyword" xmlns:email="http://www.orcid.org/ns/email" xmlns:external-identifier="http://www.orcid.org/ns/external-identifier" xmlns:funding="http://www.orcid.org/ns/funding" xmlns:preferences="http://www.orcid.org/ns/preferences" xmlns:address="http://www.orcid.org/ns/address" xmlns:invited-position="http://www.orcid.org/ns/invited-position" xmlns:work="http://www.orcid.org/ns/work" xmlns:history="http://www.orcid.org/ns/history" xmlns:employment="http://www.orcid.org/ns/employment" xmlns:qualification="http://www.orcid.org/ns/qualification" xmlns:service="http://www.orcid.org/ns/service" xmlns:person="http://www.orcid.org/ns/person" xmlns:activities="http://www.orcid.org/ns/activities" xmlns:researcher-url="http://www.orcid.org/ns/researcher-url" xmlns:peer-review="http://www.orcid.org/ns/peer-review" xmlns:bulk="http://www.orcid.org/ns/bulk" xmlns:research-resource="http://www.orcid.org/ns/research-resource">
+    <common:last-modified-date>2025-10-27T13:09:41.316Z</common:last-modified-date>
+    <person:name visibility="public" path="0000-0002-7380-5876">
+        <common:created-date>2016-06-10T15:23:37.165Z</common:created-date>
+        <common:last-modified-date>2016-06-10T15:23:37.165Z</common:last-modified-date>
+        <personal-details:given-names>David</personal-details:given-names>
+        <personal-details:family-name>Bader</personal-details:family-name>
+    </person:name>
+    <other-name:other-names path="/0000-0002-7380-5876/other-names">
+        <common:last-modified-date>2016-06-10T15:25:31.394Z</common:last-modified-date>
+        <other-name:other-name put-code="759426" visibility="public" path="/0000-0002-7380-5876/other-names/759426" display-index="0">
+            <common:created-date>2016-06-10T15:25:31.394Z</common:created-date>
+            <common:last-modified-date>2016-06-10T15:25:31.394Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <other-name:content>David A. Bader</other-name:content>
+        </other-name:other-name>
+    </other-name:other-names>
+    <person:biography visibility="public" path="/0000-0002-7380-5876/biography">
+        <common:created-date>2021-03-08T16:46:03.245Z</common:created-date>
+        <common:last-modified-date>2026-10-19T15:35:36.719Z</common:last-modified-date>
+        <personal-details:content>David A. Bader is a Distinguished Professor and founder of the Department of Data Science and inaugural Director of the Institute for Data Science at New Jersey Institute of Technology. Prior to this, he served as founding Professor and Chair of the School of Computational Science and Engineering, College of Computing, at Georgia Institute of Technology. Bader is an appointed member of the NIH National Heart, Blood, and Lung Institute Advisory Council (2024-2028), is an elected Board Member of the Computing Research Association (CRA) (2013-2014, 2024-2027), and previously served on the IEEE Computer Society Board of Governors (2014-2016).
+
+Dr. Bader is a Fellow of the IEEE, ACM, AAAS, SIAM, and Sigma Xi; a recipient of the IEEE Sidney Fernbach Award; the 2022 Innovation Hall of Fame inductee of the University of Maryland’s A. James Clark School of Engineering; a 2025 inductee of the Mimms Museum of Technology and Art’s Hall of Fame; and the 2025 recipient of the Heatherington Award for Technological Innovation. He advises the White House, most recently on the National Strategic Computing Initiative (NSCI) and Future Advanced Computing Ecosystem (FACE). Bader is a leading expert in solving global grand challenges in science, engineering, computing, and data science. His interests are at the intersection of high-performance computing and real-world applications, including cybersecurity, massive-scale analytics, and computational genomics, and he has co-authored over 400 scholarly papers and has best paper awards from ISC, IEEE HPEC, and IEEE/ACM SC. Dr. Bader has served as a lead scientist in several DARPA programs including High Productivity Computing Systems (HPCS) with IBM, Ubiquitous High Performance Computing (UHPC) with NVIDIA, Anomaly Detection at Multiple Scales (ADAMS), Power Efficiency Revolution For Embedded Computing Technologies (PERFECT), Hierarchical Identify Verify Exploit (HIVE), and Software-Defined Hardware (SDH). Recently, Bader received an NVIDIA AI Lab (NVAIL) award, and a Facebook Research AI Hardware/Software Co-Design award.
+
+Dr. Bader has previously served as the Editor-in-Chief of the ACM Transactions on Parallel Computing (2018-2024), as Editor-in-Chief of the IEEE Transactions on Parallel and Distributed Systems (2014-2017), and as Associate Editor-in-Chief of the Journal of Parallel and Distributed Computing (Elsevier), (2011-2018). He serves on the leadership team of Northeast Big Data Innovation Hub as the inaugural chair of the Seed Fund Steering Committee. ROI-NJ recognized Bader as a technology influencer on its 2021 inaugural and 2022 lists. In 2012, Bader was the inaugural recipient of University of Maryland’s Electrical and Computer Engineering Distinguished Alumni Award. In 2014, Bader received the Outstanding Senior Faculty Research Award from Georgia Tech. Bader is a member of Tau Beta Pi (National Engineering Honor Society), Eta Kappa Nu (Electrical Engineering Honor Society), and Omicron Delta Kappa (National Leadership Honor Society). Bader has also served as Director of the Sony-Toshiba-IBM Center of Competence for the Cell Broadband Engine Processor and Director of an NVIDIA GPU Center of Excellence. In 1998, Bader built the first Linux supercomputer that led to a high-performance computing (HPC) revolution, and Hyperion Research estimates that the total economic value of Linux supercomputing pioneered by Bader has been over $100 trillion since its inception. The Computer History Museum recognizes Bader for developing the first Linux-based supercomputer which became the predominant architecture for all major supercomputers in the world. Bader is a cofounder of the Graph500 List for benchmarking “Big Data” computing platforms. He is recognized as a “RockStar” of High Performance Computing by InsideHPC and as HPCwire’s People to Watch in 2012 and 2014.</personal-details:content>
+    </person:biography>
+    <researcher-url:researcher-urls path="/0000-0002-7380-5876/researcher-urls">
+        <common:last-modified-date>2022-01-20T11:29:59.526Z</common:last-modified-date>
+        <researcher-url:researcher-url put-code="1771949" visibility="public" path="/0000-0002-7380-5876/researcher-urls/1771949" display-index="7">
+            <common:created-date>2019-07-02T21:08:50.984Z</common:created-date>
+            <common:last-modified-date>2022-01-20T11:29:59.526Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <researcher-url:url-name>New Jersey Institute of Technology</researcher-url:url-name>
+            <researcher-url:url>http://www.cs.njit.edu/~bader</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="2910878" visibility="public" path="/0000-0002-7380-5876/researcher-urls/2910878" display-index="6">
+            <common:created-date>2022-01-20T11:28:28.777Z</common:created-date>
+            <common:last-modified-date>2022-01-20T11:29:59.526Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Wikipedia: David Bader</researcher-url:url-name>
+            <researcher-url:url>https://en.wikipedia.org/wiki/David_Bader_(computer_scientist)</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="2910880" visibility="public" path="/0000-0002-7380-5876/researcher-urls/2910880" display-index="5">
+            <common:created-date>2022-01-20T11:28:50.051Z</common:created-date>
+            <common:last-modified-date>2022-01-20T11:29:59.526Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <researcher-url:url-name>LinkedIn</researcher-url:url-name>
+            <researcher-url:url>https://www.linkedin.com/in/dbader13/</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="2910884" visibility="public" path="/0000-0002-7380-5876/researcher-urls/2910884" display-index="4">
+            <common:created-date>2022-01-20T11:29:59.514Z</common:created-date>
+            <common:last-modified-date>2022-01-20T11:29:59.514Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Facebook</researcher-url:url-name>
+            <researcher-url:url>https://www.facebook.com/ProfDavidBader</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="2910883" visibility="public" path="/0000-0002-7380-5876/researcher-urls/2910883" display-index="3">
+            <common:created-date>2022-01-20T11:29:59.512Z</common:created-date>
+            <common:last-modified-date>2022-01-20T11:29:59.512Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Google Scholar</researcher-url:url-name>
+            <researcher-url:url>http://scholar.google.com/citations?user=uXUA1pgAAAAJ</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="2910882" visibility="public" path="/0000-0002-7380-5876/researcher-urls/2910882" display-index="2">
+            <common:created-date>2022-01-20T11:29:59.511Z</common:created-date>
+            <common:last-modified-date>2022-01-20T11:29:59.511Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <researcher-url:url-name>GitHub</researcher-url:url-name>
+            <researcher-url:url>https://github.com/dbader13</researcher-url:url>
+        </researcher-url:researcher-url>
+        <researcher-url:researcher-url put-code="2910881" visibility="public" path="/0000-0002-7380-5876/researcher-urls/2910881" display-index="1">
+            <common:created-date>2022-01-20T11:29:59.504Z</common:created-date>
+            <common:last-modified-date>2022-01-20T11:29:59.504Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <researcher-url:url-name>Twitter</researcher-url:url-name>
+            <researcher-url:url>https://twitter.com/Prof_DavidBader</researcher-url:url>
+        </researcher-url:researcher-url>
+    </researcher-url:researcher-urls>
+    <email:emails path="/0000-0002-7380-5876/email"/>
+    <address:addresses path="/0000-0002-7380-5876/address">
+        <common:last-modified-date>2016-06-10T15:25:39.613Z</common:last-modified-date>
+        <address:address put-code="482593" visibility="public" path="/0000-0002-7380-5876/address/482593" display-index="0">
+            <common:created-date>2016-06-10T15:25:39.613Z</common:created-date>
+            <common:last-modified-date>2016-06-10T15:25:39.613Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <address:country>US</address:country>
+        </address:address>
+    </address:addresses>
+    <keyword:keywords path="/0000-0002-7380-5876/keywords">
+        <common:last-modified-date>2021-03-13T20:36:24.605Z</common:last-modified-date>
+        <keyword:keyword put-code="1880688" visibility="public" path="/0000-0002-7380-5876/keywords/1880688" display-index="5">
+            <common:created-date>2021-03-08T16:45:06.825Z</common:created-date>
+            <common:last-modified-date>2021-03-13T20:36:24.590Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <keyword:content>Data Science</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="1880689" visibility="public" path="/0000-0002-7380-5876/keywords/1880689" display-index="4">
+            <common:created-date>2021-03-08T16:45:06.828Z</common:created-date>
+            <common:last-modified-date>2021-03-13T20:36:24.605Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <keyword:content>High Performance Computing</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="1886310" visibility="public" path="/0000-0002-7380-5876/keywords/1886310" display-index="3">
+            <common:created-date>2021-03-13T20:36:24.583Z</common:created-date>
+            <common:last-modified-date>2021-03-13T20:36:24.583Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <keyword:content>Cybersecurity</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="1886311" visibility="public" path="/0000-0002-7380-5876/keywords/1886311" display-index="2">
+            <common:created-date>2021-03-13T20:36:24.587Z</common:created-date>
+            <common:last-modified-date>2021-03-13T20:36:24.587Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <keyword:content>Massive-scale Analytics</keyword:content>
+        </keyword:keyword>
+        <keyword:keyword put-code="1886312" visibility="public" path="/0000-0002-7380-5876/keywords/1886312" display-index="1">
+            <common:created-date>2021-03-13T20:36:24.588Z</common:created-date>
+            <common:last-modified-date>2021-03-13T20:36:24.588Z</common:last-modified-date>
+            <common:source>
+                <common:source-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-orcid>
+                <common:source-name>David Bader</common:source-name>
+            </common:source>
+            <keyword:content>Computational Genomics</keyword:content>
+        </keyword:keyword>
+    </keyword:keywords>
+    <external-identifier:external-identifiers path="/0000-0002-7380-5876/external-identifiers">
+        <common:last-modified-date>2025-10-27T13:09:41.316Z</common:last-modified-date>
+        <external-identifier:external-identifier put-code="4127963" visibility="public" path="/0000-0002-7380-5876/external-identifiers/4127963" display-index="1">
+            <common:created-date>2025-10-27T13:09:41.316Z</common:created-date>
+            <common:last-modified-date>2025-10-27T13:09:41.316Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/APP-WRQOUAK78G5F7GMD</common:uri>
+                    <common:path>APP-WRQOUAK78G5F7GMD</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Multidisciplinary Digital Publishing Institute</common:source-name>
+            </common:source>
+            <common:external-id-type>SciProfiles</common:external-id-type>
+            <common:external-id-value>1562575</common:external-id-value>
+            <common:external-id-url>https://sciprofiles.com/profile/1562575</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+        <external-identifier:external-identifier put-code="1530579" visibility="public" path="/0000-0002-7380-5876/external-identifiers/1530579" display-index="0">
+            <common:created-date>2019-11-24T12:52:47.686Z</common:created-date>
+            <common:last-modified-date>2019-11-24T12:52:47.686Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/0000-0002-5982-8983</common:uri>
+                    <common:path>0000-0002-5982-8983</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Scopus - Elsevier</common:source-name>
+                <common:assertion-origin-orcid>
+                    <common:uri>https://orcid.org/0000-0002-7380-5876</common:uri>
+                    <common:path>0000-0002-7380-5876</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:assertion-origin-orcid>
+                <common:assertion-origin-name>David Bader</common:assertion-origin-name>
+            </common:source>
+            <common:external-id-type>Scopus Author ID</common:external-id-type>
+            <common:external-id-value>7102450485</common:external-id-value>
+            <common:external-id-url>http://www.scopus.com/inward/authorDetails.url?authorID=7102450485&amp;partnerID=MN8TOARS</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+        <external-identifier:external-identifier put-code="2005519" visibility="public" path="/0000-0002-7380-5876/external-identifiers/2005519" display-index="0">
+            <common:created-date>2021-03-13T20:04:33.711Z</common:created-date>
+            <common:last-modified-date>2024-09-07T07:46:54.995Z</common:last-modified-date>
+            <common:source>
+                <common:source-client-id>
+                    <common:uri>https://orcid.org/client/APP-1DSJAQCZ1PW1VN5X</common:uri>
+                    <common:path>APP-1DSJAQCZ1PW1VN5X</common:path>
+                    <common:host>orcid.org</common:host>
+                </common:source-client-id>
+                <common:source-name>Web of Science Researcher Profile Sync</common:source-name>
+            </common:source>
+            <common:external-id-type>ResearcherID</common:external-id-type>
+            <common:external-id-value>AAI-4029-2021</common:external-id-value>
+            <common:external-id-url>https://www.webofscience.com/wos/author/record/AAI-4029-2021</common:external-id-url>
+            <common:external-id-relationship>self</common:external-id-relationship>
+        </external-identifier:external-identifier>
+    </external-identifier:external-identifiers>
+</person:person>

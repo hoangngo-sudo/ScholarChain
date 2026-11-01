@@ -1,0 +1,527 @@
+ScholarChain Phase 6 precondition P1b - dataset-engineer run 05 (repair order R2)
+captured_at_utc=2026-11-01T04:08:48Z
+snapshot_id=samples-2026-10-31-widened
+scope=offline only: no DBLP, OpenAlex, Crossref or ORCID request was made by this run
+purpose=M3/m4/n2/n3 repair evidence; no sample byte, checksum value, manifest source entry or licence was changed
+
+== SECTION 1: manifest validation ==
+cmd: sh datasets/scripts/validate_manifest.sh
+PASS  C01  dataset-manifest.yaml parses under the documented YAML subset
+PASS  C02  manifest has every required top-level field
+PASS  C03  manifest selects exactly DBLP, OpenAlex, ORCID, Crossref, OpenCitations
+PASS  C04  DBLP is present and marked required: true (mandatory seed)
+PASS  C05  every dataset entry carries all required fields
+PASS  C06  every URL in the manifest is https
+PASS  C07  no selected dataset has an unverified or empty license (access date 2026-10-24)
+PASS  C08  evidence_status is declared, in range, and never promoted beyond its observation
+PASS  C09  every snapshot_date is a real partial date with an explicit precision
+PASS  C10  size labels match their values: measured implies a measurement, not_measured/not_documented imply none
+PASS  C11  every S3 raw prefix is one ${RAW_BUCKET} template, or a list of at most two (no bucket name is hardcoded)
+PASS  C12  linkage fields exist per dataset; DBLP carries dblp_key and doi
+PASS  C13  every dataset names dataset-engineer as owning agent
+PASS  C14  candidates.yaml lists arXiv, Semantic Scholar and Papers with Code as not selected, with reasons and verification needs
+PASS  C15  every committed sample and schema artefact has exactly one recorded sha256
+PASS  C16  every recorded sha256 matches the committed bytes
+PASS  C17  total committed sample payload is 277399 bytes (cap 1048576)
+PASS  C18  every committed payload artefact is documented with its sha256 or byte size in the README that owns it
+PASS  C19  fetch_sample.sh is dry-run by default, requires --confirm plus a bounded --max-bytes, and accepts no caller URL
+PASS  C20  no reachable URL is full-corpus: every allowlist URL is https, bounded and denylisted, and every curl call is https-only and size-capped
+PASS  C21  generate_sample.py is seeded, makes no nondeterministic or network call, and writes only under samples/generated
+PASS  C22  generated sample is byte-identical to a fresh deterministic rebuild (seed 20261024)
+PASS  C23  one license record per selected dataset, with a quoted statement, source and access date
+PASS  C24  one schema note per selected dataset plus the identifier normalisation note
+PASS  C25  no committed file under datasets/ exceeds 262144 bytes
+PASS  C26  no placeholder dates or TODO markers in the manifest or the candidate list
+PASS  C27  every script declares its interpreter
+
+SUMMARY passed=27 failed=0
+ALL CHECKS PASSED
+EXIT=0
+
+== SECTION 2: committed-sample verification only (offline) ==
+cmd: sh datasets/scripts/fetch_sample.sh --verify-only
+== verify-only (offline, no network) ==
+PASS sha256 samples/raw/dblp-xml-readme.txt
+PASS sha256 samples/raw/dblp.xml.gz.md5
+PASS sha256 samples/raw/dblp-record.synthetic.xml
+PASS sha256 samples/raw/crossref-work.json
+PASS sha256 samples/raw/openalex-work.json
+PASS sha256 samples/raw/orcid-person.xml
+PASS sha256 samples/raw/opencitations-meta.json
+PASS sha256 samples/generated/linkage-sample.jsonl
+PASS sha256 schemas/dblp.dtd
+PASS sha256 samples/raw/crossref-worklist-widened-10.1002_widm.1333.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1007_bfb0034833.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1109_jiot.2022.3191951.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1371_journal.ppat.1008762.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1529_biophysj.108.134601.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.3390_applmech1020007.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.3390_s21186285.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.3390_s21217172.json
+PASS sha256 samples/raw/dblp-widened-2026-10-31.xml
+PASS sha256 samples/raw/openalex-work-widened-W1527104720.json
+PASS sha256 samples/raw/openalex-work-widened-W1556784394.json
+PASS sha256 samples/raw/openalex-work-widened-W1566273181.json
+PASS sha256 samples/raw/openalex-work-widened-W1758159151.json
+PASS sha256 samples/raw/openalex-work-widened-W1970926764.json
+PASS sha256 samples/raw/openalex-work-widened-W1999298106.json
+PASS sha256 samples/raw/openalex-work-widened-W2021685712.json
+PASS sha256 samples/raw/openalex-work-widened-W2050141867.json
+PASS sha256 samples/raw/openalex-work-widened-W2058539995.json
+PASS sha256 samples/raw/openalex-work-widened-W2113936660.json
+PASS sha256 samples/raw/openalex-work-widened-W2124862004.json
+PASS sha256 samples/raw/openalex-work-widened-W2165301438.json
+PASS sha256 samples/raw/openalex-work-widened-W2178761808.json
+PASS sha256 samples/raw/openalex-work-widened-W2761321544.json
+PASS sha256 samples/raw/openalex-work-widened-W2762050160.json
+PASS sha256 samples/raw/openalex-work-widened-W2771498260.json
+PASS sha256 samples/raw/openalex-work-widened-W2945867520.json
+PASS sha256 samples/raw/openalex-work-widened-W2951635356.json
+PASS sha256 samples/raw/openalex-work-widened-W2970660110.json
+PASS sha256 samples/raw/openalex-work-widened-W3015015751.json
+PASS sha256 samples/raw/openalex-work-widened-W3024072922.json
+PASS sha256 samples/raw/openalex-work-widened-W3192069909.json
+PASS sha256 samples/raw/openalex-work-widened-W3206111957.json
+PASS sha256 samples/raw/openalex-work-widened-W3211093741.json
+PASS sha256 samples/raw/openalex-work-widened-W4304775299.json
+PASS sha256 samples/raw/orcid-widened-0000-0001-9199-2110.xml
+PASS sha256 samples/raw/orcid-widened-0000-0001-9649-1358.xml
+PASS sha256 samples/raw/orcid-widened-0000-0002-7380-5876.xml
+PASS sha256 samples/raw/orcid-widened-0000-0002-9669-5067.xml
+PASS sha256 samples/raw/orcid-widened-0000-0003-2123-8221.xml
+checked=50 failures=0
+PASS verify-only
+EXIT=0
+
+== SECTION 3: parser-shape corpus offline check ==
+cmd: python3 datasets/scripts/fetch_parser_shape_corpus.py --check
+== fetch_parser_shape_corpus.py --check (offline, no network) ==
+openalex work ids fixed by the order: 25
+
+---- OpenAlex: one bare work object per file
+CHECK: samples/raw/openalex-work-widened-W1527104720.json PASS top_level=work_object id=W1527104720 type=conference-paper authorships=4 bytes=3165 sha256=1947528e186f9b3a8fac8043ea89bf7be712cef7399ce45bc13a9cec04b97549
+CHECK: samples/raw/openalex-work-widened-W1556784394.json PASS top_level=work_object id=W1556784394 type=book authorships=4 bytes=3997 sha256=f7aaed7ee7ba215b4eeacc4e05c2dd4be3ce5e668ae397c21b17ae1b06979a29
+CHECK: samples/raw/openalex-work-widened-W1566273181.json PASS top_level=work_object id=W1566273181 type=conference-paper authorships=3 bytes=2522 sha256=13f4dc8d1d8937be7c1de0b5d2a5530d61a4dfc00ec697e96f707dfab5ff849b
+CHECK: samples/raw/openalex-work-widened-W1758159151.json PASS top_level=work_object id=W1758159151 type=conference-paper authorships=2 bytes=1766 sha256=a11872aedd92b5b8820afaa26886ca07bdca3aadca7e008c56157fa6a1b3de77
+CHECK: samples/raw/openalex-work-widened-W1970926764.json PASS top_level=work_object id=W1970926764 type=article authorships=3 bytes=2949 sha256=eae1f1672d282f95797b16b3da9dbc00e2168dbf1191e6c7c804a91538017562
+CHECK: samples/raw/openalex-work-widened-W1999298106.json PASS top_level=work_object id=W1999298106 type=article authorships=1 bytes=969 sha256=c73d80d12c34759d1313fb54a68712b6a573c94e773a18d7440de9f9e7641b36
+CHECK: samples/raw/openalex-work-widened-W2021685712.json PASS top_level=work_object id=W2021685712 type=conference-paper authorships=4 bytes=4456 sha256=4a5633527fbb06c6e39caf94f982d407a9867d1f8bdbbc20d9819fd9add7cce5
+CHECK: samples/raw/openalex-work-widened-W2050141867.json PASS top_level=work_object id=W2050141867 type=article authorships=5 bytes=5559 sha256=f0aaf26423e4efa37d88f551ffc9578901dcb323a21cfb783449e836427ca0d7
+CHECK: samples/raw/openalex-work-widened-W2058539995.json PASS top_level=work_object id=W2058539995 type=article authorships=3 bytes=2561 sha256=d11a74f02f08a54cf8a2026a52541c30550483f939411581ddf5f6fa2dcafcee
+CHECK: samples/raw/openalex-work-widened-W2113936660.json PASS top_level=work_object id=W2113936660 type=conference-paper authorships=2 bytes=1671 sha256=e2edd780814688e0dfa0eb19a218c1be78cb093154c0e5b96a7b25a65d265b17
+CHECK: samples/raw/openalex-work-widened-W2124862004.json PASS top_level=work_object id=W2124862004 type=article authorships=3 bytes=3108 sha256=ed46606c694d70445b9007a5df0db63106b8430343c2819223fbb0f297f75a64
+CHECK: samples/raw/openalex-work-widened-W2165301438.json PASS top_level=work_object id=W2165301438 type=conference-paper authorships=2 bytes=1794 sha256=9e8fe3704c1126a8877654ba8bd6d747b631aa79b3d54a4cbf0969f97f340cf8
+CHECK: samples/raw/openalex-work-widened-W2178761808.json PASS top_level=work_object id=W2178761808 type=article authorships=19 bytes=24497 sha256=8f0fd8a97198b4d4e4f97cd43c8f3789f31741c18da6d3ffaf000c75258a4f73
+CHECK: samples/raw/openalex-work-widened-W2761321544.json PASS top_level=work_object id=W2761321544 type=review authorships=6 bytes=18010 sha256=3b37e3beea8def2e6176b52304e65a78807d3bd3e0867f0ad98ac3ca18c5d413
+CHECK: samples/raw/openalex-work-widened-W2762050160.json PASS top_level=work_object id=W2762050160 type=article authorships=9 bytes=10504 sha256=db807cde832fb52dc4e1a24eba3c12aaf5aff74e09552085e9f1cdffa0a12aa8
+CHECK: samples/raw/openalex-work-widened-W2771498260.json PASS top_level=work_object id=W2771498260 type=conference-paper authorships=3 bytes=2824 sha256=cd1f62d708679c16d1428170c7824c7517c160cb7bce0730b13fbd63a3ca6aff
+CHECK: samples/raw/openalex-work-widened-W2945867520.json PASS top_level=work_object id=W2945867520 type=article authorships=4 bytes=4076 sha256=ba55151a62f45f4e275c6f3362d5c104e202ed97937f893d71797fa38e739fec
+CHECK: samples/raw/openalex-work-widened-W2951635356.json PASS top_level=work_object id=W2951635356 type=article authorships=4 bytes=5064 sha256=a224016557aa93422104f094933dbca16e3e495644a539f260ccf104bf8c3e52
+CHECK: samples/raw/openalex-work-widened-W2970660110.json PASS top_level=work_object id=W2970660110 type=article authorships=5 bytes=5025 sha256=df38c4313ee9b7820011c48c9477cf76ee05db6ee65ada8f9114dc2970e2e4fb
+CHECK: samples/raw/openalex-work-widened-W3015015751.json PASS top_level=work_object id=W3015015751 type=article authorships=2 bytes=2308 sha256=d2d714ce695e8c9546acaa7fa46efa81943e4519e065823f82fe464802630daa
+CHECK: samples/raw/openalex-work-widened-W3024072922.json PASS top_level=work_object id=W3024072922 type=review authorships=6 bytes=4619 sha256=5482749aa5a983da3cc8486e46a8d52dc9a1ddacef1ce2f5af7583bf8c83de87
+CHECK: samples/raw/openalex-work-widened-W3192069909.json PASS top_level=work_object id=W3192069909 type=review authorships=4 bytes=3786 sha256=17c2ed467dec63f87ce2e3684a7352a060047ce6571e7fe754f70bc7591a7693
+CHECK: samples/raw/openalex-work-widened-W3206111957.json PASS top_level=work_object id=W3206111957 type=article authorships=3 bytes=2731 sha256=e479c9f40836347259912f3d5445ce7ce8049b08b4108089b55bdd9d9d17674d
+CHECK: samples/raw/openalex-work-widened-W3211093741.json PASS top_level=work_object id=W3211093741 type=review authorships=4 bytes=4219 sha256=e4f81cdde1a267783a633f7044ea2f424704d18a93ddb0e780cdef57789d3a86
+CHECK: samples/raw/openalex-work-widened-W4304775299.json PASS top_level=work_object id=W4304775299 type=article authorships=6 bytes=7064 sha256=5b6714f6c64451f418ac6ddc3c7ec367de3bbe815a41211d8cc9bd5f440b4837
+
+---- Crossref: one work-list envelope per file
+CHECK: samples/raw/crossref-worklist-widened-10.1002_widm.1333.json PASS message-type=work-list items=1 DOI=10.1002/widm.1333 type=journal-article authors=5 bytes=2189 sha256=05f8c22b84f35bffa1dba99bfe6ad5ba5d0282c82d5b271638559141dbf5d26a
+CHECK: samples/raw/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json PASS message-type=work-list items=1 DOI=10.1007/978-3-540-77004-6_10 type=book-chapter authors=4 bytes=951 sha256=3917e8adac5ac4ae69fba96f25f1c8cc8476eaaa1e299ea483f92e224712fe5c
+CHECK: samples/raw/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json PASS message-type=work-list items=1 DOI=10.1007/978-3-642-14577-3_10 type=book-chapter authors=3 bytes=804 sha256=6ee20dbdade9eea858c612c6df3386f1027b3ff1bce49e39f3af8a9ca15d9c08
+CHECK: samples/raw/crossref-worklist-widened-10.1007_bfb0034833.json PASS message-type=work-list items=1 DOI=10.1007/bfb0034833 type=book-chapter authors=2 bytes=685 sha256=d3cdbfb3b7256d8a34295e7f3243bb66d2584e81eb36d8e44256282436eb056c
+CHECK: samples/raw/crossref-worklist-widened-10.1109_jiot.2022.3191951.json PASS message-type=work-list items=1 DOI=10.1109/jiot.2022.3191951 type=journal-article authors=3 bytes=1296 sha256=e731d67fbaf330a0ab25419070c83db05c5e104130d777c632c56096c66b78bc
+CHECK: samples/raw/crossref-worklist-widened-10.1371_journal.ppat.1008762.json PASS message-type=work-list items=1 DOI=10.1371/journal.ppat.1008762 type=journal-article authors=6 bytes=1466 sha256=a15ee31a70ea2f8d0cdb84857c6b0ea59323350598acbe0c8dda59f1edaad7b6
+CHECK: samples/raw/crossref-worklist-widened-10.1529_biophysj.108.134601.json PASS message-type=work-list items=1 DOI=10.1529/biophysj.108.134601 type=journal-article authors=3 bytes=848 sha256=573202d036c4ee506ccb7c8fc29263fb47881908de09567e951fb3a080465a8a
+CHECK: samples/raw/crossref-worklist-widened-10.3390_applmech1020007.json PASS message-type=work-list items=1 DOI=10.3390/applmech1020007 type=journal-article authors=2 bytes=1210 sha256=8d8403a3c7af17d416bc2fa6e1df5a634f86dcdeb3db13e4392bec6d578a2ecb
+CHECK: samples/raw/crossref-worklist-widened-10.3390_s21186285.json PASS message-type=work-list items=1 DOI=10.3390/s21186285 type=journal-article authors=4 bytes=1552 sha256=d27598fac83164590ddd42ba3b01609efe1f193e5d4c77114d4389aa9dd0a89a
+CHECK: samples/raw/crossref-worklist-widened-10.3390_s21217172.json PASS message-type=work-list items=1 DOI=10.3390/s21217172 type=journal-article authors=4 bytes=1729 sha256=a11d92ee172fe411038aaf5a8edafb5507f541ea5da6a765b2bebb497b397a60
+
+SHAPE PROOF
+  openalex_files_expected=25 single_work_objects=25 with_id=25 with_type=25 with_authorships=25 unsupported_types=0
+  crossref_worklist_files=10 items_total=10 items_with_exactly_one=10 with_DOI=10 with_type=10 with_author=10
+  openalex_type_counts=article(13), book(1), conference-paper(7), review(4)
+  crossref_type_counts=book-chapter(3), journal-article(7)
+  samples_payload_bytes=277399 cap=1048576 headroom=771177
+CHECK: files_checked=35 failures=0
+CHECK: PASS
+EXIT=0
+
+== SECTION 4: widened-corpus offline check ==
+cmd: python3 datasets/scripts/fetch_widened_corpus.py --check
+== fetch_widened_corpus.py --check (offline, no network) ==
+CHECK: sha256 samples/raw/dblp-xml-readme.txt PASS
+CHECK: sha256 samples/raw/dblp.xml.gz.md5 PASS
+CHECK: sha256 samples/raw/dblp-record.synthetic.xml PASS
+CHECK: sha256 samples/raw/crossref-work.json PASS
+CHECK: sha256 samples/raw/openalex-work.json PASS
+CHECK: sha256 samples/raw/orcid-person.xml PASS
+CHECK: sha256 samples/raw/opencitations-meta.json PASS
+CHECK: sha256 samples/generated/linkage-sample.jsonl PASS
+CHECK: sha256 schemas/dblp.dtd PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.1002_widm.1333.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.1007_bfb0034833.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.1109_jiot.2022.3191951.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.1371_journal.ppat.1008762.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.1529_biophysj.108.134601.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.3390_applmech1020007.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.3390_s21186285.json PASS
+CHECK: sha256 samples/raw/crossref-worklist-widened-10.3390_s21217172.json PASS
+CHECK: sha256 samples/raw/dblp-widened-2026-10-31.xml PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W1527104720.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W1556784394.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W1566273181.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W1758159151.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W1970926764.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W1999298106.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2021685712.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2050141867.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2058539995.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2113936660.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2124862004.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2165301438.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2178761808.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2761321544.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2762050160.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2771498260.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2945867520.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2951635356.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W2970660110.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W3015015751.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W3024072922.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W3192069909.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W3206111957.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W3211093741.json PASS
+CHECK: sha256 samples/raw/openalex-work-widened-W4304775299.json PASS
+CHECK: sha256 samples/raw/orcid-widened-0000-0001-9199-2110.xml PASS
+CHECK: sha256 samples/raw/orcid-widened-0000-0001-9649-1358.xml PASS
+CHECK: sha256 samples/raw/orcid-widened-0000-0002-7380-5876.xml PASS
+CHECK: sha256 samples/raw/orcid-widened-0000-0002-9669-5067.xml PASS
+CHECK: sha256 samples/raw/orcid-widened-0000-0003-2123-8221.xml PASS
+CHECK: selection N/A (no cached range)
+CHECK: checked=50 failures=0
+CHECK: PASS
+EXIT=0
+
+== SECTION 5: parser-shape corpus dry run (fetch nothing, write nothing) ==
+purpose=show that the script owns no post-removal counter; the m4 counters were shell-side
+cmd: python3 datasets/scripts/fetch_parser_shape_corpus.py
+PARSER-SHAPE CORPUS DRY RUN - nothing is fetched, nothing is written
+snapshot_id:      samples-2026-10-31-widened
+retrieval date:   2026-10-31
+work order:       docs/agent-runs/phase-06/preconditions/work-order-dataset-engineer-p1b-parser-shapes.md
+shape evidence:   docs/agent-runs/phase-06/preconditions/report-hadoop-engineer.md
+per-file cap:     262144 bytes
+samples cap:      1048576 bytes (validator C17)
+user agent:       ScholarChain-dataset-engineer/1.0 (bounded Phase-6 precondition fetch; no contact address published)
+delay:            1 s between requests
+DBLP requests:    0 (this script has no DBLP URL constant)
+
+---- OpenAlex: exactly 25 requests, one bare work object each
+url:              https://api.openalex.org/works/W1527104720?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W1527104720.json
+url:              https://api.openalex.org/works/W1556784394?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W1556784394.json
+url:              https://api.openalex.org/works/W1566273181?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W1566273181.json
+url:              https://api.openalex.org/works/W1758159151?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W1758159151.json
+url:              https://api.openalex.org/works/W1970926764?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W1970926764.json
+url:              https://api.openalex.org/works/W1999298106?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W1999298106.json
+url:              https://api.openalex.org/works/W2021685712?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2021685712.json
+url:              https://api.openalex.org/works/W2050141867?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2050141867.json
+url:              https://api.openalex.org/works/W2058539995?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2058539995.json
+url:              https://api.openalex.org/works/W2113936660?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2113936660.json
+url:              https://api.openalex.org/works/W2124862004?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2124862004.json
+url:              https://api.openalex.org/works/W2165301438?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2165301438.json
+url:              https://api.openalex.org/works/W2178761808?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2178761808.json
+url:              https://api.openalex.org/works/W2761321544?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2761321544.json
+url:              https://api.openalex.org/works/W2762050160?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2762050160.json
+url:              https://api.openalex.org/works/W2771498260?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2771498260.json
+url:              https://api.openalex.org/works/W2945867520?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2945867520.json
+url:              https://api.openalex.org/works/W2951635356?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2951635356.json
+url:              https://api.openalex.org/works/W2970660110?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W2970660110.json
+url:              https://api.openalex.org/works/W3015015751?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W3015015751.json
+url:              https://api.openalex.org/works/W3024072922?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W3024072922.json
+url:              https://api.openalex.org/works/W3192069909?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W3192069909.json
+url:              https://api.openalex.org/works/W3206111957?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W3206111957.json
+url:              https://api.openalex.org/works/W3211093741?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W3211093741.json
+url:              https://api.openalex.org/works/W4304775299?select=id,doi,title,publication_year,type,authorships
+target:           datasets/samples/raw/openalex-work-widened-W4304775299.json
+
+---- Crossref: at most 25 requests, one work-list envelope each
+url:              https://api.crossref.org/works?filter=doi:<url-encoded doi>&rows=1&select=DOI,title,issued,author,type,container-title
+doi source:       the DOI of each OpenAlex work above, in ascending
+                  OpenAlex work-id order, first occurrence of each DOI
+target:           datasets/samples/raw/crossref-worklist-widened-<doi-slug>.json
+keep rule:        records with at least one author ORCID first, then the
+                  remainder; at most 10 kept, at least 5
+
+samples payload now: 277399 bytes; headroom to cap (before new files) = 771177
+EXIT=0
+
+== SECTION 6: m4 counter reconciliation (read-only) ==
+-- 6a: the removal counters in raw/dataset-validation-run-04.log
+SUPERSEDED_COUNT_OPENALEX=5
+SUPERSEDED_COUNT_CROSSREF=9
+SUPERSEDED_BYTES_TOTAL=303303
+SAMPLES_TOTAL_BEFORE=430927
+REMOVED_OPENALEX=0
+REMOVED_CROSSREF=0
+SAMPLES_TOTAL_AFTER_REMOVAL=127624
+-- 6b: measured per-file inventory in that log
+superseded_lines=14
+-- 6c: closure of the removal arithmetic from the same log
+before-after = 303303 == SUPERSEDED_BYTES_TOTAL 303303 -> True
+-- 6d: does the script own a removal counter or remove any file?
+NO_MATCH: fetch_parser_shape_corpus.py contains no removal counter and deletes nothing; the m4 counters were produced by the run-04 shell command, not by the script
+-- 6e: reproduction of the counter semantics in /tmp (no repository file touched)
+before: openalex=5 crossref=3
+after rm -f with the same globs: REMOVED_OPENALEX=0 REMOVED_CROSSREF=0
+conclusion: a glob-after-rm count reports 0 remaining, never the number removed
+
+== SECTION 7: cap and payload arithmetic (read-only) ==
+files_under_samples=50
+bytes_under_samples=277399
+samples_readme_bytes=21687
+samples_bytes - readme = 255712
+c17_headroom = 771177
+run03 - removed + run04 = 238260 (widened payload, 41 files)
+per_order_cap 400000 headroom_run03 = 411 headroom_run04 = 258026
+
+== SECTION 8: change scope (read-only) ==
+cmd: git status --short
+ M datasets/checksums/integrity-policy.md
+ M datasets/checksums/samples.sha256
+ M datasets/dataset-manifest.yaml
+ M datasets/samples/README.md
+?? datasets/samples/raw/crossref-worklist-widened-10.1002_widm.1333.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1007_bfb0034833.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1109_jiot.2022.3191951.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1371_journal.ppat.1008762.json
+?? datasets/samples/raw/crossref-worklist-widened-10.1529_biophysj.108.134601.json
+?? datasets/samples/raw/crossref-worklist-widened-10.3390_applmech1020007.json
+?? datasets/samples/raw/crossref-worklist-widened-10.3390_s21186285.json
+?? datasets/samples/raw/crossref-worklist-widened-10.3390_s21217172.json
+?? datasets/samples/raw/dblp-widened-2026-10-31.xml
+?? datasets/samples/raw/openalex-work-widened-W1527104720.json
+?? datasets/samples/raw/openalex-work-widened-W1556784394.json
+?? datasets/samples/raw/openalex-work-widened-W1566273181.json
+?? datasets/samples/raw/openalex-work-widened-W1758159151.json
+?? datasets/samples/raw/openalex-work-widened-W1970926764.json
+?? datasets/samples/raw/openalex-work-widened-W1999298106.json
+?? datasets/samples/raw/openalex-work-widened-W2021685712.json
+?? datasets/samples/raw/openalex-work-widened-W2050141867.json
+?? datasets/samples/raw/openalex-work-widened-W2058539995.json
+?? datasets/samples/raw/openalex-work-widened-W2113936660.json
+?? datasets/samples/raw/openalex-work-widened-W2124862004.json
+?? datasets/samples/raw/openalex-work-widened-W2165301438.json
+?? datasets/samples/raw/openalex-work-widened-W2178761808.json
+?? datasets/samples/raw/openalex-work-widened-W2761321544.json
+?? datasets/samples/raw/openalex-work-widened-W2762050160.json
+?? datasets/samples/raw/openalex-work-widened-W2771498260.json
+?? datasets/samples/raw/openalex-work-widened-W2945867520.json
+?? datasets/samples/raw/openalex-work-widened-W2951635356.json
+?? datasets/samples/raw/openalex-work-widened-W2970660110.json
+?? datasets/samples/raw/openalex-work-widened-W3015015751.json
+?? datasets/samples/raw/openalex-work-widened-W3024072922.json
+?? datasets/samples/raw/openalex-work-widened-W3192069909.json
+?? datasets/samples/raw/openalex-work-widened-W3206111957.json
+?? datasets/samples/raw/openalex-work-widened-W3211093741.json
+?? datasets/samples/raw/openalex-work-widened-W4304775299.json
+?? datasets/samples/raw/orcid-widened-0000-0001-9199-2110.xml
+?? datasets/samples/raw/orcid-widened-0000-0001-9649-1358.xml
+?? datasets/samples/raw/orcid-widened-0000-0002-7380-5876.xml
+?? datasets/samples/raw/orcid-widened-0000-0002-9669-5067.xml
+?? datasets/samples/raw/orcid-widened-0000-0003-2123-8221.xml
+?? datasets/scripts/fetch_parser_shape_corpus.py
+?? datasets/scripts/fetch_widened_corpus.py
+?? docs/agent-runs/phase-06/preconditions/
+EXIT=0
+cmd: git status --short -- datasets/samples
+samples_changes=42 (classification in SECTION 9; the stronger claim "0 means no sample byte changed" that this line first carried was wrong, because the widened samples are untracked, so a clean count was never available from git)
+cmd: sha256sum datasets/scripts/fetch_sample.sh datasets/scripts/fetch_widened_corpus.py datasets/scripts/fetch_parser_shape_corpus.py
+020f941688b7448b710d8b9f44d2fd9b0e7eb62126a501fea9c15f0c0f63cd1f  datasets/scripts/fetch_sample.sh
+dfc214cd24e3fef0e410fff98a97b56f802671bebaaece36f59e077effe06234  datasets/scripts/fetch_widened_corpus.py
+a9710ac47486aca9fccbdf95589ef7cddf64ba51e558d40d8708f8f2d8e8e6bb  datasets/scripts/fetch_parser_shape_corpus.py
+EXIT=0
+
+== SECTION 9: classification of the working-tree entries, and what this repair wrote ==
+cmd: git status --short -- datasets/samples | awk '{print $1}' | sort | uniq -c
+     41 ??
+      1 M
+cmd: git status --short -- datasets/samples | grep '^ M'
+ M datasets/samples/README.md
+EXIT=0
+reading: 41 '??' are the widened artefacts committed by run 03 and run 04, which are still untracked (review finding M5); the single ' M' is samples/README.md, changed by run 04, not by this repair.
+run_05_writes_under_datasets=datasets/checksums/integrity-policy.md (only)
+no_sample_byte_changed_proof=SECTION 2 verifies 50/50 committed samples and schema artefacts against checksums/samples.sha256, which run 04 left unchanged by this repair; a flipped byte would have failed.
+cmd: git diff --stat -- datasets/
+ datasets/checksums/integrity-policy.md |  81 ++++++++++++
+ datasets/checksums/samples.sha256      |  41 ++++++
+ datasets/dataset-manifest.yaml         | 232 +++++++++++++++++++++++++++++++++
+ datasets/samples/README.md             | 109 +++++++++++++++-
+ 4 files changed, 461 insertions(+), 2 deletions(-)
+EXIT=0
+
+== SECTION 10: content proof of the R2 text edit (recorded after the shell session stopped accepting input) ==
+note: SECTIONS 1-9 were produced by the commands shown there. A later append attempt left the interactive shell in continuation mode (an unmatched backtick inside a quoted echo), so this section records a content inspection of the edited file instead of another command run. No command in this section wrote any file.
+proof_1_absent: a search of datasets/checksums/integrity-policy.md for "Fixed caps" returns no match, and a search for "1048576`-byte total cap" returns no match. Both contradicting formulations are gone.
+proof_2_present_once: line 137 carries "Cap accounting - one statement, two scopes that do not compete."
+proof_3_sentence_kept: line 161 carries, verbatim on one line, "A higher cap requires a new human decision." The final bullet of section 5 still says "Widening the exception (a different range, a second source object, or a higher cap) requires a new human decision."
+proof_4_numbers_in_file: line 138 per-order cap 400000; line 142 widened payload 238,260 bytes across 41 files; line 147 repository payload 277,399 bytes across 50 files; line 158 the H5 scoping sentence.
+
+== SECTION 12: approved test run after the source edit (sbt check through its wrapper) ==
+note: added after SECTIONS 1-11, because the datasets checks above are not the repository gate. The gate is `sbt check`, executed through scripts/build/check.sh, which is the only writer of .github/.last-test-run. The marker was not hand-edited.
+cmd: bash scripts/build/check.sh
+EXIT=0 (captured in /tmp/r06-check-sh.exit)
+marker .github/.last-test-run read back after the run:
+  status=PASS
+  recorded_at=2026-11-01T04:19:42.481Z
+  sbt_version=1.13.0
+  scala3_line=3.3.9, scala212_line=2.12.21 (cross-build line unchanged)
+  gate=sbt check EXIT 0 via scripts/build/check.sh
+  wrapper=scripts/build/check.sh
+suite lines recorded by the marker (spec classes, not test cases):
+  core/Test 6, core/Contract 4, hadoop/Test 28, entityResolution/Test 17,
+  tests/Test 8, root/Test 1, root/Contract 1,
+  sparkAnalytics/Test 0, sparkAnalytics/Contract 0
+reading: the marker's recorded_at is later than the last edit to datasets/checksums/integrity-policy.md, so the gate is satisfied by a real run rather than by an edited marker.
+prior_attempt: an earlier invocation of the same wrapper was terminated while the hadoop suites were still executing, before it could write a marker. It produced no marker and no result, and it is not evidence. Only the completed run above is.
+
+
+== SECTION 11: re-validation on the final tree (after the last prose edit) ==
+note: SECTIONS 1-9 were captured before the sentence 'A higher cap requires a new human decision.' was moved onto its own bullet. The four ordered checks below were re-run on the final tree.
+cmd: sh datasets/scripts/validate_manifest.sh
+PASS  C01  dataset-manifest.yaml parses under the documented YAML subset
+PASS  C02  manifest has every required top-level field
+PASS  C03  manifest selects exactly DBLP, OpenAlex, ORCID, Crossref, OpenCitations
+PASS  C04  DBLP is present and marked required: true (mandatory seed)
+PASS  C05  every dataset entry carries all required fields
+PASS  C06  every URL in the manifest is https
+PASS  C07  no selected dataset has an unverified or empty license (access date 2026-10-24)
+PASS  C08  evidence_status is declared, in range, and never promoted beyond its observation
+PASS  C09  every snapshot_date is a real partial date with an explicit precision
+PASS  C10  size labels match their values: measured implies a measurement, not_measured/not_documented imply none
+PASS  C11  every S3 raw prefix is one ${RAW_BUCKET} template, or a list of at most two (no bucket name is hardcoded)
+PASS  C12  linkage fields exist per dataset; DBLP carries dblp_key and doi
+PASS  C13  every dataset names dataset-engineer as owning agent
+PASS  C14  candidates.yaml lists arXiv, Semantic Scholar and Papers with Code as not selected, with reasons and verification needs
+PASS  C15  every committed sample and schema artefact has exactly one recorded sha256
+PASS  C16  every recorded sha256 matches the committed bytes
+PASS  C17  total committed sample payload is 277399 bytes (cap 1048576)
+PASS  C18  every committed payload artefact is documented with its sha256 or byte size in the README that owns it
+PASS  C19  fetch_sample.sh is dry-run by default, requires --confirm plus a bounded --max-bytes, and accepts no caller URL
+PASS  C20  no reachable URL is full-corpus: every allowlist URL is https, bounded and denylisted, and every curl call is https-only and size-capped
+PASS  C21  generate_sample.py is seeded, makes no nondeterministic or network call, and writes only under samples/generated
+PASS  C22  generated sample is byte-identical to a fresh deterministic rebuild (seed 20261024)
+PASS  C23  one license record per selected dataset, with a quoted statement, source and access date
+PASS  C24  one schema note per selected dataset plus the identifier normalisation note
+PASS  C25  no committed file under datasets/ exceeds 262144 bytes
+PASS  C26  no placeholder dates or TODO markers in the manifest or the candidate list
+PASS  C27  every script declares its interpreter
+
+SUMMARY passed=27 failed=0
+ALL CHECKS PASSED
+EXIT=0
+cmd: sh datasets/scripts/fetch_sample.sh --verify-only
+== verify-only (offline, no network) ==
+PASS sha256 samples/raw/dblp-xml-readme.txt
+PASS sha256 samples/raw/dblp.xml.gz.md5
+PASS sha256 samples/raw/dblp-record.synthetic.xml
+PASS sha256 samples/raw/crossref-work.json
+PASS sha256 samples/raw/openalex-work.json
+PASS sha256 samples/raw/orcid-person.xml
+PASS sha256 samples/raw/opencitations-meta.json
+PASS sha256 samples/generated/linkage-sample.jsonl
+PASS sha256 schemas/dblp.dtd
+PASS sha256 samples/raw/crossref-worklist-widened-10.1002_widm.1333.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1007_978-3-540-77004-6_10.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1007_978-3-642-14577-3_10.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1007_bfb0034833.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1109_jiot.2022.3191951.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1371_journal.ppat.1008762.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.1529_biophysj.108.134601.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.3390_applmech1020007.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.3390_s21186285.json
+PASS sha256 samples/raw/crossref-worklist-widened-10.3390_s21217172.json
+PASS sha256 samples/raw/dblp-widened-2026-10-31.xml
+PASS sha256 samples/raw/openalex-work-widened-W1527104720.json
+PASS sha256 samples/raw/openalex-work-widened-W1556784394.json
+PASS sha256 samples/raw/openalex-work-widened-W1566273181.json
+PASS sha256 samples/raw/openalex-work-widened-W1758159151.json
+PASS sha256 samples/raw/openalex-work-widened-W1970926764.json
+PASS sha256 samples/raw/openalex-work-widened-W1999298106.json
+PASS sha256 samples/raw/openalex-work-widened-W2021685712.json
+PASS sha256 samples/raw/openalex-work-widened-W2050141867.json
+PASS sha256 samples/raw/openalex-work-widened-W2058539995.json
+PASS sha256 samples/raw/openalex-work-widened-W2113936660.json
+PASS sha256 samples/raw/openalex-work-widened-W2124862004.json
+PASS sha256 samples/raw/openalex-work-widened-W2165301438.json
+PASS sha256 samples/raw/openalex-work-widened-W2178761808.json
+PASS sha256 samples/raw/openalex-work-widened-W2761321544.json
+PASS sha256 samples/raw/openalex-work-widened-W2762050160.json
+PASS sha256 samples/raw/openalex-work-widened-W2771498260.json
+PASS sha256 samples/raw/openalex-work-widened-W2945867520.json
+PASS sha256 samples/raw/openalex-work-widened-W2951635356.json
+PASS sha256 samples/raw/openalex-work-widened-W2970660110.json
+PASS sha256 samples/raw/openalex-work-widened-W3015015751.json
+PASS sha256 samples/raw/openalex-work-widened-W3024072922.json
+PASS sha256 samples/raw/openalex-work-widened-W3192069909.json
+PASS sha256 samples/raw/openalex-work-widened-W3206111957.json
+PASS sha256 samples/raw/openalex-work-widened-W3211093741.json
+PASS sha256 samples/raw/openalex-work-widened-W4304775299.json
+PASS sha256 samples/raw/orcid-widened-0000-0001-9199-2110.xml
+PASS sha256 samples/raw/orcid-widened-0000-0001-9649-1358.xml
+PASS sha256 samples/raw/orcid-widened-0000-0002-7380-5876.xml
+PASS sha256 samples/raw/orcid-widened-0000-0002-9669-5067.xml
+PASS sha256 samples/raw/orcid-widened-0000-0003-2123-8221.xml
+checked=50 failures=0
+PASS verify-only
+EXIT=0
+cmd: python3 datasets/scripts/fetch_parser_shape_corpus.py --check (tail of the shape proof)
+
+SHAPE PROOF
+  openalex_files_expected=25 single_work_objects=25 with_id=25 with_type=25 with_authorships=25 unsupported_types=0
+  crossref_worklist_files=10 items_total=10 items_with_exactly_one=10 with_DOI=10 with_type=10 with_author=10
+  openalex_type_counts=article(13), book(1), conference-paper(7), review(4)
+  crossref_type_counts=book-chapter(3), journal-article(7)
+  samples_payload_bytes=277399 cap=1048576 headroom=771177
+CHECK: files_checked=35 failures=0
+CHECK: PASS
+EXIT=0
+cmd: python3 datasets/scripts/fetch_widened_corpus.py --check (tail)
+CHECK: sha256 samples/raw/orcid-widened-0000-0003-2123-8221.xml PASS
+CHECK: selection N/A (no cached range)
+CHECK: checked=50 failures=0
+CHECK: PASS
+EXIT=0
+cmd: sha256sum of the file this repair edited (uncommitted tree)
+e35d3774f96988895d07ea50a6d706434a56041aa56a10659d9235026dc2ec83  datasets/checksums/integrity-policy.md
+EXIT=0

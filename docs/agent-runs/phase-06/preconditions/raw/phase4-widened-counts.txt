@@ -1,0 +1,242 @@
+P2 - Phase 4 re-run on the widened corpus - counts and invariants
+Owner: hadoop-engineer | Order: docs/agent-runs/phase-06/preconditions/work-order-hadoop-engineer-phase4-rerun.md
+Model: deepseek-flash | Host date: 2026-10-31 (UTC)
+Status: BLOCKED-ON - 14 of 21 staged inputs were rejected by the driver.
+Generated from: docs/agent-runs/phase-06/preconditions/raw/phase4-widened-run-001.log
+
+================================================================================
+1. STAGED INPUT (Step 1) - target/phase-06-input, sha256, 21 files
+================================================================================
+No file from datasets/ was modified. Nothing synthetic was staged: the staged
+set is exactly the 20 widened files named in the order plus the OpenCitations
+sample. dblp-record.synthetic.xml, dblp.xml.gz.md5, dblp-xml-readme.txt,
+openalex-work.json, crossref-work.json, orcid-person.xml and
+generated/linkage-sample.jsonl are NOT staged (verified by the 21-line list
+below).
+
+c16d848a33cf426ac7f401a20eed8f3d730318ec2a0dddc697b0e07e6c52faa8  target/phase-06-input/crossref/crossref-widened-10.1002_widm.1333.json
+7850e2b7d37e802ce6735e393c43076d2431069de215d6770d4d8d19f4fa5962  target/phase-06-input/crossref/crossref-widened-10.1007_978-3-540-77004-6_10.json
+a09815139cad76527fba8b777eaba763736e43858ca6576937af14cb98ac8151  target/phase-06-input/crossref/crossref-widened-10.1007_978-3-642-14577-3_10.json
+9ca9813daa9ace282c8dda6f65c3732698bf3b9ce309c568c7a4087764e33019  target/phase-06-input/crossref/crossref-widened-10.1090_conm_588.json
+f799d81e9c740764bfd26cc5656e27a4849556725c53379e1b7734257472c940  target/phase-06-input/crossref/crossref-widened-10.1109_jiot.2022.3191951.json
+298bc3b5ab8daa749a9cd8581806a60881089cff5d40ffff563d11b74ea545d6  target/phase-06-input/crossref/crossref-widened-10.1371_journal.ppat.1008762.json
+bfced8fb98ad3e48804ed1a880e022b173811004a277d6542ea34d7f4e8ad521  target/phase-06-input/crossref/crossref-widened-10.3390_applmech1020007.json
+6124769669586f791ab2a83cb81ee06083e9ecc7b826a16ab586d81296450b4d  target/phase-06-input/crossref/crossref-widened-10.3390_s21186285.json
+eee39bf770312d46b89ccd40d61577866f68cd7f6f16e4adfff188c53adbe757  target/phase-06-input/crossref/crossref-widened-10.3390_s21217172.json
+fd93e58a1478d2f3fe143d2bfeacd0eb23773f3dc5c52190a6e5acbcb4e2ad41  target/phase-06-input/dblp/dblp-widened-2026-10-31.xml
+7f14fc410e78f745a1112808d7581b9097299e5cb05481674ed5209c38e550c3  target/phase-06-input/openalex/openalex-widened-0000-0001-9199-2110.json
+4fca2048f7ec5b747b5c4008179754e1043004159bf59b7b1596cd162e0a0a9c  target/phase-06-input/openalex/openalex-widened-0000-0001-9649-1358.json
+77a648345c015afd37f815d3b8d29a9fc5ab8ff4492400cb9a1a55132ab87134  target/phase-06-input/openalex/openalex-widened-0000-0002-7380-5876.json
+696527b9c8c1e1a980495c93714898dbc33353c7ce98e12dbd6bb1fa4749bf01  target/phase-06-input/openalex/openalex-widened-0000-0002-9669-5067.json
+6ba97b6cf96762bb236b5ad7197d4420812a90fda9cc5db8fde2510286829e5e  target/phase-06-input/openalex/openalex-widened-0000-0003-2123-8221.json
+8782c6b1d246bd65fb9885853286d72c526b8ba522f04c0298804785d03b849e  target/phase-06-input/opencitations/opencitations-meta.json
+b71e81430a235591bba28b740a6650706ee391d3142cb4e2fd1d27539559bb06  target/phase-06-input/orcid/orcid-widened-0000-0001-9199-2110.xml
+569a3a7f28a2e543203ec2ab6d3a8a342d5222785e7c3f632386f6cd7f151799  target/phase-06-input/orcid/orcid-widened-0000-0001-9649-1358.xml
+a008bab48944eb04792475b8bbcd2b343c5e826c3794da296a869d2b643f3877  target/phase-06-input/orcid/orcid-widened-0000-0002-7380-5876.xml
+30c44ede6bb01bc98e026ab0bbd432b5f6b40585b7fb3a6a077b5ad2d2715cf0  target/phase-06-input/orcid/orcid-widened-0000-0002-9669-5067.xml
+d410f693d71e9922ae7e4052b5e4ae3b2b475b703080a48e03ca441e0a48fc7b  target/phase-06-input/orcid/orcid-widened-0000-0003-2123-8221.xml
+
+Count by source: dblp 1, openalex 5, orcid 5, crossref 9, opencitations 1 = 21.
+
+================================================================================
+2. RUN phase04-widened-001 (Step 2)
+================================================================================
+Command (absolute paths; no --synthetic-dblp, no --max-records):
+
+  sbt 'hadoop/Test/runMain dev.scholarchain.hadoop.cli.LocalPipelineMain \
+    --output-base /home/mngo/projects/ScholarChain/target/phase-04-pipeline \
+    --run-id phase04-widened-001 \
+    --snapshot-id samples-2026-10-31-widened --snapshot-date 2026-10-31 \
+    --retrieved-at 2026-11-01T02:14:48Z --transform-version phase-4/1 \
+    --dblp /home/mngo/projects/ScholarChain/target/phase-06-input/dblp \
+    --openalex /home/mngo/projects/ScholarChain/target/phase-06-input/openalex \
+    --orcid /home/mngo/projects/ScholarChain/target/phase-06-input/orcid \
+    --crossref /home/mngo/projects/ScholarChain/target/phase-06-input/crossref \
+    --opencitations /home/mngo/projects/ScholarChain/target/phase-06-input/opencitations \
+    --reducers 2 --max-block-size 64 --max-author-team-size 100 \
+    --max-pairs-per-work 50000'
+
+Exit code: 0
+Java: openjdk 17.0.21 (Eclipse Adoptium) | sbt launcher: 1.13.0
+
+PIPELINE status=OK maxTeamSize=6 largestPairExpansion=15 largestBlockingGroup=33
+  exportRoot=/home/mngo/projects/ScholarChain/target/phase-04-pipeline/phase04-widened-001/samples-2026-10-31-widened/export
+  reducers=2
+
+================================================================================
+3. PER-JOB COUNTERS (Step 3.1 and 3.2) - verbatim from the run log
+================================================================================
+Counter names: INPUT_RECORDS, ACCEPTED_RECORDS, REJECTED_RECORDS,
+MISSING_KEY_RECORDS, DUPLICATE_RECORDS, CONFLICT_RECORDS (plus SCHEMA_FAILURE).
+
+job                              input accepted rejected missingKey duplicate conflict schemaFail
+DblpExtractJob                      59       59        0          0         0        0          0
+ExternalNormalizeJob(OPENALEX)       5        0        5          0         0        0          5
+ExternalNormalizeJob(ORCID)          5        5        0          0         0        0          0
+ExternalNormalizeJob(CROSSREF)       9        0        9          0         0        0          9
+ExternalNormalizeJob(OPENCITATIONS) 1        1        0          0         0        0          0
+IdentifierJoinPrepJob              176      136        0         34         6        6          0
+BlockingJob                        165      950        0          0       210        0          0
+MatchCandidateJob                  950        0        0          0         0        0          0
+PublicationTeamJob                  60       60        0          0         0        0          0
+GraphExportPrepJob                3495     3445        0          0        50        0          0
+
+Note: ACCEPTED_RECORDS counts records the job emitted, not records it consumed,
+so a multi-output job legitimately reports accepted > input (BlockingJob 950
+block-member rows from 165 inputs; GraphExportPrepJob 3445 export rows).
+
+Full `JOB ...` lines as printed by the driver (also in the run log):
+
+JOB DblpExtractJob status=OK input=59 accepted=59 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB ExternalNormalizeJob(OPENALEX) status=OK input=5 accepted=0 rejected=5 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=5
+JOB ExternalNormalizeJob(ORCID) status=OK input=5 accepted=5 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB ExternalNormalizeJob(CROSSREF) status=OK input=9 accepted=0 rejected=9 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=9
+JOB ExternalNormalizeJob(OPENCITATIONS) status=OK input=1 accepted=1 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB IdentifierJoinPrepJob status=OK input=176 accepted=136 rejected=0 duplicate=6 conflict=6 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=34 schemaFailure=0
+JOB BlockingJob status=OK input=165 accepted=950 rejected=0 duplicate=210 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB MatchCandidateJob status=OK input=950 accepted=0 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB PublicationTeamJob status=OK input=60 accepted=60 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=89 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+JOB GraphExportPrepJob status=OK input=3495 accepted=3445 rejected=0 duplicate=50 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0
+
+================================================================================
+4. OUTPUT FILE AND LINE COUNTS (Step 3.3)
+================================================================================
+export/entity=<type>/source=<code>: files = part-* count, lines = record count
+
+entity=author-mention/source=DBLP             files=2  lines=101
+entity=author-mention/source=OPENCITATIONS    files=2  lines=4
+entity=author-paper/source=DBLP               files=2  lines=101
+entity=author-paper/source=OPENCITATIONS      files=2  lines=4
+entity=block-member/source=DBLP               files=2  lines=920
+entity=block-member/source=OPENCITATIONS      files=2  lines=30
+entity=identifier-key/source=DBLP             files=2  lines=74
+entity=identifier-key/source=OPENCITATIONS    files=1  lines=1
+entity=identity-link/source=DBLP              files=2  lines=130
+entity=identity-link/source=OPENCITATIONS     files=1  lines=1
+entity=identity-link/source=ORCID             files=2  lines=10
+entity=match-candidate/source=DBLP            files=2  lines=1728
+entity=match-candidate/source=OPENCITATIONS   files=2  lines=12
+entity=pair-observation/source=DBLP           files=2  lines=83
+entity=pair-observation/source=OPENCITATIONS  files=2  lines=6
+entity=researcher/source=ORCID                files=2  lines=5
+entity=source-author/source=DBLP              files=2  lines=101
+entity=source-author/source=OPENCITATIONS     files=2  lines=4
+entity=team/source=DBLP                       files=2  lines=59
+entity=team/source=OPENCITATIONS              files=1  lines=1
+entity=venue/source=DBLP                      files=2  lines=10
+entity=work/source=DBLP                       files=2  lines=59
+entity=work/source=OPENCITATIONS              files=1  lines=1
+
+No export/entity=*/source=OPENALEX and no export/entity=*/source=CROSSREF
+directory exists, because those two sources accepted 0 records.
+
+================================================================================
+5. IDENTIFIER COVERAGE (Step 3.4) - the number this precondition exists to move
+================================================================================
+                                  widened run   Phase 4 baseline   delta
+export/entity=identifier-key/**         75              6           +69  (12.50x)
+  DBLP 74 + OPENCITATIONS 1
+export/entity=identity-link/**         141             11          +130  (12.82x)
+  DBLP 130 + ORCID 10 + OPENCITATIONS 1
+
+Baseline source: docs/agent-runs/phase-04/phase-gate.md records 6 identifier-key
+records in the accepted Phase 4 run; the same figure is reproducible from
+target/phase-04-pipeline/phase04-local-005 (identifier-key 6, identity-link 11).
+
+Scheme breakdown, measured from the export rows:
+
+identifier-key by scheme
+  widened run  : doi 60, orcid 15                              = 75
+  Phase 4 base : doi 1, openalex 4, orcid 1                    =  6
+  -> the baseline's `openalex` stratum (4 keys) is 0 in this run, because every
+     OpenAlex input was rejected. That stratum is exactly what the widening was
+     meant to grow.
+
+identity-link by (source, scheme)
+  widened run  : (DBLP, doi) 59, (DBLP, orcid) 71,
+                 (OPENCITATIONS, doi) 1, (ORCID, orcid) 10     = 141
+
+CAVEAT - this number is NOT valid P2 evidence. It was produced after the driver
+dropped every OpenAlex file (25 work records across 5 files) and every Crossref
+file (9 work records). The growth comes from the real DBLP prefix alone
+(59 records, 0 rejects). The achievable coverage of the intended widened corpus
+is therefore higher than 75, and this figure must not be quoted as the widened
+corpus result.
+
+================================================================================
+6. REJECT INVENTORY (Step 3.5) - reasons the order stopped
+================================================================================
+DBLP        rejected=0  accepted=59   -> PASS
+ORCID       rejected=0  accepted=5    -> PASS
+OPENCITATIONS rejected=0 accepted=1   -> PASS
+OPENALEX    rejected=5  accepted=0    -> FAIL  (reason code OPENALEX_UNSUPPORTED_TYPE)
+CROSSREF    rejected=9  accepted=0    -> FAIL  (reason code CROSSREF_EMPTY_DOCUMENT)
+
+Both codes are classified as SCHEMA FAILURES by
+modules/hadoop/src/main/scala/dev/scholarchain/hadoop/job/RejectPolicy.scala
+(both are in its SchemaFailures set), which is why schemaFailure equals
+rejected for those two jobs.
+
+Preserved reject records (typed, counted, kept - nothing was dropped silently):
+
+OPENALEX - 5 rejects, one per input file
+  reason=OPENALEX_UNSUPPORTED_TYPE
+  target/phase-04-pipeline/phase04-widened-001/samples-2026-10-31-widened/external/OPENALEX/phase04-widened-001/samples-2026-10-31-widened/rejects/ExternalNormalizeJob/schema-version=1.0.0/reason=OPENALEX_UNSUPPORTED_TYPE/part-m-00000..00004
+
+CROSSREF - 9 rejects, one per input file
+  reason=CROSSREF_EMPTY_DOCUMENT
+  target/phase-04-pipeline/phase04-widened-001/samples-2026-10-31-widened/external/CROSSREF/phase04-widened-001/samples-2026-10-31-widened/rejects/ExternalNormalizeJob/schema-version=1.0.0/reason=CROSSREF_EMPTY_DOCUMENT/part-m-00000..00008
+
+Measured cause (payload shape, not corrupted data):
+
+* openalex-widened-*.json are paged SEARCH envelopes
+  {"meta": {...}, "results": [ <work> x5 ], "group_by": [...]}.
+  The driver hands one file to OpenAlexNormalizer.normalize as one record.
+  OpenAlexNormalizer expects ONE WORK OBJECT per input: normalizeObject calls
+  JsonSupport.requireSupportedType(obj, SupportedTypes, ...), and the envelope
+  has no top-level "type", so the record is rejected as
+  OPENALEX_UNSUPPORTED_TYPE. 25 real works (5 per file) are therefore lost.
+
+* crossref-widened-*.json are single-work API responses
+  {"status":"ok","message-type":"work","message":{ <work with DOI> }}.
+  CrossrefNormalizer.items() treats a "message" object as a list envelope and
+  reads message["items"]; a "work" response has no "items", so items() returns
+  an empty vector and normalize() returns CROSSREF_EMPTY_DOCUMENT. 9 real works
+  are therefore lost. datasets/schemas/crossref.md documents only two shapes,
+  "API list response envelope" and "public-data-file bare work object"; the
+  single-work response envelope is a third shape and is not supported.
+
+Total real work records dropped: 25 (OpenAlex) + 9 (Crossref) = 34, from files
+whose content is genuine observed API data. Nothing was rewritten to force a
+pass: no parser, test, dataset or run record was edited.
+
+================================================================================
+7. CONFLICT EXPLANATION (Step 3.5, second sentence)
+================================================================================
+IdentifierJoinPrepJob conflict=6 counts KEYS, not rows. The 6 conflicting keys are
+all ORCID keys, and 67 claim rows are flagged (the conflict output is written per
+claim):
+
+  0000-0001-9199-2110  claims=14  distinct entityIds=14  (13 DBLP records + ORCID)
+  0000-0001-9649-1358  claims=11  distinct entityIds=11  (10 DBLP records + ORCID)
+  0000-0002-5238-753X  claims= 3  distinct entityIds= 3  (3 DBLP records)
+  0000-0002-7380-5876  claims=13  distinct entityIds=13  (12 DBLP records + ORCID)
+  0000-0002-9669-5067  claims=15  distinct entityIds=15  (14 DBLP records + ORCID)
+  0000-0003-2123-8221  claims=11  distinct entityIds=11  (10 DBLP records + ORCID)
+
+These are genuine shared identifiers, not contradicting values: one real ORCID
+appears on several DBLP records, and Phase 4 does not merge author mentions, so
+one ORCID key legitimately maps to several entityIds. Resolving that is Phase 5
+work, not a Phase 4 defect.
+
+================================================================================
+8. DETERMINISM (Step 3.6) - NOT RUN
+================================================================================
+phase04-widened-002 was NOT executed and no `diff -r` or per-part sha256 pair is
+reported. The order's hard boundary requires the run to STOP with BLOCKED-ON as
+soon as the driver rejects an input, and 14 of 21 inputs were rejected. A
+byte-identity check over a tree that has lost 34 of its intended work records
+would not be evidence for the widened corpus, so it is deferred until the input
+contract is fixed. Run 001 is preserved unmodified at
+target/phase-04-pipeline/phase04-widened-001 for the determinism check that will
+follow.

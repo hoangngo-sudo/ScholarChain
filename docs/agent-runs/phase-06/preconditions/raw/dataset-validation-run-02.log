@@ -1,0 +1,304 @@
+== Phase 6 precondition P1 - run 02 - dataset-engineer validation evidence ==
+date:        2026-10-31 (local, America/Chicago)
+repository:  /home/mngo/projects/ScholarChain
+environment: PATH="$HOME/.local/bin:$PATH"
+             JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+             java: openjdk version "17.0.21" 2026-10-20 (Temurin-17.0.21+9)
+note:        run 01 evidence is preserved unchanged in
+             raw/dataset-validation.log and report-dataset-engineer.md.
+note:        long lines are shown unwrapped; no value, byte count, hash or exit
+             code has been edited. Trailing blank lines from the terminal are
+             removed.
+
+================================================================================
+[1] python3 datasets/scripts/fetch_widened_corpus.py --confirm
+    the ONE authorised Range: bytes=0-1048575 request for this run
+================================================================================
+DBLP RESPONSE:
+  status=206
+  content-range=bytes 0-1048575/1116087071
+  etag="4286231f-65f2af465b2a8"
+  last-modified=Sat, 31 Oct 2026 23:05:53 GMT
+  content-length=1048576
+  gzip_bytes=1048576
+  gzip_sha256=7a983a238ea899b9dfdd5ce14222e50d954479cced45af2a37641e9d58e8f9a8
+MEASURED (from the single 1 MiB range):
+  decompressed_bytes=9423915
+  complete_records=22219
+  record_type_counts=book(102), incollection(22115), proceedings(2)
+  kept_records=1361
+  rejected_named_entity_records=261
+  author_orcid_occurrences=1652 distinct=1190 repeated=234 max=14
+  author_orcid_ranking=0000-0002-9669-5067(14), 0000-0001-9199-2110(13), 0000-0002-7380-5876(12), 0000-0001-9649-1358(10), 0000-0003-2123-8221(10), 0000-0002-1145-1283(9), 0000-0002-7165-5499(8), 0000-0002-8290-813X(8), 0000-0003-4275-4663(8), 0000-0001-6872-8821(7), 0000-0002-0165-7421(7), 0000-0002-6761-8521(7)
+  diagnostic_editor_orcid_occurrences=0 distinct=0
+Traceback (most recent call last):
+  File "/home/mngo/projects/ScholarChain/datasets/scripts/fetch_widened_corpus.py", line 1156, in <module>
+    sys.exit(main())
+  File "/home/mngo/projects/ScholarChain/datasets/scripts/fetch_widened_corpus.py", line 1147, in main
+    return run_confirm()
+  File "/home/mngo/projects/ScholarChain/datasets/scripts/fetch_widened_corpus.py", line 824, in run_confirm
+    dblp_expected_gate(selection)
+  File "/home/mngo/projects/ScholarChain/datasets/scripts/fetch_widened_corpus.py", line 501, in dblp_expected_gate
+    ",".join(selection["record_tags"]),
+TypeError: sequence item 0: expected str instance, bytes found
+EXIT=1
+
+RESULT: the fixed-ORCID ranking gate PASSED (observed 14/13/12/10/10 exactly as
+amended). The selection record/byte counts were never printed, so they are
+UNMEASURED for the live range. 0 files written; 0 bytes added under
+datasets/samples/raw/. Both ORCID gates, no substitution, no relaxed cap.
+
+================================================================================
+[2] python3 -m py_compile datasets/scripts/fetch_widened_corpus.py
+================================================================================
+(no output)
+EXIT=0
+
+================================================================================
+[3] python3 datasets/scripts/fetch_widened_corpus.py   (dry run)
+================================================================================
+WIDENED CORPUS DRY RUN - nothing is fetched, nothing is written
+snapshot_id:      samples-2026-10-31-widened
+retrieval date:   2026-10-31
+total byte cap:   400000 bytes under datasets/samples/raw/
+per-file cap:     262144 bytes
+user agent:       ScholarChain-dataset-engineer/1.0 (bounded Phase-6 precondition fetch; no contact address published)
+delay:            1 s between requests
+
+---- DBLP: exactly ONE range request
+url:              https://dblp.org/xml/dblp.xml.gz
+range header:     Range: bytes=0-1048575
+required status:  206 with Content-Range starting 'bytes 0-1048575/'
+response bytes:   exactly 1048576
+max_bytes:        262144
+records:          <= 200, >= 20
+target:           datasets/samples/raw/dblp-widened-2026-10-31.xml
+cache (optional): datasets/.cache/dblp-range-0-1048575.gz
+fixed ORCIDs (post-filter, decisions.md Correction 1):
+                  0000-0002-9669-5067  (14)
+                  0000-0001-9199-2110  (13)
+                  0000-0002-7380-5876  (12)
+                  0000-0001-9649-1358  (10)
+                  0000-0003-2123-8221  (10)
+expected selection: 59 records, 30458 record bytes, types=incollection, team sizes 1-6
+
+---- OpenAlex: at most 5 requests
+url:              https://api.openalex.org/works?filter=authorships.author.orcid:0000-0002-9669-5067&per-page=5&select=id,doi,title,publication_year,type,authorships
+max_bytes:        262144
+target:           datasets/samples/raw/openalex-widened-0000-0002-9669-5067.json
+url:              https://api.openalex.org/works?filter=authorships.author.orcid:0000-0001-9199-2110&per-page=5&select=id,doi,title,publication_year,type,authorships
+max_bytes:        262144
+target:           datasets/samples/raw/openalex-widened-0000-0001-9199-2110.json
+url:              https://api.openalex.org/works?filter=authorships.author.orcid:0000-0002-7380-5876&per-page=5&select=id,doi,title,publication_year,type,authorships
+max_bytes:        262144
+target:           datasets/samples/raw/openalex-widened-0000-0002-7380-5876.json
+url:              https://api.openalex.org/works?filter=authorships.author.orcid:0000-0001-9649-1358&per-page=5&select=id,doi,title,publication_year,type,authorships
+max_bytes:        262144
+target:           datasets/samples/raw/openalex-widened-0000-0001-9649-1358.json
+url:              https://api.openalex.org/works?filter=authorships.author.orcid:0000-0003-2123-8221&per-page=5&select=id,doi,title,publication_year,type,authorships
+max_bytes:        262144
+target:           datasets/samples/raw/openalex-widened-0000-0003-2123-8221.json
+
+---- ORCID: at most 5 requests
+url:              https://pub.orcid.org/v3.0/0000-0002-9669-5067/person
+max_bytes:        262144
+target:           datasets/samples/raw/orcid-widened-0000-0002-9669-5067.xml
+url:              https://pub.orcid.org/v3.0/0000-0001-9199-2110/person
+max_bytes:        262144
+target:           datasets/samples/raw/orcid-widened-0000-0001-9199-2110.xml
+url:              https://pub.orcid.org/v3.0/0000-0002-7380-5876/person
+max_bytes:        262144
+target:           datasets/samples/raw/orcid-widened-0000-0002-7380-5876.xml
+url:              https://pub.orcid.org/v3.0/0000-0001-9649-1358/person
+max_bytes:        262144
+target:           datasets/samples/raw/orcid-widened-0000-0001-9649-1358.xml
+url:              https://pub.orcid.org/v3.0/0000-0003-2123-8221/person
+max_bytes:        262144
+target:           datasets/samples/raw/orcid-widened-0000-0003-2123-8221.xml
+
+---- Crossref: at most 25 requests, at most 10 files kept
+url:              https://api.crossref.org/works/<url-encoded doi>
+note:             no committed openalex-widened-*.json, so the DOI list is only
+                  known after the OpenAlex step
+drop rule:        when the total cap would be exceeded, drop Crossref files in
+                  reverse DOI order, never below 5
+EXIT=0
+
+================================================================================
+[4] python3 /tmp/fixture_check_run02.py   (offline positive fixture, no network)
+    /tmp is outside the repository; the fixture is not committed
+================================================================================
+fixture uncompressed bytes: 9055267
+fixture gzip bytes: 24994 prefix taken: 24994
+decompressed: 9055267
+ranking: [('0000-0002-9669-5067', 14), ('0000-0001-9199-2110', 13), ('0000-0002-7380-5876', 12), ('0000-0001-9649-1358', 10), ('0000-0003-2123-8221', 10)]
+selected=59 record_bytes=30458 payload=30576 types=['incollection'] team=1-6
+payload sha256: c4ad15354fadc49b56bb7491f945363868d4f2a32a08a8409148ddcbcbd22668
+EXPECTED SELECTION (decisions.md Correction 1, amended order):
+  records=59 record_bytes=30458 types=incollection team_sizes=1-6
+OBSERVED SELECTION:
+  records=59 record_bytes=30458 payload_bytes=30576 types=incollection team_sizes=1-6
+EXPECTED: MATCH
+FIXTURE CHECK: PASS
+EXIT=0
+
+================================================================================
+[5] offline negative gate fixture (records=58), no network
+================================================================================
+EXPECTED SELECTION (decisions.md Correction 1, amended order):
+  records=59 record_bytes=30458 types=incollection team_sizes=1-6
+OBSERVED SELECTION:
+  records=58 record_bytes=30458 payload_bytes=0 types=incollection team_sizes=1-6
+NEGATIVE GATE: raised OrderError as required
+selected_records 58 != 59
+EXIT=0
+
+================================================================================
+[6] python3 datasets/scripts/fetch_widened_corpus.py --check
+================================================================================
+== fetch_widened_corpus.py --check (offline, no network) ==
+CHECK: sha256 samples/raw/dblp-xml-readme.txt PASS
+CHECK: sha256 samples/raw/dblp.xml.gz.md5 PASS
+CHECK: sha256 samples/raw/dblp-record.synthetic.xml PASS
+CHECK: sha256 samples/raw/crossref-work.json PASS
+CHECK: sha256 samples/raw/openalex-work.json PASS
+CHECK: sha256 samples/raw/orcid-person.xml PASS
+CHECK: sha256 samples/raw/opencitations-meta.json PASS
+CHECK: sha256 samples/generated/linkage-sample.jsonl PASS
+CHECK: sha256 schemas/dblp.dtd PASS
+CHECK: selection N/A (no cached range)
+CHECK: checked=9 failures=0
+CHECK: PASS
+EXIT=0
+
+================================================================================
+[7] sh datasets/scripts/fetch_sample.sh --verify-only
+================================================================================
+== verify-only (offline, no network) ==
+PASS sha256 samples/raw/dblp-xml-readme.txt
+PASS sha256 samples/raw/dblp.xml.gz.md5
+PASS sha256 samples/raw/dblp-record.synthetic.xml
+PASS sha256 samples/raw/crossref-work.json
+PASS sha256 samples/raw/openalex-work.json
+PASS sha256 samples/raw/orcid-person.xml
+PASS sha256 samples/raw/opencitations-meta.json
+PASS sha256 samples/generated/linkage-sample.jsonl
+PASS sha256 schemas/dblp.dtd
+checked=9 failures=0
+PASS verify-only
+EXIT=0
+
+================================================================================
+[8] sh datasets/scripts/validate_manifest.sh
+================================================================================
+PASS  C01  dataset-manifest.yaml parses under the documented YAML subset
+PASS  C02  manifest has every required top-level field
+PASS  C03  manifest selects exactly DBLP, OpenAlex, ORCID, Crossref, OpenCitations
+PASS  C04  DBLP is present and marked required: true (mandatory seed)
+PASS  C05  every dataset entry carries all required fields
+PASS  C06  every URL in the manifest is https
+PASS  C07  no selected dataset has an unverified or empty license (access date 2026-10-24)
+PASS  C08  evidence_status is declared, in range, and never promoted beyond its observation
+PASS  C09  every snapshot_date is a real partial date with an explicit precision
+PASS  C10  size labels match their values: measured implies a measurement, not_measured/not_documented imply none
+PASS  C11  every S3 raw prefix is one ${RAW_BUCKET} template, or a list of at most two (no bucket name is hardcoded)
+PASS  C12  linkage fields exist per dataset; DBLP carries dblp_key and doi
+PASS  C13  every dataset names dataset-engineer as owning agent
+PASS  C14  candidates.yaml lists arXiv, Semantic Scholar and Papers with Code as not selected, with reasons and verification needs
+PASS  C15  every committed sample and schema artefact has exactly one recorded sha256
+PASS  C16  every recorded sha256 matches the committed bytes
+PASS  C17  total committed sample payload is 23016 bytes (cap 1048576)
+PASS  C18  every committed payload artefact is documented with its sha256 or byte size in the README that owns it
+PASS  C19  fetch_sample.sh is dry-run by default, requires --confirm plus a bounded --max-bytes, and accepts no caller URL
+PASS  C20  no reachable URL is full-corpus: every allowlist URL is https, bounded and denylisted, and every curl call is https-only and size-capped
+PASS  C21  generate_sample.py is seeded, makes no nondeterministic or network call, and writes only under samples/generated
+PASS  C22  generated sample is byte-identical to a fresh deterministic rebuild (seed 20261024)
+PASS  C23  one license record per selected dataset, with a quoted statement, source and access date
+PASS  C24  one schema note per selected dataset plus the identifier normalisation note
+PASS  C25  no committed file under datasets/ exceeds 262144 bytes
+PASS  C26  no placeholder dates or TODO markers in the manifest or the candidate list
+PASS  C27  every script declares its interpreter
+
+SUMMARY passed=27 failed=0
+ALL CHECKS PASSED
+EXIT=0
+
+================================================================================
+[9] python3 datasets/scripts/generate_sample.py --check
+================================================================================
+PASS generated sample reproducible (byte-identical)
+sha256 f0b7948d15f1e89ef67ade3eed97b444551a00eae5162d675348f576bb66bd92
+EXIT=0
+
+================================================================================
+[10] bash scripts/build/check.sh   (invocation A - output captured to a file;
+     the shell's own exit status was lost when the terminal call returned empty)
+================================================================================
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+   ... 50 MB of sbt/Hadoop log4j DEBUG output omitted; every `Passed: Total`
+   line and every wrapper line is reproduced below ...
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 8, Failed 0, Errors 0, Passed 8
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[success] Total time: 197 s (0:03:17.0), completed Oct 31, 2026, 8:49:30 PM
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T01:49:31.116Z)
+EXIT: not captured on this invocation (7 suites, 6+8+52+68+88+332+350 = 904 tests,
+      0 failed, 0 errors)
+
+================================================================================
+[11] bash scripts/build/check.sh   (invocation B - repeated only to capture the
+     wrapper's exit status, which invocation A did not report)
+================================================================================
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+   ... sbt/Hadoop log4j DEBUG output omitted ...
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 8, Failed 0, Errors 0, Passed 8
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[success] Total time: 200 s (0:03:20.0), completed Oct 31, 2026, 9:10:28 PM
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T02:10:28.897Z)
+EXIT=0
+
+================================================================================
+[12] post-run tree state
+================================================================================
+$ git status --porcelain=v1
+?? datasets/scripts/fetch_widened_corpus.py
+?? docs/agent-runs/phase-06/preconditions/
+
+$ ls datasets/samples/raw
+crossref-work.json         dblp.xml.gz.md5          orcid-person.xml
+dblp-record.synthetic.xml  openalex-work.json
+dblp-xml-readme.txt        opencitations-meta.json
+
+$ ls -la datasets/.cache
+ls: cannot access 'datasets/.cache': No such file or directory
+
+$ sha256sum datasets/scripts/fetch_widened_corpus.py
+89f6e8bc39620f7505169e507bdd7f0bda8b2885e6a884e51c70640e4202639a  datasets/scripts/fetch_widened_corpus.py
+
+$ wc -l datasets/scripts/fetch_widened_corpus.py
+1157
+
+$ wc -c datasets/scripts/fetch_widened_corpus.py
+44070
+
+No widened sample file exists, so no manifest entry, README row or checksum line
+was added: recording any value would be invention.
