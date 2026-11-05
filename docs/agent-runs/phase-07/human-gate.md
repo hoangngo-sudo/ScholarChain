@@ -159,3 +159,19 @@ reviews are same-model-family (not cross-model validation).
 
 No approval field above was written by an agent. The human of record filled §6.1–§6.4 and
 §6.6 by hand on 11/05/26; §6.5 stays open until a commit exists.
+
+---
+
+## 7. Post-commit record (agent-assembled; not part of the decision)
+
+- Phase 7 was committed at **`e078865`** — "feat(phase-07): add storage adapters, loading
+  ports and the human gate record" — 79 files, 7,167 insertions, on branch `master`.
+- The commit carries `modules/storage/**` and `docs/agent-runs/phase-07/**` only.
+  `.vscode/tasks.json` remains untracked and excluded, as in every previous phase commit.
+- **Nothing was pushed.** `origin/master` still points at `0558fdc`.
+- **No AWS resource was created, changed or destroyed**, no Terraform was run, and no
+  deployment script was executed.
+- The gate cited in §1 (`raw/gate-run-03.md`) covers exactly the tree this commit contains.
+  This file cannot contain the hash of the commit that introduces it, so the hash is
+  recorded here one commit later, following the Phase 1/3/4/6 precedent.
+- §6.5 remains blank: an agent may not accept a commit hash on the human's behalf.
