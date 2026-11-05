@@ -222,6 +222,7 @@ This section is agent-assembled and is **not** part of the decision.
   machine-specific absolute paths. Deliberately left out of every commit.
 - The deviations in the decision section remain accurate as recorded: nothing in
   Phase 6 was committed *at the time of the decision*; the commits above follow it.
-
-- **Nothing committed.** The tree is dirty by design; committing needs explicit
-  authorization.
+- A stale bullet reading "Nothing committed. The tree is dirty by design" was left
+  at the end of this file by the edit that inserted this record. It was true when
+  the decision was taken and false one commit later, so it has been removed rather
+  than left to contradict the lines above it.
