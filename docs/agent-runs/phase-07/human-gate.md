@@ -1,9 +1,9 @@
 # Phase 7 human gate — storage adapters and loading
 
-Status: **HUMAN DECISION RECORDED** — the human architect filled §6.1–§6.4 and §6.6 by hand on
-11/05/26 and selected **APPROVE WITH CONDITIONS** (§6.4). §6.5 (commit hash) stays blank until
-a commit exists. Every agent-assembled statement below is factual record only and is not an
-approval; where agent text was outdated it has been corrected rather than rewritten.
+Status: **HUMAN DECISION RECORDED** — the human architect filled §6.1–§6.6 by hand on
+11/05/26 and selected **APPROVE WITH CONDITIONS** (§6.4). §6.5 records the accepted commit
+hash. Every agent-assembled statement below is factual record only and is not an approval;
+where agent text was outdated it has been corrected rather than rewritten.
 
 Date assembled: 2026-11-05. Phase 6 is ratified (2026-11-04, MN). Working tree HEAD
 `0558fdc`; all Phase 7 work was **uncommitted** when the gate was assembled.
@@ -145,9 +145,9 @@ reviews are same-model-family (not cross-model validation).
 
 ### 6.5 Commit acceptance
 
-- Accepted commit hash: ______________________________
-- (Nothing is committed. This field cannot be completed until a commit exists and the
-  human records it, following the Phase 1/3/4 precedent.)
+- Accepted commit hash: e0788650bd554522492850f845ab27e042ae7bed
+- (Hand-filled by the human of record on 11/05/26 from the post-commit record in §7. The agent
+  did not write, suggest in place, or initial this field.)
 
 ### 6.6 Signature
 
@@ -157,8 +157,8 @@ reviews are same-model-family (not cross-model validation).
 
 ---
 
-No approval field above was written by an agent. The human of record filled §6.1–§6.4 and
-§6.6 by hand on 11/05/26; §6.5 stays open until a commit exists.
+No approval field above was written by an agent. The human of record filled §6.1–§6.6 by hand
+on 11/05/26.
 
 ---
 
@@ -174,4 +174,6 @@ No approval field above was written by an agent. The human of record filled §6.
 - The gate cited in §1 (`raw/gate-run-03.md`) covers exactly the tree this commit contains.
   This file cannot contain the hash of the commit that introduces it, so the hash is
   recorded here one commit later, following the Phase 1/3/4/6 precedent.
-- §6.5 remains blank: an agent may not accept a commit hash on the human's behalf.
+- §6.5 now carries the human's hand-entered acceptance of `e078865`. The hash was published
+  here in §7 for the human to read and copy; accepting it remained a human action, and the
+  agent neither filled §6.5 nor initialled it.
