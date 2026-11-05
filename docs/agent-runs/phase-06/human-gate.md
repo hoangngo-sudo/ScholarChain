@@ -59,7 +59,7 @@
   5. EMR was not exercised (deferred as H2); all evidence is local/standalone.
   6. Phase 4/5 inputs are consumed as-is; no Phase 4/5 record was re-run.
 - **Decision (RATIFIED / RETURNED FOR REPAIR):** RATIFIED
-- Commit hash accepted:
+- Commit hash accepted: 137fd115da208d2b07291f116875c6260197f0a9
 - Conditions attached to ratification (if any):
 - Signature / initials: MN
 
