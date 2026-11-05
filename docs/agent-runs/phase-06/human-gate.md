@@ -201,5 +201,27 @@ limitation rather than a guarantee.
   has demonstrably worked.
 - **No AWS resource was created, changed or destroyed.** No `terraform apply` or
   `destroy` was run. All work is local.
+
+### Post-commit record (orchestrator, 2026-11-04)
+
+This section is agent-assembled and is **not** part of the decision.
+
+- Gate signed **RATIFIED** by Minh Ngo on 11/4/26, initials MN, accepting commit
+  `137fd115da208d2b07291f116875c6260197f0a9`.
+- The accepted commit `137fd11` carries the Phase 6 deliverable: 198 files,
+  47,389 insertions, 2 deletions — S7–S14 plus the S0 forked-test JVM policy.
+- The two raw C3 gate logs cited by `reports/C3-spark-engineer.md` were committed
+  separately at `cf3b7b1` (543,174 lines; ~5.7 MB packed).
+- **This gate file was committed at `a530dcf`.** A file cannot contain the hash
+  of the commit that introduces it, so that hash is recorded here, one commit
+  later, exactly as Phase 1 recorded its ratification commit.
+- Branch `master`, ahead of `origin/master` and **not pushed**. Nothing has been
+  provisioned or deployed.
+- Working tree at the close of this record: one untracked file,
+  `.vscode/tasks.json`, which holds agent-session task definitions and
+  machine-specific absolute paths. Deliberately left out of every commit.
+- The deviations in the decision section remain accurate as recorded: nothing in
+  Phase 6 was committed *at the time of the decision*; the commits above follow it.
+
 - **Nothing committed.** The tree is dirty by design; committing needs explicit
   authorization.
