@@ -1,0 +1,54 @@
+# C3 — verbatim commands and decisive output
+# Owner: spark-engineer
+# Date: 2026-11-01
+# Scope: consistency repair MINOR-2 / MINOR-3 / NIT-1 (review round 2, condition C3)
+#
+# Environment for every command below:
+#   export PATH="$HOME/.local/bin:$PATH"
+#   export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+
+# ---------------------------------------------------------------------------
+# 1. Format the Spark scopes
+# ---------------------------------------------------------------------------
+$ sbt "sparkAnalytics/Compile/scalafmt" "sparkAnalytics/Test/scalafmt" "sparkAnalytics/Contract/scalafmt"
+[info] scalafmt: Formatting 6 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 1 Scala sources
+[success] Total time: 3 s, completed Nov 1, 2026, 5:14:25 PM
+[info] scalafmt: Formatting 1 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[success] Total time: 0 s, completed Nov 1, 2026, 5:14:25 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 5:14:25 PM
+
+# ---------------------------------------------------------------------------
+# 2. Scala 2.12 Spark tests
+# ---------------------------------------------------------------------------
+$ sbt "++2.12.21" "sparkAnalytics/Test/test"
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] compiling 6 Scala sources to /home/mngo/projects/ScholarChain/modules/spark/target/scala-2.12/classes ...
+[info] compiling 1 Scala source to /home/mngo/projects/ScholarChain/modules/spark/target/scala-2.12/test-classes ...
+[info] Passed: Total 40, Failed 0, Errors 0, Passed 40
+[success] Total time: 78 s (0:01:18.0), completed Nov 1, 2026, 5:16:05 PM
+# sbt printed its own [success] line; the shell exit was not separately captured for this task.
+
+# ---------------------------------------------------------------------------
+# 3. Repository gate through the approved wrapper
+# ---------------------------------------------------------------------------
+# Attempt 01 (17:16:24) was aborted after a final unused-import edit to
+# CoauthorshipInvariants.scala: the Scala 2.12 block had already run, so that
+# gate no longer covered the final tree. Its log is preserved as
+# C3-check-output-aborted-01.log. Attempt 02 below ran on the final tree.
+#
+$ bash scripts/build/check.sh > docs/agent-runs/phase-06/raw/C3-check-output.log 2>&1
+$ echo "CHECK_EXIT=$?" | tee docs/agent-runs/phase-06/raw/C3-check-exit.txt
+CHECK_EXIT=0
+
+$ grep -m1 'scripts/build/check.sh: PASS' docs/agent-runs/phase-06/raw/C3-check-output.log
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T23:23:45.981Z)
+
+$ wc -l docs/agent-runs/phase-06/raw/C3-check-output.log
+392345 docs/agent-runs/phase-06/raw/C3-check-output.log
+
+$ grep -c '^\[error\]' docs/agent-runs/phase-06/raw/C3-check-output.log
+0
+
+$ grep -m1 '^recorded_at=' .github/.last-test-run
+recorded_at=2026-11-01T23:23:45.981Z

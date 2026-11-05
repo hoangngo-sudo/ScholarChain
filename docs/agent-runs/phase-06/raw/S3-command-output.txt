@@ -1,0 +1,262 @@
+# S3 — verbatim command output (spark-engineer)
+
+Repository: `/home/mngo/projects/ScholarChain`
+HEAD during every run: `971be0e` ("phase-06 evidence: record human gate commit hash")
+Working tree: uncommitted throughout; this order committed nothing (§10).
+
+Environment exported before every command:
+
+```
+export PATH="$HOME/.local/bin:$PATH"
+export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+```
+
+**Filtering policy.** Output is quoted verbatim. Where a section quotes only part of a run, the
+filter is named and the full log file is given. No line is paraphrased. Paths are shortened with
+`…` only where the omitted part is the repository root.
+
+---
+
+## 0. Intermediate diagnostic runs (failed; decisive lines only)
+
+Two diagnostic runs of the metrics suite failed during implementation. Their capture path
+(`target/phase-06-spark/s3-local-001/s3-metrics-suite.log`) was reused by the next run, so their
+full logs no longer exist; the decisive lines are preserved verbatim below and this is also stated
+in the report (§12 item 8).
+
+Run 1 — Spark analysis error:
+
+```
+==> X dev.scholarchain.spark.ResearcherMetricsBuilderSpec.beforeAll(...) 0.001s
+    org.apache.spark.sql.AnalysisException: [AMBIGUOUS_REFERENCE] Reference `workId` is ambiguous,
+    could be: [`workId`, `workId`].
+    at dev.scholarchain.spark.metrics.NodeWorkFacts$.perNodeWork(NodeWorkFacts.scala:159)
+    at dev.scholarchain.spark.metrics.ResearcherMetricsBuilder$.build(ResearcherMetricsBuilder.scala:127)
+```
+
+Cause: the first draft of `perNodeWork` joined the facts to their work-size aggregate with a
+`Column` condition instead of the `workId` using-column, which Spark treated as a self-join. Fixed to
+`join(workSizes(facts), Seq("workId"))`.
+
+Run 2 — the integrity check refused the build:
+
+```
+==> X ...beforeAll(...) 0.002s java.lang.IllegalStateException: researcher metrics failed integrity
+    checks: ... metric-max-work-ids-inconsistent=1 ... 
+    at dev.scholarchain.spark.metrics.ResearcherMetricsBuilder$.build(ResearcherMetricsBuilder.scala:464)
+```
+
+Cause: with `M_r = 0` the first implementation collected every work of the node as "responsible for
+the maximum" (Faye's `{W4}`). The convention `M_r = 0 ⟹ empty list` was implemented; the check now
+passes and this failure is cited in the report as evidence that the check is not vacuous.
+
+An earlier compile attempt also failed and was not redirected to a file; its two errors were:
+
+```
+[error] .../metrics/MetricsInvariants.scala:181:41: value =!= is not a member of (String, org.apache.spark.sql.Column)
+[error] .../metrics/MetricsInvariants.scala:186:32: value =!= is not a member of (String, org.apache.spark.sql.Column)
+```
+
+Cause: operator precedence in two `"name" -> column =!= value` tuples; both right-hand expressions
+were parenthesised.
+
+---
+
+## 1. Compile
+
+```
+$ sbt "++2.12.21" "sparkAnalytics/Compile/compile"
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+...
+[info] compiling 9 Scala sources to /home/mngo/projects/ScholarChain/modules/spark/target/scala-2.12/classes ...
+[success] Total time: 2 s, completed Nov 1, 2026, 5:34:28 PM
+EXIT=0
+```
+
+---
+
+## 2. The metrics suite alone (final passing run)
+
+```
+$ sbt "++2.12.21" "sparkAnalytics/Test/testOnly dev.scholarchain.spark.ResearcherMetricsBuilderSpec"
+Test run dev.scholarchain.spark.ResearcherMetricsBuilderSpec started
+dev.scholarchain.spark.ResearcherMetricsBuilderSpec: finished 66.391s
+Test run dev.scholarchain.spark.ResearcherMetricsBuilderSpec finished: 0 failed, 0 ignored, 13 total 66.405s
+[info] Passed: Total 13, Failed 0, Errors 0, Passed 13
+[success] Total time: 69 s (0:01:09.0), completed Nov 1, 2026, 5:40:49 PM
+EXIT=0
+```
+
+Full log: `target/phase-06-spark/s3-local-001/s3-metrics-suite.log`.
+
+---
+
+## 3. Scala 2.12 Test scope — pre-format run
+
+```
+$ sbt "++2.12.21" "sparkAnalytics/Test/test"
+...
+Test run dev.scholarchain.spark.ResearcherMetricsBuilderSpec finished: 0 failed, 0 ignored, 13 total
+Test run dev.scholarchain.spark.CoauthorshipGraphBuilderSpec finished: 0 failed, 0 ignored, 19 total
+Test run dev.scholarchain.spark.CanonicalTablesBuilderSpec finished: 0 failed, 0 ignored, 9 total
+Test run dev.scholarchain.spark.SparkSessionSmokeSpec finished: 0 failed, 0 ignored, 3 total
+Test run dev.scholarchain.spark.AuthorshipValidatorSpec finished: 0 failed, 0 ignored, 5 total
+Test run dev.scholarchain.spark.Phase6WireFixtureSpec finished: 0 failed, 0 ignored, 4 total
+[info] Passed: Total 53, Failed 0, Errors 0, Passed 53
+[success] Total time: 101 s (0:01:41.0), completed Nov 1, 2026, 5:42:48 PM
+EXIT=0
+```
+
+Full log: `target/phase-06-spark/s3-local-001/s3-test-run.log`.
+
+---
+
+## 4. Formatting — first pass
+
+```
+$ sbt "sparkAnalytics/Compile/scalafmt" "sparkAnalytics/Test/scalafmt" "sparkAnalytics/Contract/scalafmt"
+[info] scalafmt: Formatting 9 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 8 Scala sources
+[success] Total time: 3 s, completed Nov 1, 2026, 5:43:18 PM
+[info] scalafmt: Formatting 2 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 2 Scala sources
+[success] Total time: 1 s, completed Nov 1, 2026, 5:43:19 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 5:43:19 PM
+EXIT=0
+```
+
+Full log: `target/phase-06-spark/s3-local-001/s3-scalafmt.log`. The nine main and two test sources are
+exactly the S3 files; the formatter's incremental cache skipped the already-formatted S1/S2 files,
+so no file outside S3 was reformatted.
+
+---
+
+## 5. Scala 2.12 Test scope — formatted tree
+
+```
+$ sbt "++2.12.21" "sparkAnalytics/Test/test"
+[warn] .../ResearcherMetricsBuilderSpec.scala:82:28: The outer reference in this type test cannot be checked at run time.
+[info] Passed: Total 53, Failed 0, Errors 0, Passed 53
+[success] Total time: 108 s (0:01:48.0), completed Nov 1, 2026, 5:45:19 PM
+EXIT=0
+```
+
+Full log: `target/phase-06-spark/s3-local-001/s3-test-run-formatted.log`. The warning came from a case
+class nested in the suite; it was lifted to file scope (a test-only edit) and the final run below has
+no warning.
+
+---
+
+## 6. Formatting — final pass after the warning fix
+
+```
+$ sbt "sparkAnalytics/Compile/scalafmt" "sparkAnalytics/Test/scalafmt" "sparkAnalytics/Contract/scalafmt"
+[success] Total time: 1 s, completed Nov 1, 2026, 5:45:32 PM
+[info] scalafmt: Formatting 1 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[success] Total time: 1 s, completed Nov 1, 2026, 5:45:33 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 5:45:33 PM
+EXIT=0
+```
+
+`Formatting 1` with no `Reformatted` line: the edited file was already format-clean. Full log:
+`target/phase-06-spark/s3-local-001/s3-scalafmt-final.log`.
+
+---
+
+## 7. Scala 2.12 Test scope — final tree (authoritative)
+
+```
+$ sbt "++2.12.21" "sparkAnalytics/Test/test"
+...
+Test run dev.scholarchain.spark.ResearcherMetricsBuilderSpec finished: 0 failed, 0 ignored, 13 total
+Test run dev.scholarchain.spark.CoauthorshipGraphBuilderSpec finished: 0 failed, 0 ignored, 19 total
+Test run dev.scholarchain.spark.CanonicalTablesBuilderSpec finished: 0 failed, 0 ignored, 9 total
+Test run dev.scholarchain.spark.SparkSessionSmokeSpec finished: 0 failed, 0 ignored, 3 total
+Test run dev.scholarchain.spark.AuthorshipValidatorSpec finished: 0 failed, 0 ignored, 5 total
+Test run dev.scholarchain.spark.Phase6WireFixtureSpec finished: 0 failed, 0 ignored, 4 total
+[info] Passed: Total 53, Failed 0, Errors 0, Passed 53
+[success] Total time: 110 s (0:01:50.0), completed Nov 1, 2026, 5:47:33 PM
+EXIT=0
+```
+
+No compile warning in this run. Full log:
+`target/phase-06-spark/s3-local-001/s3-test-run-final.log`.
+
+---
+
+## 8. Contract scope — final tree
+
+```
+$ sbt "++2.12.21" "sparkAnalytics/Contract/test"
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+...
+[success] Total time: 2 s, completed Nov 1, 2026, 5:47:47 PM
+EXIT=0
+```
+
+`modules/spark/src/contract` holds only `.gitkeep`, so the scope compiles and runs zero tests; there
+is no test summary to quote. Full log:
+`target/phase-06-spark/s3-local-001/s3-contract-run-final.log`. (The pre-format contract run at
+17:43:03 is `s3-contract-run.log`, also EXIT=0.)
+
+---
+
+## 9. Repository gate
+
+*(Correction, review round 3 / E1: this section previously carried a single placeholder token in
+place of all gate output. The gate did run; its full output is preserved and the decisive lines
+below are quoted verbatim from it.)*
+
+Full log, absolute path:
+`/home/mngo/projects/ScholarChain/target/phase-06-spark/s3-local-001/S3-check-output.log`.
+Line numbers below are that file's own line numbers.
+
+```
+390895:scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T23:53:07.725Z)
+100:[info] Passed: Total 53, Failed 0, Errors 0, Passed 53
+101:[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=6,contract=0
+55:[info] scala212Evidence: sparkAnalytics scala=2.12.21 sources=compile:33,test:9,contract:0 tests=unit:6,contract:0
+```
+
+Measured from the same file, again verbatim:
+
+```
+$ wc -l target/phase-06-spark/s3-local-001/S3-check-output.log
+390895 target/phase-06-spark/s3-local-001/S3-check-output.log
+
+$ grep -c '^\[error\]' target/phase-06-spark/s3-local-001/S3-check-output.log
+0
+```
+
+Exit status: `CHECK_EXIT=0`, from `target/phase-06-spark/s3-local-001/S3-check-exit.txt`.
+
+Notes on reading these lines. Line 100 is the Scala 2.12.21 `sparkAnalytics` suite summary; the later
+`Passed:` lines in the same file (lines 390883-390889: 52, 10, 6, 88, 350, 332, 68) are the Scala
+3.3.9 module suites from the same `sbt check` run. Line 55 is the probe phase of the same log, taken
+before the tests; lines 100-101 are the test phase. There are zero `[error]` lines in the whole
+390,895-line capture. The marker in the `PASS` line was written only by `scripts/build/check.sh`.
+
+---
+
+## 10. Working tree and commit state
+
+```
+$ git status --porcelain=v1
+ M build.sbt
+ M src/test/scala/dev/scholarchain/build/BuildDefinitionSpec.scala
+?? docs/agent-runs/phase-06/decisions.md
+?? docs/agent-runs/phase-06/raw/
+?? docs/agent-runs/phase-06/reports/
+?? docs/agent-runs/phase-06/review-findings-round-2.md
+?? docs/agent-runs/phase-06/review-findings.md
+?? docs/agent-runs/phase-06/work-order.md
+?? modules/spark/src/main/scala/dev/
+?? modules/spark/src/test/resources/
+?? modules/spark/src/test/scala/dev/
+
+$ git log --oneline -1
+971be0e (HEAD -> master) phase-06 evidence: record human gate commit hash
+```
+
+The two `M` entries are the pre-existing S0 edits (they were present before this order); every S3
+file is inside an untracked tree. Nothing was committed, staged or stashed by this order.

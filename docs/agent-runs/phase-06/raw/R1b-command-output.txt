@@ -1,0 +1,196 @@
+R1b — raw command output (spark-engineer)
+=========================================
+
+Order: docs/agent-runs/phase-06/work-order.md, routing row R1b
+       (S2 change for human decision D1(b) plus review round-1 repairs
+       B1, M1, m1, m2, m3, m4, m5)
+Date: 2026-11-01
+Environment (exported in every command below, never assumed):
+  export PATH="$HOME/.local/bin:$PATH"
+  export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+Observed: sbt 1.13.0, Eclipse Adoptium Java 17.0.21, Scala 2.12.21,
+          Spark 3.5.8, master=local[2], spark.sql.shuffle.partitions=4.
+This is a LOCAL/STANDALONE run over synthetic, hand-checkable fixtures generated
+inside the test process. It is not EMR, not a cluster and not a snapshot run
+(RR1), and no fixture row is counted as data (RR9).
+
+Filtering statement
+-------------------
+No output below was reordered, re-worded or deleted from what the command
+printed. Where a `grep`/`tail`/`wc` view is quoted, the filter is stated inline
+and the command that produced it is shown. Full logs are under
+`target/phase-06-spark/r1b-local-001/` (git-ignored) and remain the authority if
+a line here is contested:
+  r1b-compile.log                 first compile of the pre-fix test tree; it reports the
+                                  8 errors the old test expectations produced, all of them
+                                  "value <counter> is not a member of CoauthorshipCounters"
+  r1b-compile2.log                compile of the updated tree, 0 errors
+  r1b-test1.log                   first full run, 2 failures (quoted in §5)
+  r1b-test2.log                   authoritative test run, quoted in §1
+  r1b-contract.log                contract scope
+  r1b-fmt.log                     formatting
+  R1b-gate-run-01-check.log       first gate capture (superseded, kept)
+  R1b-gate-run-01-check.rc        its exit status
+  R1b-raw-final-check.log         the authoritative gate capture
+  R1b-raw-final-check.rc          its exit status
+
+
+1. Scala 2.12 test scope — authoritative run
+--------------------------------------------
+$ sbt "++2.12.21" "sparkAnalytics/Test/test" > target/phase-06-spark/r1b-local-001/r1b-test2.log 2>&1
+exit_code=0
+
+Per-suite lines, copied verbatim from the log (`grep "Test run .* finished"`),
+ANSI colour escapes removed and nothing else changed:
+
+  dev.scholarchain.spark.CoauthorshipGraphBuilderSpec finished: 0 failed, 0 ignored, 19 total
+  dev.scholarchain.spark.CanonicalTablesBuilderSpec finished: 0 failed, 0 ignored, 8 total
+  dev.scholarchain.spark.SparkSessionSmokeSpec finished: 0 failed, 0 ignored, 3 total
+  dev.scholarchain.spark.AuthorshipValidatorSpec finished: 0 failed, 0 ignored, 5 total
+  dev.scholarchain.spark.Phase6WireFixtureSpec finished: 0 failed, 0 ignored, 4 total
+[info] Passed: Total 39, Failed 0, Errors 0, Passed 39
+
+R1a left the module at 32 tests. R1b adds 7 tests to the S2 suite (12 -> 19) and
+changes 4 existing ones, so the total moves 32 -> 39. No S1 suite was edited.
+
+The 7 new tests:
+
+  1. the edge rows are globally ordered by pairKey across partitions, not only inside one
+  2. a resolved, a provisional and a mixed pair each carry their own identity provenance
+  3. a pair that exists only in the Phase 5 decision file produces no edge
+  4. the configuration guards refuse a bad config before any Spark job runs
+  5. an authorship table with no facts yields an empty graph with zeroed counters
+  6. every invariant check detects a violation, so none of them is vacuous
+  7. the reconciliation identity is enforced by the builder and can actually fail
+
+The 4 changed S2 tests (expected values moved with D1(b), not weakened):
+
+  - "pair weights count distinct works …"       5 rows instead of 4
+  - "a conflicted cluster's two members …"      the pair is now an edge, marked provisional
+  - "a 2001-2003 window …"                      out-of-window 5 -> 6, unresolved 2 -> 1
+  - "the counters report the fixture exactly …" new counter line, asserted verbatim
+
+
+2. Scala 2.12 contract scope
+----------------------------
+$ sbt "++2.12.21" "sparkAnalytics/Contract/test" > target/phase-06-spark/r1b-local-001/r1b-contract.log 2>&1
+exit_code=0
+
+Quoted in full (the whole log is sbt start-up plus the success line):
+
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[success] Total time: 2 s, completed Nov 1, 2026, 4:48:11 PM
+
+Interpretation: `modules/spark/src/contract/scala/` still contains no sources,
+so nothing was compiled or run. exit_code=0 means "nothing failed", NOT "a
+contract check passed". This is the same state S0, S1, S2 and R1a reported, and
+R1b added no contract test.
+
+
+3. Formatting
+-------------
+$ sbt "sparkAnalytics/Compile/scalafmt" "sparkAnalytics/Test/scalafmt" "sparkAnalytics/Contract/scalafmt" > target/phase-06-spark/r1b-local-001/r1b-fmt.log 2>&1
+exit_code=0
+
+[info] scalafmt: Formatting 4 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 4 Scala sources
+[success] Total time: 4 s, completed Nov 1, 2026, 4:48:25 PM
+[info] scalafmt: Formatting 2 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 2 Scala sources
+[success] Total time: 1 s, completed Nov 1, 2026, 4:48:26 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 4:48:26 PM
+
+Six sources were reformatted: the four main files and the two test files this
+order edited. No S1 file (`model/**`, `io/**`, `graph/CanonicalSchemas.scala`,
+`graph/CanonicalTables.scala`, `graph/CanonicalTablesBuilder.scala`,
+`graph/AuthorshipValidator.scala`) was reported by the formatter — the file set
+here is stated from the commands' own output, not inferred.
+
+
+4. Repository gate
+------------------
+$ bash scripts/build/check.sh > target/phase-06-spark/r1b-local-001/R1b-raw-final-check.log 2>&1
+$ echo "CHECK_EXIT=$?" | tee target/phase-06-spark/r1b-local-001/R1b-raw-final-check.rc
+
+The wrapper's own output, from the very large capture. Its log is NOT quoted
+here; only the decisive lines are, with the command that produced each one
+stated. Two runs are preserved: the first was started before the last edit (a
+local variable rename in one test) and the second ran on the final tree. Both
+passed; the second is authoritative.
+
+  target/phase-06-spark/r1b-local-001/R1b-gate-run-01-check.log   50,715,481 B
+  target/phase-06-spark/r1b-local-001/R1b-gate-run-01-check.rc    CHECK_EXIT=0
+  target/phase-06-spark/r1b-local-001/R1b-raw-final-check.log     50,591,060 B
+  target/phase-06-spark/r1b-local-001/R1b-raw-final-check.rc      CHECK_EXIT=0
+
+$ cat target/phase-06-spark/r1b-local-001/R1b-raw-final-check.rc
+CHECK_EXIT=0
+
+$ wc -lc target/phase-06-spark/r1b-local-001/R1b-raw-final-check.log
+  390986 50591060 target/phase-06-spark/r1b-local-001/R1b-raw-final-check.log
+
+$ grep -cE "^\[error\]" target/phase-06-spark/r1b-local-001/R1b-raw-final-check.log
+0
+
+$ grep -n "scripts/build/check.sh: PASS" …/R1b-raw-final-check.log | tail -2
+390986:scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T22:58:26.621Z)
+
+$ grep -n "verifyScala212Tests\|Passed: Total 39\|sparkAnalytics scala=" …/R1b-raw-final-check.log
+58:[info] scala212Evidence: sparkAnalytics scala=2.12.21 sources=compile:24,test:8,contract:0 tests=unit:5,contract:0
+100:[info] Passed: Total 39, Failed 0, Errors 0, Passed 39
+101:[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=5,contract=0
+102:[info] verifyScala212Tests: recorded what ran in /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+
+$ grep -n "scalafmt:" …/R1b-raw-final-check.log | head -6
+18:[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+19:[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+24:[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+
+Facts this establishes, and nothing more:
+
+  - the gate exited 0 and the wrapper printed its PASS line at
+    2026-11-01T22:58:26.621Z; the markers were re-stamped by the wrapper, not by
+    hand;
+  - the Scala 2.12.21 Spark evidence in the same run is `unit=5, contract=0`
+    suites with `Passed: Total 39, Failed 0, Errors 0`;
+  - the capture contains zero lines starting with `[error]`;
+  - the formatter ran in CHECK mode inside the gate and reported no
+    `Reformatted` line, i.e. the tree was already conformant.
+
+The marker file written by the wrapper (read, not written, by this order):
+
+$ head -6 .github/.last-test-run
+status=PASS
+recorded_at=2026-11-01T22:58:26.621Z
+sbt_version=1.13.0
+scala3_line=3.3.9
+scala212_line=2.12.21
+gate=sbt check EXIT 0 via scripts/build/check.sh
+
+
+5. The two failures the first full run produced (kept, not hidden)
+------------------------------------------------------------------
+$ sbt "++2.12.21" "sparkAnalytics/Test/test" > target/phase-06-spark/r1b-local-001/r1b-test1.log 2>&1
+exit_code=1
+[error] Failed: Total 39, Failed 2, Errors 0, Passed 37
+
+Both failures were defects in the test expectations and in the fixture, not in
+the builder, and both were fixed before the authoritative run:
+
+  1. `distinctPairWorkFacts`: the fixture asserts 5; the correct value is 6,
+     because `W1` also contributes a `(pair, work)` fact. The builder was right
+     and the hand-count was wrong (`in-window 7 = repeat 1 + distinct 6`;
+     `distinct 6 = additional 1 + emitted 5`).
+  2. The decided-pair fixture line emitted `"blockKeys":["…",` and never closed
+     the array, so the strict decoder refused the line and
+     `decidedPairs.recordCount` was 0. The fixture was corrected to
+     `"blockKeys":["…"]`; the decoder was not relaxed.

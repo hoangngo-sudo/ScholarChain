@@ -1,0 +1,21 @@
+# S4 gate re-run (run-02) -- markers
+
+## before
+```
+status=PASS
+recorded_at=2026-11-02T01:17:26.944Z
+gate=sbt check EXIT 0 via scripts/build/check.sh
+```
+## after (.github)
+```
+status=PASS
+recorded_at=2026-11-02T01:27:22.251Z
+gate=sbt check EXIT 0 via scripts/build/check.sh
+spark_evidence_recorded_at=2026-11-02T01:23:56.776131865Z
+```
+## after (.claude)
+```
+status=PASS
+recorded_at=2026-11-02T01:27:22.251Z
+gate=sbt check EXIT 0 via scripts/build/check.sh
+```

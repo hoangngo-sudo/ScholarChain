@@ -1,0 +1,161 @@
+# S7 — raw command output and execution evidence
+
+Owner: `spark-engineer` (S7). Orchestrator: the routing authority defined in
+`docs/agents.md`.
+
+Every figure below cites the file it was read from. No placeholder is used, and
+no value is reconstructed from memory.
+
+Environment for every command:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+```
+
+Spark is Scala 2.12.21 only, so every Spark invocation pins `++2.12.21`.
+
+---
+
+## 1. Gate — AUTHORITATIVE PASS
+
+Directory: `target/phase-06-spark/s7-gate-run-01/`. Run through the retained
+runner `docs/agent-runs/phase-06/raw/gate-runner.sh`, which invokes the approved
+wrapper with no arguments.
+
+| Field | Value | Source |
+|---|---|---|
+| pre-gate idle check | `PRE_GATE_SBT=0` | printed to the session immediately before launch |
+| start | `2026-11-03T17:37:20Z` | `start-utc.txt` |
+| end | `2026-11-03T18:04:23Z` | `end-utc.txt` |
+| **exit code** | **`0`** | `exit-code.txt` |
+| console lines | `388507` | `full-console.lines` |
+| SHA-256 (NUL-stripped) | `8379ebc20127d4bc3b1b344b379a56ecb0c44eab8a91663e479b37c7d704f4ce` | `full-console.sha256` |
+| `[error]` / `==> X` | `0` | `error-lines.txt`, `wc -l` = 0 |
+| wrapper line count | `1` | `wrapper-lines.count` |
+| extraction self-check | `extraction ok: rc=0 wrapper-lines.count=1` | `extraction.txt` |
+| wrapper verdict | `scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-03T18:04:23.521Z)` | `wrapper-lines.txt` |
+| markers | `.github` and `.claude` both `status=PASS`, `recorded_at=2026-11-03T18:04:23.521Z` | `.github/.last-test-run`, `.claude/.last-test-run` |
+| sources newer than gate end | `0` | `find modules src -name '*.scala' -newermt 2026-11-03T18:04:23` |
+
+Suite totals, verbatim from `totals.txt`, all `Failed 0`:
+
+```
+[info] Passed: Total 153, Failed 0, Errors 0, Passed 153
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+```
+
+`153` is `sparkAnalytics`, up from `128` in S6's final gate because the 25 S7
+tests were added.
+
+The S7 suite inside the gate, from `full-console.txt`:
+
+```
+Test run dev.scholarchain.spark.BridgeDetectionSpec finished: 0 failed, 0 ignored, 25 total 424.687s
+```
+
+Companion suites in the same run, from `full-console.txt`:
+
+```
+Test run dev.scholarchain.spark.CommunityDetectionSpec finished: 0 failed, 0 ignored, 26 total 774.039s
+Test run dev.scholarchain.spark.ResearchMetricsBuilderSpec finished: 0 failed, 0 ignored, 13 total 53.323s
+Test run dev.scholarchain.spark.CoauthorshipGraphBuilderSpec finished: 0 failed, 0 ignored, 19 total 23.06s
+Test run dev.scholarchain.spark.CanonicalTablesBuilderSpec finished: 0 failed, 0 ignored, 9 total 1.646s
+Test run dev.scholarchain.spark.SparkSessionSmokeSpec finished: 0 failed, 0 ignored, 3 total 0.217s
+```
+
+---
+
+## 2. Focused suite runs — failed attempts retained
+
+All five directories/logs are kept. Nothing was overwritten.
+
+### `s7-spec-01` — compile failure
+
+| Field | Value | Source |
+|---|---|---|
+| error | `method neighbourCommunityCounts in object ParticipationCoefficient cannot be accessed` | `s7-spec-01.log` |
+| cause | the helper was `private[bridge]`; the spec lives in `dev.scholarchain.spark` | — |
+
+### `s7-spec-02` — ambiguous column
+
+| Field | Value | Source |
+|---|---|---|
+| failure | `org.apache.spark.sql.AnalysisException: [AMBIGUOUS_REFERENCE] Reference nodeId is ambiguous, could be: [nodeId, nodeId]` | `s7-spec-02.log` |
+| location | `beforeAll` | `s7-spec-02.log` |
+| test count | `1 failed, 0 ignored, 1 total` | `s7-spec-02.log` |
+
+This run was terminated by the orchestrator while diagnosing a concurrently
+started gate; the log records the partial result above.
+
+### `s7-spec-03` — null aggregate
+
+| Field | Value | Source |
+|---|---|---|
+| failure | `org.apache.spark.SparkException: Value at index 0 is null` | `s7-spec-03.log` |
+| location | `BridgeScores.scala:131` (`Row.getLong` on `sum` over an empty frame) | `s7-spec-03.log` |
+| totals | `Failed: Total 1, Failed 1, Errors 0, Passed 0` | `s7-spec-03.log` |
+| wall time | `131 s (0:02:11.0)`, completed `Nov 3, 2026, 1:22:32 AM` | `s7-spec-03.log` |
+
+### `s7-spec-04` — one test failed
+
+| Field | Value | Source |
+|---|---|---|
+| totals | `Failed: Total 25, Failed 1, Errors 0, Passed 24` | `s7-spec-04.log` |
+| failure | `the coefficient does not depend on the partition count` — "arrays have the same elements but different reference equality" | `s7-spec-04.log` |
+| location | `BridgeDetectionSpec.scala:381` | `s7-spec-04.log` |
+| wall time | `130 s (0:02:10.0)`, completed `Nov 3, 2026, 1:37:59 AM` | `s7-spec-04.log` |
+
+### `s7-spec-05` — PASS
+
+| Field | Value | Source |
+|---|---|---|
+| totals | `Passed: Total 25, Failed 0, Errors 0, Passed 25` | `s7-spec-05.log` |
+| suite line | `0 failed, 0 ignored, 25 total 129.503s` | `s7-spec-05.log` |
+| wall time | `135 s (0:02:15.0)`, completed `Nov 3, 2026, 1:45:25 AM` | `s7-spec-05.log` |
+
+### Compile and format runs
+
+| Run | Result | Source |
+|---|---|---|
+| `s7-compile-01` | failed: `value require is not a member of object IdentityScope` | `s7-compile-01.log` |
+| `s7-compile-02` | `[success] Total time: 5 s` | `s7-compile-02.log` |
+| `s7-fmt-01` | `[success]` ×2 at `12:59:02`, `12:59:03` | `s7-fmt-01.log` |
+| `s7-fmt-02` | `[success]` ×2 at `01:20:09`, EXIT=0 | `s7-fmt-02.log` |
+| formatting check before gate | `[success]` ×3 at `11:37:13`, `11:37:13`, `11:37:14`, `FMT_RC=0` | session output |
+
+---
+
+## 3. Disclosure — one directory removed
+
+The first `target/phase-06-spark/s7-gate-run-01/` was created by a gate that
+started **concurrently** with a still-running spec, because a shell guard of the
+form `while pgrep -f 'sbt-launch'` matched its own command line and exited
+immediately. Two sbt builds then contended for the tree.
+
+That directory described no coherent tree state. It was removed, and the name was
+reused for the run recorded in §1, which was launched with `PRE_GATE_SBT=0`
+printed immediately beforehand.
+
+This is disclosed rather than quietly cleared. The general rule — failed runs are
+retained — holds for every other run in §2, and no other directory was deleted.
+
+---
+
+## 4. Determinism note
+
+The coefficient is computed from integer counts `k_ic` aggregated over a key set,
+so it is independent of the order rows are aggregated and therefore of the
+partition count. The only floating-point step is `1 − Σ (k_ic/k_i)²`, applied
+once per node to an exactly known rational sum.
+
+A test builds the scores at 1 and 7 partitions and compares every node's
+`(researcherId, bridgeScore, degree)` element by element. Both comparisons are
+made on `Vector`s, because MUnit compares `Array`s by reference identity — the
+defect recorded in §2 as `s7-spec-04`.

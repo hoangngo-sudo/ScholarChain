@@ -1,0 +1,163 @@
+# S2 change inventory (produced by the orchestrator after review round 1)
+# Generated: 2026-11-01T22:14:36Z
+# Purpose: review finding B1 asked for a file-level inventory. modules/spark/** is
+# untracked, so there is no git baseline to diff against; this records the exact
+# tree state instead, so any later change is detectable by checksum.
+
+## git status (tracked modifications and untracked files)
+ M build.sbt
+ M src/test/scala/dev/scholarchain/build/BuildDefinitionSpec.scala
+?? docs/agent-runs/phase-06/raw/S0-command-output.txt
+?? docs/agent-runs/phase-06/raw/S1-command-output.txt
+?? docs/agent-runs/phase-06/raw/S2-change-inventory.txt
+?? docs/agent-runs/phase-06/raw/S2-command-output.txt
+?? docs/agent-runs/phase-06/raw/S2-gate-run-02-command-output.txt
+?? docs/agent-runs/phase-06/raw/S2-gate-run-02-markers.txt
+?? docs/agent-runs/phase-06/raw/S2-gate-run-02-reconciliation.md
+?? docs/agent-runs/phase-06/raw/S2-orchestrator-verification.txt
+?? docs/agent-runs/phase-06/reports/S0-build-engineer.md
+?? docs/agent-runs/phase-06/reports/S1-spark-engineer.md
+?? docs/agent-runs/phase-06/reports/S2-spark-engineer.md
+?? docs/agent-runs/phase-06/work-order.md
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/AuthorshipValidator.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalSchemas.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalTables.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalTablesBuilder.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipGraph.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipGraphBuilder.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipInvariants.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipSchemas.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/JsonFields.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/JsonLines.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase4Decoders.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase4ExportReader.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase5DecisionReader.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase5Decoders.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/ReadResult.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/io/Reject.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/model/Authorship.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/model/GraphWindow.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/model/ProvenanceRef.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/model/Publication.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/model/Researcher.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/model/RunManifest.scala
+?? modules/spark/src/main/scala/dev/scholarchain/spark/model/Vocabulary.scala
+?? modules/spark/src/test/resources/logback-test.xml
+?? modules/spark/src/test/resources/phase-6-s1-wire/README.md
+?? modules/spark/src/test/resources/phase-6-s1-wire/author-mention.jsonl
+?? modules/spark/src/test/resources/phase-6-s1-wire/author-paper.jsonl
+?? modules/spark/src/test/resources/phase-6-s1-wire/decided-pair.jsonl
+?? modules/spark/src/test/resources/phase-6-s1-wire/identity-cluster.jsonl
+?? modules/spark/src/test/resources/phase-6-s1-wire/institution.jsonl
+?? modules/spark/src/test/resources/phase-6-s1-wire/venue.jsonl
+?? modules/spark/src/test/resources/phase-6-s1-wire/work.jsonl
+?? modules/spark/src/test/scala/dev/scholarchain/spark/AuthorshipValidatorSpec.scala
+?? modules/spark/src/test/scala/dev/scholarchain/spark/CanonicalTablesBuilderSpec.scala
+?? modules/spark/src/test/scala/dev/scholarchain/spark/CoauthorshipFixture.scala
+?? modules/spark/src/test/scala/dev/scholarchain/spark/CoauthorshipGraphBuilderSpec.scala
+?? modules/spark/src/test/scala/dev/scholarchain/spark/Phase6Fixture.scala
+?? modules/spark/src/test/scala/dev/scholarchain/spark/Phase6WireFixtureSpec.scala
+?? modules/spark/src/test/scala/dev/scholarchain/spark/SparkSessionSmokeSpec.scala
+?? modules/spark/src/test/scala/dev/scholarchain/spark/support/SparkTestSession.scala
+
+## HEAD
+971be0e phase-06 evidence: record human gate commit hash
+
+## modules/spark/src — sha256 and mtime (epoch seconds)
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1792878217.3391235570 modules/spark/src/contract/scala/.gitkeep
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1792878217.3391235570 modules/spark/src/main/scala/.gitkeep
+e8f78723e1f5710c2d4a643b9e0c24301efb41bd8f548ce46be78efe62e89bfb 1793514232.0137278990 modules/spark/src/main/scala/dev/scholarchain/spark/graph/AuthorshipValidator.scala
+6b00676c633b72a474d5b2b54ac116f521a76a7ad153c3410c241a0e61c367aa 1793514443.8077479150 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalSchemas.scala
+ac5a990dcfeaff90368a0a1149ee07beee42d3f56c9e8917ebfe257d97763b6f 1793513726.6635386830 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalTables.scala
+aa9332f50020c27b57510c191f86f694ab657e74b864bf190884e0b568c8fa68 1793515420.7022862840 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalTablesBuilder.scala
+3da7d27f86eb76de3d179b97d83e8c5d964dea044f9148c8ef070d514892e488 1793518857.3235065590 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipGraph.scala
+0f3e2969c8a6cda6c4e3de415bb193b8f4815b67ce81e18fb76ff66e951b918d 1793518196.3795289500 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipGraphBuilder.scala
+434c119c46f153e9c789871b1215984faf63cd19ff2f727abe9da9efcb42acc5 1793518844.5539618550 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipInvariants.scala
+a76dd33d482d7ca17a2d4f8c0f6033b93ee9911f60b8e637d54961bbfe60d16c 1793517809.9751714310 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipSchemas.scala
+6cd07efc9847da192234a00eb459953f9b460daa5087932c64ab95dd03a5b896 1793514172.7448926650 modules/spark/src/main/scala/dev/scholarchain/spark/io/JsonFields.scala
+9b61ec732c7a2ed024ffdda4ede6c1a5f8ebdebe4a5bc01d2db39196ceef7019 1793514172.7448926650 modules/spark/src/main/scala/dev/scholarchain/spark/io/JsonLines.scala
+cd1f2a0d9692fde71b979c6e976f3ebdcfd975a4c3fa33c1f8f018c4f2f4c78f 1793513668.7646507460 modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase4Decoders.scala
+5d383b8e2c4d1638069446d2c75b20975e378be24abef958f04e2b7368e87961 1793514172.7448926650 modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase4ExportReader.scala
+4dc7a80f76771164f6e6b746fc05690486730823250c07804777751dd7fe337d 1793513710.5934511330 modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase5DecisionReader.scala
+7bb2ce5972ff3ca3d787888def49b50453d19ac36a89a733d02a26e70ef92e9b 1793514172.7448926650 modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase5Decoders.scala
+8b70276d270ea2a2b8e70fefb0fe27708fafbe85cfdd50b96c5825f4050985e2 1793513815.4808140530 modules/spark/src/main/scala/dev/scholarchain/spark/io/ReadResult.scala
+280d99bd8f4115c6e28e5b969f351c8925fb3196f6fd774b37ae8ceb28c1b239 1793513639.3388439590 modules/spark/src/main/scala/dev/scholarchain/spark/io/Reject.scala
+3d3719d3376a42593a37857daa255774955ff093844acaaec9dc2d3bb920d6cd 1793514172.7354275990 modules/spark/src/main/scala/dev/scholarchain/spark/model/Authorship.scala
+793c0c3fab3fff8428a857a7c09b93a4c082887cb6ce861ecc53539393488e92 1793513602.1082462800 modules/spark/src/main/scala/dev/scholarchain/spark/model/GraphWindow.scala
+4007592c608b1fbb73214713e268e677a3217cb1e6ab68a968c82bcbccff3222 1793514172.7354275990 modules/spark/src/main/scala/dev/scholarchain/spark/model/ProvenanceRef.scala
+4771de8c6454aace53b5bee645c46e1c4b35f15f9333b32750032dbeefdde6b1 1793513614.7631314910 modules/spark/src/main/scala/dev/scholarchain/spark/model/Publication.scala
+1b4779e793e3bc2b827bb07cbcc789c52893f14abc76540043afa9b1664857a0 1793513608.0583071470 modules/spark/src/main/scala/dev/scholarchain/spark/model/Researcher.scala
+d6d7522f38328e72edbbb936357afab823de85365247d4b84eddaa9036672dfe 1793513620.5614031370 modules/spark/src/main/scala/dev/scholarchain/spark/model/RunManifest.scala
+626a7360937c3c16b8cbf9f1ef0c58ffa529bec064fb159e7c2bdb8121ad06eb 1793513602.0022812080 modules/spark/src/main/scala/dev/scholarchain/spark/model/Vocabulary.scala
+c4cc440f2fc8861c0030cff80da5c220835bf6927678b05625a267ea5803c8e3 1793514080.3755907430 modules/spark/src/test/resources/logback-test.xml
+056d5f822c3b903cd4c423208a86432c1506e9012de9fad1a205ead43e5f6068 1793513884.9268812580 modules/spark/src/test/resources/phase-6-s1-wire/README.md
+204c87e624b9f127eacba402e6b5dd8e0824f67aff3cba9aaa1936cc283131aa 1793513873.0937153290 modules/spark/src/test/resources/phase-6-s1-wire/author-mention.jsonl
+7e8a8c8d502d701489c25466713cc341b9236e4dc2760bbf801c5da1b6e9f3ed 1793513873.0937153290 modules/spark/src/test/resources/phase-6-s1-wire/author-paper.jsonl
+84d7beb0d1da11a471df7d37e8d4360bfabd6a8414a28fb3e48e21c9af0f6ef3 1793513873.0937153290 modules/spark/src/test/resources/phase-6-s1-wire/decided-pair.jsonl
+9906b50b2583a8efe1649ba923c978ef3aa2e6237b727565382cc2d1b9b15f6c 1793513873.0937153290 modules/spark/src/test/resources/phase-6-s1-wire/identity-cluster.jsonl
+f8237d13728a66a6fb50d55912fb1e0b296ea53f3a842ed53f1083e57f30afb0 1793513873.0937153290 modules/spark/src/test/resources/phase-6-s1-wire/institution.jsonl
+928c6c56b5821c9c32ad2066541e602c5da77485763a03f074fc2a784c15b08b 1793513873.0937153290 modules/spark/src/test/resources/phase-6-s1-wire/venue.jsonl
+65b548b09d81cc43efaa166d08b2c9f2f352fe9b9f7d9d4d71570e7e60b2bf8d 1793513873.0937153290 modules/spark/src/test/resources/phase-6-s1-wire/work.jsonl
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1792878217.3391235570 modules/spark/src/test/scala/.gitkeep
+e8a367cc8de8dae120fcafeef5b130e80cf161d87067f7b1550af92de2168a4e 1793514173.2465209470 modules/spark/src/test/scala/dev/scholarchain/spark/AuthorshipValidatorSpec.scala
+f49539eb76d3ee15b000f496e7a2c42f100aedbc6c7fb0906a8bce5e123d45ee 1793514606.7411768700 modules/spark/src/test/scala/dev/scholarchain/spark/CanonicalTablesBuilderSpec.scala
+fec5e7885025e303a97054cd84343d279b712e1f186483005f9d3af67fca9413 1793517810.3702512970 modules/spark/src/test/scala/dev/scholarchain/spark/CoauthorshipFixture.scala
+5cc50bd255766f8bb97b1228ed9f6b183e0b9aca6fb555af2dfb1515f26c2c23 1793518003.9030887080 modules/spark/src/test/scala/dev/scholarchain/spark/CoauthorshipGraphBuilderSpec.scala
+a55877dd5803bbd65d7d5ad44a12ed6c40faee7e294c0996477db7a8a11ce746 1793514173.2465209470 modules/spark/src/test/scala/dev/scholarchain/spark/Phase6Fixture.scala
+5c072267036ead1bfed44a6e42425d879834f6e41b2a027f5bb20da865af6492 1793515420.6932267730 modules/spark/src/test/scala/dev/scholarchain/spark/Phase6WireFixtureSpec.scala
+7e9c126a5c5282ff212a8a16be5b0bc4e8d9d7db72d274a7d902c7b7620b336c 1793513440.6039513640 modules/spark/src/test/scala/dev/scholarchain/spark/SparkSessionSmokeSpec.scala
+4e04b646a83eea18a274512659a0b148decb7ed0d03c8e6c952750f9ec813402 1793514173.2465209470 modules/spark/src/test/scala/dev/scholarchain/spark/support/SparkTestSession.scala
+
+## reports hashes (added for review round 2 condition C4)
+# generated: 2026-11-01T23:11:24Z
+766adeb8c1d1abdc0d7acd2db81594b9b25c8dd27f2099472f1e6b7ee912d3d3 docs/agent-runs/phase-06/reports/R1a-spark-engineer.md
+2da12c03b673517206c41a93c2c6d354c986f0a3e92947505a076b249f1c7155 docs/agent-runs/phase-06/reports/R1b-spark-engineer.md
+b50502b7c884318efe1aa010b14b9f32281d13030b5468ebe91439f4893fb063 docs/agent-runs/phase-06/reports/S0-build-engineer.md
+1a955c65318e99d11ffd622778ccd654ed30cc4e9eff2267eb796e426e50943e docs/agent-runs/phase-06/reports/S1-spark-engineer.md
+5da81346d3730a3ca76bb3fc0d9728035d296374fdbe4b6729604c8c1a155c05 docs/agent-runs/phase-06/reports/S2-spark-engineer.md
+
+## modules/spark/src re-hash at review round 2
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 modules/spark/src/contract/scala/.gitkeep
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 modules/spark/src/main/scala/.gitkeep
+931716e399044bc3795033bf76c830de63d448ffbdac5ad49ed379adf6a6ce08 modules/spark/src/main/scala/dev/scholarchain/spark/graph/AuthorshipValidator.scala
+3f235a72654f14d3efa15fb2d0bf75bfdec1cc9aecea3c153f33c9e59cb1bf4c modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalSchemas.scala
+34281ee99a4ce9993fe90055b2cf442362716c8fadfb00270adce023b04b3762 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalTables.scala
+b9a01f3383beba448bc316eaa8ecf6843fdbbd76a6d0d451d9889adfec2dfefc modules/spark/src/main/scala/dev/scholarchain/spark/graph/CanonicalTablesBuilder.scala
+211ca2cda501948bb33b5d63409915a7609c45c8b2d9784ed27adf7ae61eb775 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipGraph.scala
+ef779ac900e7f8facf6a5efcb7030226479c2170a35e05e984bc90b4abf2acb4 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipGraphBuilder.scala
+da396e88c9493dd49d3b75a8c69198afcfa3af69b96ad48e31c712413e19a16d modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipInvariants.scala
+371328bbebe565e02585058e77eb9d9a72313e9c3c2879f7fcb8b69d4921bfd2 modules/spark/src/main/scala/dev/scholarchain/spark/graph/CoauthorshipSchemas.scala
+6cd07efc9847da192234a00eb459953f9b460daa5087932c64ab95dd03a5b896 modules/spark/src/main/scala/dev/scholarchain/spark/io/JsonFields.scala
+9b61ec732c7a2ed024ffdda4ede6c1a5f8ebdebe4a5bc01d2db39196ceef7019 modules/spark/src/main/scala/dev/scholarchain/spark/io/JsonLines.scala
+cd1f2a0d9692fde71b979c6e976f3ebdcfd975a4c3fa33c1f8f018c4f2f4c78f modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase4Decoders.scala
+5d383b8e2c4d1638069446d2c75b20975e378be24abef958f04e2b7368e87961 modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase4ExportReader.scala
+4dc7a80f76771164f6e6b746fc05690486730823250c07804777751dd7fe337d modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase5DecisionReader.scala
+7bb2ce5972ff3ca3d787888def49b50453d19ac36a89a733d02a26e70ef92e9b modules/spark/src/main/scala/dev/scholarchain/spark/io/Phase5Decoders.scala
+8b70276d270ea2a2b8e70fefb0fe27708fafbe85cfdd50b96c5825f4050985e2 modules/spark/src/main/scala/dev/scholarchain/spark/io/ReadResult.scala
+280d99bd8f4115c6e28e5b969f351c8925fb3196f6fd774b37ae8ceb28c1b239 modules/spark/src/main/scala/dev/scholarchain/spark/io/Reject.scala
+3d3719d3376a42593a37857daa255774955ff093844acaaec9dc2d3bb920d6cd modules/spark/src/main/scala/dev/scholarchain/spark/model/Authorship.scala
+793c0c3fab3fff8428a857a7c09b93a4c082887cb6ce861ecc53539393488e92 modules/spark/src/main/scala/dev/scholarchain/spark/model/GraphWindow.scala
+493a09463eba28ae64b92725a5ff8c3c41fbe2d7317444358bb1a4a1ded049ee modules/spark/src/main/scala/dev/scholarchain/spark/model/IdentityStatus.scala
+4007592c608b1fbb73214713e268e677a3217cb1e6ab68a968c82bcbccff3222 modules/spark/src/main/scala/dev/scholarchain/spark/model/ProvenanceRef.scala
+4771de8c6454aace53b5bee645c46e1c4b35f15f9333b32750032dbeefdde6b1 modules/spark/src/main/scala/dev/scholarchain/spark/model/Publication.scala
+5e5785b7e39abcc846099c2c8769910a91cc685b0cbed63b49088575288826a4 modules/spark/src/main/scala/dev/scholarchain/spark/model/Researcher.scala
+d6d7522f38328e72edbbb936357afab823de85365247d4b84eddaa9036672dfe modules/spark/src/main/scala/dev/scholarchain/spark/model/RunManifest.scala
+626a7360937c3c16b8cbf9f1ef0c58ffa529bec064fb159e7c2bdb8121ad06eb modules/spark/src/main/scala/dev/scholarchain/spark/model/Vocabulary.scala
+c4cc440f2fc8861c0030cff80da5c220835bf6927678b05625a267ea5803c8e3 modules/spark/src/test/resources/logback-test.xml
+056d5f822c3b903cd4c423208a86432c1506e9012de9fad1a205ead43e5f6068 modules/spark/src/test/resources/phase-6-s1-wire/README.md
+204c87e624b9f127eacba402e6b5dd8e0824f67aff3cba9aaa1936cc283131aa modules/spark/src/test/resources/phase-6-s1-wire/author-mention.jsonl
+7e8a8c8d502d701489c25466713cc341b9236e4dc2760bbf801c5da1b6e9f3ed modules/spark/src/test/resources/phase-6-s1-wire/author-paper.jsonl
+84d7beb0d1da11a471df7d37e8d4360bfabd6a8414a28fb3e48e21c9af0f6ef3 modules/spark/src/test/resources/phase-6-s1-wire/decided-pair.jsonl
+9906b50b2583a8efe1649ba923c978ef3aa2e6237b727565382cc2d1b9b15f6c modules/spark/src/test/resources/phase-6-s1-wire/identity-cluster.jsonl
+f8237d13728a66a6fb50d55912fb1e0b296ea53f3a842ed53f1083e57f30afb0 modules/spark/src/test/resources/phase-6-s1-wire/institution.jsonl
+928c6c56b5821c9c32ad2066541e602c5da77485763a03f074fc2a784c15b08b modules/spark/src/test/resources/phase-6-s1-wire/venue.jsonl
+65b548b09d81cc43efaa166d08b2c9f2f352fe9b9f7d9d4d71570e7e60b2bf8d modules/spark/src/test/resources/phase-6-s1-wire/work.jsonl
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 modules/spark/src/test/scala/.gitkeep
+eaaa6774028718c0eb44551709e550e67b0e0e602d7aaf5d6fbc8cde3ebad1a6 modules/spark/src/test/scala/dev/scholarchain/spark/AuthorshipValidatorSpec.scala
+82fc0e2e9363060d104dcddebf6df360065cd948bfe64784e986d1c4009aeb36 modules/spark/src/test/scala/dev/scholarchain/spark/CanonicalTablesBuilderSpec.scala
+652f04c52e314e0c2c44e40d5b15d90b176bef3bcad0ad54acfc1edc8cc551dd modules/spark/src/test/scala/dev/scholarchain/spark/CoauthorshipFixture.scala
+4c8530a69c8ea1d95c2d83a1f4e4ed474221b1586a6dd9efd5823a046a31274b modules/spark/src/test/scala/dev/scholarchain/spark/CoauthorshipGraphBuilderSpec.scala
+a55877dd5803bbd65d7d5ad44a12ed6c40faee7e294c0996477db7a8a11ce746 modules/spark/src/test/scala/dev/scholarchain/spark/Phase6Fixture.scala
+5c072267036ead1bfed44a6e42425d879834f6e41b2a027f5bb20da865af6492 modules/spark/src/test/scala/dev/scholarchain/spark/Phase6WireFixtureSpec.scala
+7e9c126a5c5282ff212a8a16be5b0bc4e8d9d7db72d274a7d902c7b7620b336c modules/spark/src/test/scala/dev/scholarchain/spark/SparkSessionSmokeSpec.scala
+4e04b646a83eea18a274512659a0b148decb7ed0d03c8e6c952750f9ec813402 modules/spark/src/test/scala/dev/scholarchain/spark/support/SparkTestSession.scala

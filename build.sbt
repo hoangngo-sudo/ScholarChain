@@ -377,6 +377,66 @@ lazy val entityResolution = project
     // Cross-built because `sparkAnalytics` depends on it as well as on `core`.
   )
 
+// ---------------------------------------------------------------------------
+// Spark forked-test JVM policy (Phase 6, order S0).
+//
+// `sparkAnalytics` runs its suites in a FORKED JVM (`Test / fork := true` from
+// `commonSettings`), and on JDK 17 the module graph is encapsulated by default.
+// Spark 3.5.8, Netty and Kryo reach into `java.base` internals reflectively, so
+// without `--add-opens` a local `SparkSession` cannot start at all: the access
+// fails with `InaccessibleObjectException`/`IllegalAccessError` before the
+// first query. The JVM default heap is also too small for a local driver plus
+// executor in one process. This list is defined ONCE and appended (`++=`) to
+// both forked scopes, so the `-Dscholarchain.scala.version` option added by
+// `commonSettings` and by `contractSettings` is never replaced.
+//
+// Why each option exists:
+//   -Xms512m, -Xmx4g                 fixed starter heap and a bounded ceiling:
+//                                    reproducible local runs, no host starvation.
+//   -XX:MaxMetaspaceSize=1g          Spark, Kryo and Netty generate many classes;
+//                                    a cap fails fast instead of exhausting the box.
+//   -Dio.netty.tryReflectionSetAccessible=true
+//                                    Spark's Netty transport may only take the
+//                                    fast reflective `ByteBuffer` path when this
+//                                    flag is set (pairs with the java.nio open).
+//   --add-opens=java.base/java.lang                 core-type reflection.
+//   --add-opens=java.base/java.lang.invoke          LambdaMetafactory, Kryo.
+//   --add-opens=java.base/java.lang.reflect         Kryo field lookups.
+//   --add-opens=java.base/java.io                   serializer/ordinal internals.
+//   --add-opens=java.base/java.net                  Spark transport addressing.
+//   --add-opens=java.base/java.nio                  Netty direct buffers, Unsafe.
+//   --add-opens=java.base/java.util                 Kryo collection handling.
+//   --add-opens=java.base/java.util.concurrent      Spark thread pools.
+//   --add-opens=java.base/java.util.concurrent.atomic  Netty/Spark counters.
+//   --add-opens=java.base/sun.nio.ch                Netty NIO transport internals.
+//   --add-opens=java.base/sun.nio.cs                charset internals.
+//   --add-opens=java.base/sun.security.action       Kryo/Hadoop security shims.
+//   --add-opens=java.base/sun.util.calendar         date/time conversion shims.
+//
+// `crossBuildFacts` republishes the LIVE `Test`/`Contract` options of
+// `sparkAnalytics` so `BuildDefinitionSpec` asserts on what sbt actually
+// applies, not on this declaration.
+// ---------------------------------------------------------------------------
+lazy val sparkTestJvmOptions: Seq[String] = Seq(
+  "-Xms512m",
+  "-Xmx4g",
+  "-XX:MaxMetaspaceSize=1g",
+  "-Dio.netty.tryReflectionSetAccessible=true",
+  "--add-opens=java.base/java.lang=ALL-UNNAMED",
+  "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+  "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+  "--add-opens=java.base/java.io=ALL-UNNAMED",
+  "--add-opens=java.base/java.net=ALL-UNNAMED",
+  "--add-opens=java.base/java.nio=ALL-UNNAMED",
+  "--add-opens=java.base/java.util=ALL-UNNAMED",
+  "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+  "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+  "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+  "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+  "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
+  "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
+)
+
 // No explicit type is needed: the `update` guard below reads the project's own
 // scoped `scalaVersion.value`, never `sparkAnalytics` (a self-reference in this
 // lazy val's initializer recursed forever and overflowed the stack at load).
@@ -399,6 +459,13 @@ lazy val sparkAnalytics = project
       "org.apache.spark" %% "spark-core" % Dependencies.spark % Provided,
       "org.apache.spark" %% "spark-sql" % Dependencies.spark % Provided
     ),
+    // Phase 6 / S0 forked-test JVM policy. `++=` APPENDS to the options
+    // `commonSettings` (Test) and `contractSettings` (Contract) already added,
+    // so `-Dscholarchain.scala.version` and the root project's
+    // `crossBuildFacts` options are untouched. Applied to this project only:
+    // no other module's forked JVM gains `--add-opens` or a fixed heap.
+    Test / javaOptions ++= sparkTestJvmOptions,
+    Contract / javaOptions ++= sparkTestJvmOptions,
     // M-1 executable guard. `update` is the first task that fails for a bare
     // `sparkAnalytics/...` command in the default session, and it fails with
     // the confusing "scholarchain-core_2.12 not found" message. Fail first,
@@ -577,7 +644,13 @@ lazy val verifyScala212Tests = taskKey[File](
   "Run the Spark unit/contract suites on the Scala 2.12 line and record the executed suites as evidence for markTestRun."
 )
 
-lazy val crossBuildFacts = settingKey[Seq[String]](
+// A TASK key, not a setting key: `javaOptions` is `TaskKey[Seq[String]]`, so a
+// setting could not read `sparkAnalytics / Test / javaOptions` at all (sbt
+// rejects "a setting cannot depend on a task"). Being a task is what lets the
+// facts below report the LIVE forked-JVM options instead of a second copy of
+// `sparkTestJvmOptions`. Its only consumers are `Test / javaOptions` and
+// `Contract / javaOptions`, which are task keys too.
+lazy val crossBuildFacts = taskKey[Seq[String]](
   "Build facts injected into the forked test JVMs so the build-policy specs assert real build inputs."
 )
 
@@ -671,10 +744,23 @@ lazy val root = project
         }
         .sorted
         .mkString(",")
+      // Live forked-JVM options of the two Spark test scopes, in declaration
+      // order. Read from the projects' OWN settings, so the build-policy spec
+      // asserts what sbt will actually pass to the forked JVM (including the
+      // `-Dscholarchain.scala.version` option) instead of a second copy of the
+      // list written in `sparkTestJvmOptions`.
+      val sparkTestJvm = (sparkAnalytics / Test / javaOptions).value.mkString(",")
+      val sparkContractJvm = (sparkAnalytics / Contract / javaOptions).value.mkString(",")
+      // Same read for a Scala 3-only project, to prove the Spark JVM policy did
+      // not leak outside `sparkAnalytics`.
+      val testsTestJvm = (tests / Test / javaOptions).value.mkString(",")
       Seq(
         s"-Dscholarchain.cross.matrix=$matrixFacts",
         s"-Dscholarchain.tests.edges=$testsEdges",
-        s"-Dscholarchain.spark.deps=$sparkDeps"
+        s"-Dscholarchain.spark.deps=$sparkDeps",
+        s"-Dscholarchain.spark.test.jvm=$sparkTestJvm",
+        s"-Dscholarchain.spark.contract.jvm=$sparkContractJvm",
+        s"-Dscholarchain.tests.test.jvm=$testsTestJvm"
       )
     },
     // Only `src/test` and `src/contract` of the root project consume these.

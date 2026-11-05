@@ -1,0 +1,224 @@
+R1a — raw command output (spark-engineer)
+=========================================
+
+Order: docs/agent-runs/phase-06/work-order.md, routing row R1a
+       (S1 change for human decision D1(b), docs/agent-runs/phase-06/decisions.md)
+Date: 2026-11-01
+Environment (exported in every command below, never assumed):
+  export PATH="$HOME/.local/bin:$PATH"
+  export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+Observed: sbt 1.13.0, Eclipse Adoptium Java 17.0.21, Scala 2.12.21,
+          Spark 3.5.8, master=local[2], spark.sql.shuffle.partitions=4.
+This is a LOCAL/STANDALONE run. It is not EMR, not a cluster and not a snapshot
+run (RR1).
+
+Filtering statement
+-------------------
+No output below was reordered, re-worded or deleted from what the command
+printed. Where a `grep`/`tail`/`cut` view is quoted, the filter is stated
+inline. Full logs were written to `target/r1a/*.log` (git-ignored) and are the
+authority if a line here is contested:
+  target/r1a/compile.log        1,135 B
+  target/r1a/test.log           3,214 B   (first full run, before the counter rename)
+  target/r1a/test2.log          3,623 B   (authoritative run, quoted below)
+  target/r1a/contract.log         724 B   contract scope
+  target/r1a/contract2.log        724 B   contract scope re-run, quoted below
+  target/r1a/scalafmt.log         886 B   first format
+  target/r1a/scalafmt2.log        796 B   format after the counter rename
+  target/r1a/check.log         50,527,606 B / 389,887 lines — the gate capture
+
+
+1. Compile, first pass
+----------------------
+$ sbt "++2.12.21" "sparkAnalytics/Test/compile"
+exit_code=0
+
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] compiling 6 Scala sources to /home/mngo/projects/ScholarChain/modules/spark/target/scala-2.12/classes ...
+[info] done compiling
+[info] compiling 5 Scala sources to /home/mngo/projects/ScholarChain/modules/spark/target/scala-2.12/classes ...
+[info] done compiling
+[info] compiling 3 Scala sources to /home/mngo/projects/ScholarChain/modules/spark/target/scala-2.12/test-classes ...
+[info] done compiling
+[success] Total time: 10 s, completed Nov 1, 2026, 4:24:51 PM
+
+
+2. Scala 2.12 test scope — authoritative run
+--------------------------------------------
+$ sbt "++2.12.21" "sparkAnalytics/Test/test" > target/r1a/test2.log 2>&1
+exit_code=0
+
+Quoted verbatim from the log (the MUnit per-suite lines and the sbt total; the
+only filtering applied is dropping the SLF4J/Hadoop WARN preamble and the ANSI
+colour codes):
+  dev.scholarchain.spark.CoauthorshipGraphBuilderSpec finished: 0 failed, 0 ignored, 12 total
+  dev.scholarchain.spark.CanonicalTablesBuilderSpec finished: 0 failed, 0 ignored, 8 total
+  dev.scholarchain.spark.SparkSessionSmokeSpec finished: 0 failed, 0 ignored, 3 total
+  dev.scholarchain.spark.AuthorshipValidatorSpec finished: 0 failed, 0 ignored, 5 total
+  dev.scholarchain.spark.Phase6WireFixtureSpec finished: 0 failed, 0 ignored, 4 total
+[info] Passed: Total 32, Failed 0, Errors 0, Passed 32
+[success] Total time: 48 s, completed Nov 1, 2026, 4:27:57 PM
+
+Note the S2 suite is unchanged in count and content: 12 tests, and no S2 test
+file was edited (see the report's "Files changed" and the seam statement).
+
+The earlier run in target/r1a/test.log (before the counter rename) also reported
+"Passed: Total 32, Failed 0, Errors 0, Passed 32".
+
+
+3. Scala 2.12 contract scope
+----------------------------
+$ sbt "++2.12.21" "sparkAnalytics/Contract/test" > target/r1a/contract2.log 2>&1
+exit_code=0
+
+Quoted in full (the whole log is sbt start-up plus the success line):
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[success] Total time: 1 s, completed Nov 1, 2026, 4:28:35 PM
+
+Interpretation: `modules/spark/src/contract/scala/` contains no sources
+(`ls -R modules/spark/src/contract` prints the directory and nothing under it),
+so there is nothing to compile or run. This is the same state S0/S1 reported;
+R1a added no contract test. exit_code=0 therefore means "nothing failed", NOT
+"a contract check passed".
+
+The pre-format run (target/r1a/contract.log) printed the identical body with
+"[success] Total time: 2 s, completed Nov 1, 2026, 4:25:54 PM".
+
+
+4. Formatting
+-------------
+$ sbt "sparkAnalytics/Compile/scalafmt" "sparkAnalytics/Test/scalafmt" "sparkAnalytics/Contract/scalafmt"
+exit_code=0
+
+First pass (target/r1a/scalafmt.log):
+[info] scalafmt: Formatting 6 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 6 Scala sources
+[success] Total time: 2 s, completed Nov 1, 2026, 4:26:06 PM
+[info] scalafmt: Formatting 2 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 1 Scala sources
+[success] Total time: 0 s, completed Nov 1, 2026, 4:26:06 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 4:26:06 PM
+
+Second pass after the counter rename (target/r1a/scalafmt2.log):
+[info] scalafmt: Formatting 2 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[success] Total time: 2 s, completed Nov 1, 2026, 4:28:23 PM
+[info] scalafmt: Formatting 1 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[success] Total time: 0 s, completed Nov 1, 2026, 4:28:23 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 4:28:23 PM
+
+Which files the formatter touched is stated by the measurement below, not by the
+formatter's own count (its "N sources" line reports the files it processed, not
+the whole tree). Every `.scala` file under `modules/spark/src` was listed with
+`ls --time-style=+%H:%M:%S` immediately after the first pass; the files whose
+mtime was 16:26:06 — the format instant — are exactly the six files this order
+authored or edited:
+
+  model/IdentityStatus.scala (new)
+  model/Researcher.scala
+  graph/CanonicalSchemas.scala
+  graph/CanonicalTables.scala
+  graph/CanonicalTablesBuilder.scala
+  graph/AuthorshipValidator.scala
+  test/CanonicalTablesBuilderSpec.scala
+
+No file outside this order's scope carries that mtime. In particular
+`CoauthorshipGraph.scala`, `CoauthorshipGraphBuilder.scala`,
+`CoauthorshipSchemas.scala`, `CoauthorshipInvariants.scala`,
+`CoauthorshipGraphBuilderSpec.scala`, `CoauthorshipFixture.scala`,
+`Phase6Fixture.scala`, `AuthorshipValidatorSpec.scala` (already formatted when
+edited) and every `io/` source still carry their earlier timestamps
+(01:1x-01:4x).
+
+
+5. Repository gate — the only supported way to record the marker
+----------------------------------------------------------------
+$ bash scripts/build/check.sh > target/r1a/check.log 2>&1
+exit_code=0 (the wrapper prints PASS on its own last line; sbt exit 0)
+
+Quoted from target/r1a/check.log with
+  grep -E "verifyScala212Tests|Passed: Total|check.sh: (PASS|FAIL|recorded)|scala212Evidence"
+and whitespace collapsed:
+
+[info] scala212Evidence: sparkAnalytics scala=2.12.21 sources=compile:24,test:8,contract:0 tests=unit:5,contract:0
+[info] Passed: Total 32, Failed 0, Errors 0, Passed 32
+[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=5,contract=0
+[info] verifyScala212Tests: recorded what ran in /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T22:32:48.414Z)
+
+`tests=unit:5` in the scala212Evidence line is the number of MUnit SUITES in the
+sparkAnalytics test scope (5), not the number of tests; the `Passed: Total 32`
+line in the same capture is the test count.
+
+Marker freshness — measured, not assumed:
+$ find modules/spark/src -name '*.scala' -newer .github/.last-test-run -print
+(no output)
+$ find modules src -name '*.scala' -newer .github/.last-test-run -print
+(no output)
+$ ls -la --time-style=+%Y-%m-%dT%H:%M:%S .github/.last-test-run .claude/.last-test-run
+-rw-r--r-- 1 mngo mngo 4519 2026-11-01T16:32:48 .claude/.last-test-run
+-rw-r--r-- 1 mngo mngo 4519 2026-11-01T16:32:48 .github/.last-test-run
+
+So the gate was run AFTER the last source edit, and no source file is newer than
+the recorded marker. The marker was written by the wrapper, never by hand.
+
+
+6. Counters observed on the fixtures
+------------------------------------
+`CanonicalCounters.render` for the committed disk fixture
+(Phase6Fixture: 4 mentions, 1 claiming cluster of 3, 1 conflicted cluster of 1),
+as asserted by `CanonicalTablesBuilderSpec."the counters report the fixture
+exactly"` (each value comes from its own Spark action in
+`CanonicalTablesBuilder.build`):
+
+  conflictedClusterNoClaim=1              (= conflicted-cluster-no-claim)
+  provisionalNodesCreated=1               (= provisional-nodes-created)
+  resolvedResearcherNodes=1
+  researcherNodes=2
+  provisionalNodesSuppressedByResolvedClaim=0
+  identityClusters=2
+  claimedMentions=3
+  authorMentions=4, resolvedMentions=3, unresolvedMentions=1
+  authoredEdges=4, authoredEdgesResolvedAuthor=3, authoredEdgesUnresolvedAuthor=1
+  works=2, venues=1, institutions=1, topics=0, rejectedLines=0
+
+In-memory scenario A — one conflicted cluster of three members:
+  conflictedClusterNoClaim=1, provisionalNodesCreated=3,
+  resolvedResearcherNodes=0, researcherNodes=3,
+  unresolvedMentions=3, every AUTHORED edge authorKind=UNRESOLVED_MENTION.
+
+In-memory scenario B — `r1a-m1` named by two conflicted clusters, `r1a-m2`
+named by a conflicted cluster and resolved by a third, non-conflicted cluster:
+  conflictedClusterNoClaim=2, provisionalNodesCreated=1,
+  provisionalNodesSuppressedByResolvedClaim=1, resolvedResearcherNodes=1,
+  researcherNodes=2, and the surviving node's clusterId is `r1a-c1` (the
+  lexicographically smallest naming cluster).
+
+
+7. What was NOT run
+-------------------
+- No EMR, Docker, Neptune, Bedrock, Terraform or AWS call. No network access.
+- No run over `target/phase-04-pipeline/**` or `target/phase-05-er/**`; R1a reads
+  no Phase 4/5 artefact on disk. Every fixture is synthetic and generated inside
+  the test process (RR9).
+- No mutation of `docs/agent-runs/phase-05/**`, `target/phase-05-er/**` or
+  `modules/entity-resolution/**`.
+- Nothing committed: `git status --porcelain` is unchanged in kind from the
+  pre-order state (modified `build.sbt` and
+  `src/test/scala/dev/scholarchain/build/BuildDefinitionSpec.scala` from S0;
+  untracked `modules/spark/src/**` and `docs/agent-runs/phase-06/**`). R1a made
+  no commit and ran no `git add`.

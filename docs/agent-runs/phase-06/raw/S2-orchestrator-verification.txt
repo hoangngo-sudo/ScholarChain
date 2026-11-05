@@ -1,0 +1,78 @@
+# S2 — orchestrator verification (independent of the agent's report)
+
+Prepared by the orchestrator, 2026-11-01. This file does **not** replace
+`S2-command-output.txt`; it records what the orchestrator observed directly,
+including one provenance gap the reviewer should confirm.
+
+## 1. Independent test run over the current tree
+
+Command (run by the orchestrator, not by `spark-engineer`):
+
+```
+cd /home/mngo/projects/ScholarChain
+export PATH="$HOME/.local/bin:$PATH"
+export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+sbt "++2.12.21" "sparkAnalytics/Test/test"    # output redirected to /tmp/s2-test.log
+```
+
+Observed result lines (verbatim from the log):
+
+```
+Test run dev.scholarchain.spark.CoauthorshipGraphBuilderSpec finished: 0 failed, 0 ignored, 12 total 22.374s
+Test run dev.scholarchain.spark.CanonicalTablesBuilderSpec finished: 0 failed, 0 ignored, 6 total 1.554s
+S1 spark version=3.5.8 master=local[2]
+Test run dev.scholarchain.spark.SparkSessionSmokeSpec finished: 0 failed, 0 ignored, 3 total 0.32s
+Test run dev.scholarchain.spark.AuthorshipValidatorSpec finished: 0 failed, 0 ignored, 5.439s
+Test run dev.scholarchain.spark.AuthorshipValidatorSpec finished: 0 failed, 0 ignored, 3 total 5.439s
+Test run dev.scholarchain.spark.Phase6WireFixtureSpec finished: 0 failed, 0 ignored, 4 total 0.935s
+[info] Passed: Total 28, Failed 0, Errors 0, Passed 28
+[success] Total time: 33 s, completed Nov 1, 2026, 1:53:44 AM
+```
+
+This is the state **after** the concurrent edits that touched ten S1 files
+(`model/Authorship.scala`, `model/ProvenanceRef.scala`,
+`graph/CanonicalSchemas.scala`, `graph/CanonicalTablesBuilder.scala`,
+`graph/AuthorshipValidator.scala`, `io/Phase5Decoders.scala`, `io/JsonLines.scala`,
+`io/JsonFields.scala`, `io/Phase4ExportReader.scala`,
+`test/.../CanonicalTablesBuilderSpec.scala`), so it covers those edits too.
+
+## 2. Repository marker as written by the wrapper
+
+Read from `.github/.last-test-run` at 2026-11-01T01:54 CST:
+
+```
+status=PASS
+recorded_at=2026-11-01T07:50:51.957Z
+gate=sbt check EXIT 0 via scripts/build/check.sh
+wrapper=scripts/build/check.sh
+spark_evidence_recorded_at=2026-11-01T07:47:29.125588329Z
+suite=sparkAnalytics/Test scala=2.12.21 tests=5 names=dev.scholarchain.spark.CoauthorshipGraphBuilderSpec,…(4 more)
+suite=sparkAnalytics/Contract scala=2.12.21 tests=0 names=-
+```
+
+The marker is machine-written by `scripts/build/check.sh` on its exit-0 path only,
+so it cannot be produced by a failed gate.
+
+## 3. Provenance gap (for the reviewer, not resolved here)
+
+`docs/agent-runs/phase-06/raw/S2-command-output.txt` records the wrapper PASS at
+`recorded_at=2026-11-01T07:38:38.583Z`, but the marker on disk is the **later** run
+at `07:50:51.957Z` (Spark evidence `07:47:29Z`). A wrapper run therefore happened
+that is not preserved verbatim in `raw/`.
+
+The report states that the shell-level `$?` echo of its gate invocation was lost
+when the terminal returned early. That explains a missing exit echo, not a missing
+run: the accepted run is `07:50:51Z` and only `07:38:38Z` is captured.
+
+Nothing here suggests the tree fails. Both recorded runs are PASS, the independent
+run in §1 is PASS, and no source file is newer than the marker:
+
+```
+find build.sbt project modules tests datasets src -type f \
+  \( -name '*.scala' -o -name '*.sbt' -o -name '*.conf' \) \
+  -newer .github/.last-test-run
+→ (no output)
+```
+
+The reviewer should decide whether §3 requires a fresh, fully captured wrapper run
+recorded as `run-02`, or whether the marker plus §1 are sufficient evidence.

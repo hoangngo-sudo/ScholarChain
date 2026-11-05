@@ -1,0 +1,103 @@
+E4 / E5 / MINOR-5 / NIT-3 / NIT-1 — verbatim command evidence (spark-engineer)
+Order: Phase 6 review round 3, conditions E4, E5, MINOR-5, NIT-3, NIT-1
+Environment for every command, run from the repository root:
+
+  export PATH="$HOME/.local/bin:$PATH"
+  export JAVA_HOME="$HOME/.local/share/scholarchain/toolchain/jdk17"
+
+No marker below was hand-written: every line is copied from the log file named next to it,
+or from the exit-code file the command itself wrote.
+
+--------------------------------------------------------------------------------
+1. Scala 2.12.21 sparkAnalytics suite — after the scaladoc and caveat edits
+--------------------------------------------------------------------------------
+
+$ sbt "++2.12.21" "sparkAnalytics/Test/test" \
+    > target/phase-06-spark/e4e5-local-001/e4e5-test-final.log 2>&1
+$ echo "TEST_EXIT=$?" > target/phase-06-spark/e4e5-local-001/e4e5-test-exit.txt
+
+target/phase-06-spark/e4e5-local-001/e4e5-test-exit.txt contains exactly:
+
+  TEST_EXIT=0
+
+target/phase-06-spark/e4e5-local-001/e4e5-test-final.log, decisive lines (grep -n):
+
+  48:[info] Passed: Total 72, Failed 0, Errors 0, Passed 72
+  49:[success] Total time: 181 s (0:03:01.0), completed Nov 1, 2026, 7:49:29 PM
+
+Per-suite lines earlier in the same log (verbatim):
+
+  Test run dev.scholarchain.spark.ResearcherMetricsBuilderSpec finished: 0 failed, 0 ignored, 13 total
+  Test run dev.scholarchain.spark.CoauthorshipGraphBuilderSpec finished: 0 failed, 0 ignored, 19 total
+  Test run dev.scholarchain.spark.CanonicalTablesBuilderSpec finished: 0 failed, 0 ignored, 9 total
+  Test run dev.scholarchain.spark.SparkSessionSmokeSpec finished: 0 failed, 0 ignored, 3 total
+  Test run dev.scholarchain.spark.AuthorshipValidatorSpec finished: 0 failed, 0 ignored, 5 total
+  Test run dev.scholarchain.spark.Phase6WireFixtureSpec finished: 0 failed, 0 ignored, 4 total
+  Test run dev.scholarchain.spark.ConnectedComponentsBuilderSpec finished: 0 failed, 0 ignored, 19 total
+
+Total 72 before and after this order: no test was added and none removed.
+
+An earlier run of the identical command in this order is also preserved at
+target/phase-06-spark/e4e5-local-001/e4e5-test.log (same Total 72, `[success] Total time:
+193 s ... completed Nov 1, 2026, 7:45:40 PM`). That run was started before scalafmt, which
+reformatted two docstrings only.
+
+--------------------------------------------------------------------------------
+2. Formatting
+--------------------------------------------------------------------------------
+
+$ sbt "sparkAnalytics/Compile/scalafmt" "sparkAnalytics/Test/scalafmt" \
+      "sparkAnalytics/Contract/scalafmt"
+[info] scalafmt: Formatting 3 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[info] scalafmt: Reformatted 2 Scala sources
+[success] Total time: 3 s, completed Nov 1, 2026, 7:46:01 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 7:46:01 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 7:46:01 PM
+SCALAFMT_EXIT=0
+
+Second pass on the final tree (nothing reformatted):
+
+[success] Total time: 2 s, completed Nov 1, 2026, 7:46:13 PM
+[success] Total time: 1 s, completed Nov 1, 2026, 7:46:14 PM
+[success] Total time: 0 s, completed Nov 1, 2026, 7:46:14 PM
+SCALAFMT_SECOND_EXIT=0
+
+The two reformatted sources are `ResearcherMetricsCounters.scala` and `ComponentCounters.scala`
+(docstring list indentation only); `MetricsCoverage.scala` was already conforming.
+
+--------------------------------------------------------------------------------
+3. Repository gate — bash scripts/build/check.sh
+--------------------------------------------------------------------------------
+
+$ bash scripts/build/check.sh \
+    > target/phase-06-spark/e4e5-local-001/e4e5-check-output.log 2>&1
+$ echo "CHECK_EXIT=$?" > target/phase-06-spark/e4e5-local-001/e4e5-check-exit.txt
+
+target/phase-06-spark/e4e5-local-001/e4e5-check-exit.txt contains exactly:
+
+  CHECK_EXIT=0
+
+Decisive lines of target/phase-06-spark/e4e5-local-001/e4e5-check-output.log, with line numbers
+(grep -n), copied verbatim:
+
+  389810:scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-02T01:56:38.133Z)
+  107:[info] Passed: Total 72, Failed 0, Errors 0, Passed 72
+  108:[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=7,contract=0
+  109:[info] verifyScala212Tests: recorded what ran in /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+
+The Scala 3 module suites of the same `sbt check`, verbatim (grep -n 'Passed: Total' | tail):
+
+  389798:[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+  389799:[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+  389800:[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+  389801:[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+  389802:[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+  389803:[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+  389804:[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+
+Measured size of the gate log: 389,810 lines (`wc -l`).
+Measured `^[error]` count: 0 (`grep -c '^\[error\]'`).
+
+The PASS marker was written only by `scripts/build/check.sh`; no marker in this file or in the
+report was hand-written.
+

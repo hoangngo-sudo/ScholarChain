@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Spark test logging policy for `modules/spark` (owner: spark-engineer).
+
+  The forked test JVM has logback-classic on its classpath (declared Runtime by
+  `build.sbt`), and logback's default root level is DEBUG. Spark and Hadoop emit
+  tens of thousands of DEBUG lines per suite, which buries the suite results and
+  inflates the raw evidence capture without adding a single fact about the run.
+
+  This file is a TEST resource only: it changes what a local suite prints, not
+  what any module logs at runtime.
+-->
+<configuration>
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{40} -- %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="org.apache.spark" level="WARN"/>
+  <logger name="org.apache.hadoop" level="WARN"/>
+  <logger name="org.sparkproject" level="WARN"/>
+  <logger name="org.apache.parquet" level="WARN"/>
+
+  <root level="WARN">
+    <appender-ref ref="STDOUT"/>
+  </root>
+</configuration>

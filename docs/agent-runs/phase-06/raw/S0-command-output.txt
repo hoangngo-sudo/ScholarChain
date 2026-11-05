@@ -1,0 +1,569 @@
+# S0 (build-engineer) raw command output -- Phase 6.
+#
+# Every line below is VERBATIM output. It was selected from the full capture to
+# remove test stdout and slf4j noise produced by modules this order did not change
+# (the hadoop mini-cluster suites log every Hadoop config key at DEBUG).
+#
+# Full capture: 540364 lines / 70231266 bytes
+# Kept: "### command:"/"### exit=" markers, sbt [info]/[warn]/[error]/[success] lines,
+#       "Test run ..." / "Passed: Total ..." lines, "Setting Scala version ..." lines,
+#       and the scripts/build/check.sh wrapper lines.
+# Removed: 365350 slf4j DEBUG lines plus the remaining module test stdout.
+# Full capture preserved (git-ignored): target/phase-06/S0-raw-full-unfiltered.txt
+#
+# Note: the first `bash scripts/build/check.sh` invocation in this file was cut off
+# by the tool harness before it finished (no "### exit=" line) and produced no PASS;
+# the second invocation ran to completion and is the recorded gate result.
+# ---------------------------------------------------------------------------
+### command: sbt "show sparkAnalytics/Test/javaOptions" "show sparkAnalytics/Contract/javaOptions"
+### cwd: /home/mngo/projects/ScholarChain  JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[error] sbt.compiler.EvalException: Type error in expression
+[error] Use 'last' for the full log.
+[warn] Project loading failed: (r)etry, (q)uit, (l)ast, or (i)gnore? (default: r)
+### exit=1
+### command: sbt "show sparkAnalytics/Test/javaOptions" "show sparkAnalytics/Contract/javaOptions"
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] * -Dscholarchain.scala.version=2.12.21
+[info] * -Xms512m
+[info] * -Xmx4g
+[info] * -XX:MaxMetaspaceSize=1g
+[info] * -Dio.netty.tryReflectionSetAccessible=true
+[info] * --add-opens=java.base/java.lang=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+[info] * --add-opens=java.base/java.io=ALL-UNNAMED
+[info] * --add-opens=java.base/java.net=ALL-UNNAMED
+[info] * --add-opens=java.base/java.nio=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.cs=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.security.action=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.util.calendar=ALL-UNNAMED
+[success] Total time: 0 s, completed Nov 1, 2026, 12:29:40 AM
+[info] * -Dscholarchain.scala.version=2.12.21
+[info] * -Xms512m
+[info] * -Xmx4g
+[info] * -XX:MaxMetaspaceSize=1g
+[info] * -Dio.netty.tryReflectionSetAccessible=true
+[info] * --add-opens=java.base/java.lang=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+[info] * --add-opens=java.base/java.io=ALL-UNNAMED
+[info] * --add-opens=java.base/java.net=ALL-UNNAMED
+[info] * --add-opens=java.base/java.nio=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.cs=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.security.action=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.util.calendar=ALL-UNNAMED
+[success] Total time: 0 s, completed Nov 1, 2026, 12:29:40 AM
+### exit=0
+### command: sbt "show sparkAnalytics/Test/javaOptions"
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] * -Dscholarchain.scala.version=2.12.21
+[info] * -Xms512m
+[info] * -Xmx4g
+[info] * -XX:MaxMetaspaceSize=1g
+[info] * -Dio.netty.tryReflectionSetAccessible=true
+[info] * --add-opens=java.base/java.lang=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+[info] * --add-opens=java.base/java.io=ALL-UNNAMED
+[info] * --add-opens=java.base/java.net=ALL-UNNAMED
+[info] * --add-opens=java.base/java.nio=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.cs=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.security.action=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.util.calendar=ALL-UNNAMED
+[success] Total time: 0 s, completed Nov 1, 2026, 12:29:53 AM
+### exit=0
+### command: sbt "show sparkAnalytics/Contract/javaOptions"
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] * -Dscholarchain.scala.version=2.12.21
+[info] * -Xms512m
+[info] * -Xmx4g
+[info] * -XX:MaxMetaspaceSize=1g
+[info] * -Dio.netty.tryReflectionSetAccessible=true
+[info] * --add-opens=java.base/java.lang=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+[info] * --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+[info] * --add-opens=java.base/java.io=ALL-UNNAMED
+[info] * --add-opens=java.base/java.net=ALL-UNNAMED
+[info] * --add-opens=java.base/java.nio=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+[info] * --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.nio.cs=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.security.action=ALL-UNNAMED
+[info] * --add-opens=java.base/sun.util.calendar=ALL-UNNAMED
+[success] Total time: 0 s, completed Nov 1, 2026, 12:29:58 AM
+### exit=0
+### command: sbt scalafmtSbt scalafmtAll
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalafmt: Formatting 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Formatting 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 3 s, completed Nov 1, 2026, 12:30:13 AM
+[info] scalafmt: Formatting 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:13 AM
+### exit=0
+### command: sbt "Test/testOnly dev.scholarchain.build.BuildDefinitionSpec"
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] compiling 1 Scala source to /home/mngo/projects/ScholarChain/target/scala-3.3.9/test-classes ...
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for entityResolution / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for rag / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for core / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for services / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for storage / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for tests / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for hadoop / Test / testOnly
+[info] done compiling
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m started
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.12s[0m
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[success] Total time: 8 s, completed Nov 1, 2026, 12:30:37 AM
+### exit=0
+### command: bash scripts/build/check.sh
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] clearTestEvidence: removed any stale evidence at /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:50 AM
+[info] validateModuleGraph: declared edges: entityResolution->core[compile->compile], hadoop->core[compile->compile], rag->core[compile->compile], rag->storage[compile->compile], services->core[compile->compile], services->rag[compile->compile], services->storage[compile->compile], sparkAnalytics->core[compile->compile], sparkAnalytics->entityResolution[compile->compile], storage->core[compile->compile], tests->core[test->compile], tests->entityResolution[test->compile], tests->hadoop[test->compile], tests->rag[test->compile], tests->services[test->compile], tests->storage[test->compile]
+[info] validateModuleGraph: binary versions: core=2.12/3, entityResolution=2.12/3, hadoop=3, rag=3, root=3, services=3, sparkAnalytics=2.12, storage=3, tests=3
+[info] validateModuleGraph: declared edges, mappings and binary versions conform to the one-way policy.
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:51 AM
+[info] validateVersionLedger: plugin pin matches the ledger.
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:51 AM
+[info] validateContractConfiguration: /home/mngo/projects/ScholarChain/src/contract -> /home/mngo/projects/ScholarChain/target/scala-3.3.9/contract-classes, 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+[success] Total time: 1 s, completed Nov 1, 2026, 12:30:51 AM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 2 s, completed Nov 1, 2026, 12:30:54 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:54 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:54 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:54 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:54 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:54 AM
+[info] scalaLine: core scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:54 AM
+[success] Total time: 1 s, completed Nov 1, 2026, 12:30:55 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:56 AM
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalaLine: core scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[info] scala212Evidence: core scala=2.12.21 sources=compile:14,test:7,contract:5 tests=unit:6,contract:4
+[info] scala212Evidence: entityResolution scala=2.12.21 sources=compile:24,test:18,contract:0 tests=unit:17,contract:0
+[info] scala212Evidence: sparkAnalytics scala=2.12.21 sources=compile:0,test:0,contract:0 tests=unit:0,contract:0
+[info] verifyScala212Line: 2.12 compiler line, Scala source counts and discovered tests are consistent.
+[success] Total time: 2 s, completed Nov 1, 2026, 12:30:58 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:30:58 AM
+[info] scala212Probe: generated /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/src_managed/main/dev/scholarchain/buildprobe/ScalacFlagProbe.scala with scalacOptions=-encoding utf-8 -deprecation -feature -unchecked -release 17 -Ywarn-value-discard
+[info] compiling 1 Scala source to /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/classes ...
+[info] done compiling
+[success] Total time: 2 s, completed Nov 1, 2026, 12:31:00 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:00 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:00 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:00 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:00 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:01 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:01 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:01 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:01 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:01 AM
+[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=0,contract=0
+[info] verifyScala212Tests: recorded what ran in /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:01 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:01 AM
+[info] Setting Scala version to 3.3.9 on 8 projects.
+[info] Excluded 2 projects, run ++ 3.3.9 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalaLine: core scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[success] Total time: 0 s, completed Nov 1, 2026, 12:31:02 AM
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m started
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.137s[0m
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m started
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.114s[0m
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m started
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m finished: 0 failed, 0 ignored, 28 total [90m0.221s[0m
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m started
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m finished: 0 failed, 0 ignored, 20 total [90m0.124s[0m
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m started
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.035s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m started
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.026s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m started
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.049s[0m
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m started
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.019s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.207s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m finished: 0 failed, 0 ignored, 12 total [90m0.036s[0m
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m finished: 0 failed, 0 ignored, 24 total [90m0.139s[0m
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.032s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.ReviewQueueSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.ReviewQueueSpec[0m finished: 0 failed, 0 ignored, 11 total [90m0.827s[0m
+Test run [36mdev.scholarchain.entityresolution.input.Phase4WireSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.input.Phase4WireSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.185s[0m
+Test run [36mdev.scholarchain.entityresolution.json.StrictJsonSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.json.StrictJsonSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.017s[0m
+Test run [36mdev.scholarchain.entityresolution.features.WorkFeaturesSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.features.WorkFeaturesSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.038s[0m
+Test run [36mdev.scholarchain.entityresolution.features.AuthorFeaturesSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.features.AuthorFeaturesSpec[0m finished: 0 failed, 0 ignored, 16 total [90m0.029s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.Phase5EvaluationMainSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.Phase5EvaluationMainSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.111s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.EvaluationSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.EvaluationSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.153s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.AdjudicationSchemaSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.adjudication.AdjudicationSchemaSpec[0m finished: 0 failed, 0 ignored, 18 total [90m0.028s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.TextNormalizerSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.normalize.TextNormalizerSpec[0m finished: 0 failed, 0 ignored, 19 total [90m0.021s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.GoldSetSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.GoldSetSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.017s[0m
+Test run [36mdev.scholarchain.entityresolution.cli.EntityResolutionMainSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.cli.EntityResolutionMainSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.135s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.PersonNameNormalizerSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.normalize.PersonNameNormalizerSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.015s[0m
+Test run [36mdev.scholarchain.entityresolution.cluster.IdentityClustererSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.cluster.IdentityClustererSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.015s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.ScoringSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.policy.ScoringSpec[0m finished: 0 failed, 0 ignored, 21 total [90m0.02s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.BoundedAdjudicationSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.adjudication.BoundedAdjudicationSpec[0m finished: 0 failed, 0 ignored, 28 total [90m0.065s[0m
+Test run [36mdev.scholarchain.entityresolution.identifiers.IdentifierRulesSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.identifiers.IdentifierRulesSpec[0m finished: 0 failed, 0 ignored, 121 total [90m0.045s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.DecisionEngineSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.policy.DecisionEngineSpec[0m finished: 0 failed, 0 ignored, 24 total [90m0.035s[0m
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialCommonNameSpec[0m started
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialCommonNameSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.496s[0m
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialXmlSpec[0m started
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialXmlSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.124s[0m
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialMissingFieldSpec[0m started
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialMissingFieldSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.027s[0m
+Test run [36mdev.scholarchain.tests.entityresolution.AdversarialEntityResolutionSpec[0m started
+Test run [36mdev.scholarchain.tests.entityresolution.AdversarialEntityResolutionSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.116s[0m
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialUnicodeSpec[0m started
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialUnicodeSpec[0m finished: 0 failed, 0 ignored, 12 total [90m0.032s[0m
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialGiantTeamSpec[0m started
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialGiantTeamSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.273s[0m
+Test run [36mdev.scholarchain.tests.entityresolution.AdversarialGoldLeakageSpec[0m started
+Test run [36mdev.scholarchain.tests.entityresolution.AdversarialGoldLeakageSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.039s[0m
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialDuplicateIdSpec[0m started
+Test run [36mdev.scholarchain.tests.hadoop.AdversarialDuplicateIdSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.021s[0m
+Test run [36mdev.scholarchain.hadoop.job.PublicationTeamJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.PublicationTeamJobSpec[0m finished: 0 failed, 0 ignored, 15 total [90m18.072s[0m
+Test run [36mdev.scholarchain.hadoop.io.JsonOutputSpec[0m started
+Test run [36mdev.scholarchain.hadoop.io.JsonOutputSpec[0m finished: 0 failed, 0 ignored, 5 total [90m2.212s[0m
+Test run [36mdev.scholarchain.hadoop.dblp.DblpXmlDecoderSpec[0m started
+Test run [36mdev.scholarchain.hadoop.dblp.DblpXmlDecoderSpec[0m finished: 0 failed, 0 ignored, 8 total [90m0.011s[0m
+Test run [36mdev.scholarchain.hadoop.dblp.DblpRecordParserSpec[0m started
+Test run [36mdev.scholarchain.hadoop.dblp.DblpRecordParserSpec[0m finished: 0 failed, 0 ignored, 29 total [90m0.056s[0m
+Test run [36mdev.scholarchain.hadoop.ids.HadoopStableIdsSpec[0m started
+Test run [36mdev.scholarchain.hadoop.ids.HadoopStableIdsSpec[0m finished: 0 failed, 0 ignored, 8 total [90m0.011s[0m
+Test run [36mdev.scholarchain.hadoop.contract.HadoopContractSpec[0m started
+Test run [36mdev.scholarchain.hadoop.contract.HadoopContractSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.025s[0m
+Test run [36mdev.scholarchain.hadoop.normalize.OpenAlexNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.normalize.OpenAlexNormalizerSpec[0m finished: 0 failed, 0 ignored, 17 total [90m0.07s[0m
+Test run [36mdev.scholarchain.hadoop.job.GraphExportPrepJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.GraphExportPrepJobSpec[0m finished: 0 failed, 0 ignored, 13 total [90m9.044s[0m
+Test run [36mdev.scholarchain.hadoop.job.BlockingJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.BlockingJobSpec[0m finished: 0 failed, 0 ignored, 12 total [90m4.572s[0m
+### command: bash scripts/build/check.sh
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+Test run [36mdev.scholarchain.hadoop.cluster.MiniClusterIntegrationSpec[0m started
+Test run [36mdev.scholarchain.hadoop.cluster.MiniClusterIntegrationSpec[0m finished: 0 failed, 0 ignored, 4 total [90m105.881s[0m
+Test run [36mdev.scholarchain.hadoop.ids.NameNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.ids.NameNormalizerSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.012s[0m
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+Test run [36mdev.scholarchain.hadoop.counter.HadoopCountersSpec[0m started
+Test run [36mdev.scholarchain.hadoop.counter.HadoopCountersSpec[0m finished: 0 failed, 0 ignored, 3 total [90m1.104s[0m
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] clearTestEvidence: removed any stale evidence at /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:35 AM
+[info] validateModuleGraph: declared edges: entityResolution->core[compile->compile], hadoop->core[compile->compile], rag->core[compile->compile], rag->storage[compile->compile], services->core[compile->compile], services->rag[compile->compile], services->storage[compile->compile], sparkAnalytics->core[compile->compile], sparkAnalytics->entityResolution[compile->compile], storage->core[compile->compile], tests->core[test->compile], tests->entityResolution[test->compile], tests->hadoop[test->compile], tests->rag[test->compile], tests->services[test->compile], tests->storage[test->compile]
+[info] validateModuleGraph: binary versions: core=2.12/3, entityResolution=2.12/3, hadoop=3, rag=3, root=3, services=3, sparkAnalytics=2.12, storage=3, tests=3
+[info] validateModuleGraph: declared edges, mappings and binary versions conform to the one-way policy.
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:35 AM
+[info] validateVersionLedger: plugin pin matches the ledger.
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:35 AM
+[info] validateContractConfiguration: /home/mngo/projects/ScholarChain/src/contract -> /home/mngo/projects/ScholarChain/target/scala-3.3.9/contract-classes, 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:35 AM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 2 s, completed Nov 1, 2026, 12:33:37 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:38 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:38 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:38 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:38 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:38 AM
+[info] scalaLine: core scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:38 AM
+[success] Total time: 1 s, completed Nov 1, 2026, 12:33:39 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:39 AM
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+Test run [36mdev.scholarchain.hadoop.job.ExternalNormalizeJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.ExternalNormalizeJobSpec[0m finished: 0 failed, 0 ignored, 7 total [90m8.813s[0m
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalaLine: core scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[info] scala212Evidence: core scala=2.12.21 sources=compile:14,test:7,contract:5 tests=unit:6,contract:4
+[info] scala212Evidence: entityResolution scala=2.12.21 sources=compile:24,test:18,contract:0 tests=unit:17,contract:0
+[info] scala212Evidence: sparkAnalytics scala=2.12.21 sources=compile:0,test:0,contract:0 tests=unit:0,contract:0
+[info] verifyScala212Line: 2.12 compiler line, Scala source counts and discovered tests are consistent.
+[success] Total time: 1 s, completed Nov 1, 2026, 12:33:41 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:41 AM
+[info] scala212Probe: generated /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/src_managed/main/dev/scholarchain/buildprobe/ScalacFlagProbe.scala with scalacOptions=-encoding utf-8 -deprecation -feature -unchecked -release 17 -Ywarn-value-discard
+[info] compiling 1 Scala source to /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/classes ...
+[info] done compiling
+[success] Total time: 2 s, completed Nov 1, 2026, 12:33:42 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:42 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+Test run [36mdev.scholarchain.hadoop.job.IdentifierJoinPrepJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.IdentifierJoinPrepJobSpec[0m finished: 0 failed, 0 ignored, 10 total [90m3.41s[0m
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[info] verifyScala212Tests: sparkAnalytics scala=2.12.21 unit=0,contract=0
+[info] verifyScala212Tests: recorded what ran in /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:43 AM
+[info] Setting Scala version to 3.3.9 on 8 projects.
+[info] Excluded 2 projects, run ++ 3.3.9 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalaLine: core scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[success] Total time: 0 s, completed Nov 1, 2026, 12:33:44 AM
+Test run [36mdev.scholarchain.hadoop.job.DblpExtractJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.DblpExtractJobSpec[0m finished: 0 failed, 0 ignored, 5 total [90m1.14s[0m
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m started
+Test run [36mdev.scholarchain.build.BuildDefinitionSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.102s[0m
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m started
+Test run [36mdev.scholarchain.build.BuildPolicyContractSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.158s[0m
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m started
+Test run [36mdev.scholarchain.core.config.ConfigLoaderSpec[0m finished: 0 failed, 0 ignored, 28 total [90m0.169s[0m
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m started
+Test run [36mdev.scholarchain.core.validation.ValidationSpec[0m finished: 0 failed, 0 ignored, 20 total [90m0.09s[0m
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m started
+Test run [36mdev.scholarchain.core.version.SchemaVersionSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.013s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m started
+Test run [36mdev.scholarchain.core.ids.StableIdSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.013s[0m
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m started
+Test run [36mdev.scholarchain.core.ids.StableIdentifiersSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.026s[0m
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m started
+Test run [36mdev.scholarchain.core.domain.CoauthorPairSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.015s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.ConfigPrecedenceContractSpec[0m finished: 0 failed, 0 ignored, 6 total [90m0.201s[0m
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.ConfigResourceContractSpec[0m finished: 0 failed, 0 ignored, 12 total [90m0.033s[0m
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.RecordRoundTripContractSpec[0m finished: 0 failed, 0 ignored, 24 total [90m0.119s[0m
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m started
+Test run [36mdev.scholarchain.core.contract.JsonWireContractSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.027s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.ReviewQueueSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.ReviewQueueSpec[0m finished: 0 failed, 0 ignored, 11 total [90m0.752s[0m
+Test run [36mdev.scholarchain.entityresolution.input.Phase4WireSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.input.Phase4WireSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.13s[0m
+Test run [36mdev.scholarchain.entityresolution.json.StrictJsonSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.json.StrictJsonSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.02s[0m
+Test run [36mdev.scholarchain.entityresolution.features.WorkFeaturesSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.features.WorkFeaturesSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.026s[0m
+Test run [36mdev.scholarchain.entityresolution.features.AuthorFeaturesSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.features.AuthorFeaturesSpec[0m finished: 0 failed, 0 ignored, 16 total [90m0.022s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.Phase5EvaluationMainSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.Phase5EvaluationMainSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.091s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.EvaluationSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.EvaluationSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.127s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.AdjudicationSchemaSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.adjudication.AdjudicationSchemaSpec[0m finished: 0 failed, 0 ignored, 18 total [90m0.025s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.TextNormalizerSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.normalize.TextNormalizerSpec[0m finished: 0 failed, 0 ignored, 19 total [90m0.022s[0m
+Test run [36mdev.scholarchain.entityresolution.eval.GoldSetSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.eval.GoldSetSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.017s[0m
+Test run [36mdev.scholarchain.entityresolution.cli.EntityResolutionMainSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.cli.EntityResolutionMainSpec[0m finished: 0 failed, 0 ignored, 5 total [90m0.129s[0m
+Test run [36mdev.scholarchain.entityresolution.normalize.PersonNameNormalizerSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.normalize.PersonNameNormalizerSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.016s[0m
+Test run [36mdev.scholarchain.entityresolution.cluster.IdentityClustererSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.cluster.IdentityClustererSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.015s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.ScoringSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.policy.ScoringSpec[0m finished: 0 failed, 0 ignored, 21 total [90m0.024s[0m
+Test run [36mdev.scholarchain.entityresolution.adjudication.BoundedAdjudicationSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.adjudication.BoundedAdjudicationSpec[0m finished: 0 failed, 0 ignored, 28 total [90m0.058s[0m
+Test run [36mdev.scholarchain.entityresolution.identifiers.IdentifierRulesSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.identifiers.IdentifierRulesSpec[0m finished: 0 failed, 0 ignored, 121 total [90m0.04s[0m
+Test run [36mdev.scholarchain.entityresolution.policy.DecisionEngineSpec[0m started
+Test run [36mdev.scholarchain.entityresolution.policy.DecisionEngineSpec[0m finished: 0 failed, 0 ignored, 24 total [90m0.026s[0m
+Test run [36mdev.scholarchain.hadoop.job.PublicationTeamJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.PublicationTeamJobSpec[0m finished: 0 failed, 0 ignored, 15 total [90m15.228s[0m
+Test run [36mdev.scholarchain.hadoop.io.JsonOutputSpec[0m started
+Test run [36mdev.scholarchain.hadoop.io.JsonOutputSpec[0m finished: 0 failed, 0 ignored, 5 total [90m4.077s[0m
+Test run [36mdev.scholarchain.hadoop.dblp.DblpXmlDecoderSpec[0m started
+Test run [36mdev.scholarchain.hadoop.dblp.DblpXmlDecoderSpec[0m finished: 0 failed, 0 ignored, 8 total [90m0.008s[0m
+Test run [36mdev.scholarchain.hadoop.dblp.DblpRecordParserSpec[0m started
+Test run [36mdev.scholarchain.hadoop.dblp.DblpRecordParserSpec[0m finished: 0 failed, 0 ignored, 29 total [90m0.048s[0m
+Test run [36mdev.scholarchain.hadoop.ids.HadoopStableIdsSpec[0m started
+Test run [36mdev.scholarchain.hadoop.ids.HadoopStableIdsSpec[0m finished: 0 failed, 0 ignored, 8 total [90m0.006s[0m
+Test run [36mdev.scholarchain.hadoop.contract.HadoopContractSpec[0m started
+Test run [36mdev.scholarchain.hadoop.contract.HadoopContractSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.016s[0m
+Test run [36mdev.scholarchain.hadoop.normalize.OpenAlexNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.normalize.OpenAlexNormalizerSpec[0m finished: 0 failed, 0 ignored, 17 total [90m0.05s[0m
+Test run [36mdev.scholarchain.hadoop.cli.LocalPipelineMainSpec[0m started
+Test run [36mdev.scholarchain.hadoop.cli.LocalPipelineMainSpec[0m finished: 0 failed, 0 ignored, 12 total [90m29.327s[0m
+Test run [36mdev.scholarchain.hadoop.blocking.BlockingKeysSpec[0m started
+Test run [36mdev.scholarchain.hadoop.blocking.BlockingKeysSpec[0m finished: 0 failed, 0 ignored, 19 total [90m0.058s[0m
+Test run [36mdev.scholarchain.hadoop.normalize.DblpNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.normalize.DblpNormalizerSpec[0m finished: 0 failed, 0 ignored, 11 total [90m0.012s[0m
+Test run [36mdev.scholarchain.hadoop.job.GraphExportPrepJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.GraphExportPrepJobSpec[0m finished: 0 failed, 0 ignored, 13 total [90m8.758s[0m
+Test run [36mdev.scholarchain.hadoop.job.BlockingJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.BlockingJobSpec[0m finished: 0 failed, 0 ignored, 12 total [90m4.468s[0m
+Test run [36mdev.scholarchain.hadoop.job.MatchCandidateJobSpec[0m started
+Test run [36mdev.scholarchain.hadoop.job.MatchCandidateJobSpec[0m finished: 0 failed, 0 ignored, 12 total [90m8.781s[0m
+Test run [36mdev.scholarchain.hadoop.config.JobPathsSpec[0m started
+Test run [36mdev.scholarchain.hadoop.config.JobPathsSpec[0m finished: 0 failed, 0 ignored, 14 total [90m0.018s[0m
+Test run [36mdev.scholarchain.hadoop.normalize.CrossrefNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.normalize.CrossrefNormalizerSpec[0m finished: 0 failed, 0 ignored, 15 total [90m0.017s[0m
+Test run [36mdev.scholarchain.hadoop.pair.PairGeneratorSpec[0m started
+Test run [36mdev.scholarchain.hadoop.pair.PairGeneratorSpec[0m finished: 0 failed, 0 ignored, 11 total [90m0.071s[0m
+Test run [36mdev.scholarchain.hadoop.normalize.OpenCitationsNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.normalize.OpenCitationsNormalizerSpec[0m finished: 0 failed, 0 ignored, 9 total [90m0.018s[0m
+Test run [36mdev.scholarchain.hadoop.normalize.OrcidNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.normalize.OrcidNormalizerSpec[0m finished: 0 failed, 0 ignored, 7 total [90m0.017s[0m
+Test run [36mdev.scholarchain.hadoop.ids.IdentifierNormalizerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.ids.IdentifierNormalizerSpec[0m finished: 0 failed, 0 ignored, 19 total [90m0.024s[0m
+Test run [36mdev.scholarchain.hadoop.config.RunManifestSpec[0m started
+Test run [36mdev.scholarchain.hadoop.config.RunManifestSpec[0m finished: 0 failed, 0 ignored, 17 total [90m0.039s[0m
+Test run [36mdev.scholarchain.hadoop.io.DblpRecordReaderSpec[0m started
+Test run [36mdev.scholarchain.hadoop.io.DblpRecordReaderSpec[0m finished: 0 failed, 0 ignored, 11 total [90m0.022s[0m
+Test run [36mdev.scholarchain.hadoop.dblp.DblpRecordScannerSpec[0m started
+Test run [36mdev.scholarchain.hadoop.dblp.DblpRecordScannerSpec[0m finished: 0 failed, 0 ignored, 10 total [90m0.01s[0m
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+[success] Total time: 201 s (0:03:21.0), completed Nov 1, 2026, 12:34:22 AM
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-01T05:34:23.345Z)
+### exit=0

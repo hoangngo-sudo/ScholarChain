@@ -47,6 +47,37 @@ class BuildDefinitionSpec extends munit.FunSuite {
   private val scala3Line = """3\.3\.\d+""".r
   private val scala212Line = """2\.12\.\d+""".r
 
+  /** The Phase 6 Spark forked-JVM option set, stated independently of build.sbt.
+    *
+    * These are the options JDK 17 encapsulation, Spark/Netty/Kryo reflection and the heap policy
+    * require (work order S0, `docs/agent-runs/phase-06/work-order.md`). A build that drops one of
+    * them, or applies the policy to the wrong scope, fails here rather than later inside a
+    * `SparkSession`.
+    */
+  private val requiredSparkJvmOptions = Seq(
+    "-Xms512m",
+    "-Xmx4g",
+    "-XX:MaxMetaspaceSize=1g",
+    "-Dio.netty.tryReflectionSetAccessible=true",
+    "--add-opens=java.base/java.lang=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+    "--add-opens=java.base/java.io=ALL-UNNAMED",
+    "--add-opens=java.base/java.net=ALL-UNNAMED",
+    "--add-opens=java.base/java.nio=ALL-UNNAMED",
+    "--add-opens=java.base/java.util=ALL-UNNAMED",
+    "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+    "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+    "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+    "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+    "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
+    "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
+  )
+
+  /** A build fact holding a comma-separated `javaOptions` list. */
+  private def jvmOptionsFact(key: String): Seq[String] =
+    buildFact(key).split(',').toSeq.filter(_.nonEmpty)
+
   test("authority module directories exist") {
     val directories = Seq(
       "modules/core",
@@ -200,6 +231,46 @@ class BuildDefinitionSpec extends munit.FunSuite {
         "tests->services"
       ),
       "`tests` is Scala 3.3.x only; a Scala 2.12-only sparkAnalytics cannot share its classpath"
+    )
+  }
+
+  test("sparkAnalytics Test and Contract forked JVMs carry the Spark JVM policy") {
+    // The facts are read from the scoped settings themselves, so a policy that
+    // is declared but applied to only one scope (or replaced instead of
+    // appended) is caught here.
+    Seq(
+      "scholarchain.spark.test.jvm" -> "sparkAnalytics/Test",
+      "scholarchain.spark.contract.jvm" -> "sparkAnalytics/Contract"
+    ).foreach { case (key, scope) =>
+      val applied = jvmOptionsFact(key)
+      val missing = requiredSparkJvmOptions.filterNot(applied.contains)
+      assertEquals(
+        missing,
+        Seq.empty[String],
+        s"$scope must carry every required Spark JVM option; applied=$applied"
+      )
+      assert(
+        applied.contains("-Xmx4g"),
+        s"$scope must set an explicit max heap, found: $applied"
+      )
+      // `++=` must not have replaced the option added by commonSettings /
+      // contractSettings: both scopes stay observable as this build's input.
+      assert(
+        applied.exists(_.startsWith("-Dscholarchain.scala.version=")),
+        s"$scope lost the -Dscholarchain.scala.version option: $applied"
+      )
+    }
+  }
+
+  test("the Spark forked-JVM policy does not leak into a Scala 3 project") {
+    // `tests` is Scala 3.3.x only. It must keep its normal forked JVM: the
+    // Spark `--add-opens` set and fixed heap belong to `sparkAnalytics` alone.
+    val applied = jvmOptionsFact("scholarchain.tests.test.jvm")
+    val leaked = requiredSparkJvmOptions.filter(applied.contains)
+    assertEquals(leaked, Seq.empty[String], s"tests/Test inherited Spark JVM options: $applied")
+    assert(
+      applied.exists(_.startsWith("-Dscholarchain.scala.version=3.")),
+      s"tests/Test must keep its Scala 3 scalaVersion option: $applied"
     )
   }
 }
