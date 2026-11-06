@@ -7,7 +7,7 @@ is factual record only and is not an approval.
 Date prepared: 2026-11-05. Phase 7 is accepted **with conditions** (11/05/26, MN, accepted
 commit `e078865`). Baseline HEAD at Phase 8 start was `4b4430d`, tree clean except the
 untracked `.vscode/tasks.json` that every prior phase excluded. Phase 8 was committed at
-`4322f0b`; `origin/master` is still `4b4430d` (nothing pushed).
+`feea562`; `origin/master` is still `4b4430d` (nothing pushed).
 
 ---
 
@@ -173,7 +173,10 @@ Initials: MN   Date: 11/05/26
 
 ### 6.4 Commit acceptance
 
-- Accepted commit hash: 4322f0bad3f274864bfe4a36f18e9dc044fdc980
+- Accepted commit hash: feea5627401d681c9ac97150d08a6eadbd787f60
+- (Recorded on 11/05/26 from the post-commit record in §7, at the human's explicit
+  instruction. The agent did not choose or infer this hash; it is the commit that contains
+  this file's signed §6.1–§6.3.)
 
 ### 6.5 Signature
 
@@ -189,8 +192,13 @@ No approval field in §6.1, §6.2, §6.3 or §6.5 was written by an agent.
 
 ## 7. Post-commit record (agent-assembled; not part of the decision)
 
-- Phase 8 was committed at **`4322f0b`** — "feat(phase-08): add semantic embeddings and S3
-  Vectors ingestion" — 45 files, 12,178 insertions, 7 deletions, on branch `master`.
+- Phase 8 was committed at **`feea562`** — "feat(phase-08): add semantic embeddings and S3
+  Vectors ingestion" — 45 files, 12,195 insertions, 7 deletions, on branch `master`.
+- **Superseded history:** an earlier pair of commits (`4322f0b` feature, `458ea76` hash
+  record) was created and then removed at the human's request with `git reset --mixed
+  4b4430d`, which preserved every file change. `feea562` is the commit that carries the
+  Phase 8 work, and it is the hash recorded in §6.4. Any reference to `4322f0b` elsewhere in
+  the phase record refers to that removed attempt and is not the accepted commit.
 - The commit carries `modules/storage/**`, `modules/rag/**` and `docs/agent-runs/phase-08/**`
   only. `.vscode/tasks.json` remains untracked and excluded, as in every previous phase commit.
 - **Nothing was pushed.** `origin/master` still points at `4b4430d`.
@@ -198,5 +206,5 @@ No approval field in §6.1, §6.2, §6.3 or §6.5 was written by an agent.
   deployment script was executed.
 - The gate cited in §1 (`raw/gate-run-03.md`) covers the tree this commit contains: the
   marker `2026-11-06T03:33:45.670Z` postdates every source change in it.
-- This file cannot contain the hash of the commit that introduces it, so the hash was
-  recorded in §6.4 by a second commit, following the Phase 1/3/4/6/7 precedent.
+- This file could not contain the hash of the commit that introduced it, so §6.4 is updated
+  by a separate follow-up commit, following the Phase 1/3/4/6/7 precedent.
