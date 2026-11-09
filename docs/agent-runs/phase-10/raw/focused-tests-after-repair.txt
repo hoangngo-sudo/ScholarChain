@@ -1,0 +1,23 @@
+command: sbt "services/Test/test" "services/Contract/test"
+date: 2026-11-09T09:38:24Z
+exit: 0
+sha256: 0b2cdea7c6bc69e8d07b9fc9303b8a19182ba1c9830bbc140772983bb4dc7e56
+--- totals ---
+[info] Passed: Total 59, Failed 0, Errors 0, Passed 59
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+--- suite runs ---
+Test run dev.scholarchain.services.ValidationApiSpec finished: 0 failed, 0 ignored, 10 total 0.271s
+Test run dev.scholarchain.services.ServerAdapterSpec finished: 0 failed, 0 ignored, 1 total 0.432s
+Test run dev.scholarchain.services.ConcurrencyApiSpec finished: 0 failed, 0 ignored, 3 total 0.082s
+Test run dev.scholarchain.services.QueryApiSpec finished: 0 failed, 0 ignored, 5 total 0.032s
+Test run dev.scholarchain.services.HealthApiSpec finished: 0 failed, 0 ignored, 5 total 0.023s
+Test run dev.scholarchain.services.GraphApiSpec finished: 0 failed, 0 ignored, 4 total 0.034s
+Test run dev.scholarchain.services.IdempotencyApiSpec finished: 0 failed, 0 ignored, 5 total 0.058s
+Test run dev.scholarchain.services.LifecycleApiSpec finished: 0 failed, 0 ignored, 2 total 0.03s
+Test run dev.scholarchain.services.BoundaryApiSpec finished: 0 failed, 0 ignored, 4 total 0.019s
+Test run dev.scholarchain.services.EvidenceApiSpec finished: 0 failed, 0 ignored, 3 total 0.027s
+Test run dev.scholarchain.services.ExplainApiSpec finished: 0 failed, 0 ignored, 3 total 0.027s
+Test run dev.scholarchain.services.AuthApiSpec finished: 0 failed, 0 ignored, 5 total 0.012s
+Test run dev.scholarchain.services.FailureApiSpec finished: 0 failed, 0 ignored, 6 total 0.027s
+Test run dev.scholarchain.services.AsyncJobApiSpec finished: 0 failed, 0 ignored, 3 total 0.024s
+Test run dev.scholarchain.services.ApiContractSpec finished: 0 failed, 0 ignored, 5 total 0.509s

@@ -1,0 +1,18 @@
+command: bash scripts/build/check.sh
+run: gate-run-01 (superseded by a mid-run review repair)
+started: 2026-11-09T08:58:46Z
+exit: 1
+reason: services/Compile/compile failed on a residual sanitise reference
+spark_block: Passed: Total 332, Failed 0, Errors 0
+full_log_sha256: 51b4e8842f5963d1372fdd80976656bc2e524a4f20aa7b0b307c3180006f471f
+full_log_bytes: 50506091
+--- error excerpt ---
+[error] -- [E006] Not Found Error: /home/mngo/projects/ScholarChain/modules/services/src/main/scala/dev/scholarchain/services/service/QueryService.scala:82:34
+[error] 82 |            Vector("received: " + sanitise(other))
+[error]    |                                  ^^^^^^^^
+[error]    |                                  Not found: sanitise
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] one error found
+[error] (services / Compile / compileIncremental) Compilation failed
+[error] Total time: 190 s (0:03:10.0), completed Nov 9, 2026, 9:23:11 AM

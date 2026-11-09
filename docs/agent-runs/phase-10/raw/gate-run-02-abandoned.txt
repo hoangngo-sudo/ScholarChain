@@ -1,0 +1,46 @@
+run: gate-run-02 (ABANDONED)
+reason: stopped deliberately after the round-2 review named minor defects; the tree changed, so the run could not attest the final tree
+started: 2026-11-09T09:28:34Z (approx)
+exit: 143 (terminated)
+note: not a pass and not a failure of the code
+--- tail of captured output ---
+09:31:09.982 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+09:32:42.233 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1017.1 KiB
+09:32:52.257 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+09:32:54.718 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1678.3 KiB
+09:33:04.599 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+09:33:04.715 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1244.9 KiB
+09:33:04.797 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1254.9 KiB
+09:33:04.881 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+09:33:04.941 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+09:33:07.279 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+09:33:25.339 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1008.8 KiB
+09:33:38.038 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+09:33:38.196 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1670.1 KiB
+09:33:45.976 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+09:33:46.084 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1236.6 KiB
+09:33:46.174 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+09:33:46.306 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1238.4 KiB
+09:33:46.368 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+09:34:29.053 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1017.1 KiB
+09:34:43.133 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+09:34:43.309 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1678.3 KiB
+09:34:51.890 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+09:34:51.998 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1244.9 KiB
+09:34:52.071 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1254.9 KiB
+09:34:52.143 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+09:34:52.198 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+09:34:54.163 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+09:35:12.255 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1008.8 KiB
+09:35:23.991 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+09:35:26.232 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1670.1 KiB
+09:35:34.324 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+09:35:34.433 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1236.6 KiB
+09:35:34.507 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+09:35:34.577 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1238.4 KiB
+09:35:34.647 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+scripts/build/check.sh: `sbt check` FAILED with exit code 143.
+scripts/build/check.sh: markers left UNTOUCHED (stale markers stay stale):
+  /home/mngo/projects/ScholarChain/.github/.last-test-run
+  /home/mngo/projects/ScholarChain/.claude/.last-test-run
+GATE2_EXIT=143

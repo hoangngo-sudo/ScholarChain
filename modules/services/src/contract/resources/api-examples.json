@@ -1,0 +1,206 @@
+{
+  "queryRequest": {
+    "question": "How many publications does Ada Lovelace have?",
+    "mode": "sync"
+  },
+  "queryResponse": {
+    "queryId": "q-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "completed",
+    "answer": {
+      "text": "Ada Lovelace has 24 publications.\n",
+      "abstained": false,
+      "claims": [
+        {
+          "claimId": "C1",
+          "claimType": "metric",
+          "text": "Ada Lovelace has 24 publications.",
+          "value": "24",
+          "subjectId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidenceIds": ["ev-0123456789abcdef"],
+          "measure": "publication-count",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "uncertainties": [],
+      "allVerified": true
+    },
+    "plan": {
+      "operation": "collaboration-counts",
+      "researcherNames": ["Ada Lovelace"],
+      "yearWindow": null,
+      "comparisonWindow": null,
+      "topic": null,
+      "venue": null,
+      "institution": null,
+      "rankingMetric": "publication-count",
+      "topK": 10,
+      "rejected": []
+    },
+    "resolutions": [
+      {
+        "name": "Ada Lovelace",
+        "status": "resolved",
+        "canonicalId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "displayName": "Ada Lovelace",
+        "confidence": 0.97,
+        "candidates": [
+          {
+            "canonicalId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "displayName": "Ada Lovelace",
+            "confidence": 0.97
+          }
+        ],
+        "reason": null
+      }
+    ],
+    "stages": ["plan", "resolve", "metrics", "evidence", "synthesis", "verify", "audit"],
+    "evidenceIds": ["ev-0123456789abcdef"],
+    "verificationStatus": "verified",
+    "auditPersisted": true,
+    "requestId": "req-aaaaaaaaaaaaaaaaaaaa",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+  },
+  "queryAccepted": {
+    "queryId": "job-aaaaaaaaaaaaaaaaaaaa",
+    "jobId": "job-aaaaaaaaaaaaaaaaaaaa",
+    "status": "QUEUED",
+    "submittedAtEpochMillis": 1762560000000,
+    "statusUrl": "/v1/jobs/job-aaaaaaaaaaaaaaaaaaaa",
+    "resultUrl": "/v1/jobs/job-aaaaaaaaaaaaaaaaaaaa/result",
+    "requestId": "req-aaaaaaaaaaaaaaaaaaaa",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+  },
+  "jobView": {
+    "jobId": "job-aaaaaaaaaaaaaaaaaaaa",
+    "queryId": "job-aaaaaaaaaaaaaaaaaaaa",
+    "status": "SUCCEEDED",
+    "submittedAtEpochMillis": 1762560000000,
+    "startedAtEpochMillis": 1762560000010,
+    "completedAtEpochMillis": 1762560000090,
+    "stage": "complete",
+    "error": null,
+    "resultUrl": "/v1/jobs/job-aaaaaaaaaaaaaaaaaaaa/result",
+    "requestId": "req-aaaaaaaaaaaaaaaaaaaa",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+  },
+  "evidenceView": {
+    "evidenceId": "ev-0123456789abcdef",
+    "bundleEvidenceId": "EV-metric-1",
+    "queryId": "q-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "kind": "metric",
+    "deterministic": true,
+    "subjectId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "label": "publication-count",
+    "value": "24",
+    "provenance": "metric store run=phase10-local-001 metricVersion=phase-06-s14-metrics-1",
+    "supportingWorkIds": [],
+    "declaredValues": [{ "measure": "publication-count", "value": "24" }],
+    "sourceUri": null
+  },
+  "graphNode": {
+    "nodeId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "displayName": "Ada Lovelace",
+    "degree": 2
+  },
+  "graphNeighborhood": {
+    "nodeId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "depth": 1,
+    "edgeTypes": ["COAUTHORED_WITH"],
+    "nodes": [
+      {
+        "nodeId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "displayName": "Ada Lovelace",
+        "degree": 1
+      },
+      {
+        "nodeId": "sch1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "displayName": "Grace Hopper",
+        "degree": 1
+      }
+    ],
+    "edges": [
+      {
+        "fromId": "sch1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fromName": "Ada Lovelace",
+        "toId": "sch1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "toName": "Grace Hopper",
+        "weight": 5,
+        "years": [2016, 2018, 2021],
+        "supportingWorkIds": ["W-ada-grace-1", "W-ada-grace-2"]
+      }
+    ],
+    "truncated": false,
+    "timedOut": false,
+    "nextCursor": null,
+    "requestId": "req-aaaaaaaaaaaaaaaaaaaa",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+  },
+  "explainView": {
+    "queryId": "q-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "auditQueryId": "q-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "plan": {
+      "operation": "collaboration-counts",
+      "researcherNames": ["Ada Lovelace"],
+      "yearWindow": null,
+      "comparisonWindow": null,
+      "topic": null,
+      "venue": null,
+      "institution": null,
+      "rankingMetric": "publication-count",
+      "topK": 10,
+      "rejected": []
+    },
+    "planRendered": "operation: collaboration-counts\n",
+    "stages": ["plan", "resolve", "metrics", "evidence", "synthesis", "verify", "audit"],
+    "promptVersions": {
+      "planner": "phase-09-query-planner-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "modelVersions": {
+      "answerModel": "local-deterministic-answer-v1",
+      "embeddingModel": "local-deterministic-embedding-v1"
+    },
+    "evidenceIds": ["ev-0123456789abcdef"],
+    "scoreComponents": [{ "name": "evidence.deterministic", "value": 1 }],
+    "counters": { "evidence.items": 1, "claims.shown": 1 },
+    "verification": [
+      {
+        "claimId": "C1",
+        "outcome": "VERIFIED",
+        "reasons": ["every part of the claim is supported"],
+        "citedEvidenceIds": ["ev-0123456789abcdef"]
+      }
+    ],
+    "verificationStatus": "verified",
+    "removedClaimIds": [],
+    "weakenedClaimIds": [],
+    "abstained": false,
+    "auditPersisted": true,
+    "latencyMillis": 80,
+    "requestId": "req-aaaaaaaaaaaaaaaaaaaa",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+  },
+  "healthView": {
+    "status": "ready",
+    "checks": [
+      { "name": "configuration", "status": "ok" },
+      { "name": "workflow", "status": "ok" },
+      { "name": "workflow.circuit", "status": "closed" }
+    ],
+    "requestId": "req-aaaaaaaaaaaaaaaaaaaa",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+  },
+  "errorEnvelope": {
+    "error": {
+      "code": "UNAUTHORIZED",
+      "message": "a valid bearer token is required",
+      "requestId": "req-aaaaaaaaaaaaaaaaaaaa",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "details": []
+    }
+  }
+}

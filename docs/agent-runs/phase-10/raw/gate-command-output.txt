@@ -1,0 +1,35 @@
+command: bash scripts/build/check.sh
+run: gate-run-03 (final frozen tree)
+completed_utc: 2026-11-09T16:02:12.541Z
+exit: 0
+error_lines: 0
+marker: .github/.last-test-run status=PASS recorded_at=2026-11-09T16:02:12.541Z
+freshness: 0 tracked files newer than the marker excluding target/
+scala3_projects: core:3.3.9,hadoop:3.3.9,entityResolution:3.3.9,storage:3.3.9,rag:3.3.9,services:3.3.9,tests:3.3.9,root:3.3.9
+services_suites: services/Test 14 suites / 59 tests; services/Contract 1 suite / 5 tests
+full_log_bytes: 50418133
+full_log_sha256: dc3d39c3f9c2c16514b7ade21d058fbb04df88b25c0eb70db994df27b49c9805
+--- per-project totals (verbatim) ---
+[info] Passed: Total 253, Failed 0, Errors 0, Passed 253
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 25, Failed 0, Errors 0, Passed 23, Skipped 2
+[info] Passed: Total 201, Failed 0, Errors 0, Passed 201
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+[info] Passed: Total 87, Failed 0, Errors 0, Passed 87
+[info] Passed: Total 59, Failed 0, Errors 0, Passed 59
+[info] Passed: Total 221, Failed 0, Errors 0, Passed 221
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+--- footer (verbatim) ---
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+[info] markTestRun: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+[success] Total time: 191 s (0:03:11.0), completed Nov 9, 2026, 10:02:12 AM
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-09T16:02:12.541Z)
+GATE3_EXIT=0
