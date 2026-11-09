@@ -100,7 +100,7 @@ the tree was frozen for the final gate. Full detail is in `review-findings.md` a
 | Decision | **APPROVE WITH CONDITIONS** |
 | Signature | MN |
 | Date | 11/09/26 |
-| Accepted commit hash | *to be recorded by the human after reviewing the Phase 10 implementation commit* |
+| Accepted commit hash | cbd04f61da37bd5ff0d5f230d7b033b9487846df |
 
 ### Conditions
 
