@@ -1,17 +1,18 @@
 # Phase 9 human gate — runtime collaboration-analysis agents
 
-**Status: HUMAN DECISION RECORDED.** §6.1–§6.3 and §6.5 were completed **by the human architect** on
-11/08/26 (initials MN), selecting **APPROVE WITH CONDITIONS** (§6.1). §6.4 (accepted commit hash)
-remains blank by design: it records the commit that contains this signed decision, so it can only be
-filled after that commit exists.
+**Status: HUMAN DECISION RECORDED AND ACCEPTED.** §6.1–§6.3 and §6.5 were completed **by the human
+architect** on 11/08/26 (initials MN), selecting **APPROVE WITH CONDITIONS** (§6.1). §6.4 (accepted
+commit hash) was entered by the human on 11/09/26 as
+`948a4732790af6b6836fe8c65fef1d44906cf7d0`, the commit that contains this signed decision.
 
 Every statement in §1–§5, §7 and §8 is a factual agent-assembled record. It is not an approval. No
-agent signed, inferred or pre-filled any decision field; the signature in §6.5 is the human's.
+agent signed, inferred or pre-filled any decision field; the signature in §6.5 and the hash in §6.4 are
+the human's.
 
 Date prepared: 2026-11-08. Phase 8 is accepted **with conditions** (11/05/26, MN, accepted commit
 `feea562`). Baseline HEAD at Phase 9 start was `940c84f`, tree clean except the untracked
-`.vscode/tasks.json` that every prior phase excluded. **Nothing in Phase 9 has been committed or
-pushed**, and `origin/master` is still `4b4430d`.
+`.vscode/tasks.json` that every prior phase excluded. Phase 9 was committed locally at `948a473` on
+2026-11-08 and **has not been pushed**; `origin/master` remains `940c84f`.
 
 ---
 
@@ -198,7 +199,7 @@ sparkAnalytics 253, marker 2026-11-08T23:56:11Z, 0 stale files). All four round-
 
 ### 6.4 Commit acceptance
 
-- Accepted commit hash:
+- Accepted commit hash: 948a4732790af6b6836fe8c65fef1d44906cf7d0
 
 ### 6.5 Signature
 
@@ -216,8 +217,8 @@ Initials: MN Date:11/08/26
 - Review was performed in a separate session and context but with the **same `deepseek-flash` model
   family** as the implementation. This is **not** cross-model validation, and shared blind spots are
   possible.
-- Nothing is committed or pushed. No AWS resource was provisioned or modified. No destructive
-  operation was performed.
+- Nothing has been **pushed**. Phase 9 is committed locally at `948a473`; `origin/master` remains
+  `940c84f`. No AWS resource was provisioned or modified. No destructive operation was performed.
 - **The reviewer's Round 2 verdict remains REQUEST CHANGES.** That verdict is not overturned by this
   gate passing; the open items in §5 are what remains of it, and three of the reviewer's findings were
   refuted on evidence rather than fixed. This is recorded so the human can weigh it.
@@ -225,7 +226,7 @@ Initials: MN Date:11/08/26
 ## 8. Phase 8 provenance-file discrepancy — RESOLVED
 
 **Status: RESOLVED (Option A, restoration) — not by an agent.** `docs/agent-runs/phase-08/human-gate.md`
-is now **byte-identical to `HEAD`** (`940c84f`): `git diff` is empty, 210 lines, and the provenance note
+is **byte-identical to its committed content**: `git diff` is empty, 210 lines, and the provenance note
 is present. The three previously deleted lines were restored outside this session at
 `2026-11-08 20:39:08 -0600`.
 
@@ -256,17 +257,17 @@ shows why: its accepted hash needed a **follow-up commit** (`940c84f`) purely to
 |---|---|---|
 | 1 | Human completes §6.1–§6.3, §6.5 | **DONE** 11/08/26, initials MN |
 | 2 | Confirm the marker still describes the tree | **DONE** — `marker=2026-11-08T23:56:11.843Z`, 0 stale files |
-| 3 | Commit the signed gate together with the Phase 9 sources | **DONE** — authorized by the human architect on 2026-11-08 and executed with the scope they specified (Phase 9 sources, the measured Spark timeout adjustment, Phase 9 documentation; `.vscode/tasks.json` and `phase-12-prep/` excluded) |
-| 4 | Fill §6.4 with the resulting commit hash, then commit that record | **PENDING — human only.** The hash in §6.4 is entered by the human after they review and accept the commit. No agent has written it |
+| 3 | Commit the signed gate together with the Phase 9 sources | **DONE** — authorized by the human architect on 2026-11-08 and executed as `948a4732790af6b6836fe8c65fef1d44906cf7d0` with the scope they specified (Phase 9 sources, the measured Spark timeout adjustment, Phase 9 documentation; `.vscode/tasks.json` and `phase-12-prep/` excluded) |
+| 4 | Fill §6.4 with the resulting commit hash, then commit that record | **DONE** — entered by the human architect on 11/09/26 as `948a4732790af6b6836fe8c65fef1d44906cf7d0`, and recorded in this commit. No agent wrote the hash |
 | 5 | Resolve the §8 provenance decision (Option A restore or Option B amendment) | **DONE** — resolved by Option A restoration; file now byte-identical to `HEAD` (`940c84f`) |
 
 Step 3 required explicit authorization and was performed only after it was granted on 2026-11-08. Step 4
-is not agent-initiated at all: §6.4 is a human-only decision field and must not be pre-filled, which is
-exactly why it is still blank in the commit.
+was completed by the human alone: §6.4 is a human-only decision field, and no agent wrote, guessed or
+pre-filled it.
 
-**Why §6.4 cannot cite this commit from inside it.** A file cannot contain the hash of the commit that
-contains it. Phase 8 hit the identical constraint and resolved it with a follow-up commit (`940c84f`)
-that recorded the hash. The same follow-up is expected here, written by the human.
+**Why §6.4 could not cite the commit from inside it.** A file cannot contain the hash of the commit that
+contains it, so §6.4 stayed blank in `948a473` and was filled afterwards. Phase 8 hit the identical
+constraint and resolved it the same way, with a follow-up commit (`940c84f`) that recorded the hash.
 
 **Evidence integrity note for step 3.** Gate 07 remains valid for the current tree. If any source file
 under `build.sbt`, `project/`, `modules/`, `tests/`, `datasets/`, `infra/`, `experiments/` or `src/`
