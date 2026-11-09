@@ -1,0 +1,185 @@
+=== Phase 9 gate run 05 ===
+start_utc=2026-11-08T19:48:10.149Z
+git_head=940c84f31fb0077051530fc436f6456977652706
+git_head_short=940c84f
+loadavg=0.89 0.50 0.20
+cpus=10
+marker_before=recorded_at=2026-11-08T16:57:49.131Z
+spark_evidence_recorded_at=2026-11-08T16:54:18.237230436Z
+dirty_tracked=2
+spark_timeout=Duration(900
+
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] clearTestEvidence: removed any stale evidence at /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:15 PM
+[info] validateModuleGraph: declared edges: entityResolution->core[compile->compile], hadoop->core[compile->compile], rag->core[compile->compile], rag->storage[compile->compile], services->core[compile->compile], services->rag[compile->compile], services->storage[compile->compile], sparkAnalytics->core[compile->compile], sparkAnalytics->entityResolution[compile->compile], storage->core[compile->compile], tests->core[test->compile], tests->entityResolution[test->compile], tests->hadoop[test->compile], tests->rag[test->compile], tests->services[test->compile], tests->storage[test->compile]
+[info] validateModuleGraph: binary versions: core=2.12/3, entityResolution=2.12/3, hadoop=3, rag=3, root=3, services=3, sparkAnalytics=2.12, storage=3, tests=3
+[info] validateModuleGraph: declared edges, mappings and binary versions conform to the one-way policy.
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:15 PM
+[info] validateVersionLedger: plugin pin matches the ledger.
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:15 PM
+[info] validateContractConfiguration: /home/mngo/projects/ScholarChain/src/contract -> /home/mngo/projects/ScholarChain/target/scala-3.3.9/contract-classes, 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+[success] Total time: 1 s, completed Nov 8, 2026, 1:48:16 PM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 6 s, completed Nov 8, 2026, 1:48:21 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:21 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:22 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:22 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:22 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:22 PM
+[info] scalaLine: core scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=3.3.9 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:22 PM
+[success] Total time: 1 s, completed Nov 8, 2026, 1:48:23 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:23 PM
+[info] Setting Scala version to 2.12.21 on 4 projects.
+[info] Excluded 6 projects, run ++ 2.12.21 -v for more details.
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] scalaLine: core scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: entityResolution scalaVersion=2.12.21 crossScalaVersions=3.3.9, 2.12.21
+[info] scalaLine: hadoop scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: rag scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: root scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: services scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: sparkAnalytics scalaVersion=2.12.21 crossScalaVersions=2.12.21
+[info] scalaLine: storage scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: tests scalaVersion=3.3.9 crossScalaVersions=3.3.9
+[info] scalaLine: active compiler lines match the decided cross-build matrix (amendment 02 decision recorded; amendment text pending application).
+[info] scala212Evidence: core scala=2.12.21 sources=compile:14,test:7,contract:5 tests=unit:6,contract:4
+[info] scala212Evidence: entityResolution scala=2.12.21 sources=compile:24,test:18,contract:0 tests=unit:17,contract:0
+[info] scala212Evidence: sparkAnalytics scala=2.12.21 sources=compile:90,test:18,contract:0 tests=unit:14,contract:0
+[info] verifyScala212Line: 2.12 compiler line, Scala source counts and discovered tests are consistent.
+[success] Total time: 2 s, completed Nov 8, 2026, 1:48:25 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:25 PM
+[info] scala212Probe: generated /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/src_managed/main/dev/scholarchain/buildprobe/ScalacFlagProbe.scala with scalacOptions=-encoding utf-8 -deprecation -feature -unchecked -release 17 -Ywarn-value-discard
+[info] compiling 1 Scala source to /home/mngo/projects/ScholarChain/target/scala212-probe/target/scala-2.12/classes ...
+[info] done compiling
+[success] Total time: 2 s, completed Nov 8, 2026, 1:48:28 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:28 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:28 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:28 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:28 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:28 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:28 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:29 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:29 PM
+[success] Total time: 0 s, completed Nov 8, 2026, 1:48:29 PM
+SLF4J(W): Class path contains multiple SLF4J providers.
+SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServiceProvider@5dc7326f]
+SLF4J(W): Found provider [org.apache.logging.slf4j.SLF4JServiceProvider@60b356f0]
+SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@5dc7326f]
+13:48:30.352 [pool-1-thread-1] WARN  org.apache.spark.util.Utils -- Your hostname, hoang resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+13:48:30.355 [pool-1-thread-1] WARN  org.apache.spark.util.Utils -- Set SPARK_LOCAL_IP if you need to bind to another address
+13:48:30.529 [pool-1-thread-1] WARN  org.apache.hadoop.util.NativeCodeLoader -- Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Test run [36mdev.scholarchain.spark.ResearcherMetricsBuilderSpec[0m started
+[32mdev.scholarchain.spark.ResearcherMetricsBuilderSpec[0m: finished [90m65.677s[0m
+Test run [36mdev.scholarchain.spark.ResearcherMetricsBuilderSpec[0m finished: 0 failed, 0 ignored, 13 total [90m65.692s[0m
+13:50:00.706 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1016.8 KiB
+13:50:18.419 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.0 KiB
+13:50:18.641 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1678.1 KiB
+13:50:27.920 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.0 KiB
+13:50:28.070 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1244.6 KiB
+13:50:28.186 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1254.7 KiB
+13:50:28.273 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.4 KiB
+13:50:28.335 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:50:30.583 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:50:53.460 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1008.5 KiB
+13:51:03.805 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1202.7 KiB
+13:51:06.291 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1669.8 KiB
+13:51:17.857 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1202.7 KiB
+13:51:17.976 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1236.4 KiB
+13:51:18.059 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.4 KiB
+13:51:18.131 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1238.1 KiB
+13:51:18.196 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:52:47.991 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1017.1 KiB
+13:52:57.352 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+13:52:59.552 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1678.3 KiB
+13:53:11.080 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+13:53:11.200 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1244.9 KiB
+13:53:11.283 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1254.9 KiB
+13:53:11.357 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+13:53:11.425 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:53:13.110 [Executor task launch worker for task 2.0 in stage 21752.0 (TID 23768)] WARN  org.apache.spark.storage.BlockManager -- Block rdd_25504_2 already exists on this machine; not re-adding it
+13:53:13.644 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:53:31.058 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1008.8 KiB
+13:53:45.116 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+13:53:45.315 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1670.1 KiB
+13:53:53.111 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+13:53:53.229 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1236.6 KiB
+13:53:53.309 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+13:53:53.398 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1238.4 KiB
+13:53:53.463 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:54:37.087 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1017.1 KiB
+13:54:50.766 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+13:54:53.213 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1678.3 KiB
+13:55:01.938 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.2 KiB
+13:55:02.041 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1244.9 KiB
+13:55:02.108 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1254.9 KiB
+13:55:02.175 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+13:55:02.228 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:55:04.449 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:55:27.395 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1008.8 KiB
+13:55:41.106 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+13:55:41.261 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1670.1 KiB
+13:55:49.564 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1203.0 KiB
+13:55:49.661 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1236.6 KiB
+13:55:49.728 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.7 KiB
+13:55:49.791 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1238.4 KiB
+13:55:49.840 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+Test run [36mdev.scholarchain.spark.CommunityDetectionSpec[0m started
+[32mdev.scholarchain.spark.CommunityDetectionSpec[0m: finished [90m482.526s[0m
+Test run [36mdev.scholarchain.spark.CommunityDetectionSpec[0m finished: 0 failed, 0 ignored, 26 total [90m482.526s[0m
+13:58:04.317 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1016.8 KiB
+13:58:14.782 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.0 KiB
+13:58:17.146 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1678.1 KiB
+13:58:28.654 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1211.0 KiB
+13:58:28.760 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1244.6 KiB
+13:58:28.832 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1254.7 KiB
+13:58:28.901 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.4 KiB
+13:58:28.953 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:58:30.766 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+13:58:48.543 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1008.5 KiB
+13:59:02.361 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1202.7 KiB
+13:59:04.390 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1669.8 KiB
+13:59:13.420 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1202.7 KiB
+13:59:13.576 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1236.3 KiB
+13:59:13.678 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1246.4 KiB
+13:59:13.761 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1238.1 KiB
+13:59:13.843 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+14:00:07.192 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+14:00:08.656 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+14:00:17.659 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+14:00:19.300 [pool-1-thread-1] WARN  o.a.spark.sql.execution.CacheManager -- Asked to cache already cached data.
+Test run [36mdev.scholarchain.spark.BridgeDetectionSpec[0m started
+[32mdev.scholarchain.spark.BridgeDetectionSpec[0m: finished [90m268.488s[0m
+Test run [36mdev.scholarchain.spark.BridgeDetectionSpec[0m finished: 0 failed, 0 ignored, 47 total [90m268.488s[0m
+14:02:33.111 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler -- Broadcasting large task binary with size 1017.0 KiB
+scripts/build/check.sh: `sbt check` FAILED with exit code 143.
+scripts/build/check.sh: markers left UNTOUCHED (stale markers stay stale):
+  /home/mngo/projects/ScholarChain/.github/.last-test-run
+  /home/mngo/projects/ScholarChain/.claude/.last-test-run
+
+=== ABANDONED ===
+This run was stopped deliberately at 2026-11-08T20:02:42Z.
+Reason: the working tree was modified while this gate was executing (a test-comment
+accuracy fix in ClaimVerificationSpec, made after discovering that one of the R10
+regression tests did not actually discriminate). A gate whose tree changes mid-run is
+not trustworthy evidence, so the run was abandoned rather than reported.
+Its partial output is preserved above. The authoritative run is S-gate-run-06.

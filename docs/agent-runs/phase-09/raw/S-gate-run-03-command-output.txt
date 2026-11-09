@@ -1,0 +1,51 @@
+=== Phase 9 gate run 03 ===
+start_utc=2026-11-08T05:02:56.811Z
+git_head=940c84f31fb0077051530fc436f6456977652706
+git_head_short=940c84f
+loadavg=0.57 0.46 1.17
+cpus=10
+marker_before=recorded_at=2026-11-06T03:52:37.014Z
+spark_evidence_recorded_at=2026-11-06T03:49:32.980813613Z
+dirty_tracked=2
+spark_timeout=Duration(900
+
+scripts/build/check.sh: running `sbt check` in /home/mngo/projects/ScholarChain (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] welcome to sbt 1.13.0 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/mngo/projects/ScholarChain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12867 settings) ...
+[info] set current project to scholarchain (in build file:/home/mngo/projects/ScholarChain/)
+[info] clearTestEvidence: removed any stale evidence at /home/mngo/projects/ScholarChain/target/scala212-suite-evidence.txt
+[success] Total time: 0 s, completed Nov 7, 2026, 11:03:02 PM
+[info] validateModuleGraph: declared edges: entityResolution->core[compile->compile], hadoop->core[compile->compile], rag->core[compile->compile], rag->storage[compile->compile], services->core[compile->compile], services->rag[compile->compile], services->storage[compile->compile], sparkAnalytics->core[compile->compile], sparkAnalytics->entityResolution[compile->compile], storage->core[compile->compile], tests->core[test->compile], tests->entityResolution[test->compile], tests->hadoop[test->compile], tests->rag[test->compile], tests->services[test->compile], tests->storage[test->compile]
+[info] validateModuleGraph: binary versions: core=2.12/3, entityResolution=2.12/3, hadoop=3, rag=3, root=3, services=3, sparkAnalytics=2.12, storage=3, tests=3
+[info] validateModuleGraph: declared edges, mappings and binary versions conform to the one-way policy.
+[success] Total time: 0 s, completed Nov 7, 2026, 11:03:02 PM
+[info] validateVersionLedger: plugin pin matches the ledger.
+[success] Total time: 0 s, completed Nov 7, 2026, 11:03:02 PM
+[info] validateContractConfiguration: /home/mngo/projects/ScholarChain/src/contract -> /home/mngo/projects/ScholarChain/target/scala-3.3.9/contract-classes, 1 contract test(s) discovered: dev.scholarchain.build.BuildPolicyContractSpec
+[success] Total time: 1 s, completed Nov 7, 2026, 11:03:03 PM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain)...
+[info] scalafmt: Checking 2 Scala sources (/home/mngo/projects/ScholarChain)...
+[success] Total time: 3 s, completed Nov 7, 2026, 11:03:06 PM
+[success] Total time: 0 s, completed Nov 7, 2026, 11:03:06 PM
+[success] Total time: 0 s, completed Nov 7, 2026, 11:03:06 PM
+[success] Total time: 0 s, completed Nov 7, 2026, 11:03:06 PM
+[info] scalafmt: Checking 1 Scala sources (/home/mngo/projects/ScholarChain/modules/spark)...
+[warn] scalafmt: /home/mngo/projects/ScholarChain/modules/spark/src/test/scala/dev/scholarchain/spark/CommunityDetectionSpec.scala isn't formatted properly!
+[error] scalafmt: 1 files must be formatted (/home/mngo/projects/ScholarChain/modules/spark)
+[error] (sparkAnalytics / Test / scalafmtCheck) scalafmt: 1 files must be formatted (/home/mngo/projects/ScholarChain/modules/spark)
+[error] Total time: 0 s, completed Nov 7, 2026, 11:03:07 PM
+scripts/build/check.sh: `sbt check` FAILED with exit code 1.
+scripts/build/check.sh: markers left UNTOUCHED (stale markers stay stale):
+  /home/mngo/projects/ScholarChain/.github/.last-test-run
+  /home/mngo/projects/ScholarChain/.claude/.last-test-run
+
+=== end ===
+end_utc=2026-11-08T05:03:07.453Z
+wall_seconds=11
+EXIT_CODE=1
+marker_after=recorded_at=2026-11-06T03:52:37.014Z
+spark_evidence_recorded_at=2026-11-06T03:49:32.980813613Z
+error_lines=3

@@ -37,9 +37,22 @@ class CommunityDetectionSpec extends SparkSuite {
     * twice — once at 3 partitions and once at 5 — and each build runs label propagation to a fixed
     * point in both identity scopes, so 30 seconds is not a real bound for it. The value is stated
     * here rather than in the shared base class, because it is this suite's cost, not Spark's.
+    *
+    * The budget is 900 seconds (3.7x the measurement) and is not arbitrary. On a quiet host on
+    * 2026-11-07 the slowest test, "the assignment does not depend on the partition count", took
+    * 242.53 seconds, leaving only 19% headroom under the previous 300-second budget. That is far
+    * too tight: the original gate failure was host contention — two orphaned JVMs from a deleted
+    * debug probe burned two cores for 19 hours — not a defective test, so the budget must absorb
+    * background load rather than be trimmed to the happy-path cost. A 300-second budget was never a
+    * build-level setting (no such MUnit setting exists in sbt and it would be silently ignored);
+    * the bound is genuinely this suite's, so it stays test-file-local.
+    *
+    * Evidence: `docs/agent-runs/phase-09/raw/S-spark-community-detection-focused.log` and
+    * `modules/spark/target/test-reports/TEST-dev.scholarchain.spark.CommunityDetectionSpec.xml`
+    * (26/26 passed, suite 371s, wall 538s).
     */
   override def munitTimeout: scala.concurrent.duration.Duration =
-    scala.concurrent.duration.Duration(300, scala.concurrent.duration.SECONDS)
+    scala.concurrent.duration.Duration(900, scala.concurrent.duration.SECONDS)
 
   private val SampleLimit: Int = 64
 
