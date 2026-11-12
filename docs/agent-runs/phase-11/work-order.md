@@ -1,5 +1,10 @@
 # Phase 11 work order — integration, adversarial testing, and AWS readiness
 
+> **SUPERSEDED (provider choice) 2026-11-12 (human decision):** the AI providers are now **Voyage AI**
+> (`voyage-4-lite`) for embeddings and **DeepSeek Flash** for answer synthesis. **Bedrock/Titan is
+> removed.** References to Bedrock below record the original Phase 11 plan; the authoritative current
+> state is `aws-readiness-matrix.md` and `phase-12-handoff.md`.
+
 Prepared by the orchestrator, 2026-11-12, from the human request that opened Phase 11 and from
 `README.md` §"Phase 11: adversarial testing and full repository review" (lines 1660–1740). This is a
 planning and ordering record. It is **not** a gate, **not** an approval, and **not** evidence that

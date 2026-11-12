@@ -29,7 +29,7 @@ Legend — component provenance:
 - **No end-to-end data ingestion is claimed.** The Parquet→row-level boundary remains unsupported
   until the Dependency D decision is authorised (`parquet-ingestion-analysis.md`). No test asserts
   ingestion of a real dataset.
-- **No AWS integration is claimed.** No test contacts Neptune, S3 Vectors, Bedrock, DynamoDB or S3.
+- **No AWS integration is claimed.** No test contacts Neptune, S3 Vectors, Voyage AI, DeepSeek, DynamoDB or S3.
 
 ## Gaps and observations
 

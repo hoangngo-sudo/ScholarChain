@@ -27,7 +27,7 @@ no `modules/rag/**` file.
 | 2 | Production security pending (TLS, service-to-service auth) | Pending. No TLS/server-to-server auth added. | `infra-engineer` / Phase 12 |
 | 3 | Known limitations acknowledged (graph depth 1, local fixtures) | Holds; depth-1 bound exercised (I7). | `integration-test-matrix.md` |
 | 4 | Concurrency and scaling need cloud validation | Pending; local A8 tests do not establish cloud scaling. | Phase 14/15 |
-| 5 | AWS integrations incomplete (Neptune, S3 Vectors, Bedrock, ingestion, architecture decisions) | Pending; adapter status in `aws-readiness-matrix.md`; decisions E/F proposed. | `storage-engineer`, `rag-engineer`, human |
+| 5 | AWS integrations incomplete (Neptune, S3 Vectors, embeddings/synthesis providers, ingestion, architecture decisions) | Pending; adapter status in `aws-readiness-matrix.md`; providers changed to Voyage AI/DeepSeek 2026-11-12 (was Bedrock); decisions D/E/F decided. | `storage-engineer`, `rag-engineer`, human |
 | 6 | ≥10,000 live vectors PENDING — NOT SATISFIED | Still PENDING — NOT SATISFIED; only prep done (`vector-ingestion-prep.md`). | `experiment-engineer`, live pilot |
 | 7 | Review findings remain traceable | New Phase 11 review in `reviews/`; Phase 10 findings in `phase-10/review-findings.md`. | orchestrator |
 | 8 | No cloud deployment authorization | Holds. No AWS resource created or called. | this phase |

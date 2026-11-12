@@ -6,8 +6,8 @@ evidence a future authorised live run must capture. It does **not** claim the re
 
 ## 1. Why it cannot be satisfied in Phase 11
 
-- No real `VectorIndexRuntime` exists (`aws-readiness-matrix.md` Dependency B) and no live Bedrock
-  embedding model exists (Dependency C).
+- No real `VectorIndexRuntime` exists (`aws-readiness-matrix.md` Dependency B) and no live Voyage AI
+  embedding client exists (Dependency C).
 - Phase 11 is forbidden to make live AWS calls.
 - A local fake count is not evidence of a live stored-vector count.
 
@@ -17,8 +17,9 @@ evidence a future authorised live run must capture. It does **not** claim the re
    (`semantic-researcher-profile`, `semantic-work-summary`) from the Phase 6 export; document the
    exact `runId`/`version` and the source row count. The target is ≥ 10,000 vectors (or an
    instructor-approved smaller bound — a human decision, DR-11).
-2. **Embed.** Render each document with the Phase 8 renderers, embed with the Bedrock
-   `amazon.titan-embed-text-v2:0` model (dimension 1024), record `modelVersion` and `textHash` on
+2. **Embed.** Render each document with the Phase 8 renderers, embed with **Voyage AI
+   `voyage-4-lite`** at the pinned `output_dimension` (recommended 1024; 256 if approved), record
+   `modelVersion` and `textHash` on
    every vector (the content-hash ledger prevents re-embedding unchanged text).
 3. **Batch & retry.** Batch size within `StorageConfig.batchSize` (policy `[1,100]`); retry only on
    transient `StorageError.BackendUnavailable`, with the existing exponential backoff in

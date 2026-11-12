@@ -4,22 +4,31 @@ Assembled by the orchestrator, 2026-11-12. Describes the **application requireme
 Terraform must satisfy. It authors no Terraform and applies nothing. Grounded in
 `phase-12-prep/aws-readiness-plan.md`; `file:line` citations there remain authoritative.
 
+> **SUPERSEDED 2026-11-12 (human decision):** answer synthesis uses **DeepSeek Flash** and text
+> embeddings use **Voyage AI** (`voyage-4-lite`). **Bedrock/Titan is removed** — no Bedrock model
+> access, quota, adapter or IAM role. AWS still hosts storage, graph, vector, compute and networking;
+> DeepSeek and Voyage are external HTTPS providers reached over controlled egress with API keys held
+> in Secrets Manager.
+
 ## 1. Network (VPC, subnets, SGs)
 
 - One VPC, ≥ 2 private subnets in different AZs; public subnets only for approved ingress.
 - Neptune DB subnet group across the private subnets; SG allowing the runner on
   `SCHOLARCHAIN_NEPTUNE_PORT`; no public endpoint.
 - EMR in private subnets; S3 via gateway endpoint (preferred) or NAT.
-- ECS Fargate runner in private subnets with egress to S3, DynamoDB, Bedrock, S3 Vectors, Neptune.
+- ECS Fargate runner in private subnets with egress to S3, DynamoDB, S3 Vectors, Neptune, and the
+  external AI providers over HTTPS (`api.voyageai.com:443`, `api.deepseek.com:443`). No inbound
+  public access to the runner; outbound is restricted to the allow-listed endpoints.
 - One SG per function, least privilege, no `0.0.0.0/0` ingress.
 
 ## 2. IAM (least privilege)
 
 Roles by function (see plan §5.2): `s3-loader`, `dynamo-writer`, `neptune-loader`
-(includes `s3:Get*/List*` on the loader input bucket), `s3vectors-writer`, `bedrock-invoker`
-(`bedrock:InvokeModel` on `amazon.titan-embed-text-v2:0`), `emr-job` + `emr-service`. Exact S3
-Vectors IAM action names must be **VERIFIED** against current AWS IAM docs before authoring; no
-wildcards copied from this handoff.
+(includes `s3:Get*/List*` on the loader input bucket), `s3vectors-writer`, `emr-job` + `emr-service`.
+**No `bedrock-invoker` role** — Bedrock is removed (2026-11-12). Voyage AI and DeepSeek Flash
+credentials are **external API keys**, not AWS IAM: store them in AWS Secrets Manager and inject at
+runtime; they grant no AWS permission. Exact S3 Vectors IAM action names must be **VERIFIED** against
+current AWS IAM docs before authoring; no wildcards copied from this handoff.
 
 ## 3. Storage layout (S3)
 
@@ -31,7 +40,9 @@ wildcards copied from this handoff.
   versioning for provenance prefixes, lifecycle for `graph/` and `logs/`.
 - One **S3 Vectors vector bucket** with five indexes (`aws_s3vectors_*` resource names to be
   **VERIFIED**): `researcher-profile-v1`, `collaboration-community-v1`, `paper-abstract-v1`,
-  `collaboration-path-v1`, `topic-institution-summary-v1`, metric `cosine`, dimension 1024.
+  `collaboration-path-v1`, `topic-institution-summary-v1`, metric `cosine`, dimension = **1024**
+  (decided 2026-11-12: the `voyage-4-lite` default and the existing five-index dimension — see
+  `aws-readiness-matrix.md` dimension decision).
 
 ## 4. DynamoDB
 
@@ -47,11 +58,18 @@ Bulk loader needs S3 read on the CSV bucket/prefix. **Dependency F** (`DERIVED_F
 **decided (C1 `SourceRecord` vertex)**; implement the `NeptuneSchema` amendment before loading that
 relationship; see `derived-from-schema-decision.md`.
 
-## 6. Bedrock
+## 6. External AI providers (Voyage AI + DeepSeek Flash)
 
-Model access for `amazon.titan-embed-text-v2:0` in the target region must be requested and approved
-before any live embedding; the invoker role gets `bedrock:InvokeModel` on that model only. Pricing
-and quota checks are a human/budget decision.
+- **Voyage AI** (`voyage-4-lite`) supplies text embeddings via `POST /v1/embeddings`; the request sets
+  an explicit `output_dimension` (see dimension decision) and `input_type`. The API key lives in
+  Secrets Manager and is injected at runtime; it is never in Terraform source, state, logs or images.
+- **DeepSeek Flash** supplies answer synthesis via its chat API; the Phase 9 `ClaimVerificationAgent`
+  still verifies every numeric/descriptive claim against the evidence bundle, so synthesis cannot
+  produce an unverified claim. API key handled the same way.
+- Both clients use the JDK `HttpClient` + `uPickle` (no new dependency). Required: outbound egress on
+  `:443`, request timeouts, bounded retry on 429/5xx, and no API key in error bodies or logs.
+- Pricing and quota are **external** (not AWS Bedrock): confirm current Voyage and DeepSeek pricing; all
+  spend counts toward the **$25 total ceiling** (§9).
 
 ## 7. ECS / ECR & deployment
 
@@ -72,14 +90,18 @@ only with handled failure.
 
 - Tags: `Project=ScholarChain`, `Phase=12`, `Run=<runId>`, `Owner=<human>`.
 - CloudWatch logs for services/EMR/loader; no secrets in logs.
-- AWS Budget with human-set thresholds; top cost drivers Neptune hours, EMR hours, Bedrock tokens.
+- Budget: the approved **$25 total ceiling** covers **AWS + DeepSeek + Voyage together**. Top cost
+  drivers: Neptune hours, EMR hours, Voyage embedding tokens (at the 10,000-vector scale), and DeepSeek
+  synthesis tokens. Use an AWS Budget plus provider-side spend alerts; thresholds are human-set.
 
 ## 10. Environment variables & secrets (application contract)
 
 Required env keys (from `scholarchain-config.conf`): the four `SCHOLARCHAIN_*_BUCKET` values (or the
 resolved single bucket + prefixes), `SCHOLARCHAIN_NEPTUNE_ENDPOINT`, `SCHOLARCHAIN_NEPTUNE_PORT`,
 region, DynamoDB table names, S3 Vectors bucket/index names, the API bearer token (from Secrets
-Manager), and the Bedrock model id. No secret value is written in Terraform.
+Manager), the **Voyage API key** and model id (`voyage-4-lite`) + `output_dimension`, and the
+**DeepSeek API key** and model id (DeepSeek Flash). No secret value is written in Terraform; API
+keys are Secrets Manager references by ARN only.
 
 ## 11. Blocking application items before `terraform plan` review
 
@@ -87,7 +109,10 @@ Manager), and the Bedrock model id. No secret value is written in Terraform.
 - Dependency E — **decided** (four buckets + explicit six-prefix map; S3 Vectors vector bucket separate).
 - Dependency F — **decided** (C1 `SourceRecord` vertex); implement the schema amendment before loading
   that relationship.
-- Dependencies A/B/C adapters implemented before the live tests that need them.
+- Storage adapters A (Neptune) and B (S3 Vectors) implemented before the live tests that need them.
+- Adapter C (Voyage AI embeddings) and H (DeepSeek Flash synthesis) implemented and locally tested.
+- The embedding dimension is decided and pinned consistently across the five indexes, stored vectors
+  and queries.
 
 ## 12. Out of scope for Phase 11
 

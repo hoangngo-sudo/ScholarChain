@@ -76,7 +76,7 @@ tests and no gate; its verdict is a static reading, and it disclosed the same-mo
 | Decision | **APPROVE WITH CONDITIONS** |
 | Signature | MN |
 | Date | 11/12/26 |
-| Accepted commit hash |  |
+| Accepted commit hash | d4ccb0104affee616c1d70aa1f76cac9e4a26261 |
 
 ### Conditions
 
@@ -134,11 +134,17 @@ I therefore approve Phase 11 with conditions, without granting cloud deployment 
 |---|---|
 | A Real Neptune runtime | DESIGN COMPLETE — AWAITING IMPLEMENTATION |
 | B Real S3 Vectors runtime | DESIGN COMPLETE — AWAITING IMPLEMENTATION |
-| C Bedrock embeddings | DESIGN COMPLETE — AWAITING IMPLEMENTATION |
+| C Embeddings (Voyage AI `voyage-4-lite`) | DECIDED — AWAITING IMPLEMENTATION (replaces Bedrock, 2026-11-12) |
+| H Answer synthesis (DeepSeek Flash) | DECIDED — AWAITING IMPLEMENTATION (2026-11-12) |
 | D Parquet → row-level | DECIDED — AWAITING IMPLEMENTATION (Option A) |
 | E S3 bucket architecture | DECIDED — AWAITING TERRAFORM AUTHORING (4 buckets + prefix map) |
 | F `DERIVED_FROM` target model | DECIDED — AWAITING SCHEMA AMENDMENT (C1 `SourceRecord`) |
 | G ≥ 10,000 live vectors | PENDING — NOT SATISFIED |
+
+> **Post-signature note (2026-11-12):** the human architect changed the AI providers to **Voyage AI**
+> (embeddings, `voyage-4-lite`) and **DeepSeek Flash** (answer synthesis); **Bedrock is removed**. §6
+> condition 3's wording ("Bedrock embedding client") is superseded by this decision; the signed §6
+> text is preserved as the historical record. See `aws-readiness-matrix.md` and `phase-12-handoff.md`.
 
 ## 9. What was not done
 
