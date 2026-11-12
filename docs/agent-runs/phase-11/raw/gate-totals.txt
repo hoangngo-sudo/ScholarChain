@@ -1,0 +1,15 @@
+[info] Passed: Total 253, Failed 0, Errors 0, Passed 253
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 88, Failed 0, Errors 0, Passed 88
+[info] Passed: Total 25, Failed 0, Errors 0, Passed 23, Skipped 2
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 201, Failed 0, Errors 0, Passed 201
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+[info] Passed: Total 221, Failed 0, Errors 0, Passed 221
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+[info] Passed: Total 59, Failed 0, Errors 0, Passed 59
+[info] Passed: Total 103, Failed 0, Errors 0, Passed 103
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-12T16:51:01.311Z)
