@@ -2,9 +2,10 @@
 
 **HUMAN DECISION: APPROVE WITH CONDITIONS — signed by the human architect (MN) on 11/12/26.**
 Sections §1–§5 and §7–§9 are agent-assembled factual records. Section §6 records the decision,
-conditions and rationale as provided by the human architect, including the signature and date entered
-by the human. The **accepted commit hash remains blank** and will be recorded only after the Phase 11
-implementation commit is created and reviewed (condition 8).
+conditions and rationale as provided by the human architect, including the signature, date and accepted
+commit hash entered by the human. The accepted commit hash
+`d4ccb0104affee616c1d70aa1f76cac9e4a26261` records the Phase 11 implementation commit
+(`feat(phase-11): add integration and adversarial tests and AWS readiness analysis`).
 
 Date prepared: 2026-11-12. Phase 10 is accepted at `cbd04f61da37bd5ff0d5f230d7b033b9487846df`
 (hash record `be8a744`). Phase 11 is local-only and **has not been pushed**; `origin/master` remains
@@ -49,8 +50,10 @@ Date prepared: 2026-11-12. Phase 10 is accepted at `cbd04f61da37bd5ff0d5f230d7b0
 
 - 16 new Phase 11 tests under `tests/src/test/scala/dev/scholarchain/tests/phase11/` (16 passed in
   focused runs; see `raw/focused-test-reports/`).
-- AWS dependencies A–G classified; no AWS adapter implemented (A/B/C DESIGN COMPLETE); D/E/F **DECIDED**
-  by the human architect on 2026-11-12 (implementation pending); G PENDING — NOT SATISFIED.
+- AWS dependencies A–H classified; no adapter implemented (A/B DESIGN COMPLETE — AWAITING
+  IMPLEMENTATION); C (Voyage AI embeddings) and H (DeepSeek Flash synthesis) DECIDED (2026-11-12);
+  D/E/F DECIDED by the human architect on 2026-11-12 (implementation pending); G PENDING — NOT
+  SATISFIED.
 - No production source, build definition, or version ledger change.
 
 ## 4. Gate criteria
@@ -150,6 +153,6 @@ I therefore approve Phase 11 with conditions, without granting cloud deployment 
 
 - No commit, push, amend, reset, rebase or history rewrite.
 - No AWS resource provisioned; no live AWS call; no Terraform; no deployment.
-- The human architect signed §6 (signature **MN**, date **11/12/26**). The accepted commit hash
-  remains blank until the Phase 11 implementation commit exists and is reviewed (condition 8); it is
-  recorded in a follow-up, documentation-only commit.
+- The human architect signed §6 (signature **MN**, date **11/12/26**) and recorded the accepted commit
+  hash `d4ccb0104affee616c1d70aa1f76cac9e4a26261` (the Phase 11 implementation commit). The follow-up
+  documentation-only commit `c670426` changed no buildable source, so gate freshness remains 0.
