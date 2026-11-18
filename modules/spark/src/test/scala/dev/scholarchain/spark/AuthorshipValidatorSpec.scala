@@ -105,7 +105,8 @@ class AuthorshipValidatorSpec extends SparkSuite {
       memberCount = 1,
       memberMentionIds = Seq(Phase6Fixture.MentionFour),
       clusterPolicyVersion = "s1-fixture-policy",
-      window = Phase6Fixture.Window
+      window = Phase6Fixture.Window,
+      displayName = None
     )
     val researchers = tables.researchers.union(
       session.createDataFrame(
@@ -173,7 +174,8 @@ class AuthorshipValidatorSpec extends SparkSuite {
       memberCount = 1,
       memberMentionIds = Seq(Phase6Fixture.MentionFour),
       clusterPolicyVersion = "s1-fixture-policy",
-      window = Phase6Fixture.Window
+      window = Phase6Fixture.Window,
+      displayName = None
     )
     val broken = tables.copy(
       researcherNodes = tables.researcherNodes.union(researcherFrame(unknown))

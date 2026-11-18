@@ -217,6 +217,11 @@ object GraphExporter {
 
     // ---- Nodes and edges ------------------------------------------------------------------
     inputs.tables.foreach { tables =>
+      // `researcher-nodes` is written from its canonical frame, so the Parquet schema is exactly
+      // `CanonicalSchemas.Researcher`. The derived `displayName` column is therefore exported with
+      // it, appended after `windowStartYear`/`windowEndYear`; every pre-existing column keeps its
+      // position. It is nullable: `null` means the node's mentions carried no usable name and a
+      // consumer must render an omission, not a placeholder.
       writeOne("all", "researcher-nodes", Some(tables.researcherNodes), Vector("identityId"))
       // `works` is exported. It was declared absent while `CanonicalSchemas.Work` projected
       // `sourceRecordId` twice (`COLUMN_ALREADY_EXISTS`); the schema now projects it once, keeping

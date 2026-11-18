@@ -1,0 +1,132 @@
+# Cost and safety (README Phase 12 items 1 and 13; decision D3).
+#
+# One monthly COST budget at the ratified ceiling, alerting only, and one SNS
+# topic that carries the alerts.
+#
+# ---------------------------------------------------------------------------
+# D3 AS RATIFIED (2026-11-17, MN): "measured gross of credits
+# (`CostTypes.IncludeCredit = false`, `IncludeRefund = false` - both default to
+# `true`)".
+#
+# Both of those fields default to TRUE. Omitting them does not produce a
+# neutral budget: it produces a NET-OF-CREDITS budget, which a credit balance
+# can hold at $0 while real consumption runs. That is the exact failure the
+# ruling exists to prevent, and it fails silently - the budget simply never
+# fires. So the `cost_types` block below sets both to false EXPLICITLY, and
+# every other field is written out at its documented default rather than
+# omitted. The documented defaults (provider docs for hashicorp/aws 6.73.0,
+# `aws_budgets_budget`, cost_types block; matching the AWS Budgets CostTypes
+# API) are:
+#
+#   include_credit             = true    <- overridden to false (D3)
+#   include_discount           = true
+#   include_other_subscription = true
+#   include_recurring          = true
+#   include_refund             = true    <- overridden to false (D3)
+#   include_subscription       = true
+#   include_support            = true
+#   include_tax                = true
+#   include_upfront            = true
+#   use_amortized              = false
+#   use_blended                = false
+#
+# Writing all eleven out removes any dependence on how a provider version
+# happens to apply block defaults: the two fields that must be false are false,
+# and the nine that must stay at their defaults are visibly at their defaults.
+# ---------------------------------------------------------------------------
+#
+# SEMANTICS (binding, D3): the $25 ceiling is CUMULATIVE project consumption
+# across AWS, Voyage and DeepSeek, including credit-covered usage and prior
+# project spending. This monthly budget is MONITORING ONLY. It is not
+# permission to spend another $25 each month, and it cannot see Voyage or
+# DeepSeek spend at all - those are tracked in the human-maintained spend
+# ledger.
+#
+# NO AUTOMATIC ACTION: the budget has no budget-action resource attached. It
+# notifies; it never stops, detaches or deletes anything. Automatic action on a
+# budget could destroy evidence or interrupt a test window mid-run.
+#
+# NOTIFICATION ADDRESS: the notification targets an SNS topic created here, so
+# no email address has to be known at plan time and `plan` is never blocked on
+# one. Subscribing a human to that topic is a documented human step (either set
+# `notification_email`, which creates the subscription and requires the human to
+# confirm the AWS email, or run `aws sns subscribe` once). No address is
+# invented.
+#
+# Resource arguments verified 2026-11-17 against the installed
+# hashicorp/aws 6.73.0 schema (`terraform providers schema -json`):
+#   aws_budgets_budget: budget_type (required), time_unit (required), name,
+#   limit_amount, limit_unit, cost_types { 11 optional bools }, notification
+#   (set) { comparison_operator, threshold, threshold_type, notification_type
+#   (required), subscriber_sns_topic_arns, subscriber_email_addresses }, tags.
+#   aws_sns_topic: name, tags.
+#   aws_sns_topic_subscription: topic_arn (required), protocol (required),
+#   endpoint (required).
+
+resource "aws_sns_topic" "alerts" {
+  name = "${var.name_prefix}-cost-and-alarm-alerts"
+
+  # No CMK. SNS encryption with the data-lake key would need a key-policy
+  # statement for the SNS service principal that modules/kms does not author;
+  # the topic carries budget amounts and CloudWatch alarm names only, no secret.
+  tags = {
+    Name     = "${var.name_prefix}-cost-and-alarm-alerts"
+    Function = "alerts"
+  }
+}
+
+resource "aws_budgets_budget" "monthly" {
+  name = "${var.name_prefix}-monthly"
+
+  # D3 ratified a COST budget with a monthly time unit and a USD limit. The cost
+  # type is a literal, not a variable: a usage or RI budget would not express
+  # the ceiling the ruling is about.
+  budget_type = "COST"
+  time_unit   = "MONTHLY"
+
+  limit_amount = tostring(var.budget_thresholds.monthly_limit_usd)
+  limit_unit   = "USD"
+
+  # See the header. include_credit and include_refund MUST be false: their
+  # documented default is true, which would make this a net-of-credits budget.
+  cost_types {
+    include_credit             = false
+    include_discount           = true
+    include_other_subscription = true
+    include_recurring          = true
+    include_refund             = false
+    include_subscription       = true
+    include_support            = true
+    include_tax                = true
+    include_upfront            = true
+    use_amortized              = false
+    use_blended                = false
+  }
+
+  # One ACTUAL-spend notification per ratified threshold ([10, 20]). ACTUAL, not
+  # FORECASTED: the ratified variable is a single threshold list with no
+  # actual/forecasted distinction, and the 2026-11-17 record explicitly declined
+  # to add a second list. Alerts only; no action.
+  dynamic "notification" {
+    for_each = toset(var.budget_thresholds.alert_thresholds_usd)
+
+    content {
+      comparison_operator       = "GREATER_THAN"
+      threshold                 = notification.value
+      threshold_type            = "ABSOLUTE_VALUE"
+      notification_type         = "ACTUAL"
+      subscriber_sns_topic_arns = [aws_sns_topic.alerts.arn]
+    }
+  }
+}
+
+# Optional email subscription. Created only when an address is supplied, so no
+# invented address and no plan-time unknown. AWS emails a confirmation link that
+# a human must click; Terraform cannot do that step.
+resource "aws_sns_topic_subscription" "budget_email" {
+  for_each = var.notification_email == null ? toset([]) : toset([var.notification_email])
+
+  topic_arn = aws_sns_topic.alerts.arn
+  protocol  = "email"
+  endpoint  = each.value
+}

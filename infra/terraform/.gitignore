@@ -1,0 +1,15 @@
+# These ignore rules are PERMANENT, not authoring-only. The bootstrap root
+# (bootstrap/) always keeps local state - it creates the bucket that every other
+# root uses as its backend - so a state file legitimately exists at
+# bootstrap/terraform.tfstate after the human-gated apply. State, plans and
+# variable files are never committed; only the example file is tracked.
+# Patterns without a leading slash apply at every depth, so they cover
+# bootstrap/ too, which is why that directory has no .gitignore of its own.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!terraform.tfvars.example
+crash.log
+crash.*.log

@@ -1,8 +1,10 @@
 package dev.scholarchain.spark.io
 
+import org.apache.spark.HashPartitioner
 import org.apache.spark.sql.DataFrame
 import org.apache.spark.sql.functions.asc
 import org.apache.spark.sql.functions.col
+import org.apache.spark.storage.StorageLevel
 
 /** A bounded Parquet writer.
   *
@@ -40,6 +42,17 @@ object ParquetSink {
 
   /** Write `frame` to `path`, sorted by `orderBy` into `partitionCount` files.
     *
+    * The write has two sinks. Parquet remains authoritative; beside each Parquet part this also
+    * writes an NDJSON sibling through [[NdjsonSink]], which is the row-level format the service
+    * read ports consume. The sibling is additive: no Parquet part name, `_SUCCESS` marker or
+    * manifest row changes.
+    *
+    * The prepared frame is persisted before the first write so both sinks read the same cached
+    * partitions. That is what makes NDJSON part `i` the same row set as Parquet part `i` rather
+    * than merely the same count, and it is released again before this method returns. Rows are
+    * dealt onto the parts by their position in the frame, so the part sizes differ by at most one
+    * and no part is empty while the frame holds at least `partitionCount` rows.
+    *
     * @param frame
     *   the frame to write. It is the caller's responsibility to have bounded it
     * @param path
@@ -74,17 +87,56 @@ object ParquetSink {
       )
     )
 
-    // `sortWithinPartitions` after an explicit `repartition`, NOT `orderBy`: a global `orderBy`
-    // adds its own range shuffle, which produces a different number of partitions than the caller
-    // asked for. The manifest then claims a file count the directory does not have. Sorting inside
-    // the requested partitions makes the file count exactly `partitionCount` while keeping the rows
-    // of each file in a stable order.
-    frame
-      .repartition(partitionCount)
+    // Rows are dealt onto the parts by position, NOT with `frame.repartition(partitionCount)`.
+    // Spark's round-robin shuffle keeps one bucket counter per shuffle-map task, seeded from that
+    // task's partition id, and advances it once per row (`ShuffleExchangeExec`
+    // `prepareShuffleDependency`). A task that holds a single row therefore contributes that row to
+    // whichever part its own seed names, so a frame whose tasks each hold one row can put every row
+    // in one part and leave the rest empty. Those empty parts then carry empty NDJSON siblings,
+    // which is the one thing this pairing cannot have.
+    //
+    // `sortWithinPartitions`, NOT a global `orderBy`: the ordering keys are not guaranteed unique,
+    // and a global sort adds its own range shuffle whose partition count the caller cannot control.
+    // Sorting inside the dealt partitions keeps the file count exactly `partitionCount` while
+    // keeping the rows of each file in a stable order.
+    val prepared = dealOntoPartitions(frame, partitionCount)
       .sortWithinPartitions(orderBy.map(asc): _*)
-      .write
-      .mode(mode)
-      .parquet(path)
+
+    prepared.persist(StorageLevel.MEMORY_AND_DISK)
+    try {
+      prepared.write
+        .mode(mode)
+        .parquet(path)
+      NdjsonSink.writeSiblings(prepared, path)
+    } finally {
+      prepared.unpersist(blocking = false)
+      ()
+    }
+  }
+
+  /** Deal `frame`'s rows onto exactly `partitionCount` partitions, one row at a time.
+    *
+    * The row at position `i` of the frame goes to partition `i % partitionCount`, so the part sizes
+    * differ by at most one and every part is non-empty as soon as the frame holds at least
+    * `partitionCount` rows. `HashPartitioner` is exact here rather than hashed: an `Int`'s hash
+    * code is its own value, so bucket `b` is always placed on partition `b`. `zipWithIndex`
+    * measures only the number of rows per partition on the driver, so no row is collected and the
+    * rows stay distributed.
+    *
+    * @param frame
+    *   the frame to redistribute. Its schema and column order are kept
+    * @param partitionCount
+    *   the exact number of partitions to produce
+    * @return
+    *   a frame with `partitionCount` partitions holding the same rows
+    */
+  private def dealOntoPartitions(frame: DataFrame, partitionCount: Int): DataFrame = {
+    val dealt = frame.rdd
+      .zipWithIndex()
+      .map { case (row, position) => ((position % partitionCount).toInt, row) }
+      .partitionBy(new HashPartitioner(partitionCount))
+      .values
+    frame.sparkSession.createDataFrame(dealt, frame.schema)
   }
 
   /** The number of Parquet data files actually written under `path`.

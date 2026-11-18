@@ -65,6 +65,45 @@ class CanonicalTablesBuilderSpec extends SparkSuite {
     assertEquals(tables.counters.claimedMentions, 3L)
   }
 
+  test("the display name is derived from the most frequent mention name") {
+    // Fixture mentions: "alice example" twice (M1, M3) and "alice e example" once (M2), so the
+    // resolved node's name is the majority spelling, not an id and not a placeholder.
+    val researcher = tables.researchers.take(1)(0)
+    assertEquals(researcher.getAs[String]("displayName"), "Alice Example")
+    // A provisional node represents one mention, so it carries that mention's own name.
+    val provisional = tables.provisionalResearchers.take(1)(0)
+    assertEquals(provisional.getAs[String]("displayName"), "Bob Example")
+  }
+
+  test("a tie between equally frequent names is broken deterministically") {
+    // Both mentions are seen once, so frequency cannot decide. The rule is the lexicographically
+    // smallest normalised name, which makes the outcome independent of partition order.
+    val scenario = inMemoryTables(
+      mentions = Vector("r1a-m1", "r1a-m2"),
+      clusters = Vector(
+        cluster("r1a-c1", Some("r1a-i1"), Vector("r1a-m1", "r1a-m2"), conflicted = false)
+      )
+    )
+    val researcher = scenario.researchers.take(1)(0)
+    assertEquals(researcher.getAs[String]("displayName"), "Fixture r1a-m1")
+  }
+
+  test("a node whose mentions carry no usable name gets null, never a placeholder") {
+    val scenario = inMemoryTables(
+      mentions = Vector("r1a-m1", "r1a-m2"),
+      clusters = Vector(
+        cluster("r1a-c1", Some("r1a-i1"), Vector("r1a-m1", "r1a-m2"), conflicted = false)
+      ),
+      names = Map("r1a-m1" -> ("", ""), "r1a-m2" -> ("   ", "   "))
+    )
+    val researcher = scenario.researchers.take(1)(0)
+    assert(
+      researcher.isNullAt(researcher.fieldIndex("displayName")),
+      "a blank mention name must produce null, not the identity id or an empty string"
+    )
+    assertEquals(researcher.getAs[String]("displayName"), null)
+  }
+
   test("a conflicted cluster claims no identity but its member becomes one provisional node") {
     assertEquals(tables.counters.conflictedClusterNoClaim, 1L)
     assertEquals(tables.counters.identityClusters, 2L)
@@ -436,13 +475,14 @@ class CanonicalTablesBuilderSpec extends SparkSuite {
   /** Build the canonical tables from records constructed in the test process. */
   private def inMemoryTables(
       mentions: Vector[String],
-      clusters: Vector[Phase5IdentityCluster]
+      clusters: Vector[Phase5IdentityCluster],
+      names: Map[String, (String, String)] = Map.empty
   ): CanonicalTables = {
     val context = session.sparkContext
     val inputs = CanonicalInputs(
       authorMentions = ReadResult.empty(
         "author-mention",
-        context.parallelize(mentions.map(mention("r1a-w1", _)))
+        context.parallelize(mentions.map(id => mention("r1a-w1", id, names.get(id))))
       ),
       authorPapers = ReadResult.empty(
         "author-paper",
@@ -456,12 +496,18 @@ class CanonicalTablesBuilderSpec extends SparkSuite {
     CanonicalTablesBuilder.build(session, inputs, Phase6Fixture.Window)
   }
 
-  private def mention(workId: String, mentionId: String): Phase4AuthorMention =
+  private def mention(
+      workId: String,
+      mentionId: String,
+      name: Option[(String, String)] = None
+  ): Phase4AuthorMention = {
+    val (displayName, normalizedName) =
+      name.getOrElse(("Fixture " + mentionId, "fixture " + mentionId))
     Phase4AuthorMention(
       authorMentionId = mentionId,
       workId = workId,
-      displayName = "Fixture " + mentionId,
-      normalizedName = "fixture " + mentionId,
+      displayName = displayName,
+      normalizedName = normalizedName,
       position = 0,
       orcid = None,
       dblpAuthorId = None,
@@ -469,6 +515,7 @@ class CanonicalTablesBuilderSpec extends SparkSuite {
       affiliationInstitutionIds = Vector.empty,
       provenance = Phase6Fixture.provenance
     )
+  }
 
   private def paper(workId: String, mentionId: String): Phase4AuthorPaper =
     Phase4AuthorPaper(

@@ -95,6 +95,10 @@ class ValidationSpec extends munit.FunSuite {
     assertCode(Validators.schemaVersion("v", null), "MISSING_FIELD")
   }
 
+  test("a configuration schema version is not a record schema version") {
+    assertCode(Validators.schemaVersion("v", SchemaVersion.V1_1_0), "UNSUPPORTED_SCHEMA_VERSION")
+  }
+
   test("a stable id must have the documented shape") {
     assertEquals(Validators.stableId("id", TestFixtures.id('a')), Validators.ok)
     assertCode(Validators.stableId("id", "sch1:abc"), "MALFORMED_STABLE_ID")

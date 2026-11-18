@@ -5,11 +5,43 @@ import dev.scholarchain.core.validation.ValidationError
 
 class SchemaVersionSpec extends munit.FunSuite {
 
-  test("supported set is exactly the documented versions") {
+  test("the record supported set is exactly the documented versions") {
     assertEquals(SchemaVersion.supported, Vector(SchemaVersion.V1_0_0))
     assertEquals(SchemaVersion.Current, SchemaVersion.V1_0_0)
     assertEquals(SchemaVersion.V1_0_0.version, "1.0.0")
     assertEquals(SchemaVersion.V1_0_0.toString, "1.0.0")
+  }
+
+  test("the configuration supported set is separate and raised to 1.2.0") {
+    assertEquals(SchemaVersion.configSupported, Vector(SchemaVersion.V1_2_0))
+    assertEquals(SchemaVersion.ConfigCurrent, SchemaVersion.V1_2_0)
+    assertEquals(SchemaVersion.V1_2_0.version, "1.2.0")
+    assertEquals(SchemaVersion.V1_2_0.toString, "1.2.0")
+    assertEquals(SchemaVersion.parseConfig("1.2.0"), Right(SchemaVersion.V1_2_0))
+  }
+
+  test("raising the configuration contract does not widen the record contract") {
+    assert(SchemaVersion.parse("1.1.0").isLeft, "1.1.0 must not be a record schema version")
+    assert(SchemaVersion.parse("1.2.0").isLeft, "1.2.0 must not be a record schema version")
+    assert(
+      SchemaVersion.parseConfig("1.0.0").isLeft,
+      "1.0.0 must not be a configuration schema version: it cannot carry dataset.id"
+    )
+    assert(
+      SchemaVersion.parseConfig("1.1.0").isLeft,
+      "1.1.0 must not be a configuration schema version: it cannot carry dataset.runId"
+    )
+  }
+
+  test("parseConfig rejects malformed and unsupported configuration versions") {
+    SchemaVersion.parseConfig("1.0.0") match {
+      case Left(ValidationError.UnsupportedSchemaVersion(value)) => assertEquals(value, "1.0.0")
+      case other => fail("expected UnsupportedSchemaVersion, got " + other)
+    }
+    SchemaVersion.parseConfig("1.1") match {
+      case Left(ValidationError.MalformedSchemaVersion(_)) => ()
+      case other => fail("expected MalformedSchemaVersion, got " + other)
+    }
   }
 
   test("parse accepts a supported version") {

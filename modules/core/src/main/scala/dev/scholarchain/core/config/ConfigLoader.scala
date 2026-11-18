@@ -41,9 +41,9 @@ import dev.scholarchain.core.version.SchemaVersion
   * variable name, so the same broken configuration always produces the same report. Checks are:
   * integer and decimal syntax, finiteness, closed numeric ranges (port `1..65535`, positive limits
   * and timeouts, retry bound `0..10`), threshold ordering `rejectThreshold < llmBandMin <=
-  * llmBandMax < acceptThreshold` with every threshold in `[0.0, 1.0]`, non-blank text, distinct
-  * vector index names, and a supported `configSchemaVersion` parsed through
-  * [[SchemaVersion.parse]].
+  * llmBandMax < acceptThreshold` with every threshold in `[0.0, 1.0]`, non-blank text, S3
+  * key-segment safety for `dataset.id`, `dataset.runId` and `dataset.version`, distinct vector
+  * index names, and a supported `configSchemaVersion` parsed through [[SchemaVersion.parseConfig]].
   *
   * No configured value is ever rendered: [[ConfigError]] names the key and, when relevant, the
   * environment variable, never the value it held.
@@ -55,6 +55,9 @@ object ConfigLoader {
 
   /** The documented ordering invariant for the entity-resolution thresholds. */
   val ThresholdRule: String = ConfigKeys.ThresholdRule
+
+  /** The documented safety rule for a value that becomes one S3 key segment. */
+  val KeySegmentRule: String = ConfigKeys.KeySegmentRule
 
   private val PortMinimum: Int = 1
   private val PortMaximum: Int = 65535
@@ -280,6 +283,31 @@ object ConfigLoader {
           }
       }
 
+    /** A required text value that must also be safe as one S3 key segment.
+      *
+      * The rule is [[KeySegmentRule]] and mirrors `StorageKeys.requireSegment("dataset", ...)` in
+      * `modules/storage`: non-blank, without the `#` delimiter, without the `/` path separator, and
+      * without whitespace or a control character. It is mirrored rather than imported because
+      * `core` is the base module and a dependency on `storage` would invert the module graph.
+      */
+    def keySegment(key: ConfigKey): String =
+      text(key) match {
+        case "" => ""
+        case value =>
+          if (isKeySegment(value)) value
+          else {
+            report(ConfigError.InvalidKeySegment(key.keyPath, KeySegmentRule))
+            ""
+          }
+      }
+
+    private def isKeySegment(value: String): Boolean =
+      value != null &&
+        value.trim.nonEmpty &&
+        value.indexOf('#') < 0 &&
+        value.indexOf('/') < 0 &&
+        !value.exists(character => character.isWhitespace || character.isControl)
+
     def integer(key: ConfigKey, minimum: Int, maximum: Int): Int =
       read(key) match {
         case None => 0
@@ -397,6 +425,12 @@ object ConfigLoader {
       reader.text(ConfigKeys.Region)
     )
 
+    val dataset = DatasetConfig(
+      reader.keySegment(ConfigKeys.DatasetId),
+      reader.keySegment(ConfigKeys.DatasetRunId),
+      reader.keySegment(ConfigKeys.DatasetVersion)
+    )
+
     val storage = StorageConfig(
       reader.text(ConfigKeys.RawBucket),
       reader.text(ConfigKeys.CuratedBucket),
@@ -462,6 +496,7 @@ object ConfigLoader {
     AppConfig(
       schemaVersion,
       application,
+      dataset,
       storage,
       neptune,
       s3Vectors,
@@ -472,15 +507,16 @@ object ConfigLoader {
     )
   }
 
-  /** `configSchemaVersion` must parse through the D1 [[SchemaVersion.parse]]; an unsupported or
-    * malformed version is a typed error and is never coerced to the current version.
+  /** `configSchemaVersion` must parse through the configuration-specific
+    * [[SchemaVersion.parseConfig]]; an unsupported or malformed version is a typed error and is
+    * never coerced to the current version.
     */
   private def readSchemaVersion(reader: Reader): SchemaVersion = {
     val raw = reader.text(ConfigKeys.ConfigSchemaVersion)
     if (raw.isEmpty) {
-      SchemaVersion.Current
+      SchemaVersion.ConfigCurrent
     } else {
-      SchemaVersion.parse(raw) match {
+      SchemaVersion.parseConfig(raw) match {
         case Right(version) => version
         case Left(error) =>
           val detail = error match {
@@ -491,7 +527,7 @@ object ConfigLoader {
           reader.report(
             ConfigError.ConfigSchemaVersionRejected(ConfigKeys.ConfigSchemaVersion.keyPath, detail)
           )
-          SchemaVersion.Current
+          SchemaVersion.ConfigCurrent
       }
     }
   }

@@ -41,6 +41,9 @@ object ConfigKeys {
     */
   final val EnvironmentVar: String = "SCHOLARCHAIN_ENVIRONMENT"
   final val RegionVar: String = "SCHOLARCHAIN_AWS_REGION"
+  final val DatasetIdVar: String = "SCHOLARCHAIN_DATASET_ID"
+  final val DatasetRunIdVar: String = "SCHOLARCHAIN_DATASET_RUN_ID"
+  final val DatasetVersionVar: String = "SCHOLARCHAIN_DATASET_VERSION"
   final val RawBucketVar: String = "SCHOLARCHAIN_RAW_BUCKET"
   final val CuratedBucketVar: String = "SCHOLARCHAIN_CURATED_BUCKET"
   final val GraphBucketVar: String = "SCHOLARCHAIN_GRAPH_BUCKET"
@@ -51,6 +54,16 @@ object ConfigKeys {
   final val EmbeddingModelVar: String = "SCHOLARCHAIN_EMBEDDING_MODEL_ID"
   final val SynthesisModelVar: String = "SCHOLARCHAIN_SYNTHESIS_MODEL_ID"
   final val VerificationModelVar: String = "SCHOLARCHAIN_VERIFICATION_MODEL_ID"
+
+  /** The documented safety rule for a value that becomes one S3 key segment.
+    *
+    * It mirrors `StorageKeys.requireSegment("dataset", ...)` in `modules/storage`: non-blank,
+    * without the `#` delimiter, without the `/` path separator, and without whitespace or a control
+    * character. The predicate is mirrored rather than imported because `core` is the base module
+    * and must not depend on `storage`.
+    */
+  final val KeySegmentRule: String =
+    "a safe S3 key segment: non-blank, without '#', '/', whitespace or control characters"
 
   /** Configuration schema version, validated through the D1 schema-version parser. */
   val ConfigSchemaVersion: ConfigKey =
@@ -75,6 +88,46 @@ object ConfigKeys {
     ConfigKey(
       "application.region",
       Some(RegionVar),
+      envRequired = true,
+      fileDefaulted = false
+    )
+
+  /** The bibliographic dataset this deployment serves. Deployment topology, so environment-only.
+    *
+    * The value is validated as an S3 key segment ([[ConfigKeys.KeySegmentRule]]) because storage
+    * keys embed it as `<prefix>/<dataset>/run=<runId>/v=<version>/<file>`.
+    */
+  val DatasetId: ConfigKey =
+    ConfigKey(
+      "dataset.id",
+      Some(DatasetIdVar),
+      envRequired = true,
+      fileDefaulted = false
+    )
+
+  /** The exported run this deployment serves, the `run=<runId>` segment of every relation key.
+    *
+    * Deployment topology pinned by configuration, not per-call state: the deployment reads the
+    * export of exactly one run. Validated as an S3 key segment ([[ConfigKeys.KeySegmentRule]]).
+    */
+  val DatasetRunId: ConfigKey =
+    ConfigKey(
+      "dataset.runId",
+      Some(DatasetRunIdVar),
+      envRequired = true,
+      fileDefaulted = false
+    )
+
+  /** The immutable export version inside that run, the `v=<version>` segment of every relation key.
+    *
+    * Deployment topology pinned by configuration, for the same reason as [[DatasetRunId]]: the
+    * deployment serves one immutable export prefix. Validated as an S3 key segment
+    * ([[ConfigKeys.KeySegmentRule]]).
+    */
+  val DatasetVersion: ConfigKey =
+    ConfigKey(
+      "dataset.version",
+      Some(DatasetVersionVar),
       envRequired = true,
       fileDefaulted = false
     )
@@ -319,6 +372,9 @@ object ConfigKeys {
     ConfigSchemaVersion,
     Environment,
     Region,
+    DatasetId,
+    DatasetRunId,
+    DatasetVersion,
     RawBucket,
     CuratedBucket,
     GraphBucket,

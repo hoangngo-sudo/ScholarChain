@@ -430,12 +430,30 @@ class ExportSpec extends SparkSuite {
     }
 
     // The row count in the manifest is the row count of the file that was written, read back.
+    //
+    // The read globs `*.parquet` rather than the directory: the additive NDJSON sibling
+    // (`NdjsonSink`) lives beside the Parquet part, and a directory-level Parquet read would try to
+    // parse it as Parquet. The Parquet part files themselves are unchanged.
     result.writtenTables.foreach { table =>
-      val readBack = session.read.parquet(table.path).count()
+      val readBack = session.read.parquet(table.path + "/*.parquet").count()
       assertEquals(
         readBack,
         table.rowCount,
         "table " + table.name + ": the manifest count must equal the file's count"
+      )
+    }
+
+    // Every exported relation also carries the row-level NDJSON sibling, one per Parquet part,
+    // written by the same shared sink. Parquet stays authoritative; the sibling is additive.
+    result.writtenTables.foreach { table =>
+      val siblings = new java.io.File(table.path)
+        .listFiles()
+        .toVector
+        .filter(f => f.isFile && f.getName.endsWith(dev.scholarchain.spark.io.NdjsonSink.Extension))
+      assert(
+        siblings.length == table.partitionCount,
+        "table " + table.name + " must carry " + table.partitionCount.toString +
+          " NDJSON sibling(s), got " + siblings.length.toString
       )
     }
 

@@ -67,6 +67,18 @@ object ConfigError {
         "configuration key '" + keyPath + "' must not be blank"
       )
 
+  /** A text value that becomes one S3 key segment was not safe for one: blank, or containing the
+    * `#` delimiter, the `/` path separator, whitespace or a control character. `rule` is static
+    * policy and is safe to render; the rejected value is never echoed.
+    */
+  final case class InvalidKeySegment(override val keyPath: String, rule: String)
+      extends ConfigError(
+        "CONFIG_INVALID_KEY_SEGMENT",
+        keyPath,
+        None,
+        "configuration key '" + keyPath + "' must be " + rule
+      )
+
   /** A value that must be an integer was not one. The value itself is never echoed. */
   final case class NotAnInteger(override val keyPath: String)
       extends ConfigError(

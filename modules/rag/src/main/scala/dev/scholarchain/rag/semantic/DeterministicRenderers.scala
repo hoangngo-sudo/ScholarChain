@@ -110,11 +110,17 @@ object ResearcherProfileRenderer {
 
   def render(input: ResearcherProfileInput): SemanticDocument = {
     val kind = SemanticEntityKind.Researcher
+    val researcherId = DeterministicText.singleLine(input.researcherId)
     val name = DeterministicText.singleLine(input.displayName)
+    // A profile whose exported `displayName` is `null` has no derivable name. The name line is
+    // therefore omitted entirely: it is never filled with the identity id or another placeholder,
+    // because the id is a provenance value and would read as a claimed name.
+    val nameSection: Vector[String] =
+      if (name.isEmpty) Vector.empty else Vector("Name: " + name)
     val sections = Vector(
       "Researcher profile",
-      "Researcher id: " + DeterministicText.singleLine(input.researcherId),
-      "Name: " + (if (name.isEmpty) DeterministicText.singleLine(input.researcherId) else name),
+      "Researcher id: " + researcherId
+    ) ++ nameSection ++ Vector(
       "Identity scope: " + DeterministicText.singleLine(input.identityScope),
       "Source dataset: " + DeterministicText.singleLine(input.sourceDataset),
       "Topics: " + DeterministicText.list(input.topics),
@@ -142,10 +148,12 @@ object ResearcherProfileRenderer {
 
     SemanticDocument(
       kind = kind,
-      entityId = DeterministicText.singleLine(input.researcherId),
+      entityId = researcherId,
       documentType = SemanticEntityKind.documentTypeOf(kind),
       index = kind.index,
-      title = if (name.isEmpty) DeterministicText.singleLine(input.researcherId) else name,
+      // The title is a short label, never the identity id: an unnamed profile is labelled with the
+      // document kind so the id cannot be mistaken for a claimed name here either.
+      title = if (name.isEmpty) "Researcher profile" else name,
       body = DeterministicText.assemble(sections),
       chunks = Vector.empty,
       sourceDataset = DeterministicText.singleLine(input.sourceDataset),

@@ -106,24 +106,90 @@ object CanonicalTablesBuilder {
       claims.filter(entry => entry._2.size == 1).map(entry => (entry._1, entry._2.head))
     val claimedMentions = resolution.count()
 
-    val researchers: RDD[Researcher] = claimingClusters.flatMap { cluster =>
-      cluster.identityId match {
-        case Some(identityId) =>
-          val members = cluster.memberIds.sorted
-          Iterator.single(
-            Researcher(
-              identityId = identityId,
-              identityStatus = IdentityStatus.Resolved,
-              clusterId = cluster.clusterId,
-              memberCount = members.size,
-              memberMentionIds = members,
-              clusterPolicyVersion = cluster.policyVersion,
-              window = window
-            )
-          )
-        case None => Iterator.empty
+    val mentionRecords: RDD[Phase4AuthorMention] = inputs.authorMentions.records
+
+    // -----------------------------------------------------------------------
+    // Derived display names.
+    //
+    // The canonical schema carries no name, but every author mention does. A node's name is
+    // therefore derived, never invented:
+    //
+    //   1. group the node's mentions by normalised name and count them;
+    //   2. keep the largest count;
+    //   3. break a tie with the lexicographically smallest normalised name;
+    //   4. if several display spellings share that normalised name, keep the lexicographically
+    //      smallest display spelling.
+    //
+    // Every step is a total order over the data, so the result cannot depend on partition order or
+    // on which mention a partition happens to see first. A mention whose display name is blank
+    // after trimming contributes no name; a node with no contributing mention keeps `None`, which
+    // the schema writes as `null`.
+    // -----------------------------------------------------------------------
+
+    /** The mention's display name when it is usable, `None` for a null or blank one. */
+    def usableName(record: Phase4AuthorMention): Option[String] =
+      Option(record.displayName).map(_.trim).filter(_.nonEmpty)
+
+    /** The grouping key: the normalised name, falling back to the display name when it is blank. */
+    def nameKey(record: Phase4AuthorMention, display: String): String =
+      Option(record.normalizedName).map(_.trim).filter(_.nonEmpty).getOrElse(display)
+
+    // (identityId, (normalisedName, displayName)) for every mention a cluster claimed.
+    val identityNameFacts: RDD[(String, (String, String))] = mentionRecords
+      .map(record => (record.authorMentionId, record))
+      .leftOuterJoin(resolution)
+      .flatMap { case (_, (record, identityId)) =>
+        (identityId, usableName(record)) match {
+          case (Some(id), Some(name)) => Iterator.single((id, (nameKey(record, name), name)))
+          case _ => Iterator.empty
+        }
       }
-    }
+
+    // (identityId, (count, normalisedName, displayName)) after the count and display tie-breaks.
+    val identityNameCounts: RDD[(String, (Long, String, String))] = identityNameFacts
+      .map { case (identityId, (key, display)) => ((identityId, key), (1L, display)) }
+      .reduceByKey { (left, right) =>
+        val count = left._1 + right._1
+        val display = if (left._2.compareTo(right._2) <= 0) left._2 else right._2
+        (count, display)
+      }
+      .map { case ((identityId, key), (count, display)) => (identityId, (count, key, display)) }
+
+    val displayNames: RDD[(String, String)] = identityNameCounts
+      .reduceByKey { (left, right) =>
+        if (left._1 != right._1) {
+          if (left._1 > right._1) left else right
+        } else if (left._2 != right._2) {
+          if (left._2.compareTo(right._2) < 0) left else right
+        } else if (left._3.compareTo(right._3) <= 0) {
+          left
+        } else {
+          right
+        }
+      }
+      .map { case (identityId, (_, _, display)) => (identityId, display) }
+
+    val researchers: RDD[Researcher] = claimingClusters
+      .flatMap { cluster =>
+        cluster.identityId match {
+          case Some(identityId) => Iterator.single((identityId, cluster))
+          case None => Iterator.empty
+        }
+      }
+      .leftOuterJoin(displayNames)
+      .map { case (identityId, (cluster, displayName)) =>
+        val members = cluster.memberIds.sorted
+        Researcher(
+          identityId = identityId,
+          identityStatus = IdentityStatus.Resolved,
+          clusterId = cluster.clusterId,
+          memberCount = members.size,
+          memberMentionIds = members,
+          clusterPolicyVersion = cluster.policyVersion,
+          window = window,
+          displayName = displayName
+        )
+      }
 
     // -----------------------------------------------------------------------
     // Provisional nodes: one per member of a conflicted cluster (D1(b)).
@@ -147,15 +213,27 @@ object CanonicalTablesBuilder {
         if (left._1.compareTo(right._1) <= 0) left else right
       }
 
+    // A provisional node represents exactly one mention, so its display name is that mention's own
+    // name when the mention carries one. Duplicate mention ids are already a counted data defect;
+    // the lexicographically smallest name keeps the choice deterministic even then.
+    val mentionNames: RDD[(String, String)] = mentionRecords
+      .flatMap { record =>
+        usableName(record) match {
+          case Some(name) => Iterator.single((record.authorMentionId, name))
+          case None => Iterator.empty
+        }
+      }
+      .reduceByKey((left, right) => if (left.compareTo(right) <= 0) left else right)
+
     // A mention a non-conflicted cluster already resolved is that person. It is not also represented
     // provisionally, so one mention never has two nodes; the exclusion is counted, not silent.
-    val provisionalCandidates: RDD[(String, ((String, String), Option[String]))] =
-      conflictedMemberOwner.leftOuterJoin(resolution)
+    val provisionalCandidates: RDD[(String, (((String, String), Option[String]), Option[String]))] =
+      conflictedMemberOwner.leftOuterJoin(resolution).leftOuterJoin(mentionNames)
     val provisionalNodesSuppressedByResolvedClaim = provisionalCandidates
-      .filter { case (_, (_, resolvedIdentity)) => resolvedIdentity.isDefined }
+      .filter { case (_, ((_, resolvedIdentity), _)) => resolvedIdentity.isDefined }
       .count()
     val provisionalResearchers: RDD[Researcher] = provisionalCandidates.flatMap {
-      case (mentionId, (owner, resolvedIdentity)) =>
+      case (mentionId, ((owner, resolvedIdentity), displayName)) =>
         if (resolvedIdentity.isDefined) {
           Iterator.empty
         } else {
@@ -164,7 +242,8 @@ object CanonicalTablesBuilder {
               mentionId = mentionId,
               clusterId = owner._1,
               clusterPolicyVersion = owner._2,
-              window = window
+              window = window,
+              displayName = displayName
             )
           )
         }
@@ -177,7 +256,6 @@ object CanonicalTablesBuilder {
     // -----------------------------------------------------------------------
     // Mentions: preserved whether resolved or not.
     // -----------------------------------------------------------------------
-    val mentionRecords: RDD[Phase4AuthorMention] = inputs.authorMentions.records
     val duplicateAuthorMentionIds = mentionRecords
       .map(record => (record.authorMentionId, 1L))
       .reduceByKey((left, right) => left + right)

@@ -1,0 +1,71 @@
+# Example values for `terraform plan -var-file=...`.
+#
+# This file is NOT loaded automatically (only `terraform.tfvars` and
+# `*.auto.tfvars` are). Since the 2026-11-17 ratification, D2-D6 are DECIDED and
+# their ratified values live as DEFAULTS in variables.tf - deliberately, because
+# infra/terraform/.gitignore ignores `*.tfvars`, so a decision recorded only in a
+# tfvars file would be unreproducible from the repository. This file therefore
+# documents the defaults and carries invalid placeholders only for the values a
+# human genuinely supplies.
+#
+# Do NOT create a real `terraform.tfvars` for these decisions.
+
+# Required, genuinely human-supplied. Not open decisions.
+owner       = "REPLACE_WITH_HUMAN_OWNER"
+account_id  = "REPLACE_WITH_12_DIGIT_ACCOUNT_ID"
+region      = "us-east-2"
+environment = "dev"
+
+# D2 - DECIDED 2026-11-17 (MN). Ratified default; shown for review, not required.
+state_bucket = "scholarchain-tfstate-183691668206"
+
+# D3 - DECIDED 2026-11-17 (MN). Alerts only, no automatic action. The "gross of
+# credits" part of the ruling is CostTypes.IncludeCredit = false and
+# IncludeRefund = false on the Budget resource, not a value here.
+budget_thresholds = {
+  monthly_limit_usd    = 25
+  alert_thresholds_usd = [10, 20]
+}
+
+# D4 - DECIDED 2026-11-17 (MN). Per-test-window use only, never always-on; any
+# larger instance class requires separate approval (condition C4).
+neptune_instance_class = "db.t4g.medium"
+
+# D5 - DECIDED 2026-11-17 (MN, ACCEPT).
+dynamodb_capacity_mode = "PAY_PER_REQUEST"
+
+# D5 - fixed throughput, required ONLY when the mode above is PROVISIONED.
+# null is the ratified value for PAY_PER_REQUEST.
+# dynamodb_provisioned_capacity = {
+#   read_capacity_units  = 5
+#   write_capacity_units = 5
+# }
+
+# D5 - DECIDED 2026-11-17 (MN, ACCEPT). PITR on these two tables only; the other
+# tables hold caches and sessions that are reconstructible by design. An empty
+# set is an explicit "PITR on none".
+dynamodb_point_in_time_recovery_tables = ["RunLedger", "ArtifactRegistry"]
+
+# Optional ResearcherMetricCache. Left off unless a measured hot read pattern
+# exists (DynamoTables.scala).
+dynamodb_create_optional_researcher_metric_cache = false
+
+# D6 - DECIDED 2026-11-17 (MN, ACCEPT): SSE-KMS-CMK with the workload CMK.
+s3_encryption_mode = "SSE-KMS-CMK"
+
+# D6 - DECIDED 2026-11-17 (MN, ACCEPT). raw/, curated/, semantic-context/ and
+# reports/ are retained with no expiry and are not controlled here.
+s3_lifecycle_days = {
+  graph_expiration_days              = 30
+  logs_expiration_days               = 14
+  noncurrent_version_expiration_days = 30
+  abort_incomplete_multipart_days    = 7
+}
+
+# Network policy placeholders - still NOT ratified (condition C6: no unresolved
+# network placeholder is approved). The defaults in variables.tf are
+# conventional RFC 1918 values, not a reviewed network design. Override them only
+# after ratification; this example deliberately leaves them commented out.
+# vpc_cidr             = "10.42.0.0/16"
+# availability_zones   = ["us-east-2a", "us-east-2b"]
+# private_subnet_cidrs = ["10.42.1.0/24", "10.42.2.0/24"]

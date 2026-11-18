@@ -4,7 +4,7 @@ import dev.scholarchain.storage.config.StorageNames
 import dev.scholarchain.storage.port.EdgeSpec
 import dev.scholarchain.storage.port.VertexSpec
 
-/** The Neptune schema Phase 7 defines: five vertex labels and eight relationship types.
+/** The Neptune schema Phase 7 defines: six vertex labels and eight relationship types.
   *
   * ## Only two relationship types have Phase 6 source rows today
   *
@@ -13,6 +13,16 @@ import dev.scholarchain.storage.port.VertexSpec
   * accept them the moment a source table exists, and so the assignment's eight-type requirement is
   * met in the schema rather than claimed in prose. Phase 7 does not invent rows for them; the S9
   * report records which types have source data and which do not. This is stated, not hidden.
+  *
+  * ## The sixth label is decided, not pending
+  *
+  * The human architect ratified Option C1 — an explicit `SourceRecord` vertex — on 2026-11-12
+  * (`phase-11/derived-from-schema-decision.md`). This file **implements that existing decision**;
+  * it is not requesting the label again. The label exists so a `DERIVED_FROM` edge can target a
+  * real vertex instead of a dangling upstream key.
+  *
+  * **No Phase 6 job emits `SourceRecord` vertices yet, so the label is defined and empty.** It is
+  * not evidence that the graph is populated; it is the schema a future load must satisfy.
   */
 object NeptuneSchema {
 
@@ -64,6 +74,28 @@ object NeptuneSchema {
     idColumn = "topicId",
     properties = Vector("name", "source"),
     requiredNonEmpty = Vector("name", "source")
+  )
+
+  /** The upstream source record a curated artefact was derived from (Option C1, ratified
+    * 2026-11-12).
+    *
+    * The vertex id is **minted**, not copied: `sch1:` followed by
+    * `sha256(source ␀ sourceRecordId)`. Because that digest is a pure function of the two values, a
+    * reload of the same upstream record produces the same id and merges onto the same vertex — the
+    * loader stays idempotent.
+    *
+    * The raw upstream key (`sourceRecordId`, for example a DBLP or DOI identifier) is retained as a
+    * **property** rather than used as the id. That keeps provenance readable and survives
+    * re-derivation: the graph can still say which upstream record a node came from even though the
+    * id itself is opaque hex. `ingestedRunId` records the run that minted the vertex so a load is
+    * traceable to its manifest. No Phase 6 job emits these vertices yet — the label is defined and
+    * empty (see the object comment).
+    */
+  val SourceRecordNode: VertexSpec = VertexSpec(
+    label = "SourceRecord",
+    idColumn = "sourceRecordVertexId",
+    properties = Vector("source", "sourceRecordId", "ingestedRunId"),
+    requiredNonEmpty = Vector("source", "sourceRecordId")
   )
 
   /** `COAUTHORED_WITH` carries the coauthor-edge properties the assignment names, plus the evidence
@@ -144,17 +176,22 @@ object NeptuneSchema {
     requiredNonEmpty = Vector("resolutionStatus")
   )
 
+  /** Targets the `SourceRecord` vertex, so both endpoints are real ScholarChain vertices.
+    *
+    * Option C1 (ratified 2026-11-12) replaced the earlier opaque-endpoint exemption. Previously
+    * `~to` was the raw upstream `sourceRecordId` (for example `dblp:conf/...`) — an identifier that
+    * is not a vertex — which would have produced a **dangling edge** once rows existed. Now `~to`
+    * is `sourceRecordVertexId`, the minted `sch1:` id of a `SourceRecord` node, so stable-id
+    * validation applies to it exactly as it does to every other endpoint. The raw key remains a
+    * property of that node, not of this edge.
+    */
   val DerivedFromEdge: EdgeSpec = EdgeSpec(
     relType = "DERIVED_FROM",
     idColumn = "edgeId",
     fromColumn = "derivedId",
-    toColumn = "sourceRecordId",
+    toColumn = "sourceRecordVertexId",
     properties = Vector("source", "transformVersion"),
-    requiredNonEmpty = Vector("source"),
-    // `sourceRecordId` is the upstream source's own record key (for example a DBLP or DOI
-    // identifier), not a ScholarChain `sch1:` id. It is a provenance reference, so it is exempt
-    // explicitly rather than silently failing stable-id validation when a source table exists.
-    opaqueEndpointColumns = Vector("sourceRecordId")
+    requiredNonEmpty = Vector("source")
   )
 
   val SupportedByEdge: EdgeSpec = EdgeSpec(
@@ -178,9 +215,9 @@ object NeptuneSchema {
     SupportedByEdge
   )
 
-  /** Every vertex spec. */
+  /** Every vertex spec, in assignment order with `SourceRecord` appended as the sixth label. */
   val AllVertexSpecs: Vector[VertexSpec] =
-    Vector(ResearcherNode, WorkNode, VenueNode, InstitutionNode, TopicNode)
+    Vector(ResearcherNode, WorkNode, VenueNode, InstitutionNode, TopicNode, SourceRecordNode)
 
   /** Assert the defined types cover the assignment's eight relationship names exactly. */
   def definesAllRequiredTypes: Boolean =

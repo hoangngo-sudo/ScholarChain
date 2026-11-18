@@ -15,6 +15,9 @@ class ConfigPrecedenceContractSpec extends munit.FunSuite {
 
   private val completeEnv: Map[String, String] = Map(
     ConfigKeys.RegionVar -> "contract-region",
+    ConfigKeys.DatasetIdVar -> "contract-dataset",
+    ConfigKeys.DatasetRunIdVar -> "contract-dataset-run",
+    ConfigKeys.DatasetVersionVar -> "contract-dataset-version",
     ConfigKeys.RawBucketVar -> "contract-raw-bucket",
     ConfigKeys.CuratedBucketVar -> "contract-curated-bucket",
     ConfigKeys.GraphBucketVar -> "contract-graph-bucket",
@@ -68,6 +71,70 @@ class ConfigPrecedenceContractSpec extends munit.FunSuite {
     }
     assert(found.head.message.contains("storage.curatedBucket"))
     assert(found.head.message.contains("SCHOLARCHAIN_CURATED_BUCKET"))
+  }
+
+  test("the dataset identity resolves from the environment") {
+    val loaded = config(ConfigLoader.load(completeEnv))
+    assertEquals(loaded.dataset.id, "contract-dataset")
+    assertEquals(loaded.dataset.runId, "contract-dataset-run")
+    assertEquals(loaded.dataset.version, "contract-dataset-version")
+
+    val overridden =
+      config(ConfigLoader.load(completeEnv.updated(ConfigKeys.DatasetIdVar, "contract-dataset-2")))
+    assertEquals(overridden.dataset.id, "contract-dataset-2")
+  }
+
+  test("an absent dataset run id is one typed error naming the key and the variable") {
+    val found = errors(ConfigLoader.load(completeEnv - ConfigKeys.DatasetRunIdVar))
+    assertEquals(found.size, 1, "expected exactly one error, got: " + render(found))
+    assertEquals(found.head.code, "CONFIG_MISSING_ENV")
+    assertEquals(found.head.keyPath, "dataset.runId")
+    assert(found.head.message.contains("dataset.runId"))
+    assert(found.head.message.contains("SCHOLARCHAIN_DATASET_RUN_ID"))
+  }
+
+  test("an absent dataset version is one typed error naming the key and the variable") {
+    val found = errors(ConfigLoader.load(completeEnv - ConfigKeys.DatasetVersionVar))
+    assertEquals(found.size, 1, "expected exactly one error, got: " + render(found))
+    assertEquals(found.head.code, "CONFIG_MISSING_ENV")
+    assertEquals(found.head.keyPath, "dataset.version")
+    assert(found.head.message.contains("dataset.version"))
+    assert(found.head.message.contains("SCHOLARCHAIN_DATASET_VERSION"))
+  }
+
+  test("an unsafe dataset run id or version is rejected naming the key and never the value") {
+    val rejected = "contract/run#segment"
+    val runError =
+      errors(ConfigLoader.load(completeEnv.updated(ConfigKeys.DatasetRunIdVar, rejected)))
+    assertEquals(runError.size, 1, "expected exactly one error, got: " + render(runError))
+    assertEquals(runError.head.code, "CONFIG_INVALID_KEY_SEGMENT")
+    assertEquals(runError.head.keyPath, "dataset.runId")
+    assert(!render(runError).contains(rejected), "the error report leaked the rejected value")
+
+    val versionError =
+      errors(ConfigLoader.load(completeEnv.updated(ConfigKeys.DatasetVersionVar, rejected)))
+    assertEquals(versionError.size, 1, "expected exactly one error, got: " + render(versionError))
+    assertEquals(versionError.head.code, "CONFIG_INVALID_KEY_SEGMENT")
+    assertEquals(versionError.head.keyPath, "dataset.version")
+    assert(!render(versionError).contains(rejected), "the error report leaked the rejected value")
+  }
+
+  test("an absent dataset id is one typed error naming the key and the variable") {
+    val found = errors(ConfigLoader.load(completeEnv - ConfigKeys.DatasetIdVar))
+    assertEquals(found.size, 1, "expected exactly one error, got: " + render(found))
+    assertEquals(found.head.code, "CONFIG_MISSING_ENV")
+    assertEquals(found.head.keyPath, "dataset.id")
+    assert(found.head.message.contains("dataset.id"))
+    assert(found.head.message.contains("SCHOLARCHAIN_DATASET_ID"))
+  }
+
+  test("an unsafe dataset id is rejected naming the key and never the value") {
+    val rejected = "contract/dataset#segment"
+    val found = errors(ConfigLoader.load(completeEnv.updated(ConfigKeys.DatasetIdVar, rejected)))
+    assertEquals(found.size, 1, "expected exactly one error, got: " + render(found))
+    assertEquals(found.head.code, "CONFIG_INVALID_KEY_SEGMENT")
+    assertEquals(found.head.keyPath, "dataset.id")
+    assert(!render(found).contains(rejected), "the error report leaked the rejected value")
   }
 
   test("precedence: a blank environment value is absent, never a fallback") {

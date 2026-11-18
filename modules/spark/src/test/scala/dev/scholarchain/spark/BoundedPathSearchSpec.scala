@@ -42,6 +42,18 @@ import dev.scholarchain.spark.support.SparkSuite
   */
 class BoundedPathSearchSpec extends SparkSuite {
 
+  /** Harness budget only. No assertion, fixture or expected value changes here.
+    *
+    * MUnit's inherited default is 30 seconds per test, but the first test in this suite pays the
+    * SparkSession startup and the fixture construction in `beforeAll`, and the suite measures
+    * roughly 198-282 seconds for its 30 tests. On 2026-11-14 the repository gate, running under
+    * parallel load, recorded a 37.239 second timeout on a test that passes in isolation, while no
+    * assertion was ever shown to fail. 180 seconds is comfortably above the measured cost without
+    * displacing the bound to a different suite.
+    */
+  override def munitTimeout: scala.concurrent.duration.Duration =
+    scala.concurrent.duration.Duration(180, scala.concurrent.duration.SECONDS)
+
   private val SampleLimit: Int = 64
 
   private var tables: CanonicalTables = _

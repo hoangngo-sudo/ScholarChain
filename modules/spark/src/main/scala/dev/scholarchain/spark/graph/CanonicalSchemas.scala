@@ -68,6 +68,11 @@ object CanonicalSchemas {
     * validator reports any other value rather than coercing it. The status is the only column a
     * consumer may use to tell a claimed person from a disputed mention, so it is never inferred
     * from `identityId`, `clusterId` or `memberCount`.
+    *
+    * `displayName` is **derived** from the node's author mentions, not carried by Phase 5. It is
+    * nullable on purpose: `null` means "no name is derivable from mentions", and downstream must
+    * render an omission rather than a placeholder. The column is appended after the window so the
+    * order of every pre-existing column is unchanged.
     */
   val Researcher: StructType = StructType(
     Seq(
@@ -81,7 +86,9 @@ object CanonicalSchemas {
         nullable = false
       ),
       StructField("clusterPolicyVersion", StringType, nullable = false)
-    ) ++ windowFields
+    ) ++ windowFields ++ Seq(
+      StructField("displayName", StringType, nullable = true)
+    )
   )
 
   /** One work node per Phase 4 source record.
@@ -217,7 +224,7 @@ object CanonicalRows {
         value.memberCount,
         value.memberMentionIds.toArray,
         value.clusterPolicyVersion
-      ) ++ windowColumns(value.window)
+      ) ++ windowColumns(value.window) ++ Vector(nullable(value.displayName))
     )
 
   def work(value: Work): Row =

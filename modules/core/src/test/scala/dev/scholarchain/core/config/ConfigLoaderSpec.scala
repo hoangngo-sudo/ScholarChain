@@ -27,6 +27,9 @@ class ConfigLoaderSpec extends munit.FunSuite {
     */
   private val CompleteEnv: Map[String, String] = Map(
     ConfigKeys.RegionVar -> "sentinel-region",
+    ConfigKeys.DatasetIdVar -> "sentinel-dataset-id",
+    ConfigKeys.DatasetRunIdVar -> "sentinel-dataset-run",
+    ConfigKeys.DatasetVersionVar -> "sentinel-dataset-version",
     ConfigKeys.RawBucketVar -> "sentinel-raw-bucket",
     ConfigKeys.CuratedBucketVar -> "sentinel-curated-bucket",
     ConfigKeys.GraphBucketVar -> "sentinel-graph-bucket",
@@ -92,9 +95,16 @@ class ConfigLoaderSpec extends munit.FunSuite {
   test("loads the bundled resource from a complete explicit environment map") {
     val loaded = config(load(CompleteEnv))
 
-    assertEquals(loaded.configSchemaVersion, SchemaVersion.V1_0_0)
+    assertEquals(loaded.configSchemaVersion, SchemaVersion.V1_2_0)
     assertEquals(loaded.application.environment, "dev")
     assertEquals(loaded.application.region, "sentinel-region")
+    assertEquals(
+      loaded.dataset,
+      DatasetConfig("sentinel-dataset-id", "sentinel-dataset-run", "sentinel-dataset-version")
+    )
+    assertEquals(loaded.dataset.id, "sentinel-dataset-id")
+    assertEquals(loaded.dataset.runId, "sentinel-dataset-run")
+    assertEquals(loaded.dataset.version, "sentinel-dataset-version")
     assertEquals(loaded.storage.rawBucket, "sentinel-raw-bucket")
     assertEquals(loaded.storage.curatedBucket, "sentinel-curated-bucket")
     assertEquals(loaded.storage.graphBucket, "sentinel-graph-bucket")
@@ -199,6 +209,176 @@ class ConfigLoaderSpec extends munit.FunSuite {
   }
 
   // ---------------------------------------------------------------------------
+  // Dataset identity
+  // ---------------------------------------------------------------------------
+
+  test("a missing dataset id names the key and the environment variable and no value") {
+    val found = onlyError(load(envWithout(ConfigKeys.DatasetIdVar)))
+    found match {
+      case ConfigError.MissingRequiredKey(keyPath, envVarName) =>
+        assertEquals(keyPath, "dataset.id")
+        assertEquals(envVarName, "SCHOLARCHAIN_DATASET_ID")
+      case other => fail("expected MissingRequiredKey, got " + other)
+    }
+    assertEquals(found.code, "CONFIG_MISSING_ENV")
+    assert(found.message.contains("dataset.id"))
+    assert(found.message.contains("SCHOLARCHAIN_DATASET_ID"))
+    assertNoSentinel(found.message)
+  }
+
+  test("a blank dataset id counts as absent") {
+    val found = onlyError(load(withValue(ConfigKeys.DatasetIdVar, "   ")))
+    assertEquals(found.code, "CONFIG_MISSING_ENV")
+    assertEquals(found.keyPath, "dataset.id")
+  }
+
+  test("an unsafe dataset id is rejected naming the key and never the value") {
+    val unsafeValues =
+      Vector("../dataset", "folder/dataset", "dataset#fragment", "dataset name", "dataset\tname")
+    unsafeValues.foreach { value =>
+      val found = onlyError(load(withValue(ConfigKeys.DatasetIdVar, value)))
+      assertEquals(found.code, "CONFIG_INVALID_KEY_SEGMENT", "for value '" + value + "'")
+      assertEquals(found.keyPath, "dataset.id")
+      assert(found.message.contains("dataset.id"))
+      assert(found.message.contains(ConfigLoader.KeySegmentRule))
+      assert(
+        !found.message.contains(value.trim),
+        "error text leaked the rejected value: " + found.message
+      )
+    }
+  }
+
+  test("a safe dataset id accepts the characters StorageKeys.requireSegment accepts") {
+    val safeValues = Vector("dblp", "openalex-2026", "dblp_v2", "crossref.v1")
+    safeValues.foreach { value =>
+      val loaded = config(load(withValue(ConfigKeys.DatasetIdVar, value)))
+      assertEquals(loaded.dataset.id, value)
+    }
+  }
+
+  test("the environment dataset id wins over a value carried by the document") {
+    val overridden = config(
+      loadOverride(
+        "dataset { id = \"document-dataset\" }",
+        withValue(ConfigKeys.DatasetIdVar, "environment-dataset")
+      )
+    )
+    assertEquals(overridden.dataset.id, "environment-dataset")
+  }
+
+  test("a document dataset id does not satisfy the required environment key") {
+    val found = onlyError(
+      loadOverride(
+        "dataset { id = \"document-dataset\" }",
+        envWithout(ConfigKeys.DatasetIdVar)
+      )
+    )
+    assertEquals(found.code, "CONFIG_MISSING_ENV")
+    assertEquals(found.keyPath, "dataset.id")
+  }
+
+  test("the exported run id is parsed and validated") {
+    val loaded = config(load(withValue(ConfigKeys.DatasetRunIdVar, "  run-2026-11-16  ")))
+    assertEquals(loaded.dataset.runId, "run-2026-11-16")
+
+    val found = onlyError(load(envWithout(ConfigKeys.DatasetRunIdVar)))
+    assertEquals(found.code, "CONFIG_MISSING_ENV")
+    assertEquals(found.keyPath, "dataset.runId")
+    assertEquals(found.envVar, Some("SCHOLARCHAIN_DATASET_RUN_ID"))
+    assert(found.message.contains("dataset.runId"))
+    assert(found.message.contains("SCHOLARCHAIN_DATASET_RUN_ID"))
+    assertNoSentinel(found.message)
+
+    val blank = onlyError(load(withValue(ConfigKeys.DatasetRunIdVar, "   ")))
+    assertEquals(blank.code, "CONFIG_MISSING_ENV")
+    assertEquals(blank.keyPath, "dataset.runId")
+  }
+
+  test("the exported version is parsed and validated") {
+    val loaded = config(load(withValue(ConfigKeys.DatasetVersionVar, "  v7  ")))
+    assertEquals(loaded.dataset.version, "v7")
+
+    val found = onlyError(load(envWithout(ConfigKeys.DatasetVersionVar)))
+    assertEquals(found.code, "CONFIG_MISSING_ENV")
+    assertEquals(found.keyPath, "dataset.version")
+    assertEquals(found.envVar, Some("SCHOLARCHAIN_DATASET_VERSION"))
+    assert(found.message.contains("dataset.version"))
+    assert(found.message.contains("SCHOLARCHAIN_DATASET_VERSION"))
+    assertNoSentinel(found.message)
+
+    val blank = onlyError(load(withValue(ConfigKeys.DatasetVersionVar, "   ")))
+    assertEquals(blank.code, "CONFIG_MISSING_ENV")
+    assertEquals(blank.keyPath, "dataset.version")
+  }
+
+  test("an unsafe run id or version is rejected naming the key and never the value") {
+    val unsafeValues =
+      Vector("../run", "run/2026", "run#fragment", "run 2026", "run\t2026", "run\u0000id")
+    unsafeValues.foreach { value =>
+      val runError = onlyError(load(withValue(ConfigKeys.DatasetRunIdVar, value)))
+      assertEquals(runError.code, "CONFIG_INVALID_KEY_SEGMENT", "for run id '" + value + "'")
+      assertEquals(runError.keyPath, "dataset.runId")
+      assert(runError.message.contains("dataset.runId"))
+      assert(runError.message.contains(ConfigLoader.KeySegmentRule))
+      assert(
+        !runError.message.contains(value.trim),
+        "error text leaked the rejected value: " + runError.message
+      )
+
+      val versionError = onlyError(load(withValue(ConfigKeys.DatasetVersionVar, value)))
+      assertEquals(
+        versionError.code,
+        "CONFIG_INVALID_KEY_SEGMENT",
+        "for version '" + value + "'"
+      )
+      assertEquals(versionError.keyPath, "dataset.version")
+      assert(versionError.message.contains("dataset.version"))
+      assert(versionError.message.contains(ConfigLoader.KeySegmentRule))
+      assert(
+        !versionError.message.contains(value.trim),
+        "error text leaked the rejected value: " + versionError.message
+      )
+    }
+  }
+
+  test("a safe run id and version accept the characters StorageKeys.requireSegment accepts") {
+    val safeRuns = Vector("run-1", "2026_11_16", "spark.v1", "run42")
+    safeRuns.foreach { value =>
+      val loaded = config(load(withValue(ConfigKeys.DatasetRunIdVar, value)))
+      assertEquals(loaded.dataset.runId, value)
+    }
+
+    val safeVersions = Vector("v1", "v2026-11-16", "v1_2", "v1.2")
+    safeVersions.foreach { value =>
+      val loaded = config(load(withValue(ConfigKeys.DatasetVersionVar, value)))
+      assertEquals(loaded.dataset.version, value)
+    }
+  }
+
+  test("both absent dataset export keys are reported together in key order") {
+    val found = errors(
+      load(envWithout(ConfigKeys.DatasetRunIdVar) - ConfigKeys.DatasetVersionVar)
+    )
+    assertEquals(found.size, 2, "expected exactly two errors, got: " + render(found))
+    assertEquals(found.map(_.keyPath), Vector("dataset.runId", "dataset.version"))
+    found.foreach(error => assertEquals(error.code, "CONFIG_MISSING_ENV"))
+  }
+
+  test("a document dataset export value does not satisfy the required environment key") {
+    val found = errors(
+      loadOverride(
+        "dataset { runId = \"document-run\", version = \"document-version\" }",
+        envWithout(ConfigKeys.DatasetRunIdVar) - ConfigKeys.DatasetVersionVar
+      )
+    )
+    assertEquals(found.map(_.keyPath), Vector("dataset.runId", "dataset.version"))
+    found.foreach { error =>
+      assertEquals(error.code, "CONFIG_MISSING_ENV")
+      assert(!error.message.contains("document-"))
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // Numeric validation
   // ---------------------------------------------------------------------------
 
@@ -288,6 +468,28 @@ class ConfigLoaderSpec extends munit.FunSuite {
   // Schema version and index names
   // ---------------------------------------------------------------------------
 
+  test("the configuration document declares the raised schema version") {
+    val loaded = config(load(CompleteEnv))
+    assertEquals(loaded.configSchemaVersion, SchemaVersion.V1_2_0)
+    assertEquals(SchemaVersion.parseConfig("1.2.0"), Right(SchemaVersion.V1_2_0))
+  }
+
+  test("a superseded 1.1.0 configuration schema version is rejected, never coerced") {
+    val found = onlyError(loadOverride("configSchemaVersion = \"1.1.0\""))
+    assertEquals(found.code, "CONFIG_SCHEMA_VERSION_REJECTED")
+    assertEquals(found.keyPath, "configSchemaVersion")
+    assert(found.message.contains("UNSUPPORTED_SCHEMA_VERSION"))
+    assert(!found.message.contains("1.1.0"))
+  }
+
+  test("a superseded 1.0.0 configuration schema version is rejected, never coerced") {
+    val found = onlyError(loadOverride("configSchemaVersion = \"1.0.0\""))
+    assertEquals(found.code, "CONFIG_SCHEMA_VERSION_REJECTED")
+    assertEquals(found.keyPath, "configSchemaVersion")
+    assert(found.message.contains("UNSUPPORTED_SCHEMA_VERSION"))
+    assert(!found.message.contains("1.0.0"))
+  }
+
   test("an unsupported configuration schema version is rejected, never coerced") {
     val found = onlyError(loadOverride("configSchemaVersion = \"9.9.9\""))
     assertEquals(found.code, "CONFIG_SCHEMA_VERSION_REJECTED")
@@ -360,8 +562,9 @@ class ConfigLoaderSpec extends munit.FunSuite {
 
   test("AppConfig.toString is redacted") {
     val loaded = config(load(CompleteEnv))
-    assertEquals(loaded.toString, "AppConfig(configSchemaVersion=1.0.0, details=redacted)")
+    assertEquals(loaded.toString, "AppConfig(configSchemaVersion=1.2.0, details=redacted)")
     assertNoSentinel(loaded.toString)
+    assert(!loaded.toString.contains("sentinel-dataset-id"))
   }
 
   test("the key table is internally consistent") {
@@ -384,9 +587,10 @@ class ConfigLoaderSpec extends munit.FunSuite {
       key.envVar.foreach(name => assert(name.trim.nonEmpty))
     }
 
-    assertEquals(ConfigKeys.environmentRequired.size, 11)
+    assertEquals(ConfigKeys.environmentRequired.size, 14)
     assertEquals(ConfigKeys.indexKeys.size, 5)
     assertEquals(ConfigKeys.section("storage").size, 4)
+    assertEquals(ConfigKeys.section("dataset").size, 3)
   }
 
   test("every policy default resolves from the resource, never from a code constant") {

@@ -33,6 +33,9 @@ class ConfigResourceContractSpec extends munit.FunSuite {
 
   private val completeEnv: Map[String, String] = Map(
     ConfigKeys.RegionVar -> "resource-region",
+    ConfigKeys.DatasetIdVar -> "resource-dataset",
+    ConfigKeys.DatasetRunIdVar -> "resource-dataset-run",
+    ConfigKeys.DatasetVersionVar -> "resource-dataset-version",
     ConfigKeys.RawBucketVar -> "resource-raw-bucket",
     ConfigKeys.CuratedBucketVar -> "resource-curated-bucket",
     ConfigKeys.GraphBucketVar -> "resource-graph-bucket",
@@ -50,6 +53,9 @@ class ConfigResourceContractSpec extends munit.FunSuite {
     result match {
       case Right(loaded) =>
         assertEquals(loaded.application.region, "resource-region")
+        assertEquals(loaded.dataset.id, "resource-dataset")
+        assertEquals(loaded.dataset.runId, "resource-dataset-run")
+        assertEquals(loaded.dataset.version, "resource-dataset-version")
         assertEquals(loaded.neptune.port, 8182)
       case Left(errors) =>
         fail(
@@ -61,8 +67,36 @@ class ConfigResourceContractSpec extends munit.FunSuite {
 
   test("the resource states its configuration schema version") {
     val text = resourceText
-    assert(text.contains("CONFIGURATION SCHEMA VERSION: 1.0.0"))
-    assert(text.contains("configSchemaVersion = \"1.0.0\""))
+    assert(text.contains("CONFIGURATION SCHEMA VERSION: 1.2.0"))
+    assert(text.contains("configSchemaVersion = \"1.2.0\""))
+  }
+
+  test("the resource declares the dataset identity and export as environment-only") {
+    val text = resourceText
+    assert(
+      text.contains("${?SCHOLARCHAIN_DATASET_ID}"),
+      "the dataset id must be an optional substitution over the declared variable"
+    )
+    assert(
+      text.contains("${?SCHOLARCHAIN_DATASET_RUN_ID}"),
+      "the dataset run id must be an optional substitution over the declared variable"
+    )
+    assert(
+      text.contains("${?SCHOLARCHAIN_DATASET_VERSION}"),
+      "the dataset version must be an optional substitution over the declared variable"
+    )
+    assert(
+      !text.contains("id = \""),
+      "the dataset id must not carry a document literal"
+    )
+    assert(
+      !text.contains("runId = \""),
+      "the dataset run id must not carry a document literal"
+    )
+    assert(
+      !text.contains("version = \""),
+      "the dataset version must not carry a document literal"
+    )
   }
 
   test("the resource contains no bucket URI") {

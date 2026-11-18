@@ -108,8 +108,28 @@ final class ServiceStack(
 
 object ServiceStack {
 
-  /** Build the local stack over the real Phase 9 workflow. */
+  /** Build the local stack over the real Phase 9 workflow.
+    *
+    * This is [[composed]] over [[dev.scholarchain.services.runtime.LocalRuntime]]'s factory. It
+    * selects no backend itself: the factory owns that decision, so an AWS composition root can use
+    * the same stack without this class knowing which one it is.
+    */
   def local(
+      config: ServiceConfig,
+      workflowFactory: () => CollaborationWorkflow,
+      graph: BoundedGraphPort,
+      role: ServiceRole,
+      clock: () => Long,
+      additionalChecks: Vector[ReadinessCheck] = Vector.empty
+  ): ServiceStack =
+    composed(config, workflowFactory, graph, role, clock, additionalChecks)
+
+  /** Build a stack over any composed workflow factory.
+    *
+    * The stack owns the bounded executors, the stores and the router, and nothing else. The factory
+    * decides which backend answers: the local runtime or a composed AWS root.
+    */
+  def composed(
       config: ServiceConfig,
       workflowFactory: () => CollaborationWorkflow,
       graph: BoundedGraphPort,

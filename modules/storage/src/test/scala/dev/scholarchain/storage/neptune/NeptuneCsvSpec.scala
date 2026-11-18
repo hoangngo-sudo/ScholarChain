@@ -1,5 +1,6 @@
 package dev.scholarchain.storage.neptune
 
+import dev.scholarchain.storage.config.StorageNames
 import dev.scholarchain.storage.model.Row
 import dev.scholarchain.storage.model.StorageValue
 
@@ -108,25 +109,77 @@ class NeptuneCsvSpec extends munit.FunSuite {
     assertEquals(built.rejected.size, 1)
   }
 
-  test("the schema defines exactly the assignment's eight relationship types") {
-    assert(NeptuneSchema.definesAllRequiredTypes)
-    assertEquals(NeptuneSchema.AllEdgeSpecs.size, 8)
-    assertEquals(NeptuneSchema.AllVertexSpecs.size, 5)
+  private val requiredVertexLabels: Vector[String] =
+    Vector("Researcher", "Work", "Venue", "Institution", "Topic", "SourceRecord")
+
+  private val requiredEdgeTypes: Vector[String] =
+    Vector(
+      "AUTHORED",
+      "COAUTHORED_WITH",
+      "PUBLISHED_IN",
+      "AFFILIATED_WITH",
+      "HAS_TOPIC",
+      "RESOLVES_TO",
+      "DERIVED_FROM",
+      "SUPPORTED_BY"
+    )
+
+  test("the schema defines exactly six vertex labels including SourceRecord") {
+    val labels = NeptuneSchema.AllVertexSpecs.map(_.label)
+    assertEquals(labels.size, 6)
+    assertEquals(labels, requiredVertexLabels)
+    assertEquals(labels.toSet.size, 6)
+    assertEquals(StorageNames.NeptuneVertexLabels, requiredVertexLabels)
   }
 
-  test("DERIVED_FROM accepts a raw sourceRecordId as an explicitly opaque endpoint") {
+  test("the five original vertex labels are unchanged in name and order") {
+    assertEquals(
+      NeptuneSchema.AllVertexSpecs.take(5).map(_.label),
+      Vector("Researcher", "Work", "Venue", "Institution", "Topic")
+    )
+  }
+
+  test("the schema defines exactly the assignment's eight relationship types, in order") {
+    assert(NeptuneSchema.definesAllRequiredTypes)
+    assertEquals(NeptuneSchema.AllEdgeSpecs.size, 8)
+    assertEquals(NeptuneSchema.AllEdgeSpecs.map(_.relType), requiredEdgeTypes)
+    assertEquals(StorageNames.NeptuneRelationshipTypes, requiredEdgeTypes)
+  }
+
+  test("SourceRecord is a stable-id vertex that carries the raw provenance") {
+    val spec = NeptuneSchema.SourceRecordNode
+    assertEquals(spec.label, "SourceRecord")
+    assertEquals(spec.idColumn, "sourceRecordVertexId")
+    assertEquals(spec.properties, Vector("source", "sourceRecordId", "ingestedRunId"))
+    assertEquals(spec.requiredNonEmpty, Vector("source", "sourceRecordId"))
+  }
+
+  test("DERIVED_FROM targets the SourceRecord vertex id and no longer exempts its endpoint") {
+    val spec = NeptuneSchema.DerivedFromEdge
+    assertEquals(spec.relType, "DERIVED_FROM")
+    assertEquals(spec.properties, Vector("source", "transformVersion"))
+    assertEquals(spec.toColumn, "sourceRecordVertexId")
+    assertEquals(spec.toColumn, NeptuneSchema.SourceRecordNode.idColumn)
+    assert(
+      spec.opaqueEndpointColumns.isEmpty,
+      "DERIVED_FROM must not exempt an endpoint from stable-id validation"
+    )
+  }
+
+  test("DERIVED_FROM accepts a stable SourceRecord id as ~to") {
+    val sourceRecordVertex = "sch1:" + ("f" * 64)
     val row = Row.of(
       "edgeId" -> StorageValue.Text(edge),
       "derivedId" -> StorageValue.Text(a),
-      "sourceRecordId" -> StorageValue.Text("dblp:conf/example/paper"),
+      "sourceRecordVertexId" -> StorageValue.Text(sourceRecordVertex),
       "source" -> StorageValue.Text("dblp"),
       "transformVersion" -> StorageValue.Text("v1")
     )
     val built = NeptuneCsv.edges(Vector(row), NeptuneSchema.DerivedFromEdge).toOption.get
     assertEquals(built.accepted, 1L)
     assertEquals(built.rejected, Vector.empty)
-    // The raw reference itself must reach the `~to` cell; "not rejected" is not enough.
-    assertEquals(built.csv.split("\n").toVector(1).split(",")(2), "dblp:conf/example/paper")
+    // `~to` must be the stable SourceRecord vertex id, not the raw upstream key.
+    assertEquals(built.csv.split("\n").toVector(1).split(",")(2), sourceRecordVertex)
   }
 
   test("a spec without an opaque endpoint still rejects a non-stable endpoint") {
@@ -141,7 +194,7 @@ class NeptuneCsvSpec extends munit.FunSuite {
     assert(built.rejected.head.reason.contains("stable id"))
   }
 
-  test("DERIVED_FROM rejects a missing or blank opaque sourceRecordId") {
+  test("DERIVED_FROM rejects a missing or blank target endpoint") {
     val base = Vector(
       "edgeId" -> (StorageValue.Text(edge): StorageValue),
       "derivedId" -> (StorageValue.Text(a): StorageValue),
@@ -149,28 +202,46 @@ class NeptuneCsvSpec extends munit.FunSuite {
       "transformVersion" -> (StorageValue.Text("v1"): StorageValue)
     )
     val missing = Row(base)
-    val blank = Row(base :+ ("sourceRecordId" -> (StorageValue.Text(""): StorageValue)))
+    val blank = Row(base :+ ("sourceRecordVertexId" -> (StorageValue.Text(""): StorageValue)))
 
     val builtMissing =
       NeptuneCsv.edges(Vector(missing), NeptuneSchema.DerivedFromEdge).toOption.get
     assertEquals(builtMissing.accepted, 0L)
     assertEquals(builtMissing.rejected.size, 1)
-    assert(builtMissing.rejected.head.reason.contains("sourceRecordId"))
+    assert(builtMissing.rejected.head.reason.contains("sourceRecordVertexId"))
 
     val builtBlank = NeptuneCsv.edges(Vector(blank), NeptuneSchema.DerivedFromEdge).toOption.get
     assertEquals(builtBlank.accepted, 0L)
-    assert(builtBlank.rejected.head.reason.contains("sourceRecordId"))
+    assert(builtBlank.rejected.head.reason.contains("sourceRecordVertexId"))
   }
 
-  test("DERIVED_FROM rejects a list-valued or whitespace-only opaque sourceRecordId") {
-    def rowFor(sourceRecordId: StorageValue): Row =
+  test("DERIVED_FROM rejects a raw upstream key used as the target endpoint") {
+    // Option C1 removed the opaque exemption: the upstream key is a SourceRecord property, not
+    // an id, so writing it as `~to` must be rejected rather than producing a dangling edge.
+    val row = Row.of(
+      "edgeId" -> StorageValue.Text(edge),
+      "derivedId" -> StorageValue.Text(a),
+      "sourceRecordVertexId" -> StorageValue.Text("dblp:conf/example/paper"),
+      "source" -> StorageValue.Text("dblp"),
+      "transformVersion" -> StorageValue.Text("v1")
+    )
+    val built = NeptuneCsv.edges(Vector(row), NeptuneSchema.DerivedFromEdge).toOption.get
+    assertEquals(built.accepted, 0L)
+    assertEquals(built.rejected.size, 1)
+    assert(built.rejected.head.reason.contains("stable id"), built.rejected.head.reason)
+    // No data row may be written; the CSV holds only the header.
+    assertEquals(built.csv.split("\n").toVector.size, 1, built.csv)
+  }
+
+  test("DERIVED_FROM rejects a list-valued or whitespace-only target endpoint") {
+    def rowFor(sourceRecordVertexId: StorageValue): Row =
       Row(
         Vector(
           "edgeId" -> (StorageValue.Text(edge): StorageValue),
           "derivedId" -> (StorageValue.Text(a): StorageValue),
           "source" -> (StorageValue.Text("dblp"): StorageValue),
           "transformVersion" -> (StorageValue.Text("v1"): StorageValue),
-          "sourceRecordId" -> sourceRecordId
+          "sourceRecordVertexId" -> sourceRecordVertexId
         )
       )
 
@@ -187,27 +258,15 @@ class NeptuneCsvSpec extends munit.FunSuite {
       assertEquals(built.accepted, 0L, "value should be rejected: " + value.toString)
       assertEquals(built.rejected.size, 1, "value should be rejected: " + value.toString)
       assert(
-        built.rejected.head.reason.contains("sourceRecordId"),
+        built.rejected.head.reason.contains("sourceRecordVertexId"),
         "reason should name the column: " + built.rejected.head.reason
       )
-      // The CSV ends with a trailing newline, so "no data row" means exactly one line: the header.
       assertEquals(
         built.csv.split("\n").toVector.size,
         1,
         "no edge row may be written: " + built.csv
       )
     }
-
-    // A single-element list has no blank member, so it must fail on shape rather than on presence.
-    val single = NeptuneCsv
-      .edges(
-        Vector(rowFor(StorageValue.TextList(Vector("dblp:conf/example/paper")))),
-        NeptuneSchema.DerivedFromEdge
-      )
-      .toOption
-      .get
-    assertEquals(single.accepted, 0L)
-    assert(single.rejected.head.reason.contains("single value"), single.rejected.head.reason)
   }
 
   test("an opaque exemption that names a non-endpoint column rejects every row") {
@@ -215,7 +274,7 @@ class NeptuneCsvSpec extends munit.FunSuite {
     val row = Row.of(
       "edgeId" -> StorageValue.Text(edge),
       "derivedId" -> StorageValue.Text(a),
-      "sourceRecordId" -> StorageValue.Text("dblp:conf/example/paper"),
+      "sourceRecordVertexId" -> StorageValue.Text("sch1:" + ("f" * 64)),
       "source" -> StorageValue.Text("dblp"),
       "transformVersion" -> StorageValue.Text("v1")
     )

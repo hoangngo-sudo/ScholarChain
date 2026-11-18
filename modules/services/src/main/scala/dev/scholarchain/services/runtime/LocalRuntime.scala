@@ -37,8 +37,12 @@ import dev.scholarchain.services.workflow.SynchronizedAuditStore
   * the answer model is Phase 9's deterministic bundle-driven double. Nothing here calls AWS, reads
   * a secret, or claims a measured dataset reading.
   *
-  * The live Neptune, S3 Vectors and Bedrock adapters are Phase 12+ work; a service deployed before
-  * then must be given an equivalent factory rather than silently falling back to this fixture.
+  * This is the default runtime, selected when `SCHOLARCHAIN_RUNTIME` is absent or `local`. The
+  * production root is [[AwsRuntime]], selected only by an explicit `aws` value; it builds the
+  * Neptune, S3 Vectors and model clients and refuses to start while any workflow port has no
+  * production adapter. Nothing ever falls back from one to the other. A deployment that needs a
+  * factory other than [[AwsRuntime]] must be given one explicitly; this fixture is never a silent
+  * substitute.
   */
 final class LocalRuntime {
 

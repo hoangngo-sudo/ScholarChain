@@ -29,9 +29,12 @@ object StorageNames {
   /** The one optional DynamoDB table, implemented only when an access pattern justifies it. */
   val OptionalResearcherMetricCache: String = "ResearcherMetricCache"
 
-  /** The Neptune vertex labels the graph model exposes. */
+  /** The Neptune vertex labels the graph model exposes: the five assignment labels plus
+    * `SourceRecord`, the sixth label ratified as Option C1 on 2026-11-12 so `DERIVED_FROM` can
+    * target a real vertex. `SourceRecord` is defined and empty today; no Phase 6 job emits it.
+    */
   val NeptuneVertexLabels: Vector[String] =
-    Vector("Researcher", "Work", "Venue", "Institution", "Topic")
+    Vector("Researcher", "Work", "Venue", "Institution", "Topic", "SourceRecord")
 
   /** The eight Neptune relationship types the assignment requires. */
   val NeptuneRelationshipTypes: Vector[String] =

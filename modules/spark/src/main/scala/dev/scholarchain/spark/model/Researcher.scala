@@ -32,6 +32,12 @@ import dev.scholarchain.core.ids.StableId
   *   the Phase 5 policy version that produced the cluster
   * @param window
   *   the graph window this row belongs to
+  * @param displayName
+  *   a **derived** display name for the node, or `None` when no name is derivable. It is never
+  *   invented: [[dev.scholarchain.spark.graph.CanonicalTablesBuilder]] takes the most frequent
+  *   normalised name across the node's author mentions and, on a tie, the lexicographically
+  *   smallest normalised name. A `None` means "no name derivable from mentions"; downstream must
+  *   render an omission, never a placeholder such as the identity id or `"unknown"`.
   */
 final case class Researcher(
     identityId: String,
@@ -40,7 +46,8 @@ final case class Researcher(
     memberCount: Int,
     memberMentionIds: Seq[String],
     clusterPolicyVersion: String,
-    window: GraphWindow
+    window: GraphWindow,
+    displayName: Option[String]
 )
 
 object Researcher {
@@ -74,12 +81,16 @@ object Researcher {
     *   the policy version that produced that cluster
     * @param window
     *   the graph window this row belongs to
+    * @param displayName
+    *   the derived display name of the single mention the node represents, or `None` when that
+    *   mention carries no usable name. It is the mention's own name, not an identity claim.
     */
   def provisional(
       mentionId: String,
       clusterId: String,
       clusterPolicyVersion: String,
-      window: GraphWindow
+      window: GraphWindow,
+      displayName: Option[String] = None
   ): Researcher =
     Researcher(
       identityId = provisionalIdFor(mentionId),
@@ -88,6 +99,7 @@ object Researcher {
       memberCount = 1,
       memberMentionIds = Seq(mentionId),
       clusterPolicyVersion = clusterPolicyVersion,
-      window = window
+      window = window,
+      displayName = displayName
     )
 }

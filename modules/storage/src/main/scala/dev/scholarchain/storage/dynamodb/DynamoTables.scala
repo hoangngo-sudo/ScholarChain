@@ -32,6 +32,10 @@ final case class TableDefinition(
   * Five tables are required by the assignment. `ResearcherMetricCache` is optional and is offered
   * only when an access pattern justifies it; the pattern is recorded here so the justification is
   * visible rather than assumed.
+  *
+  * `AuditRecord` is required for a different reason: it is not one of the assignment's five, but
+  * the aws runtime cannot serve a query without a durable audit sink, so the table is a startup
+  * precondition rather than an optimisation. The required catalogue therefore holds six tables.
   */
 object DynamoTables {
 
@@ -105,8 +109,54 @@ object DynamoTables {
     ttlAttribute = Some("expiresAtEpochSeconds")
   )
 
+  /** Required, and append-only.
+    *
+    * The assignment names five tables and this is not one of them, yet the aws runtime refuses to
+    * start without a production audit sink (`AwsPorts` rejects aws mode while the `workflow.audit`
+    * port is unbound), so the table is a startup precondition rather than a measured optimisation.
+    * That is the opposite of `ResearcherMetricCache`, where a hot read pattern would have to be
+    * measured before the table may exist; here a missing table means an answer that cannot be
+    * reproduced from its own record.
+    *
+    * ## Key design
+    *
+    * `pk = QUERY#<queryId>`, `sk = AUDIT#<recordDigest>`, where `recordDigest` is the lowercase-hex
+    * SHA-256 of the record's canonical encoding. The partition key groups the records of one query
+    * and keeps writes spread across queries instead of into a single hot partition.
+    *
+    * The sort key is a content digest rather than a caller-allocated counter because the sink has
+    * no read: a counter would have to be allocated by reading the current maximum, and a retry
+    * after an ambiguous failure would then append a duplicate. With a digest the same record always
+    * rebuilds the same key, so the conditional put fails its `attribute_not_exists(pk)`
+    * precondition and the append reports no-op instead of inserting.
+    *
+    * Write-once is therefore structural: every write to this table is a conditional put on the full
+    * primary key, so the storage port expresses no update and no replace for it, and two distinct
+    * records cannot share a key except through a SHA-256 collision, which the same precondition
+    * still refuses.
+    *
+    * `ttlAttribute` is `None`: an audit record is provenance, and expiring it would destroy the
+    * ability to reproduce an answer after the fact.
+    */
+  val AuditRecord: TableDefinition = TableDefinition(
+    name = "AuditRecord",
+    partitionKey = "pk",
+    sortKey = Some("sk"),
+    accessPatterns = Vector(
+      "append one audit record exactly once (pk = QUERY#<queryId>, sk = AUDIT#<recordDigest>); " +
+        "the write is a conditional put on this key, so a retried append is a no-op and an " +
+        "existing record can never be rewritten",
+      "read the audit trail of one query (query pk = QUERY#<queryId>, sk begins_with AUDIT#)",
+      "count the records of one query without fetching their bodies (query pk = " +
+        "QUERY#<queryId>, sk begins_with AUDIT#, select COUNT)",
+      "count every record for diagnostics (scan, select COUNT); the store's size member is " +
+        "diagnostics-only, so a scan is acceptable and no hot path depends on it"
+    ),
+    ttlAttribute = None
+  )
+
   val Required: Vector[TableDefinition] =
-    Vector(RunLedger, EntityLinkCache, QuerySession, EvidenceBundle, ArtifactRegistry)
+    Vector(RunLedger, EntityLinkCache, QuerySession, EvidenceBundle, ArtifactRegistry, AuditRecord)
 
   val Optional: Vector[TableDefinition] = Vector(ResearcherMetricCache)
 
@@ -182,4 +232,22 @@ object DynamoKeys {
   /** ResearcherMetricCache row. */
   def researcherMetric(researcherId: String, scope: String): Either[StorageError, Key] =
     key(Vector("METRIC", researcherId), Vector("SCOPE", scope))
+
+  private val sha256Hex = "^[0-9a-f]{64}$".r
+
+  /** AuditRecord row: one record of one query.
+    *
+    * The sort segment is the record's content digest, so the same record always rebuilds the same
+    * key. A retried append therefore lands on an existing item and the `IfAbsent` put refuses it
+    * instead of adding a second copy or replacing the first.
+    */
+  def auditRecord(queryId: String, recordDigest: String): Either[StorageError, Key] =
+    if (recordDigest == null || !sha256Hex.matches(recordDigest))
+      Left(
+        StorageError.IllegalIdentifier(
+          String.valueOf(recordDigest),
+          "record digest must be 64 lowercase hex characters"
+        )
+      )
+    else key(Vector("QUERY", queryId), Vector("AUDIT", recordDigest))
 }

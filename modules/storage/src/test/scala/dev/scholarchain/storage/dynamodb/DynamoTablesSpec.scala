@@ -9,14 +9,58 @@ import dev.scholarchain.storage.model.Row
 
 class DynamoTablesSpec extends munit.FunSuite {
 
-  test("the five required tables are exactly the assignment's") {
-    assertEquals(DynamoTables.Required.map(_.name), StorageNames.RequiredDynamoTables)
+  test("the assignment's five tables are exactly the required non-audit tables") {
+    assertEquals(
+      DynamoTables.Required.map(_.name).filterNot(_ == DynamoTables.AuditRecord.name),
+      StorageNames.RequiredDynamoTables
+    )
   }
 
   test("the optional table is present only when includeOptional is set") {
-    assertEquals(DynamoTables.all(includeOptional = false).size, 5)
-    assertEquals(DynamoTables.all(includeOptional = true).size, 6)
+    assertEquals(DynamoTables.all(includeOptional = false).size, 6)
+    assertEquals(DynamoTables.all(includeOptional = true).size, 7)
     assertEquals(DynamoTables.Optional.map(_.name), Vector("ResearcherMetricCache"))
+  }
+
+  test("the audit table is well formed, keyed, and never expires") {
+    val audit = DynamoTables.AuditRecord
+    assert(audit.name.trim.nonEmpty, "the audit table needs a name")
+    assert(audit.partitionKey.trim.nonEmpty, "the audit table needs a partition key")
+    assertEquals(audit.partitionKey, "pk")
+    assertEquals(audit.sortKey, Some("sk"), "an append-only table needs a sort key")
+    assertEquals(audit.ttlAttribute, None, "an audit record is provenance and must not expire")
+    assert(audit.accessPatterns.nonEmpty, "the audit table must state its access patterns")
+    assert(
+      audit.accessPatterns.exists(_.contains("QUERY#<queryId>")),
+      audit.accessPatterns.mkString(" | ")
+    )
+    assert(
+      audit.accessPatterns.exists(_.contains("conditional put")),
+      "the append pattern must state that the write is conditional: " +
+        audit.accessPatterns.mkString(" | ")
+    )
+  }
+
+  test("the audit table is required and appears exactly once in either catalogue") {
+    val audit = DynamoTables.AuditRecord
+    assert(DynamoTables.Required.contains(audit), "the aws runtime cannot start without it")
+    assert(!DynamoTables.Optional.contains(audit), "a required table may not also be optional")
+    assertEquals(DynamoTables.all(includeOptional = true).count(_.name == audit.name), 1)
+    assertEquals(DynamoTables.all(includeOptional = false).count(_.name == audit.name), 1)
+    assertEquals(DynamoTables.byName(audit.name), Some(audit))
+    val names = DynamoTables.all(includeOptional = true).map(_.name)
+    assertEquals(names.distinct.size, names.size, "a table name may appear only once")
+  }
+
+  test("the audit key is a pure function of the record, so a retried append is a no-op") {
+    val digest = "a" * 64
+    val key = DynamoKeys.auditRecord("q-1", digest).getOrElse(fail("key"))
+    assertEquals(key.get("pk"), Some(StorageValue.Text("QUERY#q-1")))
+    assertEquals(key.get("sk"), Some(StorageValue.Text("AUDIT#" + digest)))
+    assertEquals(DynamoKeys.auditRecord("q-1", digest), DynamoKeys.auditRecord("q-1", digest))
+    assert(DynamoKeys.auditRecord("q-1", "not-a-digest").isLeft, "a digest must be 64 hex chars")
+    assert(DynamoKeys.auditRecord("q-1", "A" * 64).isLeft, "a digest must be lowercase")
+    assert(DynamoKeys.auditRecord("", digest).isLeft, "a query id may not be blank")
   }
 
   test("every table declares explicit pk/sk key names and at least one access pattern") {
