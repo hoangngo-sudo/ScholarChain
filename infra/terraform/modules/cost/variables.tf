@@ -9,6 +9,17 @@ variable "name_prefix" {
   }
 }
 
+variable "account_id" {
+  description = "Account id, used to scope the alert topic policy to this account's own budgets and to nothing else. Never a literal."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.account_id))
+    error_message = "account_id must be exactly 12 decimal digits."
+  }
+}
+
 variable "budget_thresholds" {
   description = "DECIDED D3: monthly ceiling in USD and the ABSOLUTE_VALUE alert thresholds. Alerts only, no automatic action. Gross of credits is implemented by the cost_types block in main.tf, not by this variable."
   type = object({

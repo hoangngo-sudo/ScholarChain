@@ -278,6 +278,17 @@ resource "aws_emr_cluster" "this" {
   }
 
   # Transient by decision (D9): the cluster ends with its last step.
+  #
+  # WARNING - PRE-APPLY BLOCKER (X7, found by independent review 2026-11-19).
+  # This module authors NO `step` block, and EMR terminates a cluster with
+  # keep_job_flow_alive_when_no_steps = false once it has no steps left to run.
+  # With zero steps that means the cluster terminates at creation, before
+  # scripts/reproduce/run-bounded-pipeline.sh can submit anything. The literal
+  # is NOT flipped here: D9 ratified transient-only, and relaxing a ratified
+  # cost control is a human decision, not an agent repair. Before the first
+  # apply, either author the bounded step in Terraform (preferred, so the cluster
+  # genuinely "ends with its last step") or change this to true and rely on the
+  # script's trap, and record which was chosen.
   keep_job_flow_alive_when_no_steps = false
   termination_protection            = false
 

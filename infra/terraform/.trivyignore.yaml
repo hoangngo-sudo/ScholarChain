@@ -1,0 +1,86 @@
+# Trivy misconfiguration triage for the Phase 12 Terraform tree.
+#
+# Every entry is an accepted, reviewed deviation — not a silenced unknown. Each
+# carries the reason it is accepted and the condition that removes it, so the
+# entry can be deleted rather than inherited. A finding that is NOT listed here
+# is a new finding and must be triaged on its own merits.
+#
+# Context: docs/agent-runs/phase-12/security-scan-evidence.md
+# `expired_at` is deliberate: the suppression stops applying on that date, which
+# forces a fresh review instead of letting an exception live forever.
+#
+# Reproduce (from the repository root):
+#   docker run --rm -v "$PWD:/src" aquasec/trivy:latest \
+#     config --severity HIGH,CRITICAL \
+#     --ignorefile /src/infra/terraform/.trivyignore.yaml /src/infra/terraform
+
+misconfigurations:
+  - id: AVD-AWS-0136
+    paths:
+      - modules/cost/main.tf
+    statement: >-
+      The stricter companion to AVD-AWS-0095, which this change fixed for real:
+      encryption at rest is now ON for the alert topic (kms_master_key_id =
+      alias/aws/sns). AWS-0136 asks for a customer managed key instead. The
+      ratified encryption posture for Phase 12 is AWS-managed keys — AES256 in
+      the bootstrap root, aws/neptune for Neptune, and the D6 CMK is a candidate
+      not yet adopted — so a CMK for this one topic would be an unratified
+      exception. It would also require key-policy grants for three publishers
+      (sns.amazonaws.com, cloudwatch.amazonaws.com for modules/observability's
+      alarm actions, and budgets.amazonaws.com for the notification block), and a
+      missing grant would silently stop the budget guardrail from reaching anyone.
+      The topic carries budget amounts and alarm names, no data-lake content.
+      Removal: follow-up X6 — adopt the data-lake CMK for this topic together
+      with the three publisher grants, so the change is made and verified once.
+    expired_at: 2026-12-31
+
+  - id: AVD-AWS-0132
+    paths:
+      - bootstrap/main.tf
+    statement: >-
+      D2 = 2b-double-prime, ratified 2026-11-17: the Terraform state bucket uses
+      SSE-S3 (AES256), not a CMK. Encrypting the bucket that stores the state of
+      the key with that same key is circular against a prevent_destroy bucket,
+      and the bootstrap root intentionally holds no dependency on the parent
+      root's key. Compensating controls: the bucket is private, versioned, and
+      all four public-access blocks are confirmed true on the live bucket.
+      Removal: a CMK owned outside this Terraform, plus a decision accepting the
+      bootstrap ordering constraint.
+    expired_at: 2026-12-31
+
+  - id: AVD-AWS-0128
+    paths:
+      - modules/neptune/main.tf
+    statement: >-
+      storage_encrypted = true, so data at rest is encrypted with the AWS-managed
+      aws/neptune key; only the CMK upgrade is deferred. A CMK requires the IAM
+      principal creating the cluster to hold kms:CreateGrant and the ReEncrypt
+      actions, and that principal is the human deploy role, which is defined
+      outside this repository and whose rights were not verified. The cluster
+      lives for one test window, so an apply-time failure costs a full window.
+      Removal: follow-up X6, once the deploy role's KMS actions are confirmed.
+    expired_at: 2026-12-31
+
+  - id: AVD-AWS-0104
+    paths:
+      - modules/emr/main.tf
+    statement: >-
+      Inert, and verified so: no private route table carries a default (0.0.0.0/0)
+      route. The only routes those tables carry are the S3 and DynamoDB gateway
+      endpoint prefix lists, which cannot match 0.0.0.0/0. The rule pre-declares
+      the D10 egress path. It is still a design smell and must not survive D10.
+      Removal: follow-up X5 — rewrite to referenced_security_group_id against the
+      D10/E4 proxy group.
+    expired_at: 2026-12-31
+
+  - id: AVD-AWS-0104
+    paths:
+      - modules/network/main.tf
+    statement: >-
+      Two rules (runner_to_external_https, s3vectors_writer_to_api) are inert for
+      the same reason as the EMR rule: no route table carries a default 0.0.0.0/0
+      route, only the gateway endpoint prefix lists. They will become live the
+      moment a NAT or default route is added, which is precisely why they are
+      tracked rather than forgotten.
+      Removal: follow-up X5 — referenced_security_group_id on the D10 proxy group.
+    expired_at: 2026-12-31

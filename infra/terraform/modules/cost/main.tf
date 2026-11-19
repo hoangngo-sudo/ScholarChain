@@ -66,13 +66,88 @@
 resource "aws_sns_topic" "alerts" {
   name = "${var.name_prefix}-cost-and-alarm-alerts"
 
-  # No CMK. SNS encryption with the data-lake key would need a key-policy
-  # statement for the SNS service principal that modules/kms does not author;
-  # the topic carries budget amounts and CloudWatch alarm names only, no secret.
+  # Server-side encryption with the AWS-managed `alias/aws/sns` key.
+  #
+  # The AWS-managed SNS key admits the AWS service principals that publish to an
+  # SNS topic, so encryption adds no key-policy surface and cannot silently break
+  # alert delivery. Three publishers touch this topic and each one would need an
+  # explicit key-policy statement if the data-lake CMK were used instead: SNS
+  # itself, CloudWatch (the alarm actions wired in modules/observability) and AWS
+  # Budgets (the notification block below). Only data-lake content is worth that
+  # coupling; this topic carries budget amounts and alarm names.
+  #
+  # The alias is a literal, like `sse_algorithm = "AES256"` in the bootstrap
+  # root: it is an AWS-owned name, not per-environment configuration. AWS-managed
+  # keys are free, whereas a CMK would add a monthly key fee.
+  kms_master_key_id = "alias/aws/sns"
+
   tags = {
     Name     = "${var.name_prefix}-cost-and-alarm-alerts"
     Function = "alerts"
   }
+}
+
+# Topic resource policy. Without it the topic is unusable by the services that
+# publish to it: AWS Budgets rejects the topic as "Invalid SNS topic", and
+# CloudWatch alarm actions cannot deliver. A topic with no resource policy
+# defaults to account-root only, which does not admit a service principal.
+#
+# The budgets.amazonaws.com statement, including both conditions, is the one
+# specified by the AWS documentation page "Creating an Amazon SNS topic for
+# budget notifications" (budgets-sns-policy). aws:SourceAccount scopes the grant
+# to this account; aws:SourceArn arn:aws:budgets::<account>:* scopes it to this
+# account's budgets, which prevents a confused-deputy publish from elsewhere.
+data "aws_iam_policy_document" "alerts_topic" {
+  statement {
+    sid    = "AllowAwsBudgetsToPublish"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["budgets.amazonaws.com"]
+    }
+
+    actions   = ["SNS:Publish"]
+    resources = [aws_sns_topic.alerts.arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = [var.account_id]
+    }
+
+    condition {
+      test     = "ArnLike"
+      variable = "aws:SourceArn"
+      values   = ["arn:aws:budgets::${var.account_id}:*"]
+    }
+  }
+
+  # CloudWatch alarm actions: modules/observability wires `alarm_actions` to this
+  # topic, and a service principal needs an explicit grant to publish.
+  #
+  # Deliberately WITHOUT a condition key. A condition whose key does not appear in
+  # the CloudWatch request context fails closed and silently, which is precisely
+  # the failure this policy exists to remove; the grant is already bounded to this
+  # one topic ARN. Phase 14 must prove delivery with a live alarm and may then add
+  # aws:SourceOwner if it is confirmed to be the key CloudWatch actually sends.
+  statement {
+    sid    = "AllowCloudWatchAlarmActionsToPublish"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudwatch.amazonaws.com"]
+    }
+
+    actions   = ["SNS:Publish"]
+    resources = [aws_sns_topic.alerts.arn]
+  }
+}
+
+resource "aws_sns_topic_policy" "alerts" {
+  arn    = aws_sns_topic.alerts.arn
+  policy = data.aws_iam_policy_document.alerts_topic.json
 }
 
 resource "aws_budgets_budget" "monthly" {

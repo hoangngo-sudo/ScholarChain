@@ -196,19 +196,31 @@ to implement or unit-test them; the key matters only at the Phase 14 live run.
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| X1 | `phase-12-prep/decision-register.md` is stale: DR-1 (bucket model) and DR-9 (ingestion) are `DECIDED` per Phase 11, DR-8 (`DERIVED_FROM`) is `DECIDED` as C1, and DR-13 still names Bedrock, which is removed | orchestrator, as a new record — do **not** rewrite the original | **PENDING** |
+| X1 | `phase-12-prep/decision-register.md` is stale: DR-1 (bucket model) and DR-9 (ingestion) are `DECIDED` per Phase 11, DR-8 (`DERIVED_FROM`) is `DECIDED` as C1, and DR-13 still names Bedrock, which is removed | orchestrator, as a new record — do **not** rewrite the original | **DONE 2026-11-19** — `decision-register-supersession.md`. The original is untouched and remains untracked; the supersession record is tracked so the stale rows are discoverable. |
 | X2 | Dependency **G** (≥ 10,000 vectors) restates as PENDING in every Phase 12 document; local simulation is not evidence | `experiment-engineer` / human | **PENDING** |
 
 ### 2.6 Security-scan follow-ups (P1) — raised 2026-11-19
 
-Recorded from `security-scan-evidence.md`. None blocks the Phase 12 plan; item X3 removes two findings
-outright rather than suppressing them.
+Recorded from `security-scan-evidence.md`. X3 and X4 closed the same day; X6–X8 were raised by the
+independent review in §5 item 5.
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| X3 | Add an `sns.amazonaws.com` and a `neptune.amazonaws.com` key-policy statement in `modules/kms`, then set `kms_key_arn` on the cost topic and the Neptune cluster. Removes AWS-0095 and AWS-0128 (2 HIGH) for real instead of accepting them | `infra-engineer` | **PENDING** |
-| X4 | Add `infra/terraform/.trivyignore.yaml` encoding the §5 triage with a removal condition per entry, so a re-run is triage-clean and a new finding is visible | `infra-engineer` | **PENDING** |
+| X3 | SNS alert topic encryption (AWS-0095) | `infra-engineer` | **DONE 2026-11-19** — `kms_master_key_id = "alias/aws/sns"`. While fixing it, a real defect surfaced: the topic had **no `aws_sns_topic_policy`**, so neither AWS Budgets (`budgets.amazonaws.com`) nor CloudWatch alarm actions (`cloudwatch.amazonaws.com`) could publish. The D3 cost guardrail would have fired and reached nobody. Both grants are now authored. **Delivery is still unproven** — no message has reached a subscriber (see §2.6a). |
+| X4 | Checked-in triage file | `infra-engineer` | **DONE 2026-11-19** — `infra/terraform/.trivyignore.yaml`. Suppression is verified empirically, not assumed: run 3 of the scan confirmed the `AVD-` ids actually match, because a non-matching entry suppresses nothing silently. |
 | X5 | Rewrite the three `0.0.0.0/0:443` egress rules to `referenced_security_group_id` on the D10/E4 proxy group. Scoped into the D10 work order, not deferred past it | `infra-engineer` | **PENDING** (blocked on D10) |
+| X6 | Adopt the data-lake CMK for the Neptune cluster (AWS-0128) and for the alert topic (AWS-0136). Both need the same prerequisite: the human deploy principal must hold `kms:CreateGrant`, `kms:ReEncryptFrom`/`To` and `DescribeKey`, none of which is granted anywhere in this repository. Doing the topic also needs the three publisher grants, so both should land together | `infra-engineer` + human | **PENDING** (blocked on verifying the deploy role) |
+| X7 | **EMR cluster self-terminates at creation.** `modules/emr/main.tf` authors no `step` block while `keep_job_flow_alive_when_no_steps = false`, so EMR terminates the cluster before `scripts/reproduce/run-bounded-pipeline.sh` can submit anything. **Blocking before any EMR apply.** The literal was NOT flipped during this work: D9 ratified transient-only, and relaxing a ratified cost control is a human decision | human + `infra-engineer` | **PENDING — blocking** |
+| X8 | Verify EMR supports `m7g.xlarge` in `us-east-2` before the D9 smoke test; `validate`/`plan` cannot see instance-type support, and an unsupported type fails at cluster creation | `infra-engineer` | **PENDING** |
+
+### 2.6a Guardrail that is configured but not working
+
+Two controls in this phase alert a human when money is being spent: the D3 monthly budget and the two
+observability queue alarms. Both publish to the alert topic. As of 2026-11-19 the topic is encrypted
+and carries the required publisher policy, so the configuration is now *capable* of delivery — but no
+notification has ever been delivered, and the email subscription is created only if a human supplies
+`budget_notification_email` and then confirms the subscription. Until a live notification is observed
+in Phase 14, no document may describe the cost guardrail as working.
 
 ## 3. Preliminary scope (TO BE COMPLETED)
 
@@ -282,7 +294,44 @@ Provisional; mirrors Phase 11 §6 and `README.md` Phase 12's closing instruction
    addition must not regress the Scala gate.
 5. Independent read-only `code-reviewer` verdict on the infrastructure diff. Same-model-family
    limitation disclosed; no cross-model validation claimed.
+   **DONE 2026-11-19 — verdict: CHANGES REQUIRED.** The reviewer was read-only with no execution tool
+   and reviewed the working tree rather than git objects. It raised 3 blocking findings, all about
+   evidence staleness rather than Terraform correctness, and 6 non-blocking ones. Disposition:
+   - B1 (scan evidence now false) — repaired: `security-scan-evidence.md` §4.1 and §6 rewritten against
+     real re-run output.
+   - B2 (plan evidence predates the SNS change) — **OPEN, cannot be closed in that session**: the AWS
+     session expired, so `terraform plan` could not be re-run. See §2.6b.
+   - B3 (suppression ids/paths unverified) — closed by measurement, not argument: the fourth scan run
+     reported `modules/cost/main.tf = 0` with the ignore file, which only happens if the `AVD-` id and
+     path actually match.
+   - MAJOR: missing `aws_sns_topic_policy` — real defect, **fixed** (X3).
+   - MAJOR: EMR self-termination at creation — real defect, **recorded as blocking X7**, not silently
+     repaired because the fix relaxes a ratified cost control.
+   - MAJOR: `m7g.xlarge` EMR support unverified — recorded as X8.
+   - MAJOR/MINOR: the "no routes at all" wording overstated the mechanism. Corrected in both
+     `security-scan-evidence.md` §5.1 and `.trivyignore.yaml`: the tables carry no **default** route,
+     only the S3/DynamoDB gateway-endpoint prefix lists. The conclusion (the egress rules are inert)
+     is unchanged and remains correct.
+   - MINOR items not repaired here, recorded rather than dropped: `prevent_destroy` missing on the
+     evidence-bearing data-lake buckets (D3 asks that designated evidence be preserved, and
+     `force_destroy = false` does not block container deletion); a self-contradicting "no account-id
+     literal" comment; Neptune `deletion_protection = true` in staging/prod fighting same-session
+     teardown; the `neptune_db_arn` account wildcard in `modules/iam`; missing `Environment` in
+     `default_tags`.
 6. **No apply.** Phase 12 ends at a reviewed plan plus a signed human gate.
+
+### 2.6b Plan evidence is stale and cannot be refreshed without a human
+
+The only recorded plan (`readonly-preflight-2026-11-18.md`, `107 to add, 0 to change, 0 to destroy`)
+pre-dates the cost-module changes made on 2026-11-19: the alert topic gained `kms_master_key_id` and
+the module gained `data.aws_iam_policy_document.alerts_topic` plus `aws_sns_topic_policy.alerts`. The
+resource count should therefore move from 107 to **108** and the topic should show one in-place
+change rather than an add. That expectation is *predicted, not observed*.
+
+`terraform plan` needs AWS credentials and the SSO session has expired, so this could not be re-run.
+The honest position: **fmt and validate are verified for the current tree; plan is verified only for
+the tree before the SNS change.** Closing this needs a human to re-authenticate and one plan run, whose
+exit code and summary must be pasted here.
 7. **Security scan — tool selected and run 2026-11-19.** `trivy config` (`0.76.2`) over
    `infra/terraform`, HIGH and CRITICAL. 12 config files scanned; **6 findings (4 HIGH, 2 CRITICAL)**,
    all triaged as documented deviations, none remediated. Full command, image digest, per-finding

@@ -157,6 +157,9 @@ module "cost" {
   name_prefix       = local.name_prefix
   budget_thresholds = var.budget_thresholds
 
+  # Scopes the alert topic policy to this account's budgets; never a literal.
+  account_id = var.account_id
+
   # Null by default: no address is known at authoring time, and `plan` must not
   # depend on one. Subscribing is a documented human step.
   notification_email = var.budget_notification_email

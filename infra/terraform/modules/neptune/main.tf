@@ -53,12 +53,25 @@ resource "aws_neptune_cluster" "this" {
   neptune_subnet_group_name = aws_neptune_subnet_group.this.name
   vpc_security_group_ids    = var.security_group_ids
 
-  # Encryption at rest is mandatory. The key is deliberately NOT the data-lake
-  # CMK: that key's policy (modules/kms) delegates only to the account root, so
-  # the Neptune service principal could not use it without a key-policy
-  # statement this slice does not author. Omitting kms_key_arn lets Neptune
-  # use the AWS-managed `aws/neptune` key, which needs no grant and costs
-  # nothing.
+  # Encryption at rest is mandatory: `storage_encrypted` is a literal true so no
+  # caller can switch it off. The key is the AWS-managed `aws/neptune` key rather
+  # than the data-lake CMK (tracked as follow-up X6).
+  #
+  # Corrected 2026-11-19. An earlier version of this comment claimed Neptune
+  # needs a key-policy statement for a Neptune service principal, and that this
+  # module therefore could not use the CMK. That is wrong. Per the Neptune user
+  # guide ("Key permissions needed when enabling encryption"), Neptune needs no
+  # service-principal statement at all. What a CMK requires is that the IAM
+  # principal CREATING THE CLUSTER holds kms:Encrypt, kms:Decrypt,
+  # kms:GenerateDataKey, kms:GenerateDataKeyWithoutPlaintext, kms:ReEncryptFrom,
+  # kms:ReEncryptTo, kms:CreateGrant and kms:DescribeKey.
+  #
+  # The data-lake key already delegates kms:* to the account root, so passing
+  # kms_key_arn would work for any principal whose IAM policy carries those
+  # actions. That principal is the human deploy role, which is defined outside
+  # this repository; its rights could not be verified when this was written. The
+  # cluster is created once per test window, so an apply-time failure costs a
+  # whole window. X6 wires the CMK as soon as those permissions are confirmed.
   storage_encrypted = true
 
   # Ephemeral by decision (D4). The shortest supported backup retention keeps
