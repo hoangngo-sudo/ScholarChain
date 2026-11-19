@@ -310,6 +310,21 @@ resource "aws_vpc_security_group_ingress_rule" "proxy_from_runner" {
   referenced_security_group_id = aws_security_group.runner.id
 }
 
+# OPTION A DEVIATION (2026-11-19, human-approved): direct HTTPS egress for the
+# runner group. Fargate image pulls and CloudWatch Logs delivery are performed by
+# the platform agent and cannot be routed through the Squid proxy, so the task
+# runs in the public subnet and needs 443 to the internet. This is precisely what
+# D10 forbids; it is time-boxed, recorded, and reversed by option B (ECR/Logs
+# interface endpoints plus assign_public_ip = false).
+resource "aws_vpc_security_group_egress_rule" "runner_direct_https_option_a" {
+  security_group_id = aws_security_group.runner.id
+  description       = "TEMPORARY (option A): HTTPS to ECR and CloudWatch Logs for Fargate image pull. Violates D10 domain filtering; remove when option B lands."
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+  cidr_ipv4         = "0.0.0.0/0"
+}
+
 resource "aws_vpc_security_group_egress_rule" "s3_loader_to_s3" {
   security_group_id = aws_security_group.s3_loader.id
   description       = "HTTPS to S3 through the gateway endpoint"

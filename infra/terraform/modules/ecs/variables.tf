@@ -154,3 +154,34 @@ variable "desired_count" {
     error_message = "desired_count must be a whole number between 0 and 2; horizontal scaling is not authored and a larger count is a costed decision."
   }
 }
+
+variable "api_token" {
+  description = "Bearer token the service requires in SCHOLARCHAIN_API_TOKEN. Supplied from the root as a sensitive variable so it is never a literal in this repository. It DOES land in the task definition and in Terraform state; moving it to Secrets Manager is recorded debt."
+  type        = string
+  sensitive   = true
+  nullable    = false
+
+  validation {
+    condition     = length(var.api_token) >= 16
+    error_message = "api_token must be at least 16 characters, which is the minimum the service itself enforces."
+  }
+}
+
+variable "service_runtime" {
+  description = "SCHOLARCHAIN_RUNTIME for the container. 'local' starts the service with no graph-store bindings, which is how the image was proven to boot; 'aws' needs live DynamoDB/Neptune/S3 Vectors configuration."
+  type        = string
+  default     = "local"
+  nullable    = false
+
+  validation {
+    condition     = contains(["local", "aws"], var.service_runtime)
+    error_message = "service_runtime must be 'local' or 'aws'."
+  }
+}
+
+variable "assign_public_ip" {
+  description = "Assign a public IP to the task. Must be true while the task egresses directly (option A): Fargate image pulls cannot go through the D10 proxy, so a private subnet with no default route fails with CannotPullContainerError. Reverting to false requires option B interface endpoints."
+  type        = bool
+  default     = false
+  nullable    = false
+}

@@ -1,0 +1,8 @@
+# Keep the build context tiny: the image only needs dist/lib.
+# Without this, `docker build .` tars the whole repository including .git and
+# every module's target/ directory (hundreds of MB) for no reason.
+#
+# `*` matches a single top-level path segment, and excluding the parent blocks a
+# deeper re-include, so re-include `dist` itself rather than `dist/lib`.
+*
+!dist

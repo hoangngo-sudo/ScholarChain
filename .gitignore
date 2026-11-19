@@ -13,6 +13,12 @@ project/project/
 .scala-build/
 *.class
 
+# Container build output. `dist/lib` is produced by
+#   sbt "export services/Runtime/fullClasspath"
+# plus a jar per module, and is copied into the image by the Dockerfile.
+# It is a build artefact (~34 MB of jars), never source.
+dist/
+
 # Test-run marker written by `sbt markTestRun`, plus Stop-hook state files.
 # Never committed: the marker must be produced by the approved test wrapper.
 # The active runtime is .github/**; .claude/** is the mirror and keeps its own

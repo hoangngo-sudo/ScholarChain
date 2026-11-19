@@ -334,6 +334,30 @@ variable "egress_allow_domains" {
   }
 }
 
+variable "api_token" {
+  description = "Bearer token the service requires. No default: pass it at apply time with -var and read it with `read -rs` so it stays out of shell history. It is sensitive, but it DOES reach the task definition and Terraform state; Secrets Manager is the tracked fix."
+  type        = string
+  sensitive   = true
+  nullable    = false
+
+  validation {
+    condition     = length(var.api_token) >= 16
+    error_message = "api_token must be at least 16 characters, the minimum the service enforces."
+  }
+}
+
+variable "service_runtime" {
+  description = "SCHOLARCHAIN_RUNTIME for the ECS task. 'local' boots the service with no graph-store bindings (how the image was proven); 'aws' requires live DynamoDB/Neptune/S3 Vectors configuration."
+  type        = string
+  default     = "local"
+  nullable    = false
+
+  validation {
+    condition     = contains(["local", "aws"], var.service_runtime)
+    error_message = "service_runtime must be 'local' or 'aws'."
+  }
+}
+
 variable "vpc_cidr" {
   description = "PLACEHOLDER: VPC CIDR. Requires human ratification before the plan is approved."
   type        = string

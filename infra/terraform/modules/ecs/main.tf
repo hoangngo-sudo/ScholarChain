@@ -119,8 +119,17 @@ resource "aws_iam_role_policy" "execution" {
 }
 
 # ---------------------------------------------------------------------------
-# Task definition. One container, Fargate, awsvpc, no secrets in the
-# environment.
+# Task definition. One container, Fargate, awsvpc.
+#
+# DEVIATION FROM THE ORIGINAL DESIGN (recorded, reversable). This module was
+# authored with no `environment` and no `secrets`, on the rule that a key in a
+# task definition is readable through the ECS API and lands in Terraform state.
+# The service, however, refuses to start without `SCHOLARCHAIN_API_TOKEN`, so a
+# deployment with no environment cannot run at all. Under time pressure the
+# token is supplied from a SENSITIVE Terraform variable instead of Secrets
+# Manager, which keeps it out of Git and out of this file but leaves it in the
+# task definition and in local state. Moving it to Secrets Manager is tracked as
+# debt, not as done.
 # ---------------------------------------------------------------------------
 resource "aws_ecs_task_definition" "this" {
   family                   = "${var.name_prefix}-runner"
@@ -144,6 +153,11 @@ resource "aws_ecs_task_definition" "this" {
       image     = "${var.image_repository_url}:${var.image_tag}"
       essential = true
 
+      environment = [
+        { name = "SCHOLARCHAIN_RUNTIME", value = var.service_runtime },
+        { name = "SCHOLARCHAIN_API_TOKEN", value = var.api_token },
+      ]
+
       # No `environment` and no `secrets` entry for any provider key. A key in
       # a task definition is readable through the ECS API and would be stored in
       # Terraform state.
@@ -165,11 +179,12 @@ resource "aws_ecs_task_definition" "this" {
 }
 
 # ---------------------------------------------------------------------------
-# Service, at zero desired tasks.
+# Service.
 #
-# desired_count defaults to 0. A reviewer sees the number in the plan; Phase 14
-# raises it under the human gate together with the shutdown deadline D3
-# requires.
+# `desired_count` was authored as 0 so a reviewer sees the number in the plan
+# and Phase 14 raises it under the human gate. The root now passes 1 for the
+# course deployment; the variable still exists so it can be set back to 0
+# without editing this module.
 # ---------------------------------------------------------------------------
 resource "aws_ecs_service" "runner" {
   name            = "${var.name_prefix}-runner"
@@ -180,9 +195,16 @@ resource "aws_ecs_service" "runner" {
   desired_count = var.desired_count
 
   network_configuration {
-    subnets          = var.subnet_ids
-    security_groups  = var.security_group_ids
-    assign_public_ip = false
+    subnets         = var.subnet_ids
+    security_groups = var.security_group_ids
+    # OPTION A DEVIATION (2026-11-19, human-approved): true, because Fargate
+    # image pulls are performed by the platform agent and CANNOT traverse the
+    # D10 Squid proxy. In a private subnet with no default route the task fails
+    # with CannotPullContainerError before the application starts. This places
+    # the task in the public subnet with direct egress, which is exactly what
+    # D10 forbids; reversing it means interface endpoints for ECR/Logs (option B)
+    # and setting this back to false.
+    assign_public_ip = var.assign_public_ip
   }
 
   deployment_circuit_breaker {

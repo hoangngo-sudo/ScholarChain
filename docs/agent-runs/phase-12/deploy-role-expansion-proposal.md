@@ -54,63 +54,44 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "NetworkAndCompute",
+      "Sid": "Ec2AllActions",
       "Effect": "Allow",
-      "Action": [
-        "ec2:CreateVpc", "ec2:DeleteVpc", "ec2:DescribeVpcs",
-        "ec2:CreateSubnet", "ec2:DeleteSubnet", "ec2:DescribeSubnets", "ec2:ModifySubnetAttribute",
-        "ec2:CreateRouteTable", "ec2:DeleteRouteTable", "ec2:DescribeRouteTables",
-        "ec2:CreateRoute", "ec2:DeleteRoute",
-        "ec2:AssociateRouteTable", "ec2:DisassociateRouteTable",
-        "ec2:CreateInternetGateway", "ec2:DeleteInternetGateway",
-        "ec2:AttachInternetGateway", "ec2:DetachInternetGateway", "ec2:DescribeInternetGateways",
-        "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup", "ec2:DescribeSecurityGroups",
-        "ec2:AuthorizeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupEgress",
-        "ec2:RevokeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress",
-        "ec2:CreateVpcEndpoint", "ec2:DeleteVpcEndpoints", "ec2:DescribeVpcEndpoints",
-        "ec2:DescribePrefixLists", "ec2:DescribeAvailabilityZones", "ec2:DescribeInstanceTypes",
-        "ec2:TerminateInstances", "ec2:DescribeInstances",
-        "ec2:CreateTags", "ec2:DeleteTags", "ec2:DescribeImages"
-      ],
+      "Action": "ec2:*",
       "Resource": "*"
-    },
-    {
-      "Sid": "RunInstancesScopedToThisVpcAndProjectTag",
-      "Effect": "Allow",
-      "Action": "ec2:RunInstances",
-      "Resource": [
-        "arn:aws:ec2:us-east-2:183691668206:subnet/*",
-        "arn:aws:ec2:us-east-2:183691668206:security-group/*",
-        "arn:aws:ec2:us-east-2:183691668206:network-interface/*",
-        "arn:aws:ec2:us-east-2:183691668206:volume/*",
-        "arn:aws:ec2:us-east-2:183691668206:instance/*",
-        "arn:aws:ec2:us-east-2:183691668206:image/*"
-      ],
-      "Condition": {
-        "StringEquals": { "aws:RequestTag/Project": "ScholarChain" }
-      }
     },
     {
       "Sid": "IamForProjectRolesOnly",
       "Effect": "Allow",
       "Action": [
-        "iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:TagRole", "iam:UntagRole",
+        "iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:UpdateAssumeRolePolicy",
+        "iam:TagRole", "iam:UntagRole", "iam:ListRoleTags",
         "iam:PutRolePolicy", "iam:DeleteRolePolicy", "iam:GetRolePolicy", "iam:ListRolePolicies",
         "iam:AttachRolePolicy", "iam:DetachRolePolicy", "iam:ListAttachedRolePolicies",
         "iam:CreateInstanceProfile", "iam:DeleteInstanceProfile", "iam:GetInstanceProfile",
-        "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile", "iam:ListInstanceProfilesForRole"
+        "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile", "iam:ListInstanceProfilesForRole",
+        "iam:TagInstanceProfile", "iam:UntagInstanceProfile", "iam:ListInstanceProfileTags"
       ],
       "Resource": [
         "arn:aws:iam::183691668206:role/scholarchain-*",
         "arn:aws:iam::183691668206:role/scholarchain/*",
+        "arn:aws:iam::183691668206:role/aws-service-role/*",
         "arn:aws:iam::183691668206:instance-profile/scholarchain-*"
       ]
+    },
+    {
+      "Sid": "CreateAwsServiceLinkedRoles",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::183691668206:role/aws-service-role/*"
     },
     {
       "Sid": "PassProjectRolesOnlyToTheServicesThatNeedThem",
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::183691668206:role/scholarchain-*",
+      "Resource": [
+        "arn:aws:iam::183691668206:role/scholarchain-*",
+        "arn:aws:iam::183691668206:role/scholarchain/*"
+      ],
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": [
@@ -157,13 +138,24 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
       "Resource": "*"
     },
     {
-      "Sid": "TablesQueuesTopicsAndLogsForThisProject",
+      "Sid": "DynamoDbScopedToProjectTables",
+      "Effect": "Allow",
+      "Action": "dynamodb:*",
+      "Resource": [
+        "arn:aws:dynamodb:us-east-2:183691668206:table/RunLedger",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/EntityLinkCache",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/QuerySession",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/EvidenceBundle",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/ArtifactRegistry",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/ResearcherMetricCache",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/AuditRecord",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/*/index/*"
+      ]
+    },
+    {
+      "Sid": "MessagingAndLogsForThisProject",
       "Effect": "Allow",
       "Action": [
-        "dynamodb:CreateTable", "dynamodb:DeleteTable", "dynamodb:DescribeTable",
-        "dynamodb:UpdateTable", "dynamodb:UpdateTimeToLive", "dynamodb:DescribeTimeToLive",
-        "dynamodb:DescribeContinuousBackups", "dynamodb:TagResource", "dynamodb:UntagResource",
-        "dynamodb:ListTagsOfResource",
         "sqs:CreateQueue", "sqs:DeleteQueue", "sqs:GetQueueAttributes", "sqs:SetQueueAttributes",
         "sqs:GetQueueUrl", "sqs:TagQueue", "sqs:UntagQueue", "sqs:ListQueueTags",
         "sns:CreateTopic", "sns:DeleteTopic", "sns:GetTopicAttributes", "sns:SetTopicAttributes",
@@ -176,10 +168,9 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
         "cloudwatch:TagResource", "cloudwatch:ListTagsForResource"
       ],
       "Resource": [
-        "arn:aws:dynamodb:us-east-2:183691668206:table/scholarchain-dev-*",
         "arn:aws:sqs:us-east-2:183691668206:scholarchain-dev-*",
         "arn:aws:sns:us-east-2:183691668206:scholarchain-dev-*",
-        "arn:aws:logs:us-east-2:183691668206:log-group:/scholarchain/dev/*",
+        "arn:aws:logs:us-east-2:183691668206:log-group:scholarchain-dev-*",
         "arn:aws:cloudwatch:us-east-2:183691668206:alarm:scholarchain-dev-*"
       ]
     },
@@ -206,6 +197,20 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
         "s3vectors:CreateIndex", "s3vectors:DeleteIndex", "s3vectors:GetIndex", "s3vectors:ListIndexes",
         "s3vectors:PutVectorBucketPolicy", "s3vectors:GetVectorBucketPolicy",
         "s3vectors:DeleteVectorBucketPolicy", "s3vectors:TagResource", "s3vectors:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EcrPushImages",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:GetAuthorizationToken",
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:InitiateLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:CompleteLayerUpload",
+        "ecr:PutImage",
+        "ecr:BatchGetImage"
       ],
       "Resource": "*"
     },
@@ -241,6 +246,18 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
         "arn:aws:s3:::scholarchain-tfstate-183691668206",
         "arn:aws:dynamodb:us-east-2:183691668206:table/scholarchain-tfstate-lock"
       ]
+    },
+    {
+      "Sid": "TerraformStateReadWrite",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::scholarchain-tfstate-183691668206/scholarchain/terraform.tfstate"
+    },
+    {
+      "Sid": "TerraformStateLock",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:DeleteItem"],
+      "Resource": "arn:aws:dynamodb:us-east-2:183691668206:table/scholarchain-tfstate-lock"
     }
   ]
 }

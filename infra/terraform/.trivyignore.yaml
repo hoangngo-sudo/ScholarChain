@@ -67,6 +67,24 @@ misconfigurations:
   # entries behind would have been a suppression that matches nothing, which is
   # the failure mode this file exists to prevent.
 
+  # TIME-BOXED DEVIATION (option A, human-approved 2026-11-19). The ECS runner
+  # needs direct HTTPS because Fargate image pulls and CloudWatch Logs delivery
+  # are performed by the platform agent and cannot traverse the Squid proxy.
+  # This is the exact hole D10 was ratified to prevent, so it is suppressed with
+  # a short expiry rather than treated as acceptable design.
+  # Removal: option B (ECR + Logs interface endpoints, private subnets,
+  # assign_public_ip = false) and delete this entry with the rule.
+  - id: AVD-AWS-0104
+    paths:
+      - modules/network/main.tf
+    statement: >-
+      runner_direct_https_option_a grants 443 to 0.0.0.0/0 for the ECS runner
+      group. Required because Fargate cannot pull an image through the D10
+      proxy, so the task runs in the public subnet. Deliberate, time-boxed, and
+      the single most important thing to remove before any final submission
+      claiming controlled egress.
+    expired_at: 2026-12-05
+
   - id: AVD-AWS-0104
     paths:
       - modules/network/egress_proxy.tf

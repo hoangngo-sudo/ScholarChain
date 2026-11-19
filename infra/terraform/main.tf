@@ -215,8 +215,18 @@ module "ecs" {
   log_group_name = module.observability.log_group_names["ecs_runner"]
   log_group_arn  = module.observability.log_group_arns["ecs_runner"]
 
-  subnet_ids         = values(module.network.private_subnet_ids)
+  # OPTION A (2026-11-19, human-approved): the task runs in the PUBLIC subnet
+  # with a public IP because Fargate image pulls cannot traverse the D10 proxy.
+  # Reversing this is option B: ECR/Logs interface endpoints, private subnets,
+  # assign_public_ip = false, and deletion of the temporary 443 egress rule.
+  subnet_ids         = module.network.public_subnet_ids
   security_group_ids = [module.network.security_group_ids["runner"]]
+  assign_public_ip   = true
+
+  # The service refuses to start without a token; supplied as a sensitive
+  # variable so it is never a literal in this repository.
+  api_token       = var.api_token
+  service_runtime = var.service_runtime
 
   # No runner task role exists in modules/iam yet; this module will not invent
   # one. Phase 14 must supply it.

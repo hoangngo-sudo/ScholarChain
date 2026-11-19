@@ -282,6 +282,23 @@ protection check and one false alarm are recorded in `deploy-role-expansion-prop
 grant (§3.3 there), and **a plan proves read access only**. The 122 resources need write permissions, and
 the first `terraform apply` is the only proof of those.
 
+### 2.9 Option A — ECS egress deviation, 2026-11-19
+
+Recorded in full in `option-a-ecs-egress-deviation.md`. Summary:
+
+The approved D10 design claims the proxy carries all egress **including ECR pulls**. That is false for
+Fargate: the platform agent performs the image pull, so container-level `HTTP_PROXY` cannot route it, and
+a task in a private subnet with no default route fails with `CannotPullContainerError` before the
+application starts. This is a gap in the approved design, not an implementation bug.
+
+**Human-approved decision: option A** — the ECS task runs in the proxy's public subnet with
+`assign_public_ip = true`, accepting direct egress to get a running service inside the remaining six
+days. **D10's bypass prevention is therefore not in force while this is applied.** Option B (ECR/Logs
+interface endpoints, private subnets) reverses it; steps are in §7 of that document.
+
+Also recorded there: the API token is passed as a sensitive Terraform variable rather than Secrets
+Manager, so it reaches the task definition and local state. Both are time-boxed debts with named fixes.
+
 ## 3. Preliminary scope (TO BE COMPLETED)
 
 The thirteen README Phase 12 items map to owners as follows. **No section is authored yet.** Each

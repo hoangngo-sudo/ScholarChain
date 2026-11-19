@@ -52,3 +52,8 @@ output "egress_proxy_private_ip" {
   description = "Private IP of the egress proxy, or null when disabled. This is the address the application subnets route through (all inside the VPC, so no default route is needed on the private side)."
   value       = var.egress_proxy_enabled ? aws_instance.egress_proxy[0].private_ip : null
 }
+
+output "public_subnet_ids" {
+  description = "The proxy's public subnet, or [] when the proxy is disabled. Exposed because the ECS task currently runs here (option A): Fargate image pulls cannot traverse the Squid proxy, so the task needs a public subnet with an internet-gateway route."
+  value       = var.egress_proxy_enabled ? [aws_subnet.proxy_public[0].id] : []
+}
