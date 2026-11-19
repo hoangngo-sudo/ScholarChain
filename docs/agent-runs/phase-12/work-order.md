@@ -242,6 +242,24 @@ be run in Phase 14 *before* any claim about the guardrail is made.
 5. Record the commands, the timestamp, and the observed notification text. "Configured" is not
    "delivered", and only step 4 tests what the two guardrails actually rely on.
 
+### 2.7 Settled by the human architect, 2026-11-19
+
+The human settled six open items in one instruction. This section is authoritative where it contradicts
+the **Status** column of X2 and X5–X9 above; the earlier rows are left as written so the record shows
+what was believed before.
+
+| Item | Instruction | What was done | Residual |
+|---|---|---|---|
+| **X9** deployment identity | "Prepare a reviewed, project-scoped expansion of `scholarchain-deploy`. Do not use full-access credentials as the routine shortcut. Keep planning and deployment identities separate." | `deploy-role-expansion-proposal.md`: a 12-statement policy derived from the resource-type inventory of all 13 modules, ARN-scoped to `scholarchain-*` wherever the API allows it, `PassRole` restricted to `scholarchain-*` and to four named services, with the deliberate omissions listed and justified. Planning (`ScholarChainPlan`) and deployment stay separate; neither becomes `AccountFullAccessRole`. | **Not applied** — the SSO permission set is not editable by the read-only role, so an admin must apply it. Not validated call-by-call against the 108 resources; the first apply may surface an action gap. |
+| **X7** EMR lifetime | "Prefer submitting the actual Hadoop and Spark steps **at cluster creation**, retaining `keep_job_flow_alive_when_no_steps = false`. Do not add a dummy waiting step." | Two real steps are authored in `modules/emr/main.tf`: `hadoop-bibliographic-ingest` (`command-runner.jar` + `hadoop jar <assembled jar>`) and `spark-graph-build` (`spark-submit`), both `action_on_failure = TERMINATE_CLUSTER`. The literal stays `false`. No keep-alive step was added. | The jar names under the prefix are **PLACEHOLDERs** needing ratification against the real build output. A wrong URI fails the step visibly rather than silently. |
+| **D10 / X5** egress | "Commission the costed E4 implementation and validate bypass prevention. Do not defer it while proceeding with deployment that depends on external APIs." | Built: `modules/network/egress_proxy.tf` — one `t4g.nano` running Squid with a deny-by-default `dstdomain` allow-list, public subnet, IGW, the **single** default route, IMDSv2-required, encrypted 8 GiB gp3, SSM-only access, no key pair. Bypass prevention is structural: private route tables still carry no routes, and **all three `0.0.0.0/0` egress rules are gone** — runner, S3 Vectors writer and EMR now target the proxy group on 3128. | **Tests T1–T7 are RUNTIME tests.** No agent may apply, so allow/deny behaviour is **unproven**. The proxy is built, not validated. |
+| **X6** encryption | "Resolve Neptune and SNS separately. The alert topic's key configuration needs attention before the cost guardrail can be trusted." | **SNS resolved:** `alias/aws/sns` is the AWS-managed key, whose policy already admits the publishers, and the topic now also has the resource policy Budgets and CloudWatch require. This is deliberate: AWS's own Budgets troubleshooting lists an encrypted topic as a failure mode needing extra permissions, and the managed key is the configuration that avoids it. **Neptune split out:** it keeps the AWS-managed `aws/neptune` key; a CMK needs `kms:CreateGrant` on the *creating* principal, which arrives only with X9. | Delivery still unproven (§2.6a). AWS-0136 (not a CMK) stays suppressed with an expiry. |
+| **X8** instance support | "Perform the read-only EMR support lookup now." | **Done.** `m7g.xlarge` exists in `us-east-2` (4 vCPU / 16 GiB); `emr-7.14.0` is listed for the Region; and the EMR price list contains `USE2-BoxUsage:m7g.xlarge` at **$0.0408/h**, with EC2 at **$0.1632/h** — **$0.2040 per instance-hour** all-in. The price-list SKU is the direct evidence EMR sells that instance type there. | None for support. The hourly figure now feeds the plan review. |
+| **X2** vectors | "Carry live-ingestion evidence into the execution phase. Reconcile this item with your amended D8 rather than continuing to label ≥10,000 an unconditional requirement." | Reconciled: X2 is **not** an unconditional ≥10,000 gate. Per the amended D8 (work order §2.3), the target is a bounded real-data ingestion of **up to** 10,000 vectors, with a smaller corpus permitted under the recorded supervisor scale-flexibility ruling, conditional on real-data functional evaluation. X2 now reads as "carry live-ingestion evidence into the execution phase", not "meet 10,000". | Still requires real ingestion; local simulation remains not evidence. |
+
+**Push remains a separate decision.** The human stated it needs explicit authorisation and did not give
+it, so nothing is pushed.
+
 ## 3. Preliminary scope (TO BE COMPLETED)
 
 The thirteen README Phase 12 items map to owners as follows. **No section is authored yet.** Each
@@ -358,6 +376,10 @@ exit 0 — Plan: 108 to add, 0 to change, 0 to destroy.
 `aws_sns_topic_policy.alerts`, with 0 to change and 0 to destroy. Full raw lines in
 `plan-recheck-2026-11-19.md` §2. `plan` is read-only, the state backend is still inactive, and no
 resource was created.
+
+**Superseded later the same day:** after D10/E4 and X7 were implemented (see §2.7) the plan was re-run
+and reads **122 to add, 0 to change, 0 to destroy**, exit 0. The +14 decomposes exactly and is checked
+resource-by-resource in `plan-recheck-2026-11-19.md` §7. The 108 above is kept so the delta is auditable.
 7. **Security scan — tool selected and run 2026-11-19.** `trivy config` (`0.76.2`) over
    `infra/terraform`, HIGH and CRITICAL. 12 config files scanned; **6 findings (4 HIGH, 2 CRITICAL)**,
    all triaged as documented deviations, none remediated. Full command, image digest, per-finding

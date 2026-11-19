@@ -291,6 +291,49 @@ variable "budget_notification_email" {
 # consumes them is still unapproved.
 # ---------------------------------------------------------------------------
 
+variable "egress_proxy_enabled" {
+  description = "Create the D10/E4 domain-filtering egress proxy. Approved costed design, transient per test window (Q1): enabled it costs roughly $7.36/month, and D3 requires it be destroyed with the window. Disabling removes the VPC's only egress path."
+  type        = bool
+  default     = true
+  nullable    = false
+}
+
+variable "proxy_subnet_cidr" {
+  description = "PLACEHOLDER: CIDR for the D10/E4 proxy's public subnet. Requires human ratification before the plan is approved. Must not overlap private_subnet_cidrs."
+  type        = string
+  default     = "10.42.240.0/24"
+  nullable    = false
+
+  validation {
+    condition     = can(cidrhost(var.proxy_subnet_cidr, 0))
+    error_message = "proxy_subnet_cidr must be a valid IPv4 CIDR block."
+  }
+}
+
+variable "egress_allow_domains" {
+  description = "Squid dstdomain allow-list for the D10/E4 proxy. Domains, not CIDRs, because a security group cannot express a DNS name. The AWS service domains are here because design §3 decided one proxy carries all egress including AWS APIs, with no interface endpoints; the S3 Vectors hostname is marked in the design as needing verification."
+  type        = list(string)
+  default = [
+    "api.voyageai.com",
+    "api.deepseek.com",
+    ".dkr.ecr.us-east-2.amazonaws.com",
+    "api.ecr.us-east-2.amazonaws.com",
+    ".s3vectors.us-east-2.amazonaws.com",
+    "logs.us-east-2.amazonaws.com",
+    "sts.us-east-2.amazonaws.com",
+    "ssm.us-east-2.amazonaws.com",
+    "ssmmessages.us-east-2.amazonaws.com",
+    "ec2messages.us-east-2.amazonaws.com",
+    "kms.us-east-2.amazonaws.com",
+  ]
+  nullable = false
+
+  validation {
+    condition     = length(var.egress_allow_domains) > 0
+    error_message = "An empty allow-list would deny all egress while looking like a working proxy."
+  }
+}
+
 variable "vpc_cidr" {
   description = "PLACEHOLDER: VPC CIDR. Requires human ratification before the plan is approved."
   type        = string

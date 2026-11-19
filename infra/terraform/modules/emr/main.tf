@@ -89,17 +89,34 @@ resource "aws_vpc_security_group_egress_rule" "to_s3" {
   prefix_list_id    = data.aws_ec2_managed_prefix_list.s3.id
 }
 
-# The EMR service endpoints have no prefix list. This rule opens the group
-# only: no route exists until D10's E4 proxy is designed, costed and approved,
-# so it cannot reach the internet today. Recorded here so the gap is explicit
-# rather than a surprise during the smoke test.
-resource "aws_vpc_security_group_egress_rule" "to_emr_service" {
-  security_group_id = aws_security_group.emr.id
-  description       = "HTTPS to the regional EMR endpoints; no route exists until the D10/E4 proxy is approved"
-  ip_protocol       = "tcp"
-  from_port         = 443
-  to_port           = 443
-  cidr_ipv4         = "0.0.0.0/0"
+# The EMR service endpoints have no prefix list. Egress goes to the D10/E4
+# proxy group on 3128, NOT to 0.0.0.0/0: the proxy is the only path out of the
+# VPC and it filters by domain. When no proxy id is supplied there is no egress
+# path at all, which is the honest representation rather than a permissive rule
+# with nothing behind it.
+resource "aws_vpc_security_group_egress_rule" "emr_to_egress_proxy" {
+  count = var.egress_proxy_enabled ? 1 : 0
+
+  security_group_id            = aws_security_group.emr.id
+  description                  = "HTTPS to the EMR control plane and the S3 Vectors API via the D10/E4 proxy on 3128"
+  ip_protocol                  = "tcp"
+  from_port                    = 3128
+  to_port                      = 3128
+  referenced_security_group_id = var.egress_proxy_security_group_id
+}
+
+# The matching ingress rule on the proxy group. It lives here because the EMR
+# security group is owned by this module; a rule on someone else's group is a
+# separate resource and does not create a dependency cycle.
+resource "aws_vpc_security_group_ingress_rule" "proxy_from_emr" {
+  count = var.egress_proxy_enabled ? 1 : 0
+
+  security_group_id            = var.egress_proxy_security_group_id
+  description                  = "Proxy traffic from the EMR cluster group only"
+  ip_protocol                  = "tcp"
+  from_port                    = 3128
+  to_port                      = 3128
+  referenced_security_group_id = aws_security_group.emr.id
 }
 
 # ---------------------------------------------------------------------------
@@ -249,6 +266,16 @@ resource "aws_iam_role_policy" "emr_ec2" {
 # false` are literals, not variables: D9 ratified transient-only, and a
 # variable would let a caller create an always-on cluster while claiming D9.
 # ---------------------------------------------------------------------------
+locals {
+  # PLACEHOLDER artifact names requiring ratification against the assembled
+  # build output. They are derived from one prefix the root supplies, so the
+  # bucket is never guessed here and a move only has to be changed in one place.
+  # A wrong URI does not fail silently: EMR marks the step FAILED, and
+  # action_on_failure = TERMINATE_CLUSTER then ends the cluster.
+  hadoop_step_jar_uri = "${var.artifact_prefix_uri}/scholarchain-hadoop.jar"
+  spark_step_jar_uri  = "${var.artifact_prefix_uri}/scholarchain-spark.jar"
+}
+
 resource "aws_emr_cluster" "this" {
   name          = "${var.name_prefix}-bounded"
   release_label = var.release_label
@@ -279,16 +306,44 @@ resource "aws_emr_cluster" "this" {
 
   # Transient by decision (D9): the cluster ends with its last step.
   #
-  # WARNING - PRE-APPLY BLOCKER (X7, found by independent review 2026-11-19).
-  # This module authors NO `step` block, and EMR terminates a cluster with
-  # keep_job_flow_alive_when_no_steps = false once it has no steps left to run.
-  # With zero steps that means the cluster terminates at creation, before
-  # scripts/reproduce/run-bounded-pipeline.sh can submit anything. The literal
-  # is NOT flipped here: D9 ratified transient-only, and relaxing a ratified
-  # cost control is a human decision, not an agent repair. Before the first
-  # apply, either author the bounded step in Terraform (preferred, so the cluster
-  # genuinely "ends with its last step") or change this to true and rely on the
-  # script's trap, and record which was chosen.
+  # X7 RESOLVED 2026-11-19 on the human architect's instruction: the real Hadoop
+  # and Spark steps are submitted AT CREATE TIME, below, and
+  # keep_job_flow_alive_when_no_steps stays false. No dummy waiting step is
+  # added — a step whose only job is to keep the cluster alive would defeat the
+  # transient decision D9 ratified, and it would also silently consume EMR hours
+  # if it ever hung.
+  #
+  # EMR semantics that make this correct: a cluster with
+  # keep_job_flow_alive_when_no_steps = false terminates once it has no steps
+  # left to run. With zero steps that was at creation, which is why the earlier
+  # version could never have worked. With steps present, the cluster lives exactly
+  # as long as the pipeline runs and then ends on its own.
+  #
+  # action_on_failure = TERMINATE_CLUSTER on both steps: a failed step ends the
+  # cluster immediately instead of leaving idle capacity billing against the $25
+  # ceiling while a human reads the logs.
+  step {
+    name              = "hadoop-bibliographic-ingest"
+    action_on_failure = "TERMINATE_CLUSTER"
+
+    hadoop_jar_step {
+      # command-runner.jar is the AWS-provided runner; the submitted command is
+      # `hadoop jar <our assembled jar>`, so no Java class name is invented here.
+      jar  = "command-runner.jar"
+      args = ["hadoop", "jar", local.hadoop_step_jar_uri]
+    }
+  }
+
+  step {
+    name              = "spark-graph-build"
+    action_on_failure = "TERMINATE_CLUSTER"
+
+    hadoop_jar_step {
+      jar  = "command-runner.jar"
+      args = ["spark-submit", "--deploy-mode", "cluster", local.spark_step_jar_uri]
+    }
+  }
+
   keep_job_flow_alive_when_no_steps = false
   termination_protection            = false
 

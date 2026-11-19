@@ -80,6 +80,12 @@ tracked the remediation:
 | 2 | `kms_master_key_id = "alias/aws/sns"` on the alert topic, plus `.trivyignore.yaml` | AWS-0095 **gone**; `modules/cost` still reported **1 HIGH, now `AWS-0136` ("Topic encryption does not use a customer managed key")** — a *different, stricter* rule that only appears once encryption is enabled. Trivy has both checks. |
 | 3 | `AVD-AWS-0136` added to the triage file | **0 unsuppressed findings**; every other target `0` |
 | 4 | `aws_sns_topic_policy` added (see below) | **0 unsuppressed findings**, `modules/cost/main.tf` = 0 |
+| 5 | D10 implemented: proxy built, all three `0.0.0.0/0` egress rules replaced by proxy-group rules on 3128 | `modules/network/main.tf` = **0** (the three AVD-AWS-0104 findings are gone because the rules are gone); a new `modules/network/egress_proxy.tf` reports **2** — AVD-AWS-0104 (the proxy's own internet egress) and AVD-AWS-0164 (public IP on the proxy subnet), both required by the approved design |
+| 6 | triage file retuned: the three obsolete egress entries **removed**, the two proxy entries added | **0 unsuppressed findings** |
+
+Run 5 is worth reading carefully: the three egress findings were **removed from the configuration**, not
+suppressed, and their suppression entries were then deleted. That is the difference between closing a
+finding and hiding it, and it is why the triage file shrank rather than grew.
 
 **A second real defect was found while fixing AWS-0095.** The alert topic had no
 `aws_sns_topic_policy`. Per the AWS documentation page *Creating an Amazon SNS topic for budget
@@ -123,7 +129,20 @@ be exercised. The rules are nevertheless a **real design smell**: they are writt
 "anywhere on 443" and they will become live the moment a NAT or default route is added. When D10 is
 implemented, these three rules must be rewritten to reference the proxy security group, and the D10
 work order should treat that rewrite as part of its scope rather than an afterthought.
+### 5.2 Resolved 2026-11-19 — all three removed, none suppressed
 
+That advice was followed. D10/E4 is now built (`modules/network/egress_proxy.tf`) and X5 rewrote all
+three rules to `referenced_security_group_id` against the proxy group on 3128. The three
+`AVD-AWS-0104` findings no longer exist, and their triage entries were **deleted** rather than left in
+place: an entry that matches nothing suppresses nothing silently, which is the exact failure mode the
+triage file is written to avoid.
+
+The one remaining `0.0.0.0/0` egress rule in the configuration is the proxy's own, and it is required
+by design §6.3 — filtering happens in Squid's ACLs, not at the network layer. The proxy subnet's
+public IP (AVD-AWS-0164) is required for the same reason.
+
+**What has not changed:** none of this proves the proxy filters anything. T1–T7 are runtime tests, no
+agent may apply, and the proxy is BUILT, not VALIDATED.
 ## 6. What this evidence does **not** claim
 
 Revising this section 2026-11-19 after the fix round in §4.1. The earlier text said no suppression was

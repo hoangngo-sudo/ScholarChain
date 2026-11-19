@@ -43,3 +43,32 @@ variable "private_subnet_cidrs" {
   type        = list(string)
   nullable    = false
 }
+
+variable "egress_proxy_enabled" {
+  description = "Create the D10/E4 domain-filtering egress proxy. Transient per test window by decision Q1 of the approved costed design; while enabled it is a standing ~$7.36/month charge and D3 requires it be destroyed with the window."
+  type        = bool
+  default     = true
+  nullable    = false
+}
+
+variable "proxy_subnet_cidr" {
+  description = "CIDR for the proxy's public subnet. PLACEHOLDER requiring human ratification. Must not overlap any private_subnet_cidrs."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = can(cidrhost(var.proxy_subnet_cidr, 0))
+    error_message = "proxy_subnet_cidr must be a valid IPv4 CIDR block."
+  }
+}
+
+variable "egress_allow_domains" {
+  description = "Squid dstdomain allow-list. This is the whole point of D10: a domain, not a CIDR, because a security group cannot express a DNS name. Entries must be hostnames (a leading dot allows a domain suffix)."
+  type        = list(string)
+  nullable    = false
+
+  validation {
+    condition     = length(var.egress_allow_domains) > 0
+    error_message = "An empty allow-list would deny everything while appearing to be a working proxy; name the approved provider domains explicitly."
+  }
+}

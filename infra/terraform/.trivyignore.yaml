@@ -61,26 +61,36 @@ misconfigurations:
       Removal: follow-up X6, once the deploy role's KMS actions are confirmed.
     expired_at: 2026-12-31
 
-  - id: AVD-AWS-0104
-    paths:
-      - modules/emr/main.tf
-    statement: >-
-      Inert, and verified so: no private route table carries a default (0.0.0.0/0)
-      route. The only routes those tables carry are the S3 and DynamoDB gateway
-      endpoint prefix lists, which cannot match 0.0.0.0/0. The rule pre-declares
-      the D10 egress path. It is still a design smell and must not survive D10.
-      Removal: follow-up X5 — rewrite to referenced_security_group_id against the
-      D10/E4 proxy group.
-    expired_at: 2026-12-31
+  # The three former 0.0.0.0/0 egress entries (modules/emr and modules/network)
+  # were REMOVED on 2026-11-19, not retuned: those rules no longer exist. X5 is
+  # closed and egress now targets the D10/E4 proxy group on 3128. Leaving the
+  # entries behind would have been a suppression that matches nothing, which is
+  # the failure mode this file exists to prevent.
 
   - id: AVD-AWS-0104
     paths:
-      - modules/network/main.tf
+      - modules/network/egress_proxy.tf
     statement: >-
-      Two rules (runner_to_external_https, s3vectors_writer_to_api) are inert for
-      the same reason as the EMR rule: no route table carries a default 0.0.0.0/0
-      route, only the gateway endpoint prefix lists. They will become live the
-      moment a NAT or default route is added, which is precisely why they are
-      tracked rather than forgotten.
-      Removal: follow-up X5 — referenced_security_group_id on the D10 proxy group.
+      The proxy's own internet egress, and deliberate. Design section 6.3 states
+      that internet-wide routing at the network layer is unavoidable for a proxy
+      in a public subnet, and that the DOMAIN filtering therefore happens in
+      Squid's dstdomain ACLs, which are Terraform-managed and cannot change at
+      runtime without a diff. Every other 0.0.0.0/0 egress rule in this
+      configuration was removed rather than suppressed; this is the single one
+      that must exist for the approved design to function.
+      Removal: none while D10/E4 is the approved egress design. If an allow-list
+      network firewall replaces Squid, delete this and the rule together.
+    expired_at: 2026-12-31
+
+  - id: AVD-AWS-0164
+    paths:
+      - modules/network/egress_proxy.tf
+    statement: >-
+      The proxy subnet sets map_public_ip_on_launch = true, which is required:
+      the proxy must hold a public address to reach the internet through the
+      internet gateway, and design section 4 records that this is billed as an
+      in-use public IPv4 at $0.005/h. This is the ONLY public subnet in the VPC;
+      every application subnet still sets map_public_ip_on_launch = false, and
+      the proxy accepts 3128 only from named application groups.
+      Removal: none while the proxy design stands.
     expired_at: 2026-12-31

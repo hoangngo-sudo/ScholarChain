@@ -4,36 +4,54 @@
 # table per AZ, S3 and DynamoDB gateway endpoints, and one security group per
 # function. There is NO 0.0.0.0/0 ingress on any group.
 #
-# EGRESS: THIS MODULE PROVIDES NO EGRESS PATH, AND THAT IS CURRENTLY THE
-# INTENDED STATE.
+# EGRESS: D10/E4 IS NOW IMPLEMENTED, in egress_proxy.tf.
 #
-#   - There is no public subnet, no internet gateway, no NAT gateway, no NAT
-#     instance and no egress proxy. Nothing in a private subnet can reach an
-#     address outside the VPC except through the S3 and DynamoDB gateway
-#     endpoints created below.
-#   - Decision D10 (ratified 2026-11-17, MN) selected E4: a DOMAIN-FILTERING
-#     PROXY for external API access, with bindings that unrestricted outbound
-#     HTTPS is not an accepted equivalent. E4 is conditional on (i) a costed
-#     design within the remaining project budget, (ii) prevention of direct
-#     internet bypass and (iii) successful allow/deny tests. That costed design
-#     has NOT been approved and does not exist in this repository.
-#   - Egress therefore remains UNBUILT pending that approved design. The
-#     0.0.0.0/0 rules further down open security groups only; with no route they
-#     reach nothing, and they are not an egress implementation. Do not add a
-#     NAT gateway (recurring spend against the $25 ceiling, outside D10's
-#     chosen shape) or an internet gateway to "unblock" a test.
-#   - VPC flow logs, Network Firewall and an ALB/NLB proxy are all absent for
-#     the same reason: they are candidate parts of E4, not defaults.
+#   - Decision D10 (ratified 2026-11-17, MN) selected E4, a DOMAIN-FILTERING
+#     PROXY, with the binding condition that unrestricted outbound HTTPS is not
+#     an accepted equivalent. The costed design was APPROVED 2026-11-18
+#     (docs/agent-runs/phase-12/d10-egress-costed-design.md) on three
+#     conditions: costed within budget, prevention of direct bypass, and
+#     successful allow/deny tests.
+#   - egress_proxy.tf builds it: one t4g.nano running Squid with a deny-by-
+#     default dstdomain allow-list, in a public subnet, reached over 3128 by
+#     named application groups only. There is still NO NAT gateway, NO NAT
+#     instance, NO interface endpoint and NO VPC firewall, and each of those is
+#     a deliberate rejection in the design, not an omission.
+#   - Bypass prevention is structural: the private route tables below carry no
+#     routes at all, so the ONE default route in this configuration lives in the
+#     proxy's public route table. No application security group has a
+#     0.0.0.0/0 egress rule; their external HTTPS goes to the proxy group.
+#   - Setting egress_proxy_enabled = false removes the proxy and its rules.
+#     That is the honest representation of "no egress path" and is the state
+#     D3 teardown returns to between windows.
 #
-# Consequence, stated so it is not discovered during a live test: ECS image
-# pulls, EMR control-plane calls and Voyage/DeepSeek API calls cannot succeed
-# from these subnets today. Each needs either approved E4 egress or a specific
-# interface endpoint, and either is a separate human decision.
+# STILL TRUE, and the reason this is not certified: the allow/deny tests T1-T7
+# in design §7 are RUNTIME tests. A plan cannot run them, no agent may apply,
+# and until a human records them the proxy is BUILT, not PROVEN. ECS image
+# pulls and EMR bootstrap remain unproven for the same reason.
 
 check "subnet_az_alignment" {
   assert {
     condition     = length(var.availability_zones) == length(var.private_subnet_cidrs)
     error_message = "availability_zones and private_subnet_cidrs must have the same length: one private subnet per AZ."
+  }
+}
+
+# A proxy subnet that duplicated a private subnet would fail at apply with an
+# opaque AWS error, so it is caught at plan time here.
+#
+# LIMITATION, stated rather than hidden: this Terraform build (v1.17.2) has no
+# `cidrcontains` function, so a true overlap test is unavailable. This asserts
+# the network addresses differ, which catches the realistic mistakes (same CIDR,
+# duplicated /24, or a same-start /25). A partially overlapping pair of
+# different-length prefixes could still pass this check and be rejected by AWS.
+check "proxy_subnet_is_distinct_from_private" {
+  assert {
+    condition = alltrue([
+      for cidr in var.private_subnet_cidrs :
+      cidrhost(cidr, 0) != cidrhost(var.proxy_subnet_cidr, 0)
+    ])
+    error_message = "proxy_subnet_cidr must be distinct from every private_subnet_cidrs entry; the proxy needs its own address space."
   }
 }
 
@@ -239,10 +257,10 @@ resource "aws_vpc_security_group_ingress_rule" "neptune_from_neptune_loader" {
 }
 
 # Egress: gateway-endpoint traffic and Neptune are scoped to prefix lists and
-# security groups. The two 0.0.0.0/0 rules are EGRESS-only and exist because
-# S3 Vectors and the external AI providers have no prefix list. A security
-# group cannot express a DNS name, so domain allowlisting is deferred to the
-# NAT/firewall/proxy decision recorded at the top of this file.
+# security groups. External HTTPS is NOT a 0.0.0.0/0 rule: it goes to the D10/E4
+# proxy group on 3128, and the proxy alone filters it by domain. When
+# egress_proxy_enabled is false these rules are absent, which is the correct
+# representation of "no egress path" rather than a permissive rule with no route.
 resource "aws_vpc_security_group_egress_rule" "runner_to_s3" {
   security_group_id = aws_security_group.runner.id
   description       = "HTTPS to S3 through the gateway endpoint"
@@ -270,13 +288,26 @@ resource "aws_vpc_security_group_egress_rule" "runner_to_neptune" {
   referenced_security_group_id = aws_security_group.neptune.id
 }
 
-resource "aws_vpc_security_group_egress_rule" "runner_to_external_https" {
-  security_group_id = aws_security_group.runner.id
-  description       = "HTTPS to api.voyageai.com:443 and api.deepseek.com:443; no route exists until a NAT/proxy is approved"
-  ip_protocol       = "tcp"
-  from_port         = 443
-  to_port           = 443
-  cidr_ipv4         = "0.0.0.0/0"
+resource "aws_vpc_security_group_egress_rule" "runner_to_egress_proxy" {
+  count = var.egress_proxy_enabled ? 1 : 0
+
+  security_group_id            = aws_security_group.runner.id
+  description                  = "HTTPS to api.voyageai.com and api.deepseek.com, via the D10/E4 domain-filtering proxy on 3128. Not 0.0.0.0/0: the proxy is the only path out and it filters by domain."
+  ip_protocol                  = "tcp"
+  from_port                    = 3128
+  to_port                      = 3128
+  referenced_security_group_id = aws_security_group.egress_proxy[0].id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "proxy_from_runner" {
+  count = var.egress_proxy_enabled ? 1 : 0
+
+  security_group_id            = aws_security_group.egress_proxy[0].id
+  description                  = "Proxy traffic from the runner group only"
+  ip_protocol                  = "tcp"
+  from_port                    = 3128
+  to_port                      = 3128
+  referenced_security_group_id = aws_security_group.runner.id
 }
 
 resource "aws_vpc_security_group_egress_rule" "s3_loader_to_s3" {
@@ -315,11 +346,24 @@ resource "aws_vpc_security_group_egress_rule" "neptune_loader_to_neptune" {
   referenced_security_group_id = aws_security_group.neptune.id
 }
 
-resource "aws_vpc_security_group_egress_rule" "s3vectors_writer_to_api" {
-  security_group_id = aws_security_group.s3vectors_writer.id
-  description       = "HTTPS to the S3 Vectors API endpoint; no prefix list exists, and no route exists until a NAT/proxy is approved"
-  ip_protocol       = "tcp"
-  from_port         = 443
-  to_port           = 443
-  cidr_ipv4         = "0.0.0.0/0"
+resource "aws_vpc_security_group_egress_rule" "s3vectors_writer_to_egress_proxy" {
+  count = var.egress_proxy_enabled ? 1 : 0
+
+  security_group_id            = aws_security_group.s3vectors_writer.id
+  description                  = "HTTPS to the S3 Vectors API through the D10/E4 proxy on 3128; S3 Vectors has no prefix list, so a domain allow-list is the only way to name it."
+  ip_protocol                  = "tcp"
+  from_port                    = 3128
+  to_port                      = 3128
+  referenced_security_group_id = aws_security_group.egress_proxy[0].id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "proxy_from_s3vectors_writer" {
+  count = var.egress_proxy_enabled ? 1 : 0
+
+  security_group_id            = aws_security_group.egress_proxy[0].id
+  description                  = "Proxy traffic from the S3 Vectors writer group only"
+  ip_protocol                  = "tcp"
+  from_port                    = 3128
+  to_port                      = 3128
+  referenced_security_group_id = aws_security_group.s3vectors_writer.id
 }

@@ -117,3 +117,69 @@ the residual check happens at first cluster creation.
 - **Permission sets are read via `iam:Get*`/`iam:List*` from a read-only role.** The permission-set
   definition was not inspected through `sso-admin` (that call is denied to this role), so the inline
   policy on the role is the authoritative view of what the role can do — which is what matters.
+
+## 7. Second re-check, after D10/E4 and X7 (later the same day)
+
+The human then commissioned D10, resolved X7 and X6, and asked for the X8 lookup. Those changes moved
+the plan again, so it was re-run with the same read-only profile and the same `-var` set:
+
+```
+exit 0 — Plan: 122 to add, 0 to change, 0 to destroy.
+terraform fmt -check -recursive -> 0
+terraform validate            -> Success
+```
+
+**122 is observed.** The +14 against 108 decomposes exactly, which is the check that matters more than
+the total:
+
+| Delta | Count | What |
+|---|---|---|
+| Added | +11 | proxy IAM role, role-policy attachment, instance profile, internet gateway, public subnet, public route table, default route, route-table association, proxy security group, proxy egress rule, proxy instance |
+| Added | +4 | rules pointing runner and S3 Vectors writer at the proxy group (2 egress, 2 ingress) |
+| Removed | −3 | the former `0.0.0.0/0` egress rules (runner, S3 Vectors writer, EMR) |
+| Added | +2 | EMR egress to the proxy group, and the matching ingress rule on that group |
+| **Net** | **+14** | 108 → **122** |
+
+### 7.1 Plan caught two defects that `validate` could not
+
+Both are recorded because they repeat a lesson already in this file — `validate` is not evidence that a
+configuration resolves:
+
+1. **`Invalid count argument`.** `count = var.egress_proxy_security_group_id == null ? 0 : 1` in
+   `modules/emr` cannot be evaluated at plan time, because the id is a resource attribute that is not
+   known until apply. Fixed by driving the count from a boolean (`egress_proxy_enabled`) and passing the
+   id as an argument, where an unknown value is fine.
+2. **`Call to unknown function: cidrcontains`.** This Terraform build is v1.17.2 and does **not** provide
+   `cidrcontains`, so the subnet-overlap guard was rewritten to compare `cidrhost(cidr, 0)` network
+   addresses. That catches duplicate and same-start prefixes but **not** a partially overlapping pair of
+   different-length prefixes; the limitation is stated in the code rather than hidden.
+
+### 7.2 X8 answered from the EMR price list
+
+The design's own advice — if a price query returns nothing, do not conclude the price is absent — was
+applied in reverse here: presence in the catalogue is evidence of support.
+
+```
+AWS Pricing API, service ElasticMapReduce, location "US East (Ohio)" (= us-east-2),
+  instanceType m7g.xlarge           -> 1 product
+  usagetype                          USE2-BoxUsage:m7g.xlarge
+  pricePerUnit                       $0.0408 / instance-hour   (EMR service charge)
+AWS Pricing API, service AmazonEC2, same instance and Region
+  pricePerUnit                       $0.1632 / instance-hour   (compute)
+aws emr list-release-labels --region us-east-2 -> emr-7.14.0 present
+aws ec2 describe-instance-types --region us-east-2 --instance-types m7g.xlarge
+                                     -> m7g.xlarge, 4 vCPU, 16384 MiB
+```
+
+So: **$0.2040 per instance-hour all-in**, and the instance type is sold by EMR in the required Region.
+X8 is closed for support. Note this is an *instance-hour* figure, not a window cost — a 3-instance
+cluster is $0.612/hour, and D9's lifetime decision is what bounds the total.
+
+### 7.3 What §7 does not claim
+
+- **No apply.** 122 resources remain a plan.
+- **The proxy is not validated.** T1–T7 are runtime tests (design §7) and remain unrun.
+- **The EMR steps are not runnable yet.** Their jar URIs are placeholders pending the build output.
+- **The step count is a prediction of EMR's behaviour**, not an observation: that a cluster with two
+  steps and `keep_job_flow_alive_when_no_steps = false` terminates after the second step is documented
+  EMR semantics, but it has not been observed here.

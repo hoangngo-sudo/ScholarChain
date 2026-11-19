@@ -14,6 +14,12 @@ module "network" {
   vpc_cidr             = var.vpc_cidr
   availability_zones   = var.availability_zones
   private_subnet_cidrs = var.private_subnet_cidrs
+
+  # D10/E4 domain-filtering proxy (approved costed design). Transient per test
+  # window; disabling it removes the only egress path, which is intentional.
+  egress_proxy_enabled = var.egress_proxy_enabled
+  proxy_subnet_cidr    = var.proxy_subnet_cidr
+  egress_allow_domains = var.egress_allow_domains
 }
 
 module "kms" {
@@ -130,6 +136,17 @@ module "emr" {
   bucket_arns = module.storage.bucket_arns
 
   data_lake_kms_key_arn = local.iam_kms_key_arn
+
+  # X7: the Hadoop and Spark steps are submitted at create time, so the cluster
+  # lives exactly as long as the pipeline and then terminates on its own. The
+  # jar prefix is derived from the rag bucket the root already owns.
+  artifact_prefix_uri = "s3://${module.storage.bucket_ids["rag"]}/jars"
+
+  # D10/E4: EMR's control-plane HTTPS goes through the domain-filtering proxy,
+  # not 0.0.0.0/0. Null when the proxy is disabled, which correctly means no
+  # egress path.
+  egress_proxy_security_group_id = module.network.egress_proxy_security_group_id
+  egress_proxy_enabled           = var.egress_proxy_enabled
 }
 
 # ECR (README item 10). Immutable tags and scan-on-push are literals inside the

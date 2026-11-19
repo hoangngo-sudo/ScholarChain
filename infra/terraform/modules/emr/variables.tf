@@ -124,3 +124,27 @@ variable "log_uri" {
     error_message = "log_uri must be an s3:// URI under the logs/ prefix, for example s3://<rag-bucket>/logs/emr/."
   }
 }
+
+variable "egress_proxy_security_group_id" {
+  description = "Security group id of the D10/E4 egress proxy, or null when the proxy is disabled. Null means the cluster has no egress path, which is accurate rather than a permissive rule with nothing behind it."
+  type        = string
+  default     = null
+}
+
+variable "egress_proxy_enabled" {
+  description = "Whether the D10/E4 proxy exists. Drives the COUNT of the egress rule, which must be knowable at plan time: a count based on the proxy security group id would depend on a resource attribute and fail with 'Invalid count argument'."
+  type        = bool
+  default     = true
+  nullable    = false
+}
+
+variable "artifact_prefix_uri" {
+  description = "s3:// URI prefix under which the assembled Hadoop and Spark jars are published. The step jar URIs are derived from it, so the bucket is never guessed inside this module. PLACEHOLDER names underneath it require ratification against the real build output."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^s3://[^/]+(/.*)?$", var.artifact_prefix_uri))
+    error_message = "artifact_prefix_uri must be an s3:// URI, for example s3://bucket/jars"
+  }
+}

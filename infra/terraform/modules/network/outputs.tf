@@ -37,3 +37,18 @@ output "gateway_endpoint_ids" {
     dynamodb = aws_vpc_endpoint.dynamodb.id
   }
 }
+
+output "egress_proxy_security_group_id" {
+  description = "Security group of the D10/E4 proxy (port 3128), or null when the proxy is disabled. Application modules attach their egress rules to this group; a null value means there is no egress path and no external API call can succeed."
+  value       = var.egress_proxy_enabled ? aws_security_group.egress_proxy[0].id : null
+}
+
+output "egress_proxy_instance_id" {
+  description = "Instance id of the egress proxy, or null when disabled. Used by the runtime to configure HTTP(S)_PROXY."
+  value       = var.egress_proxy_enabled ? aws_instance.egress_proxy[0].id : null
+}
+
+output "egress_proxy_private_ip" {
+  description = "Private IP of the egress proxy, or null when disabled. This is the address the application subnets route through (all inside the VPC, so no default route is needed on the private side)."
+  value       = var.egress_proxy_enabled ? aws_instance.egress_proxy[0].private_ip : null
+}
