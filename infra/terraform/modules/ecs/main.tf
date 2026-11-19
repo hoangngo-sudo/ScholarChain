@@ -106,9 +106,13 @@ data "aws_iam_policy_document" "execution" {
   }
 
   statement {
-    sid       = "WriteOwnLogStreams"
-    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
-    resources = [var.log_group_arn]
+    sid     = "WriteOwnLogStreams"
+    actions = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    # Both actions authorise on the stream ARN
+    # (log-group:<name>:log-stream:<stream>), not the bare group ARN. Granting
+    # only the group ARN failed task start with ResourceInitializationError /
+    # AccessDeniedException. The ":*" suffix is scoped to this one group.
+    resources = [var.log_group_arn, "${var.log_group_arn}:*"]
   }
 }
 
