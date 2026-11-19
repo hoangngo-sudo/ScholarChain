@@ -209,9 +209,10 @@ independent review in §5 item 5.
 | X3 | SNS alert topic encryption (AWS-0095) | `infra-engineer` | **DONE 2026-11-19** — `kms_master_key_id = "alias/aws/sns"`. While fixing it, a real defect surfaced: the topic had **no `aws_sns_topic_policy`**, so neither AWS Budgets (`budgets.amazonaws.com`) nor CloudWatch alarm actions (`cloudwatch.amazonaws.com`) could publish. The D3 cost guardrail would have fired and reached nobody. Both grants are now authored. **Delivery is still unproven** — no message has reached a subscriber (see §2.6a). |
 | X4 | Checked-in triage file | `infra-engineer` | **DONE 2026-11-19** — `infra/terraform/.trivyignore.yaml`. Suppression is verified empirically, not assumed: run 3 of the scan confirmed the `AVD-` ids actually match, because a non-matching entry suppresses nothing silently. |
 | X5 | Rewrite the three `0.0.0.0/0:443` egress rules to `referenced_security_group_id` on the D10/E4 proxy group. Scoped into the D10 work order, not deferred past it | `infra-engineer` | **PENDING** (blocked on D10) |
-| X6 | Adopt the data-lake CMK for the Neptune cluster (AWS-0128) and for the alert topic (AWS-0136). Both need the same prerequisite: the human deploy principal must hold `kms:CreateGrant`, `kms:ReEncryptFrom`/`To` and `DescribeKey`, none of which is granted anywhere in this repository. Doing the topic also needs the three publisher grants, so both should land together | `infra-engineer` + human | **PENDING** (blocked on verifying the deploy role) |
+| X6 | Adopt the data-lake CMK for the Neptune cluster (AWS-0128) and for the alert topic (AWS-0136). Both need the same prerequisite: the creating principal must hold `kms:CreateGrant`, `kms:ReEncryptFrom`/`To` and `DescribeKey` | `infra-engineer` + human | **PENDING — now for a verified reason.** 2026-11-19 audit of the deploy role (`plan-recheck-2026-11-19.md` §3) found **no `kms:` action at all** in its permission set, so the deferral is measured rather than assumed. Blocked on X9, not on the CMK itself |
 | X7 | **EMR cluster self-terminates at creation.** `modules/emr/main.tf` authors no `step` block while `keep_job_flow_alive_when_no_steps = false`, so EMR terminates the cluster before `scripts/reproduce/run-bounded-pipeline.sh` can submit anything. **Blocking before any EMR apply.** The literal was NOT flipped during this work: D9 ratified transient-only, and relaxing a ratified cost control is a human decision | human + `infra-engineer` | **PENDING — blocking** |
-| X8 | Verify EMR supports `m7g.xlarge` in `us-east-2` before the D9 smoke test; `validate`/`plan` cannot see instance-type support, and an unsupported type fails at cluster creation | `infra-engineer` | **PENDING** |
+| X8 | EMR support for `m7g.xlarge` in `us-east-2` before the D9 smoke test | `infra-engineer` | **PARTIALLY VERIFIED 2026-11-19** — `m7g.xlarge` is confirmed available in `us-east-2` (4 vCPU / 16 GiB) and release `emr-7.14.0` is listed for the Region (`plan-recheck-2026-11-19.md` §5). EMR's own acceptance of the type for that release is still unproven: the region support table could not be read and no EMR API answers it. Residual check at first cluster creation |
+| X9 | **The deploy role cannot apply the parent root.** `AWSReservedSSO_ScholarChainDeploy` holds `ReadOnlyAccess` plus an inline policy scoped to exactly the bootstrap shape (S3 bucket ops, DynamoDB table ops, `sts:GetCallerIdentity`) — nothing for EC2, IAM, KMS, Neptune, EMR, ECR, ECS, Logs, SNS, Budgets or S3 Vectors. The 108-resource parent root therefore cannot be applied by that role. Choosing how to widen it — or to use the full-access principal — is a blast-radius decision for the human | human | **PENDING — must be settled before Phase 14/15** |
 
 ### 2.6a Guardrail that is configured but not working
 
@@ -221,6 +222,25 @@ and carries the required publisher policy, so the configuration is now *capable*
 notification has ever been delivered, and the email subscription is created only if a human supplies
 `budget_notification_email` and then confirms the subscription. Until a live notification is observed
 in Phase 14, no document may describe the cost guardrail as working.
+
+**This cannot be proven in Phase 12**, and not for a policy reason alone: nothing is applied, so there
+is no topic to publish to. The proof procedure below is the whole of what can be done now, and it must
+be run in Phase 14 *before* any claim about the guardrail is made.
+
+1. Apply the parent root as a principal that is permitted to (X9), with `budget_notification_email`
+   set to a real address.
+2. Confirm the subscription is no longer `PendingConfirmation` —
+   `aws sns list-subscriptions-by-topic --topic-arn <arn>`; a pending subscription silently drops
+   every notification, which looks identical to a broken policy.
+3. Publish a probe message to the encrypted topic and confirm receipt —
+   `aws sns publish --topic-arn <arn> --subject probe --message probe`.
+4. Prove the *service* paths, not just a direct publish, because their IAM is separate from ours: set
+   the monthly budget limit below current spend and confirm a Budgets notification arrives; then
+   force one queue alarm by pushing its metric over threshold and confirm a CloudWatch notification
+   arrives. A direct publish in step 3 passing while these fail is the expected symptom of a wrong
+   publisher principal.
+5. Record the commands, the timestamp, and the observed notification text. "Configured" is not
+   "delivered", and only step 4 tests what the two guardrails actually rely on.
 
 ## 3. Preliminary scope (TO BE COMPLETED)
 
@@ -299,8 +319,9 @@ Provisional; mirrors Phase 11 §6 and `README.md` Phase 12's closing instruction
    evidence staleness rather than Terraform correctness, and 6 non-blocking ones. Disposition:
    - B1 (scan evidence now false) — repaired: `security-scan-evidence.md` §4.1 and §6 rewritten against
      real re-run output.
-   - B2 (plan evidence predates the SNS change) — **OPEN, cannot be closed in that session**: the AWS
-     session expired, so `terraform plan` could not be re-run. See §2.6b.
+   - B2 (plan evidence predates the SNS change) — **CLOSED 2026-11-19 by a re-run, not by argument.**
+     `Plan: 108 to add, 0 to change, 0 to destroy`, exit 0, with `kms_master_key_id = "alias/aws/sns"`
+     and `aws_sns_topic_policy.alerts` present in the plan. See §2.6b and `plan-recheck-2026-11-19.md`.
    - B3 (suppression ids/paths unverified) — closed by measurement, not argument: the fourth scan run
      reported `modules/cost/main.tf = 0` with the ignore file, which only happens if the `AVD-` id and
      path actually match.
@@ -320,18 +341,23 @@ Provisional; mirrors Phase 11 §6 and `README.md` Phase 12's closing instruction
      `default_tags`.
 6. **No apply.** Phase 12 ends at a reviewed plan plus a signed human gate.
 
-### 2.6b Plan evidence is stale and cannot be refreshed without a human
+### 2.6b Plan evidence — refresh run 2026-11-19, review finding B2 **CLOSED**
 
-The only recorded plan (`readonly-preflight-2026-11-18.md`, `107 to add, 0 to change, 0 to destroy`)
-pre-dates the cost-module changes made on 2026-11-19: the alert topic gained `kms_master_key_id` and
-the module gained `data.aws_iam_policy_document.alerts_topic` plus `aws_sns_topic_policy.alerts`. The
-resource count should therefore move from 107 to **108** and the topic should show one in-place
-change rather than an add. That expectation is *predicted, not observed*.
+The independent review rejected the plan claim because the only recorded plan
+(`readonly-preflight-2026-11-18.md`, `107 to add`) predated the alert-topic changes. The console
+session was expired, but all three IAM Identity Center profiles still held valid tokens, so the plan
+was re-run with the read-only profile that `providers.tf` names as the intended credential source:
 
-`terraform plan` needs AWS credentials and the SSO session has expired, so this could not be re-run.
-The honest position: **fmt and validate are verified for the current tree; plan is verified only for
-the tree before the SNS change.** Closing this needs a human to re-authenticate and one plan run, whose
-exit code and summary must be pasted here.
+```
+AWS_PROFILE=scholarchain-readonly terraform -chdir=infra/terraform plan -input=false -no-color \
+  -var 'owner=Minh Ngo' -var 'account_id=183691668206' -var 'image_tag=3d9297625a1e'
+exit 0 — Plan: 108 to add, 0 to change, 0 to destroy.
+```
+
+**108 is observed, not predicted**, and the plan contains `kms_master_key_id = "alias/aws/sns"` plus
+`aws_sns_topic_policy.alerts`, with 0 to change and 0 to destroy. Full raw lines in
+`plan-recheck-2026-11-19.md` §2. `plan` is read-only, the state backend is still inactive, and no
+resource was created.
 7. **Security scan — tool selected and run 2026-11-19.** `trivy config` (`0.76.2`) over
    `infra/terraform`, HIGH and CRITICAL. 12 config files scanned; **6 findings (4 HIGH, 2 CRITICAL)**,
    all triaged as documented deviations, none remediated. Full command, image digest, per-finding
