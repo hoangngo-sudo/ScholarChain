@@ -161,7 +161,7 @@ original record):
 | # | Decision | Blocking what | Status |
 |---|---|---|---|
 | D1 | **DR-2** Target AWS account id and Region | Every resource; `region` has no default in `scholarchain-config.conf` | **DECIDED 2026-11-13 (human)** — account `183691668206`, region `us-east-2`. Supersedes the `OPEN` row in `phase-12-prep/decision-register.md` |
-| D2 | **DR-3** Terraform backend (remote state bucket + lock table) and exact `hashicorp/aws` provider pin | Foundation module; cannot plan without a backend choice | **DECIDED 2026-11-17 (MN) — AMEND.** S3 remote state with **DynamoDB locking** (option 2b″): bucket `scholarchain-tfstate-183691668206`, key `scholarchain/terraform.tfstate`, region `us-east-2`, lock table `scholarchain-tfstate-lock` (`LockID`/String, `PAY_PER_REQUEST`). **Pins ACCEPTED:** `hashicorp/aws` exactly `6.73.0`, Terraform CLI `~> 1.17.2`. DynamoDB locking is deprecated by HashiCorp; the deprecation is an **accepted risk** (project completes next week, CLI pinned), with the documented simultaneous `use_lockfile` configuration recorded as the escape hatch. **Conditional:** plan identity is **P1** (scoped state-write policy, 2 S3 + 4 DynamoDB actions), which is **not effective until C3's authority approval and session restart** — until then no agent may assume a locked remote plan is possible |
+| D2 | **DR-3** Terraform backend (remote state bucket + lock table) and exact `hashicorp/aws` provider pin | Foundation module; cannot plan without a backend choice | **DECIDED 2026-11-17 (MN) — AMEND.** S3 remote state with **DynamoDB locking** (option 2b″): bucket `scholarchain-tfstate-183691668206`, key `scholarchain/terraform.tfstate`, region `us-east-2`, lock table `scholarchain-tfstate-lock` (`LockID`/String, `PAY_PER_REQUEST`). **Pins ACCEPTED:** `hashicorp/aws` exactly `6.73.0`, Terraform CLI `~> 1.17.2`. DynamoDB locking is deprecated by HashiCorp; the deprecation is an **accepted risk** (project completes next week, CLI pinned), with the documented simultaneous `use_lockfile` configuration recorded as the escape hatch. **Conditional:** plan identity is **P1** (scoped state-write policy, 2 S3 + 4 DynamoDB actions), which is **not effective until C3's authority approval and session restart** — until then no agent may assume a locked remote plan is possible. **BOOTSTRAP APPLIED 2026-11-19 (human, `ScholarChainDeploy` permission set, 5 resources added).** Independently verified with the read-only session: bucket in `us-east-2`, versioning `Enabled`, encryption `AES256`, all four public-access blocks `True`, lock table `ACTIVE`/`PAY_PER_REQUEST`/`LockID` HASH. Evidence: `bootstrap-apply-evidence.md`. **Still outstanding:** C2 state archive outside Git, and backend activation (needs P1 + C3 restart) |
 | D3 | **DR-12** Budget thresholds and teardown windows (the `$25` total ceiling is approved; the alert thresholds are not) | Cost/safety module; AWS Budgets | **DECIDED 2026-11-17 (MN) — AMEND.** `monthly_limit_usd = 25`, `alert_thresholds_usd = [10, 20]`; alerts only, no automatic action; measured **gross of credits** (`CostTypes.IncludeCredit = false`, `IncludeRefund = false` — both default to `true`). **Teardown window strengthened:** temporary billable resources (Neptune, EMR, ECS tasks, egress compute) must be terminated **within the same test session and before the operator leaves**; each run needs an **explicit shutdown deadline and a human-executable teardown procedure before resources are created**; failed or interrupted runs still require cleanup; **Terraform state and designated evidence must be preserved, not destroyed as routine teardown**. **Ceiling semantics (binding):** `$25` is cumulative project consumption across AWS, Voyage and DeepSeek, **including credit-covered usage and prior project spending**; the monthly AWS Budget is **monitoring only, not permission to spend another `$25` each month** |
 | D4 | **DR-4** Neptune instance class and whether it runs continuously or only in test windows | Neptune module; largest single cost driver | **DECIDED 2026-11-17 (MN) — AMEND.** `db.t4g.medium`, **per-test-window use only** — never always-on. **Any larger instance class requires separate approval (C4).** Whether this class sustains the bounded loader and graph queries at planned size is still **unproven** — a Phase 14 measurement, not a preference |
 | D5 | **DR-6** DynamoDB capacity mode + PITR scope (recommendation on record: on-demand, PITR on `RunLedger` + `ArtifactRegistry`) | DynamoDB module | **DECIDED 2026-11-17 (MN) — ACCEPT.** `PAY_PER_REQUEST` for all six tables; PITR on `["RunLedger", "ArtifactRegistry"]` only; `dynamodb_provisioned_capacity = null` |
@@ -198,6 +198,17 @@ to implement or unit-test them; the key matters only at the Phase 14 live run.
 |---|---|---|---|
 | X1 | `phase-12-prep/decision-register.md` is stale: DR-1 (bucket model) and DR-9 (ingestion) are `DECIDED` per Phase 11, DR-8 (`DERIVED_FROM`) is `DECIDED` as C1, and DR-13 still names Bedrock, which is removed | orchestrator, as a new record — do **not** rewrite the original | **PENDING** |
 | X2 | Dependency **G** (≥ 10,000 vectors) restates as PENDING in every Phase 12 document; local simulation is not evidence | `experiment-engineer` / human | **PENDING** |
+
+### 2.6 Security-scan follow-ups (P1) — raised 2026-11-19
+
+Recorded from `security-scan-evidence.md`. None blocks the Phase 12 plan; item X3 removes two findings
+outright rather than suppressing them.
+
+| # | Item | Owner | Status |
+|---|---|---|---|
+| X3 | Add an `sns.amazonaws.com` and a `neptune.amazonaws.com` key-policy statement in `modules/kms`, then set `kms_key_arn` on the cost topic and the Neptune cluster. Removes AWS-0095 and AWS-0128 (2 HIGH) for real instead of accepting them | `infra-engineer` | **PENDING** |
+| X4 | Add `infra/terraform/.trivyignore.yaml` encoding the §5 triage with a removal condition per entry, so a re-run is triage-clean and a new finding is visible | `infra-engineer` | **PENDING** |
+| X5 | Rewrite the three `0.0.0.0/0:443` egress rules to `referenced_security_group_id` on the D10/E4 proxy group. Scoped into the D10 work order, not deferred past it | `infra-engineer` | **PENDING** (blocked on D10) |
 
 ## 3. Preliminary scope (TO BE COMPLETED)
 
@@ -272,9 +283,15 @@ Provisional; mirrors Phase 11 §6 and `README.md` Phase 12's closing instruction
 5. Independent read-only `code-reviewer` verdict on the infrastructure diff. Same-model-family
    limitation disclosed; no cross-model validation claimed.
 6. **No apply.** Phase 12 ends at a reviewed plan plus a signed human gate.
+7. **Security scan — tool selected and run 2026-11-19.** `trivy config` (`0.76.2`) over
+   `infra/terraform`, HIGH and CRITICAL. 12 config files scanned; **6 findings (4 HIGH, 2 CRITICAL)**,
+   all triaged as documented deviations, none remediated. Full command, image digest, per-finding
+   triage and the explicit non-claims are in `security-scan-evidence.md`. `tfsec` was tried first and
+   could not parse Terraform 1.5 `check` blocks. The scan is **manual, not a pipeline step**, and its
+   checks bundle is not pinned.
 
-**TO BE COMPLETED:** the exact command set, the plan-checksum recording method, and the security-scan
-tool selection ("selected by the team" in `README.md`).
+**TO BE COMPLETED:** the exact command set and the plan-checksum recording method. The security-scan
+tool selection ("selected by the team" in `README.md`) is now **closed** by item 7 above.
 
 ## 6. Stopping conditions
 
