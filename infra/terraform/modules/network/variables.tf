@@ -72,3 +72,15 @@ variable "egress_allow_domains" {
     error_message = "An empty allow-list would deny everything while appearing to be a working proxy; name the approved provider domains explicitly."
   }
 }
+
+variable "runner_ingress_cidrs" {
+  description = "TEMPORARY demo access: IPv4 /32 hosts allowed to reach the runner's service port (8080) directly. Empty (the default) keeps the runner group with no ingress at all. Each entry is a recorded deviation; see docs/agent-runs/phase-12/runner-demo-ingress-deviation.md."
+  type        = list(string)
+  default     = []
+  nullable    = false
+
+  validation {
+    condition     = alltrue([for c in var.runner_ingress_cidrs : can(cidrhost(c, 0)) && endswith(c, "/32")])
+    error_message = "runner_ingress_cidrs entries must be single-host IPv4 /32 CIDRs; no ranges and never 0.0.0.0/0."
+  }
+}

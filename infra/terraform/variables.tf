@@ -400,3 +400,10 @@ variable "private_subnet_cidrs" {
     error_message = "private_subnet_cidrs must contain at least two valid IPv4 CIDR blocks."
   }
 }
+
+variable "runner_ingress_cidrs" {
+  description = "TEMPORARY demo access: IPv4 /32 hosts allowed to reach the ECS runner on 8080. Default empty = no ingress. Pass e.g. -var 'runner_ingress_cidrs=[\"203.0.113.7/32\"]' for a demo window, then re-apply without it."
+  type        = list(string)
+  default     = []
+  nullable    = false
+}

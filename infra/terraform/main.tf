@@ -20,6 +20,9 @@ module "network" {
   egress_proxy_enabled = var.egress_proxy_enabled
   proxy_subnet_cidr    = var.proxy_subnet_cidr
   egress_allow_domains = var.egress_allow_domains
+
+  # Opt-in demo access to the runner on 8080; empty = no ingress (deviation).
+  runner_ingress_cidrs = var.runner_ingress_cidrs
 }
 
 module "kms" {

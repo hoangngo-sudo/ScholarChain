@@ -325,6 +325,21 @@ resource "aws_vpc_security_group_egress_rule" "runner_direct_https_option_a" {
   cidr_ipv4         = "0.0.0.0/0"
 }
 
+# DEMO INGRESS DEVIATION (2026-11-19, human-approved): opt-in, single-host
+# access to the runner's service port so /healthz can be proven from outside.
+# Empty runner_ingress_cidrs (the default) creates nothing and restores the
+# "no ingress" design. Only /32 hosts are accepted by variable validation.
+resource "aws_vpc_security_group_ingress_rule" "runner_demo_http" {
+  for_each = toset(var.runner_ingress_cidrs)
+
+  security_group_id = aws_security_group.runner.id
+  description       = "TEMPORARY demo: service port 8080 from one approved host"
+  ip_protocol       = "tcp"
+  from_port         = 8080
+  to_port           = 8080
+  cidr_ipv4         = each.value
+}
+
 resource "aws_vpc_security_group_egress_rule" "s3_loader_to_s3" {
   security_group_id = aws_security_group.s3_loader.id
   description       = "HTTPS to S3 through the gateway endpoint"
