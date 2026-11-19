@@ -223,9 +223,44 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
       "Effect": "Allow",
       "Action": "sts:GetCallerIdentity",
       "Resource": "*"
+    },
+    {
+      "Sid": "BootstrapStateResourcesNoDelete",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:PutBucketVersioning", "s3:GetBucketVersioning",
+        "s3:PutEncryptionConfiguration", "s3:GetEncryptionConfiguration",
+        "s3:PutBucketPublicAccessBlock", "s3:GetBucketPublicAccessBlock",
+        "s3:PutBucketTagging", "s3:GetBucketTagging",
+        "s3:GetBucketLocation", "s3:ListBucket",
+        "dynamodb:CreateTable", "dynamodb:DescribeTable",
+        "dynamodb:UpdateTable", "dynamodb:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:s3:::scholarchain-tfstate-183691668206",
+        "arn:aws:dynamodb:us-east-2:183691668206:table/scholarchain-tfstate-lock"
+      ]
     }
   ]
 }
+```
+
+### 3.1 Why the bootstrap state resources needed their own statement
+
+This is a correction to the first draft of this proposal, found before anyone applied it. The draft
+scoped storage to the four `scholarchain-dev-*` data buckets and tables, which **excluded the Terraform
+state bucket and lock table**. Replacing the existing inline policy with that draft would have silently
+removed the permissions the bootstrap root already relies on, so the next bootstrap change would fail.
+
+They are a *separate* statement rather than being added to the existing ones because the deploy role must
+be able to **create and update** them but must **not** be able to delete them — the state bucket and lock
+table are protected by `prevent_destroy`, and a policy that also granted deletion would undercut that.
+Live names, verified 2026-11-19 with the read-only identity:
+
+```
+scholarchain-tfstate-183691668206     (state bucket)
+scholarchain-tfstate-lock             (lock table, DynamoDB, us-east-2)
 ```
 
 ## 4. Deliberate omissions (each is a real decision)
@@ -239,7 +274,89 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
 | `ssm:StartSession` | Operator access to the proxy is a debugging action, not a deployment action. Grant it to a human-scoped role, not the deploy role. |
 | `logs:*` outside `/scholarchain/dev/` | Log group ARNs are prefix-scoped. |
 
-## 5. What still needs a human
+## 5. How to apply it (for the human)
+
+Neither agent role can do this: `ScholarChainPlan` and `ScholarChainDeploy` are both denied `sso-admin`
+(observed: `AccessDeniedException` on `sso:ListPermissionSets`). It needs an administrative identity —
+in this environment the `default` profile (`AccountFullAccessRole`), whose **console session has
+expired**, so the first step is `aws login`.
+
+The role `AWSReservedSSO_ScholarChainDeploy_*` is **generated** from the permission set named
+`ScholarChainDeploy`. Do not edit the role: it is overwritten on the next provisioning. Edit the
+permission set.
+
+### Path A — console (recommended, because the diff is reviewable)
+
+1. `aws login` (or sign in as an administrator) and open **IAM Identity Center** in **us-east-1** —
+   the identity store region, not the workload region.
+2. **Permission sets → `ScholarChainDeploy` → Inline policy → Edit**.
+3. Replace the body with the JSON from §3 (it is a superset of the current bootstrap-only policy, plus
+   the `BootstrapStateResourcesNoDelete` statement that keeps bootstrap working).
+4. **Save**, then **AWS accounts → select `183691668206` → Reprovision permission set** so the change
+   reaches role sessions.
+5. Sign out and back in so a **new** role session picks up the new policy. An existing session keeps
+   its old permissions until it expires — this is the most common reason a permission change "does not
+   work".
+
+### Path B — CLI (`sso-admin`, run as the administrator identity)
+
+```bash
+REGION=us-east-1                      # identity store region
+INSTANCE=arn:aws:sso:::instance/ssoins-722378629ee960f7
+ACCOUNT=183691668206
+
+# 1. Find the permission set ARN (name -> arn).
+aws sso-admin list-permission-sets --region $REGION --instance-arn $INSTANCE
+aws sso-admin describe-permission-set --region $REGION --instance-arn $INSTANCE \
+  --permission-set-arn <permission-set-arn>
+
+# 2. See what is there now, before changing anything.
+aws sso-admin get-inline-policy-for-permission-set --region $REGION \
+  --instance-arn $INSTANCE --permission-set-arn <permission-set-arn>
+
+# 3. Put the new policy (the §3 JSON saved to a file).
+aws sso-admin put-inline-policy-for-permission-set --region $REGION \
+  --instance-arn $INSTANCE --permission-set-arn <permission-set-arn> \
+  --inline-policy file://deploy-policy.json
+
+# 4. Push it to the account, then re-authenticate.
+aws sso-admin provision-permission-set --region $REGION \
+  --instance-arn $INSTANCE --permission-set-arn <permission-set-arn> \
+  --target-id $ACCOUNT --target-type AWS_ACCOUNT
+```
+
+### Path C — smallest safe increment (if a full replacement feels too large)
+
+Keep the existing bootstrap inline policy untouched and **attach a second** customer-managed policy
+containing everything except `BootstrapStateResourcesNoDelete`. Two policies are additive, so nothing is
+taken away by accident, and the blast radius of a mistake is a missing permission rather than a broken
+bootstrap. This is the lowest-risk first attempt, at the cost of two places to read.
+
+### Verify before trusting it
+
+```bash
+# Does the session see the new policy at all?
+AWS_PROFILE=scholarchain-deploy aws sts get-caller-identity
+
+# Cheap probes: one that should pass, and one destructive action that must be refused.
+AWS_PROFILE=scholarchain-deploy aws ec2 describe-vpcs --region us-east-2 --max-items 1
+AWS_PROFILE=scholarchain-deploy aws s3api delete-bucket --bucket scholarchain-tfstate-183691668206 2>&1 | head -2
+```
+
+The second command **must** be denied. If it succeeds, the policy is wrong and the state bucket is one
+typo away from deletion — stop and fix the policy rather than continuing. (It is also protected by
+`prevent_destroy` and versioning, which is defence in depth, not a substitute.)
+
+Then, and only then, a plan under the deploy identity:
+
+```bash
+AWS_PROFILE=scholarchain-deploy terraform -chdir=infra/terraform plan -input=false -no-color \
+  -var 'owner=Minh Ngo' -var 'account_id=183691668206' -var 'image_tag=3d9297625a1e'
+```
+
+A clean plan does not prove apply works. The first apply is the proof, and it stays behind the human gate.
+
+## 6. What still needs a human
 
 1. **Applying it.** The permission set is changed through IAM Identity Center, which the read-only role
    cannot touch (`sso:ListPermissionSets` is denied — observed). An admin must apply this via the SSO
@@ -254,7 +371,7 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
    all covered. A plan that succeeds does not prove apply works; the first apply is the proof, and it
    stays behind the human gate.
 
-## 6. Not claimed
+## 7. Not claimed
 
 - This policy has **not** been applied or tested.
 - It has **not** been validated against the 108-resource plan call-by-call; it is derived from the
