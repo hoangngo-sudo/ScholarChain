@@ -67,7 +67,7 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
         "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup", "ec2:DescribeSecurityGroups",
         "ec2:AuthorizeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupEgress",
         "ec2:RevokeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress",
-        "ec2:CreateVpcEndpoint", "ec2:DeleteVpcEndpoint", "ec2:DescribeVpcEndpoints",
+        "ec2:CreateVpcEndpoint", "ec2:DeleteVpcEndpoints", "ec2:DescribeVpcEndpoints",
         "ec2:DescribePrefixLists", "ec2:DescribeAvailabilityZones", "ec2:DescribeInstanceTypes",
         "ec2:RunInstances", "ec2:TerminateInstances", "ec2:DescribeInstances",
         "ec2:CreateTags", "ec2:DeleteTags", "ec2:DescribeImages"
@@ -187,12 +187,13 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
       "Sid": "AnalyticsAndContainersForThisProject",
       "Effect": "Allow",
       "Action": [
-        "neptune:CreateDBCluster", "neptune:DeleteDBCluster", "neptune:DescribeDBClusters",
-        "neptune:ModifyDBCluster", "neptune:AddTagsToResource", "neptune:ListTagsForResource",
-        "neptune:CreateDBInstance", "neptune:DeleteDBInstance", "neptune:DescribeDBInstances",
-        "neptune:CreateDBSubnetGroup", "neptune:DeleteDBSubnetGroup", "neptune:DescribeDBSubnetGroups",
-        "emr:RunJobFlow", "emr:TerminateJobFlows", "emr:DescribeCluster", "emr:ListClusters",
-        "emr:AddTags", "emr:ListReleaseLabels",
+        "rds:CreateDBCluster", "rds:DeleteDBCluster", "rds:DescribeDBClusters",
+        "rds:ModifyDBCluster", "rds:AddTagsToResource", "rds:ListTagsForResource",
+        "rds:CreateDBInstance", "rds:DeleteDBInstance", "rds:DescribeDBInstances",
+        "rds:CreateDBSubnetGroup", "rds:DeleteDBSubnetGroup", "rds:DescribeDBSubnetGroups",
+        "elasticmapreduce:RunJobFlow", "elasticmapreduce:TerminateJobFlows",
+        "elasticmapreduce:DescribeCluster", "elasticmapreduce:ListClusters",
+        "elasticmapreduce:AddTags",
         "ecr:CreateRepository", "ecr:DeleteRepository", "ecr:DescribeRepositories",
         "ecr:PutImageScanningConfiguration", "ecr:PutImageTagMutability",
         "ecr:PutLifecyclePolicy", "ecr:GetLifecyclePolicy", "ecr:TagResource", "ecr:ListTagsForResource",
@@ -212,9 +213,8 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
       "Sid": "BudgetForThisProject",
       "Effect": "Allow",
       "Action": [
-        "budgets:CreateBudget", "budgets:ModifyBudget", "budgets:DeleteBudget",
-        "budgets:DescribeBudget", "budgets:DescribeBudgets",
-        "budgets:ViewBudget", "budgets:TagResource"
+        "budgets:ModifyBudget", "budgets:ViewBudget",
+        "budgets:TagResource", "budgets:UntagResource", "budgets:ListTagsForResource"
       ],
       "Resource": "arn:aws:budgets::183691668206:budget/scholarchain-dev-monthly"
     },
@@ -262,6 +262,26 @@ Live names, verified 2026-11-19 with the read-only identity:
 scholarchain-tfstate-183691668206     (state bucket)
 scholarchain-tfstate-lock             (lock table, DynamoDB, us-east-2)
 ```
+
+### 3.2 Correction 2 — four invalid service prefixes, found by the console
+
+The first draft failed validation in the IAM Identity Center policy editor with 25 errors. They were
+**real**, not a console quirk. Terraform's `validate` and `plan` cannot catch any of them: a wrong IAM
+action name is invisible to Terraform and surfaces only when the policy is attached or a call is made.
+
+| What I wrote | What is correct | Why |
+|---|---|---|
+| `ec2:DeleteVpcEndpoint` | `ec2:DeleteVpcEndpoints` | EC2 is inconsistent: `CreateVpcEndpoint` is singular but the delete and describe actions are plural. |
+| `neptune:CreateDBCluster` and the other 11 control-plane actions | `rds:CreateDBCluster`, … | Neptune's **control plane is the RDS API**. There is no `neptune:` prefix. Verified: the service reference redirects `list_amazonneptune` to `list_neptunedata`, and that page declares *"Amazon Neptune (service prefix: `neptune-db`)"* — the data plane only. Cluster and subnet-group management are `rds:` actions. |
+| `emr:RunJobFlow`, `emr:*` | `elasticmapreduce:RunJobFlow`, … | The EMR service prefix is `elasticmapreduce`, not `emr`. |
+| `budgets:CreateBudget`, `budgets:DeleteBudget`, `budgets:DescribeBudget(s)` | `budgets:ModifyBudget`, `budgets:ViewBudget` | Budgets has **no** create/delete/describe actions of its own. The service reference maps the API operations onto them: `CreateBudget`, `DeleteBudget`, `UpdateBudget` and the notification/subscriber calls are all authorized by `ModifyBudget`; `DescribeBudget`/`DescribeBudgets` by `ViewBudget`. |
+
+Verified against the programmatic service reference on the same date:
+`servicereference.us-east-1.amazonaws.com/v1/budgets/budgets.json` and `…/v1/s3vectors/s3vectors.json`.
+The `s3vectors:` prefix and every action used here were **checked and are valid** — no change needed.
+
+`elasticmapreduce:ListReleaseLabels` was dropped rather than kept: Terraform does not call it (it was used
+manually to confirm the release exists), and an unused action is a permission granted for nothing.
 
 ## 4. Deliberate omissions (each is a real decision)
 
