@@ -69,7 +69,7 @@ mitigated by the role being deploy-only, gated, and never used for interactive a
         "ec2:RevokeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress",
         "ec2:CreateVpcEndpoint", "ec2:DeleteVpcEndpoints", "ec2:DescribeVpcEndpoints",
         "ec2:DescribePrefixLists", "ec2:DescribeAvailabilityZones", "ec2:DescribeInstanceTypes",
-        "ec2:RunInstances", "ec2:TerminateInstances", "ec2:DescribeInstances",
+        "ec2:TerminateInstances", "ec2:DescribeInstances",
         "ec2:CreateTags", "ec2:DeleteTags", "ec2:DescribeImages"
       ],
       "Resource": "*"
@@ -283,6 +283,28 @@ The `s3vectors:` prefix and every action used here were **checked and are valid*
 `elasticmapreduce:ListReleaseLabels` was dropped rather than kept: Terraform does not call it (it was used
 manually to confirm the release exists), and an unused action is a permission granted for nothing.
 
+### 3.3 Correction 3 — `ec2:RunInstances` was granted twice, which defeated its own condition
+
+Found on 2026-11-19 while verifying the applied policy, not by reading it. `ec2:RunInstances` appeared in
+two statements:
+
+- `NetworkAndCompute`, with `Resource: "*"` and no condition;
+- `RunInstancesScopedToThisVpcAndProjectTag`, scoped to this VPC's resource ARNs with
+  `aws:RequestTag/Project = ScholarChain`.
+
+IAM is additive, so the unscoped grant won and the tag condition on the second statement **never had any
+effect**. The policy looked layered and was in fact flat: instance launches anywhere in the account were
+permitted. `ec2:RunInstances` is now removed from `NetworkAndCompute` and granted only by the scoped
+statement, so the condition is real.
+
+This is a general trap worth remembering: a permissive statement anywhere silently nullifies a tighter
+statement for the same action in the same policy. Two statements for one action should be read as "the
+union of them", never as "the stricter one applies".
+
+**Consequence for the applied policy:** the version applied on 2026-11-19 still contains the duplicate. It
+is not dangerous enough to require an immediate reprovision (an apply needs `iam:PassRole` and the SCP
+still constrains the Region), but the next reprovision should use the corrected JSON.
+
 ## 4. Deliberate omissions (each is a real decision)
 
 | Omitted | Why |
@@ -400,3 +422,63 @@ A clean plan does not prove apply works. The first apply is the proof, and it st
 - It is **not** minimal in the formal least-privilege sense: `ec2` creation actions and several
   `Describe*` calls are necessarily account-wide.
 - It does **not** grant deployment approval. `terraform apply` remains a human-gated action.
+
+## 8. Verification of the applied policy (2026-11-19)
+
+The human applied the policy. It was then verified without executing anything, using
+`iam:simulate-principal-policy` against the role ARN — no resource was created, changed or deleted.
+
+**The inline policy is live on the role.** All eleven Sids are present:
+`NetworkAndCompute`, `RunInstancesScopedToThisVpcAndProjectTag`, `IamForProjectRolesOnly`,
+`PassProjectRolesOnlyToTheServicesThatNeedThem`, `ObjectStorageProjectBuckets`, `KeyManagement`,
+`TablesQueuesTopicsAndLogsForThisProject`, `AnalyticsAndContainersForThisProject`,
+`BudgetForThisProject`, `Identity`, `BootstrapStateResourcesNoDelete`.
+
+### 8.1 A false alarm worth recording
+
+The first simulation reported `explicitDeny` with `AllowedByOrganizations: False` for
+`ec2:CreateVpc` and `elasticmapreduce:RunJobFlow`, which looked like the organization SCP blocking the
+whole deployment. It was **not**. The region-restriction SCP denies when `aws:RequestedRegion` is
+absent, and a simulation carries no region unless told to. Re-running with
+`--context-entries ContextKeyName=aws:RequestedRegion,...,ContextKeyValues=us-east-2` returned
+`allowed` / `AllowedByOrganizations: True` for the same actions.
+
+The lesson: **a simulation without a region context is not evidence of an SCP denial**, and an apply
+always carries a Region — so the `explicitDeny` had no bearing on real behaviour.
+
+### 8.2 Results (all with `aws:RequestedRegion = us-east-2`)
+
+| Group | Actions simulated | Result |
+|---|---|---|
+| Network | CreateVpc, CreateSubnet, CreateRouteTable, CreateRoute, AssociateRouteTable, CreateInternetGateway, AttachInternetGateway, CreateSecurityGroup, Authorize…Ingress, Authorize…Egress, CreateVpcEndpoint | **all allowed** |
+| Compute | RunInstances, TerminateInstances | allowed |
+| IAM | CreateRole, PutRolePolicy (role ARN), CreateInstanceProfile (instance-profile ARN), PassRole (`iam:PassedToService = elasticmapreduce.amazonaws.com`) | allowed |
+| Keys | CreateKey | allowed |
+| Graph and analytics | `rds:CreateDBCluster`, `rds:CreateDBInstance`, `rds:CreateDBSubnetGroup`, `elasticmapreduce:RunJobFlow` | allowed |
+| Containers and vectors | `ecr:CreateRepository`, `ecs:RegisterTaskDefinition`, `s3vectors:CreateVectorBucket`, `s3vectors:CreateIndex` | allowed |
+| Resource-scoped storage and messaging | `s3:CreateBucket` (data bucket), `dynamodb:CreateTable`, `sns:CreateTopic`, `sqs:CreateQueue`, `logs:CreateLogGroup`, `budgets:ModifyBudget` | allowed |
+
+Note that three actions only evaluated correctly once a **matching resource ARN** was supplied — the IAM
+and storage statements are resource-scoped by design, so a simulation without an ARN returns
+`implicitDeny` and tells you nothing. Reading those results as failures would have been wrong.
+
+### 8.3 The protection that matters
+
+| Simulated action | Target | Expected | Observed |
+|---|---|---|---|
+| `s3:DeleteBucket` | `scholarchain-tfstate-183691668206` | deny | **implicitDeny** |
+| `dynamodb:DeleteTable` | `scholarchain-tfstate-lock` | deny | **implicitDeny** |
+| `s3:DeleteBucket` | `scholarchain-dev-raw-183691668206` | allow | **allowed** |
+
+The state bucket and lock table cannot be deleted by the deploy identity, while data buckets remain
+destroyable so `cleanup.sh` can honour D3 teardown. That is the intended asymmetry.
+
+### 8.4 What this verification does not prove
+
+- **Simulation is not a call.** It evaluates policies; it does not prove the service accepts the
+  request, that quotas allow it, or that resource-level conditions resolve the same way at runtime.
+- **It was not run from the deploy session.** It evaluated the role ARN, so it does not prove a
+  re-authenticated deploy session picks the permissions up. That is proven by the first real call.
+- **The duplicate `ec2:RunInstances` grant is still present in the applied version** (§3.3).
+- **A first apply will likely surface an action gap.** The policy was derived from a resource-type
+  inventory, not from a call trace.
