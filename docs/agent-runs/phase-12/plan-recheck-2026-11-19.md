@@ -183,3 +183,29 @@ cluster is $0.612/hour, and D9's lifetime decision is what bounds the total.
 - **The step count is a prediction of EMR's behaviour**, not an observation: that a cluster with two
   steps and `keep_job_flow_alive_when_no_steps = false` terminates after the second step is documented
   EMR semantics, but it has not been observed here.
+
+## 8. Plan under the DEPLOY identity (X9 closed)
+
+After the human applied the expanded permission set and re-authenticated the deploy profile, the same
+plan was run under `scholarchain-deploy` rather than the read-only profile:
+
+```
+AWS_PROFILE=scholarchain-deploy aws sts get-caller-identity
+  -> arn:aws:sts::183691668206:assumed-role/AWSReservedSSO_ScholarChainDeploy_f27d3902520885e8/...
+
+exit 0 — Plan: 122 to add, 0 to change, 0 to destroy.
+```
+
+This closes X9: the deployment identity can read and plan the entire root, which it could not do before
+(its permission set covered only the bootstrap shape).
+
+**What this does not prove.** A plan exercises read permissions. Creating 122 resources needs the write
+permissions, and no agent can run the apply that would prove them. The simulation in
+`deploy-role-expansion-proposal.md` §8 is the closest available evidence and is explicitly weaker than a
+real call.
+
+**A stale-credentials note.** Before the human re-authenticated, an earlier run of this same command
+failed with `No valid credential sources found` and `the SSO session has expired or is invalid`, while
+still printing a resolved outputs block. That output block was a partial evaluation with **no resource
+plan**, and it would be easy to mistake for a successful plan. A plan that prints outputs but no
+`Plan:` line has not succeeded.

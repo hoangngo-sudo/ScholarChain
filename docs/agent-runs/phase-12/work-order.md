@@ -260,6 +260,28 @@ what was believed before.
 **Push remains a separate decision.** The human stated it needs explicit authorisation and did not give
 it, so nothing is pushed.
 
+### 2.8 X9 CLOSED 2026-11-19 — the deploy identity plans the whole root
+
+The human applied the expanded permission set and re-authenticated. Verified, not assumed:
+
+```
+AWS_PROFILE=scholarchain-deploy aws sts get-caller-identity
+  -> arn:aws:sts::183691668206:assumed-role/AWSReservedSSO_ScholarChainDeploy_f27d3902520885e8/...
+
+AWS_PROFILE=scholarchain-deploy terraform -chdir=infra/terraform plan -input=false -no-color \
+  -var 'owner=Minh Ngo' -var 'account_id=183691668206' -var 'image_tag=3d9297625a1e'
+  exit 0 — Plan: 122 to add, 0 to change, 0 to destroy.
+```
+
+The planning and deployment identities remain separate (`ScholarChainPlan` for all read-only work,
+`ScholarChainDeploy` for the apply), and neither is the full-access principal. The policy itself was
+verified by simulation before the human applied it; the effective-permission results, the state-resource
+protection check and one false alarm are recorded in `deploy-role-expansion-proposal.md` §8.
+
+**Two caveats carried forward:** the applied version still contains the duplicated `ec2:RunInstances`
+grant (§3.3 there), and **a plan proves read access only**. The 122 resources need write permissions, and
+the first `terraform apply` is the only proof of those.
+
 ## 3. Preliminary scope (TO BE COMPLETED)
 
 The thirteen README Phase 12 items map to owners as follows. **No section is authored yet.** Each
