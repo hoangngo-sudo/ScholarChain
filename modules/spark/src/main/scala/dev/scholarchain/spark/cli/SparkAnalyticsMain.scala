@@ -125,21 +125,34 @@ object SparkAnalyticsMain {
     val records = scala.collection.mutable.ArrayBuffer.empty[StageRecord]
     val total = System.nanoTime()
 
+    // Each stage prints a start and an end line as it happens. The run report is written only on
+    // success, so without these a failed run's log could not say which stage it died in.
     def timed(name: String)(body: => String): Unit = {
       val start = System.nanoTime()
+      println("STAGE " + name + " START utc=" + java.time.Instant.now().toString)
       val detail =
         try body
         catch {
           case error: Throwable =>
+            val elapsed = (System.nanoTime() - start) / 1000000L
+            println(
+              "STAGE " + name + " FAILED elapsed_ms=" + elapsed.toString + " utc=" +
+                java.time.Instant.now().toString
+            )
             records += StageRecord(
               name,
               "FAILED",
               Option(error.getMessage).getOrElse(error.getClass.getName),
-              (System.nanoTime() - start) / 1000000L
+              elapsed
             )
             throw error
         }
-      records += StageRecord(name, "OK", detail, (System.nanoTime() - start) / 1000000L)
+      val elapsed = (System.nanoTime() - start) / 1000000L
+      println(
+        "STAGE " + name + " OK elapsed_ms=" + elapsed.toString + " utc=" +
+          java.time.Instant.now().toString + " " + detail
+      )
+      records += StageRecord(name, "OK", detail, elapsed)
       ()
     }
 

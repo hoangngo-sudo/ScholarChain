@@ -196,6 +196,67 @@ class SemanticSpec extends SparkSuite {
     )
   }
 
+  /** The violation that carries the work-sentence forbidden-word count, as the invariant pass
+    * reports it.
+    */
+  private val WorkForbiddenViolation = "semantic-work-author-count-matches-authored-edges"
+
+  /** The fixture's work summaries with one work's title, venue name and sentence replaced. The
+    * other columns, the author counts among them, are unchanged.
+    */
+  private def withOneWork(
+      title: String,
+      venueName: String,
+      sentence: String
+  ): SemanticBuilder.SemanticResult = {
+    val works = summaries.workSummaries
+    val victim = works.select(col("workId")).orderBy(col("workId")).take(1).head.getString(0)
+    val isVictim = col("workId") === lit(victim)
+    val edited = works
+      .withColumn(
+        "title",
+        org.apache.spark.sql.functions.when(isVictim, lit(title)).otherwise(col("title"))
+      )
+      .withColumn(
+        "venueName",
+        org.apache.spark.sql.functions.when(isVictim, lit(venueName)).otherwise(col("venueName"))
+      )
+      .withColumn(
+        "summarySentence",
+        org.apache.spark.sql.functions
+          .when(isVictim, lit(sentence))
+          .otherwise(col("summarySentence"))
+      )
+    summaries.copy(workSummaries = edited)
+  }
+
+  test("a listed word inside a verbatim title or venue name is not a forbidden-word violation") {
+    // Phase 15, 10.5k DBLP slice: 51 real titles ("Mixture of Experts", "expert systems", "the
+    // best of both worlds") and the venue "EGC (best of volume)" tripped the guard 61 times. The
+    // guard is for words the template writes; source text is reproduced verbatim on purpose.
+    val title = "An expert system for the best routing"
+    val venue = "EGC (best of volume)"
+    val corrupted = withOneWork(
+      title = title,
+      venueName = venue,
+      sentence = "\"" + title + "\" (2001), 2 author(s), 1 resolved, in " + venue
+    )
+    val report = SemanticInvariants.check(corrupted, tables, communities)
+    assertEquals(report.violation(WorkForbiddenViolation), Some(0L), report.render)
+  }
+
+  test("a listed word the template writes is still a violation beside a verbatim title") {
+    val title = "An expert system for the best routing"
+    val venue = "EGC (best of volume)"
+    val corrupted = withOneWork(
+      title = title,
+      venueName = venue,
+      sentence = "\"" + title + "\" (2001), a leading work, 2 author(s), 1 resolved, in " + venue
+    )
+    val report = SemanticInvariants.check(corrupted, tables, communities)
+    assertEquals(report.violation(WorkForbiddenViolation), Some(1L), report.render)
+  }
+
   // -------------------------------------------------------------------------
   // Coverage.
   // -------------------------------------------------------------------------

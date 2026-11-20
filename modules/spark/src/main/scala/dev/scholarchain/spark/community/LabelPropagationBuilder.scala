@@ -820,9 +820,43 @@ object LabelPropagationBuilder {
     * leave a node outside the majority community of a connected component.
     */
   private def countSplitComponents(adjacency: DataFrame, membership: DataFrame): Long = {
+    val labelling = splitComponentLabels(adjacency, membership)
+    val labels = labelling.labels
+    val split = membership
+      .join(
+        labels.select(col("nodeId").as("componentNode"), col("componentLabel")),
+        col("researcherId") === col("componentNode")
+      )
+      .groupBy(col("componentLabel"))
+      .agg(countDistinct(col("communityId")).as("communitiesInComponent"))
+      .filter(col("communitiesInComponent") > lit(1L))
+      .count()
+    val _ = labels.unpersist()
+    split
+  }
+
+  /** The min-label component labelling behind [[countSplitComponents]]: one row per member,
+    * `(nodeId, componentLabel)`, plus the number of rounds it took.
+    *
+    * **Lineage is cut every round.** Each round's frame is eagerly checkpointed into the session's
+    * checkpoint directory (set to the scope's directory by the caller), so it stands on its own.
+    * Without the checkpoint each round's frame was persisted on top of the previous round's, which
+    * it reads **twice** (its own labels and the neighbour join). The plan therefore doubled every
+    * round: Spark's string description of the nested cached plans (`CachedRDDBuilder.toString`)
+    * grew as `2^rounds` and exhausted a 16 GB driver heap on the 10.5k-work DBLP slice (run
+    * `p15-dblp10500-002`, Phase 15). The checkpoint changes no value: a round is a pure function of
+    * the previous round's labels and the adjacency.
+    *
+    * Package-visible only so a regression test can assert that the plan stays bounded; the caller
+    * owns the returned frame and must `unpersist` it.
+    */
+  private[spark] def splitComponentLabels(
+      adjacency: DataFrame,
+      membership: DataFrame
+  ): SplitComponentLabelling = {
     var labels: DataFrame = membership
       .select(col("researcherId").as("nodeId"), col("researcherId").as("componentLabel"))
-      .persist(StorageLevel.MEMORY_AND_DISK)
+      .checkpoint(eager = true)
     var changed = 1L
     var rounds = 0
     while (changed > 0L && rounds < ComponentIterationCap) {
@@ -840,7 +874,7 @@ object LabelPropagationBuilder {
         .groupBy(col("nextNode"))
         .agg(min(col("ownLabel")).as("componentLabel"))
         .select(col("nextNode").as("nodeId"), col("componentLabel"))
-        .persist(StorageLevel.MEMORY_AND_DISK)
+        .checkpoint(eager = true)
       changed = previous
         .select(col("nodeId").as("changeNode"), col("componentLabel").as("beforeLabel"))
         .join(
@@ -860,17 +894,7 @@ object LabelPropagationBuilder {
           ComponentIterationCap.toString + " rounds"
       )
     }
-    val split = membership
-      .join(
-        labels.select(col("nodeId").as("componentNode"), col("componentLabel")),
-        col("researcherId") === col("componentNode")
-      )
-      .groupBy(col("componentLabel"))
-      .agg(countDistinct(col("communityId")).as("communitiesInComponent"))
-      .filter(col("communitiesInComponent") > lit(1L))
-      .count()
-    val _ = labels.unpersist()
-    split
+    SplitComponentLabelling(labels = labels, rounds = rounds)
   }
 
   /** The internal bound of the component labelling used only to measure split components. It is not
@@ -949,3 +973,9 @@ object LabelPropagationBuilder {
     val _ = frame.unpersist()
   }
 }
+
+/** The split-component labelling of one scope: `(nodeId, componentLabel)` per member and the number
+  * of min-label rounds that produced it. Internal to the community build; see
+  * [[LabelPropagationBuilder.splitComponentLabels]].
+  */
+private[spark] final case class SplitComponentLabelling(labels: DataFrame, rounds: Int)

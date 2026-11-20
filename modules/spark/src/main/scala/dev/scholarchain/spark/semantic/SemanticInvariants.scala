@@ -230,8 +230,10 @@ object SemanticInvariants {
         SemanticInvariants.containsAny(col("summarySentence"), ForbiddenWords)
       )
       .count()
+    // A work sentence reproduces the source title and venue name verbatim, so the denylist reads
+    // only the text the template wrote; see [[SemanticInvariants.workTemplateText]].
     val forbiddenWork = works
-      .filter(SemanticInvariants.containsAny(col("summarySentence"), ForbiddenWords))
+      .filter(SemanticInvariants.containsAny(SemanticInvariants.workTemplateText, ForbiddenWords))
       .count()
     val forbiddenCommunity =
       if (communitySummaries.columns.contains("summarySentence"))
@@ -409,6 +411,24 @@ object SemanticInvariants {
     * Written as an `OR` of `contains(lower(c), word)` so it is a single Spark expression rather
     * than a driver-side scan, and so it works over the whole table without collecting it.
     */
+  /** The part of a work's `summarySentence` that the template wrote: the sentence with the quoted
+    * verbatim `title` and the `, in <venueName>` clause removed.
+    *
+    * The forbidden-word denylist guards against wording the **template** produces. A work sentence
+    * also reproduces source text verbatim, on purpose, and real titles and venue names contain the
+    * listed words as ordinary technical vocabulary: on the Phase 15 10.5k-work DBLP slice, 51
+    * titles ("Mixture of Experts", "expert systems", "the best of both worlds") and the 10 works of
+    * the venue "EGC (best of volume)" tripped the guard. Only those two verbatim spans are removed,
+    * exactly as `SemanticBuilder` inserts them, so a listed word anywhere else in the sentence is
+    * still caught. The exact form of the rest of the sentence is checked separately by
+    * `semantic-work-sentence-matches-numbers`. A null title or venue name removes nothing.
+    */
+  def workTemplateText: org.apache.spark.sql.Column =
+    org.apache.spark.sql.functions.expr(
+      "replace(replace(summarySentence, coalesce(concat('\"', title, '\"'), ''), ''), " +
+        "coalesce(concat(', in ', venueName), ''), '')"
+    )
+
   def containsAny(
       column: org.apache.spark.sql.Column,
       words: Vector[String]

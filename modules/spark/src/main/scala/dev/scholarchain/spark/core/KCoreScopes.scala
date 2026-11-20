@@ -338,7 +338,18 @@ object KCoreScopes {
 
     val survivors = persistedNodes.select(col("researcherId"), col("identityStatus"))
 
-    val withFinalCores = assignmentRows match {
+    // Eagerly checkpointed, so `nodeShells`, `coreSummaries` and every later action over them do
+    // not carry the peeling history. Without it this frame's plan is the union of every peeling
+    // pass's frame (42 per scope on the 10.5k-work DBLP slice), each with two joins over the
+    // persisted edge frame. Every action over the outputs, the invariant pass's twenty-odd counts
+    // first, then rendered that history as AQE plan text and exhausted a 16 GB heap (Phase 15 run
+    // `p15-dblp10500-002`, attempt 4). The checkpoint changes no value.
+    //
+    // The cut sits here, under the outputs, not on them. A frame that is directly a checkpoint's
+    // `LogicalRDD` breaks Spark 3.5's self-join de-duplication once a caller redefines one of its
+    // columns and joins it against an aggregate of itself, which is what the invariant tests'
+    // corrupted frames do.
+    val withFinalCores = (assignmentRows match {
       case Some(rows) =>
         survivors
           .join(rows, col("researcherId") === col("assignedId"), "left")
@@ -350,7 +361,7 @@ object KCoreScopes {
       case None =>
         // Only reachable for an empty population, which no round can assign.
         survivors.withColumn("coreNumber", lit(0L).cast("long"))
-    }
+    }).checkpoint(eager = true)
 
     val nodesTotal = nodeCount
 
