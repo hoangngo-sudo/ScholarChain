@@ -79,6 +79,38 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
+# 2b. Fast static gates, run BEFORE sbt so a formatting or syntax failure
+#     costs seconds, not a full test run. Any failure exits non-zero here and,
+#     like an sbt failure, leaves both markers untouched. (Phase 13 P0-2.)
+#
+#     Terraform: `init -backend=false -lockfile=readonly` needs no AWS
+#     credentials, never touches state, and refuses to change the committed
+#     provider lock. On a clean checkout it downloads the pinned provider once.
+command -v terraform >/dev/null 2>&1 ||
+  die "terraform not found on PATH (expected $HOME/.local/bin/terraform, ~> 1.17.2)"
+tf_dir="$root/infra/terraform"
+printf '%s: terraform fmt -check -recursive (%s)\n' "$SELF" "$tf_dir"
+terraform -chdir="$tf_dir" fmt -check -recursive ||
+  die "terraform fmt -check FAILED; run: terraform -chdir=infra/terraform fmt -recursive"
+printf '%s: terraform init -backend=false -lockfile=readonly\n' "$SELF"
+terraform -chdir="$tf_dir" init -backend=false -lockfile=readonly -input=false -no-color > /dev/null ||
+  die "terraform init -backend=false FAILED"
+printf '%s: terraform validate\n' "$SELF"
+terraform -chdir="$tf_dir" validate -no-color ||
+  die "terraform validate FAILED"
+
+#     Shell syntax (`bash -n`) for every repository script and every hook in
+#     both control-plane path sets. Syntax only: nothing is executed.
+shell_files=()
+while IFS= read -r -d '' f; do shell_files+=("$f"); done < <(
+  find scripts .claude/hooks .github/hooks -type f -name '*.sh' -print0 2>/dev/null | sort -z
+)
+(( ${#shell_files[@]} > 0 )) || die "found no shell scripts to syntax-check"
+for f in "${shell_files[@]}"; do
+  bash -n -- "$f" || die "bash -n FAILED: $f"
+done
+printf '%s: bash -n PASS for %d shell files\n' "$SELF" "${#shell_files[@]}"
+
 # 3. Run the repository definition of done. stdin is /dev/null so the wrapper
 #    can never block on an interactive sbt prompt.
 printf '%s: running `sbt check` in %s (JAVA_HOME=%s)\n' "$SELF" "$root" "$JAVA_HOME"
@@ -142,9 +174,12 @@ body="$(
   printf 'scala3_line=%s\n' "$scala3_line"
   printf 'scala212_line=%s\n' "$scala212_line"
   printf 'gate=sbt check EXIT 0 via scripts/build/check.sh\n'
+  printf 'terraform_fmt=PASS\n'
+  printf 'terraform_validate=PASS\n'
+  printf 'shell_syntax=PASS files=%d\n' "${#shell_files[@]}"
   printf 'wrapper=%s\n' "$SELF"
   if [[ -f "$marker_gh" ]]; then
-    grep -vE '^(status|recorded_at|sbt_version|scala3_line|scala212_line|gate)=' -- "$marker_gh" || true
+    grep -vE '^(status|recorded_at|sbt_version|scala3_line|scala212_line|gate|terraform_fmt|terraform_validate|shell_syntax)=' -- "$marker_gh" || true
   fi
 )" || die "cannot assemble the marker body"
 [[ -n "$body" ]] || die "assembled an empty marker body"

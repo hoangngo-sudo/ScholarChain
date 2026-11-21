@@ -1,0 +1,15 @@
+SMOKE_START
+SMOKE_TIMESTAMP_UTC=2026-11-20T07:04:51Z
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Connection refused
+CHECK FAIL: GET http://127.0.0.1:8080/healthz -> HTTP 000000 (expected 200)
+CHECK FAIL: readyz GET /readyz -> HTTP 000000 (expected 200)
+CHECK FAIL: auth-required POST /v1/query without token -> HTTP 000000 (expected 401)
+CHECK FAIL: query-sync POST /v1/query -> HTTP 000000, evidence id '' (expected 200 and an ev-* id)
+  body (first 300 chars): 
+CHECK FAIL: idempotent replay with the same key -> HTTP 000000, no 'Idempotency-Replayed: true' header
+CHECK FAIL: evidence: no ev-* id was returned by query-sync, nothing to fetch
+CHECK FAIL: query-async POST /v1/query mode=async -> HTTP 000000, job '' (expected 202 and a job-* id)
+SMOKE_CHECKS=7
+SMOKE_FAILURES=7
+SMOKE_STATUS=FAIL
+SMOKE_EXIT=1
