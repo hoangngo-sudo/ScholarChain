@@ -115,6 +115,9 @@ module "neptune" {
   # Off in dev so scripts/cleanup/cleanup.sh can destroy the course
   # environment; on everywhere else. Same rule as the DynamoDB module.
   deletion_protection = local.deletion_protection_enabled
+
+  # Lets the bulk loader read graph CSVs from S3 (neptune_load.tf).
+  iam_role_arns = [aws_iam_role.neptune_s3_read.arn]
 }
 
 # EMR (README item 5, D9). AUTHORED BUT UNCERTIFIED: no claim is made that the
@@ -231,9 +234,12 @@ module "ecs" {
   api_token       = var.api_token
   service_runtime = var.service_runtime
 
-  # No runner task role exists in modules/iam yet; this module will not invent
-  # one. Phase 14 must supply it.
-  task_role_arn = null
+  # Phase 15 step C (runtime_aws.tf): the container's own role, its non-secret
+  # SCHOLARCHAIN_* settings, and the two provider keys by ARN.
+  task_role_arn       = aws_iam_role.runner_task.arn
+  extra_environment   = local.runtime_environment
+  container_secrets   = local.runtime_secrets
+  secrets_kms_key_arn = module.kms.data_lake_key_arn
 
   desired_count = var.ecs_desired_count
 }

@@ -203,6 +203,15 @@ data "aws_iam_policy_document" "neptune_loader" {
     resources = [local.neptune_db_arn]
   }
 
+  # Read-only verification after a load (Phase 15): the one-off load task counts
+  # what it loaded with an openCypher query. ReadDataViaQuery permits read
+  # queries only; no write or delete query action is granted.
+  statement {
+    sid       = "NeptuneVerifyReadOnly"
+    actions   = ["neptune-db:ReadDataViaQuery"]
+    resources = [local.neptune_db_arn]
+  }
+
   dynamic "statement" {
     for_each = var.data_lake_kms_key_arn == null ? [] : [var.data_lake_kms_key_arn]
 

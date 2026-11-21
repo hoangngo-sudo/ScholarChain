@@ -50,6 +50,9 @@ resource "aws_neptune_cluster" "this" {
   # by itself; the neptune-db IAM actions are scoped in modules/iam.
   iam_database_authentication_enabled = true
 
+  # Roles Neptune itself assumes, e.g. to read bulk-load CSVs from S3.
+  iam_roles = var.iam_role_arns
+
   neptune_subnet_group_name = aws_neptune_subnet_group.this.name
   vpc_security_group_ids    = var.security_group_ids
 

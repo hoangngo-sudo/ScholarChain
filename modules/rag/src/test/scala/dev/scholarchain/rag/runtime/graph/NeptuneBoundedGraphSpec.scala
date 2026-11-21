@@ -487,6 +487,59 @@ class NeptuneBoundedGraphSpec extends munit.FunSuite {
     assertEquals(reversed.paths, ordered.paths)
   }
 
+  test("evidence stored as one ';'-joined string maps to the same path as a list") {
+    // Neptune's openCypher bulk-load format has no array type and relationship properties are
+    // single-valued, so a loaded COAUTHORED_WITH edge returns evidenceWorkIds as ONE string
+    // joined by ';' (phase-15/neptune-load-runbook.md). Each id must still be separate evidence.
+    val edges = Vector(
+      CoauthorHop(Ada._1, Ada._2, Grace._1, Grace._2, 2, Vector(2016, 2018), Vector("W-1", "W-2"))
+    )
+    val expected =
+      valueOf(new InMemoryBoundedGraph(edges).run(direct, bindingsFor(Ada._1, 10), 1000L))
+
+    val joined = Row.of(
+      "pathKey" -> StorageValue.Text(Ada._1 + ">" + Grace._1 + ">"),
+      "hopCount" -> StorageValue.int(1),
+      "hopIndex" -> StorageValue.int(0),
+      "fromId" -> StorageValue.Text(Ada._1),
+      "fromName" -> StorageValue.Text(Ada._2),
+      "toId" -> StorageValue.Text(Grace._1),
+      "toName" -> StorageValue.Text(Grace._2),
+      "weight" -> StorageValue.int(2),
+      "firstYear" -> StorageValue.int(2016),
+      "lastYear" -> StorageValue.int(2018),
+      "supportingWorkIds" -> StorageValue.Text("W-1;W-2")
+    )
+    val actual = valueOf(
+      graphOn(new ScriptedRuntime(responder(Set(Ada._1), Vector(joined))))
+        .run(direct, bindingsFor(Ada._1, 10), 1000L)
+    )
+
+    assertEquals(actual.paths, expected.paths)
+  }
+
+  test("a ';'-joined evidence string with only separators is refused as no evidence") {
+    val row = Row.of(
+      "pathKey" -> StorageValue.Text(Ada._1 + ">" + Grace._1 + ">"),
+      "hopCount" -> StorageValue.int(1),
+      "hopIndex" -> StorageValue.int(0),
+      "fromId" -> StorageValue.Text(Ada._1),
+      "fromName" -> StorageValue.Text(Ada._2),
+      "toId" -> StorageValue.Text(Grace._1),
+      "toName" -> StorageValue.Text(Grace._2),
+      "weight" -> StorageValue.int(5),
+      "firstYear" -> StorageValue.int(2016),
+      "lastYear" -> StorageValue.int(2018),
+      "supportingWorkIds" -> StorageValue.Text(" ; ;")
+    )
+    val error = errorOf(
+      graphOn(new ScriptedRuntime(responder(Set(Ada._1), Vector(row))))
+        .run(direct, bindingsFor(Ada._1, 5), 1000L)
+    )
+    assert(error.isInstanceOf[GraphError.StoreFailure], error.toString)
+    assert(error.message.contains("supportingWorkIds"), error.message)
+  }
+
   test("a hop with no supporting work evidence is refused") {
     val row = Row.of(
       "pathKey" -> StorageValue.Text(Ada._1 + ">" + Grace._1 + ">"),

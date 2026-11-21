@@ -226,7 +226,11 @@ resource "aws_security_group" "s3vectors_writer" {
 }
 
 resource "aws_security_group" "neptune" {
-  name        = "${var.name_prefix}-neptune"
+  name = "${var.name_prefix}-neptune"
+  # The description still says "No egress", but neptune_to_s3 below now allows
+  # HTTPS to the S3 prefix list. It is deliberately left unchanged: editing a
+  # security group description forces replacement of a group attached to the
+  # live cluster.
   description = "Neptune database: inbound 8182 from the runner and loader groups only. No egress, no public endpoint."
   vpc_id      = aws_vpc.this.id
 
@@ -338,6 +342,21 @@ resource "aws_vpc_security_group_ingress_rule" "runner_demo_http" {
   from_port         = 8080
   to_port           = 8080
   cidr_ipv4         = each.value
+}
+
+# Phase 15 (2026-11-21): the Neptune bulk loader runs ON the cluster and reads
+# its CSVs from S3, so the cluster needs HTTPS out to S3. Without this rule the
+# group had no egress at all, and `start-loader-job` hung until the caller's
+# read timeout (run p15-dblp10500-002, task 114546415a894b269951573c051bcae7).
+# The destination is the S3 managed prefix list only, which the private route
+# tables send through the S3 gateway endpoint. It is not internet egress.
+resource "aws_vpc_security_group_egress_rule" "neptune_to_s3" {
+  security_group_id = aws_security_group.neptune.id
+  description       = "Bulk loader: HTTPS to S3 through the gateway endpoint"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+  prefix_list_id    = data.aws_ec2_managed_prefix_list.s3.id
 }
 
 resource "aws_vpc_security_group_egress_rule" "s3_loader_to_s3" {

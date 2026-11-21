@@ -1,0 +1,80 @@
+NEPTUNE_LOAD_START source=s3://scholarchain-dev-graph-183691668206/graph/neptune/p15-dblp10500-002 endpoint=scholarchain-dev-neptune.cluster-crg0usaug8e3.us-east-2.neptune.amazonaws.com
+LOAD_STARTED source=s3://scholarchain-dev-graph-183691668206/graph/neptune/p15-dblp10500-002/nodes/ loadId=c9477ab2-7878-49a3-86db-b8f577a3c797
+LOAD_STATUS loadId=c9477ab2-7878-49a3-86db-b8f577a3c797 status=LOAD_IN_PROGRESS
+LOAD_STATUS loadId=c9477ab2-7878-49a3-86db-b8f577a3c797 status=LOAD_COMPLETED
+{
+    "status": "200 OK",
+    "payload": {
+        "feedCount": [
+            {
+                "LOAD_COMPLETED": 1
+            }
+        ],
+        "overallStatus": {
+            "fullUri": "s3://scholarchain-dev-graph-183691668206/graph/neptune/p15-dblp10500-002/nodes/",
+            "runNumber": 1,
+            "retryNumber": 0,
+            "status": "LOAD_COMPLETED",
+            "totalTimeSpent": 6,
+            "startTime": 1795246239,
+            "totalRecords": 21147,
+            "totalDuplicates": 0,
+            "parsingErrors": 0,
+            "datatypeMismatchErrors": 0,
+            "insertErrors": 0
+        },
+        "errors": {
+            "startIndex": 0,
+            "endIndex": 0,
+            "loadId": "c9477ab2-7878-49a3-86db-b8f577a3c797",
+            "errorLogs": []
+        }
+    }
+}
+LOAD_STARTED source=s3://scholarchain-dev-graph-183691668206/graph/neptune/p15-dblp10500-002/rels/ loadId=93129c4d-8848-4af5-82a7-9578e424f1dd
+LOAD_STATUS loadId=93129c4d-8848-4af5-82a7-9578e424f1dd status=LOAD_IN_PROGRESS
+LOAD_STATUS loadId=93129c4d-8848-4af5-82a7-9578e424f1dd status=LOAD_COMPLETED
+{
+    "status": "200 OK",
+    "payload": {
+        "feedCount": [
+            {
+                "LOAD_COMPLETED": 1
+            }
+        ],
+        "overallStatus": {
+            "fullUri": "s3://scholarchain-dev-graph-183691668206/graph/neptune/p15-dblp10500-002/rels/",
+            "runNumber": 1,
+            "retryNumber": 0,
+            "status": "LOAD_COMPLETED",
+            "totalTimeSpent": 10,
+            "startTime": 1795246262,
+            "totalRecords": 62557,
+            "totalDuplicates": 0,
+            "parsingErrors": 0,
+            "datatypeMismatchErrors": 0,
+            "insertErrors": 0
+        },
+        "errors": {
+            "startIndex": 0,
+            "endIndex": 0,
+            "loadId": "93129c4d-8848-4af5-82a7-9578e424f1dd",
+            "errorLogs": []
+        }
+    }
+}
+{
+    "results": [
+        {
+            "researchers": 3021
+        }
+    ]
+}
+{
+    "results": [
+        {
+            "coauthoredWith": 5687
+        }
+    ]
+}
+NEPTUNE_LOAD_DONE

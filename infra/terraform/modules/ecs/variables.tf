@@ -185,3 +185,39 @@ variable "assign_public_ip" {
   default     = false
   nullable    = false
 }
+
+variable "extra_environment" {
+  description = "Additional NON-SECRET container environment variables (Phase 15 runtime=aws settings: buckets, dataset run, Neptune endpoint, model ids). Never a key or token."
+  type = list(object({
+    name  = string
+    value = string
+  }))
+  default  = []
+  nullable = false
+
+  validation {
+    condition     = alltrue([for e in var.extra_environment : !can(regex("(?i)(KEY|TOKEN|SECRET|PASSWORD)", e.name))])
+    error_message = "extra_environment must not carry a key, token, secret or password; use container_secrets."
+  }
+}
+
+variable "container_secrets" {
+  description = "Secrets Manager values injected as environment variables by ECS at start-up. The task definition holds only each secret's ARN (value_from), never its value."
+  type = list(object({
+    name       = string
+    value_from = string
+  }))
+  default  = []
+  nullable = false
+
+  validation {
+    condition     = alltrue([for s in var.container_secrets : can(regex("^arn:aws:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$", s.value_from))])
+    error_message = "container_secrets value_from must be a Secrets Manager secret ARN."
+  }
+}
+
+variable "secrets_kms_key_arn" {
+  description = "KMS key that encrypts the container_secrets. The execution role gets kms:Decrypt on it only when container_secrets is non-empty."
+  type        = string
+  default     = null
+}

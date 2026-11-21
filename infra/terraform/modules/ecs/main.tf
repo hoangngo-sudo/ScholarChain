@@ -114,6 +114,26 @@ data "aws_iam_policy_document" "execution" {
     # AccessDeniedException. The ":*" suffix is scoped to this one group.
     resources = [var.log_group_arn, "${var.log_group_arn}:*"]
   }
+
+  # Phase 15: read exactly the secrets injected into this container, and decrypt
+  # them. Present only when container_secrets is non-empty.
+  dynamic "statement" {
+    for_each = length(var.container_secrets) > 0 ? [1] : []
+    content {
+      sid       = "ReadInjectedSecretsOnly"
+      actions   = ["secretsmanager:GetSecretValue"]
+      resources = [for c in var.container_secrets : c.value_from]
+    }
+  }
+
+  dynamic "statement" {
+    for_each = length(var.container_secrets) > 0 && var.secrets_kms_key_arn != null ? [var.secrets_kms_key_arn] : []
+    content {
+      sid       = "DecryptInjectedSecrets"
+      actions   = ["kms:Decrypt"]
+      resources = [statement.value]
+    }
+  }
 }
 
 resource "aws_iam_role_policy" "execution" {
@@ -157,10 +177,14 @@ resource "aws_ecs_task_definition" "this" {
       image     = "${var.image_repository_url}:${var.image_tag}"
       essential = true
 
-      environment = [
+      environment = concat([
         { name = "SCHOLARCHAIN_RUNTIME", value = var.service_runtime },
         { name = "SCHOLARCHAIN_API_TOKEN", value = var.api_token },
-      ]
+      ], var.extra_environment)
+
+      # Provider keys (Phase 15): ECS resolves each ARN from Secrets Manager at
+      # start-up. Only the ARN is in the task definition and Terraform state.
+      secrets = [for c in var.container_secrets : { name = c.name, valueFrom = c.value_from }]
 
       # No `environment` and no `secrets` entry for any provider key. A key in
       # a task definition is readable through the ECS API and would be stored in

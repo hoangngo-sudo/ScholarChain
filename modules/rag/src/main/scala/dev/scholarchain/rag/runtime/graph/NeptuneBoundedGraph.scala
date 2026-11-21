@@ -403,10 +403,18 @@ final class NeptuneBoundedGraph(
       case Some(_) => intField(row, column, label).map(Vector(_))
     }
 
+  /** The work ids supporting one hop.
+    *
+    * Neptune's openCypher bulk-load format has no array type and relationship properties are
+    * single-valued, so a loaded `COAUTHORED_WITH` edge stores `evidenceWorkIds` as ONE string
+    * joined by `;` (`docs/agent-runs/phase-15/neptune-load-runbook.md`). Each value is therefore
+    * split on `;`; a stable id never contains `;`, so the split is lossless, and a value that is
+    * already a list is unchanged.
+    */
   private def workIdsField(row: Row, label: String): Either[GraphError, Vector[String]] =
     row.textList("supportingWorkIds") match {
       case Some(values) =>
-        val cleaned = values.map(_.trim).filter(_.nonEmpty)
+        val cleaned = values.flatMap(_.split(';').toVector).map(_.trim).filter(_.nonEmpty)
         if (cleaned.nonEmpty) Right(cleaned)
         else Left(GraphError.StoreFailure(label + " carried no 'supportingWorkIds' evidence"))
       case None =>

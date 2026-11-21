@@ -47,3 +47,10 @@ variable "deletion_protection" {
   type        = bool
   nullable    = false
 }
+
+variable "iam_role_arns" {
+  description = "IAM roles attached to the cluster. The bulk loader can read S3 only through a role attached here (Phase 15: the graph-bucket read role)."
+  type        = list(string)
+  default     = []
+  nullable    = false
+}
