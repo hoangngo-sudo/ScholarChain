@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Service logging configuration (Phase 15 security fix, 2026-11-21).
+
+  Without this file logback falls back to its BasicConfigurator, whose root level
+  is DEBUG. Under SCHOLARCHAIN_RUNTIME=aws the AWS SDK then logs request signing
+  at DEBUG, including x-amz-security-token and Authorization headers: 160 and 80
+  such events in task e631af6c8c4e4b149b69880b4bd74e85's CloudWatch stream
+  (docs/agent-runs/phase-15/runtime-aws-runbook.md).
+
+  Root is INFO. The AWS SDK, its HTTP clients and Apache HttpComponents are
+  WARN, so request and wire logging can never be enabled by the root level
+  alone. ServiceMain's own start-up line ("listening on ...") is printed with
+  println and is unaffected.
+-->
+<configuration>
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} -- %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="software.amazon.awssdk" level="WARN"/>
+  <logger name="software.amazon.awssdk.request" level="WARN"/>
+  <logger name="software.amazon.awssdk.auth" level="WARN"/>
+  <logger name="org.apache.hc" level="WARN"/>
+  <logger name="org.apache.http" level="WARN"/>
+
+  <root level="INFO">
+    <appender-ref ref="STDOUT"/>
+  </root>
+</configuration>
