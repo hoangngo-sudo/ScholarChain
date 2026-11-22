@@ -1,0 +1,5 @@
+d4ccb0104affee616c1d70aa1f76cac9e4a26261
+feat(phase-11): add integration and adversarial tests and AWS readiness analysis
+
+Accepted commit for Phase 11, as recorded in the human-signed `human-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse d4ccb01` (committed 2026-11-12).
