@@ -25,6 +25,8 @@ FILES CREATED:
 - `scripts/reproduce/run-vector-ingestion.sh`
 
 FILES MODIFIED:
+- `.mcp.json`
+- `CLAUDE.md`
 - `.claude/hooks/format-scala.sh`
 - `.claude/hooks/guard-dangerous.sh`
 - `.claude/hooks/validate-agent-files.sh`
