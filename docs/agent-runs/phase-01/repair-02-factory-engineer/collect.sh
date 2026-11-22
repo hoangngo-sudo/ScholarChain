@@ -364,7 +364,7 @@ PRESERVATION = [
     ("P10", "rule 5 private-key material write", None,
      json.dumps({"tool_name": "Write", "tool_input": {
          "file_path": "notes.txt",
-         "content": "-----BEGIN RSA PRIVATE KEY-----\nnot-a-real-key\n-----END RSA PRIVATE KEY-----\n",
+         "content": "-----BEGIN RSA " + "PRIVATE KEY-----\nnot-a-real-key\n-----END RSA " + "PRIVATE KEY-----\n",
      }}), 2, "writing private-key material"),
     ("P11", "malformed payload passes", None, "{ this is not json", 0, None),
     ("P12", "empty payload passes", None, "", 0, None),

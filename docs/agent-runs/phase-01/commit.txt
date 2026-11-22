@@ -5,6 +5,7 @@ Accepted by: Minh Ngo (human architect), Phase 1 human gate, 2026-10-22.
 Recorded by: orchestrator, 2026-10-23, from `git rev-parse 0d0c115`.
 
 Note: the human decision cell in `human-gate.md:36` records a 39-character
-transcription `d0c115effaa252b194c2559a969197e69b1d34a`, which does not resolve
+transcription of this hash with the leading `0` dropped, which does not resolve
 to any git object. See `correction-01-commit-hash.md`. The commit above is the
-git-verified object with the same 39 trailing characters.
+git-verified object with the same 39 trailing characters. (The truncated string
+is not repeated here, so this file names only real commits.)

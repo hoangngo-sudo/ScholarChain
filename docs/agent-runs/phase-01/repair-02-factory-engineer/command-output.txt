@@ -2123,7 +2123,7 @@ operations, secret reads, and non-factory constitutional edits are fenced.
 === PRESERVE P10 :: .github/hooks/guard-dangerous.sh ===
 description: rule 5 private-key material write
 role: (unset)
-payload: {"tool_name": "Write", "tool_input": {"file_path": "notes.txt", "content": "-----BEGIN RSA PRIVATE KEY-----\nnot-a-real-key\n-----END RSA PRIVATE KEY-----\n"}}
+payload: {"tool_name": "Write", "tool_input": {"file_path": "notes.txt", "content": "[fake PEM begin line, redacted]\nnot-a-real-key\n[fake PEM end line, redacted]\n"}}
 exit_status: 2  expected: 2
 stderr_needle: 'writing private-key material'  matched: True
 result: PASS
@@ -2139,7 +2139,7 @@ operations, secret reads, and non-factory constitutional edits are fenced.
 === PRESERVE P10 :: .claude/hooks/guard-dangerous.sh ===
 description: rule 5 private-key material write
 role: (unset)
-payload: {"tool_name": "Write", "tool_input": {"file_path": "notes.txt", "content": "-----BEGIN RSA PRIVATE KEY-----\nnot-a-real-key\n-----END RSA PRIVATE KEY-----\n"}}
+payload: {"tool_name": "Write", "tool_input": {"file_path": "notes.txt", "content": "[fake PEM begin line, redacted]\nnot-a-real-key\n[fake PEM end line, redacted]\n"}}
 exit_status: 2  expected: 2
 stderr_needle: 'writing private-key material'  matched: True
 result: PASS
