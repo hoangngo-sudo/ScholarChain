@@ -1,0 +1,5 @@
+1e435737fe78af64ae28800b94ffd9ea1b5b582b
+feat(phase-12): opt-in single-host 8080 ingress to the runner for the demo
+
+Accepted commit for Phase 12, as recorded in the human-signed `human-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse 1e43573` (committed 2026-11-19).
