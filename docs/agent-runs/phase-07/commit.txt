@@ -1,0 +1,5 @@
+e0788650bd554522492850f845ab27e042ae7bed
+feat(phase-07): add storage adapters, loading ports and the human gate record
+
+Accepted commit for Phase 07, as recorded in the human-signed `human-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse e078865` (committed 2026-11-05).
