@@ -32,7 +32,7 @@
 # Usage, from anywhere:
 #   bash scripts/build/check.sh
 #
-set -uo pipefail
+set -euo pipefail
 
 readonly SELF="scripts/build/check.sh"
 
@@ -74,8 +74,11 @@ tmp_gh=""
 tmp_claude=""
 
 cleanup() {
-  [[ -n "$tmp_gh" ]] && rm -f -- "$tmp_gh"
-  [[ -n "$tmp_claude" ]] && rm -f -- "$tmp_claude"
+  # `if` rather than `[[ … ]] && rm`: under `set -e` a false test as the trap's last command would
+  # replace the script's exit status with 1.
+  if [[ -n "$tmp_gh" ]]; then rm -f -- "$tmp_gh"; fi
+  if [[ -n "$tmp_claude" ]]; then rm -f -- "$tmp_claude"; fi
+  return 0
 }
 trap cleanup EXIT HUP INT TERM
 
@@ -114,8 +117,8 @@ printf '%s: bash -n PASS for %d shell files\n' "$SELF" "${#shell_files[@]}"
 # 3. Run the repository definition of done. stdin is /dev/null so the wrapper
 #    can never block on an interactive sbt prompt.
 printf '%s: running `sbt check` in %s (JAVA_HOME=%s)\n' "$SELF" "$root" "$JAVA_HOME"
-sbt check < /dev/null
-sbt_rc=$?
+sbt_rc=0
+sbt check < /dev/null || sbt_rc=$?
 
 # 5. Failure path: report, leave both markers untouched, exit non-zero.
 if (( sbt_rc != 0 )); then
@@ -131,24 +134,24 @@ fi
 field() {
   local key="$1" file="$2" value=""
   if [[ -f "$file" ]]; then
-    value="$(grep -m1 -E "^${key}=" -- "$file" 2>/dev/null | sed -e "s/^${key}=//")"
+    value="$(grep -m1 -E "^${key}=" -- "$file" 2>/dev/null | sed -e "s/^${key}=//" || true)"
   fi
   printf '%s' "$value"
 }
 
 sbt_version="$(field sbt_version "$marker_gh")"
 if [[ -z "$sbt_version" ]]; then
-  sbt_version="$(sed -n 's/^sbt\.version=//p' project/build.properties | head -n1)"
+  sbt_version="$(sed -n 's/^sbt\.version=//p' project/build.properties | head -n1 || true)"
 fi
 
 scala3_line="$(field scala3_line "$marker_gh")"
 if [[ -z "$scala3_line" ]]; then
-  scala3_line="$(sed -n 's/^[[:space:]]*val scala3: String = "\([^"]*\)".*/\1/p' project/Dependencies.scala | head -n1)"
+  scala3_line="$(sed -n 's/^[[:space:]]*val scala3: String = "\([^"]*\)".*/\1/p' project/Dependencies.scala | head -n1 || true)"
 fi
 
 scala212_line="$(field scala212_line "$marker_gh")"
 if [[ -z "$scala212_line" ]]; then
-  scala212_line="$(sed -n 's/^[[:space:]]*val scala212: String = "\([^"]*\)".*/\1/p' project/Dependencies.scala | head -n1)"
+  scala212_line="$(sed -n 's/^[[:space:]]*val scala212: String = "\([^"]*\)".*/\1/p' project/Dependencies.scala | head -n1 || true)"
 fi
 
 [[ -n "$sbt_version" ]] ||
