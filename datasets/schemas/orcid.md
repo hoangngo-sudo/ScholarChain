@@ -88,6 +88,15 @@ record retrieved from `https://pub.orcid.org/v3.0/0000-0002-6814-660X/person`.
 It contains a name and one public researcher URL and empty collection
 containers. It contains no email address value.
 
+## Linkage keys
+
+Fields used to link this dataset to the others. Normalisation rules for each identifier type are in [`identifier-normalisation.md`](identifier-normalisation.md); precedence follows its evidence hierarchy (DOI, then ORCID, then source-local keys).
+
+| Field | Identifier type | Linkage note |
+|---|---|---|
+| `path` (root) | ORCID iD | Always present on a valid record; the person key |
+| `external-identifiers/…/external-id-value` where the type is DOI | DOI | Strip a `doi:` prefix, then DOI-normalise |
+
 ## Open items
 
 - Verify bulk-archive file naming from a real archive member.

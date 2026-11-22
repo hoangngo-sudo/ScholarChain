@@ -82,6 +82,15 @@ response for the single work with the highest Crossref
 `is-referenced-by-count` at retrieval time, projected to five fields. It is a
 list envelope with one item.
 
+## Linkage keys
+
+Fields used to link this dataset to the others. Normalisation rules for each identifier type are in [`identifier-normalisation.md`](identifier-normalisation.md); precedence follows its evidence hierarchy (DOI, then ORCID, then source-local keys).
+
+| Field | Identifier type | Linkage note |
+|---|---|---|
+| `DOI` | DOI | The record's primary key; DOI-normalise before joining |
+| `author[].ORCID` | ORCID iD | Optional (absent in the observed record) |
+
 ## Open items
 
 - Public-data-file line shape not observed; assumed to be the bare work object

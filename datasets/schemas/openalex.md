@@ -67,6 +67,17 @@ evidence for entity resolution, never a decision.
 | DOI | `https://doi.org/10.x/...` | Strip the resolver prefix, lowercase |
 | ROR | `https://ror.org/` + 9-character id | Keep the bare id |
 
+## Linkage keys
+
+Fields used to link this dataset to the others. Normalisation rules for each identifier type are in [`identifier-normalisation.md`](identifier-normalisation.md); precedence follows its evidence hierarchy (DOI, then ORCID, then source-local keys).
+
+| Field | Identifier type | Linkage note |
+|---|---|---|
+| `doi` | DOI | Strip the `https://doi.org/` prefix, then DOI-normalise; the primary cross-source join |
+| `id` | OpenAlex work ID (`W…`) | Joins OpenCitations `openalex:` tokens |
+| `authorships[].author.orcid` | ORCID iD | Nullable; strip `https://orcid.org/` |
+| `authorships[].author.id` | OpenAlex author ID (`A…`) | Within OpenAlex only |
+
 ## Open items
 
 - Snapshot field superset not enumerated from a real snapshot part.

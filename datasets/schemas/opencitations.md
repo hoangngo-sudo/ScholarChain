@@ -85,6 +85,15 @@ the API names that were observed. CSV column names are **not asserted** here.
 `datasets/samples/raw/opencitations-meta.json` (716 bytes) is an **observed**
 Meta API response for one DOI.
 
+## Linkage keys
+
+Fields used to link this dataset to the others. Normalisation rules for each identifier type are in [`identifier-normalisation.md`](identifier-normalisation.md); precedence follows its evidence hierarchy (DOI, then ORCID, then source-local keys).
+
+| Field | Identifier type | Linkage note |
+|---|---|---|
+| `id` (each whitespace-separated `scheme:value` token) | DOI (`doi:`), OpenAlex work ID (`openalex:`), Meta ID (`omid:`) | Split the string first; treating it as one key breaks every join |
+| `author` (`Name [omid:…]` entries) | OpenCitations Meta ID (OMID) | Split on `;` before reading the bracketed identifier; only `omid:` was observed in the committed sample |
+
 ## Open items
 
 - Index edge JSON and CSV column names.

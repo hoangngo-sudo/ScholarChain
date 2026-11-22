@@ -89,6 +89,16 @@ Why no observed record sample was committed: the full dump is 1.0G
 the string `Making sure you're not a bot!` behind **HTTP 202** on 2026-10-24, so
 no single real record could be retrieved within the 256 KiB bound.
 
+## Linkage keys
+
+Fields used to link this dataset to the others. Normalisation rules for each identifier type are in [`identifier-normalisation.md`](identifier-normalisation.md); precedence follows its evidence hierarchy (DOI, then ORCID, then source-local keys).
+
+| Field | Identifier type | Linkage note |
+|---|---|---|
+| `key` (record attribute) | DBLP key | Authoritative within DBLP only; kept verbatim, never lowercased |
+| `ee` (when it is a `https://doi.org/…` URL) | DOI | Extracted by parser policy, then DOI-normalised; not a guaranteed DOI field |
+| `author/@orcid` (DTD `orcid CDATA #IMPLIED`) | ORCID iD | Optional; outranks any name match when present on both sides |
+
 ## Open items
 
 - Verify the dump's XML declaration encoding and record it in the manifest.

@@ -1,0 +1,5 @@
+c299e345e275964062f96f6293fa622be6612c8e
+phase-03: add dataset manifest, shared contracts, and configuration
+
+Accepted commit for Phase 03, as recorded in the human-signed `phase-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse c299e34` (committed 2026-10-25).
