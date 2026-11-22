@@ -231,4 +231,26 @@ class ResearcherProfileDocumentBuilderSpec extends munit.FunSuite {
       metrics = rows(ResearcherProfileDocumentBuilder.MetricsRelation)
     )
   }
+
+  test("relation names are the exported table names the live read stores use") {
+    // Spark's load manifest names every exported table with its identity scope
+    // (`researcher-nodes-all`, `semantic-researcher-profile-all`, ...), and the runtime stores read
+    // those names. The builder used the bare names, which no export contains, so ingestion over
+    // a real upload failed with "relation 'semantic-researcher-profile' is missing"
+    // (docs/agent-runs/phase-15/vector-ingestion.md).
+    assertEquals(
+      ResearcherProfileDocumentBuilder.NodesRelation,
+      dev.scholarchain.rag.runtime.identity.NdjsonResearcherDirectory.ResearcherNodesRelation
+    )
+    assertEquals(
+      ResearcherProfileDocumentBuilder.MetricsRelation,
+      dev.scholarchain.rag.runtime.metrics.NdjsonMetricStore.ResearcherMetricsRelation
+    )
+    assertEquals(
+      ResearcherProfileDocumentBuilder.ProfilesRelation,
+      "semantic-researcher-profile-all"
+    )
+    assertEquals(ResearcherProfileDocumentBuilder.AuthoredEdgesRelation, "authored-edges-all")
+    assertEquals(ResearcherProfileDocumentBuilder.CoauthorEdgesRelation, "coauthored-with-all")
+  }
 }

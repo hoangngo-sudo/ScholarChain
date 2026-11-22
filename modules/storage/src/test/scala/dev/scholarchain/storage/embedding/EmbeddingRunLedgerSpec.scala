@@ -236,4 +236,33 @@ class EmbeddingRunLedgerSpec extends munit.FunSuite {
     )
     assertEquals(ledger.readStage(runId), Right(None))
   }
+
+  test("a STAGE row stores at most MaxStoredFailures failures but always the full count") {
+    // Phase 15: thousands of refused requests made the row exceed DynamoDB's 400 KB item limit,
+    // so the run's whole stage record was lost.
+    val store = new InMemoryKeyValueStore
+    val ledger = new EmbeddingRunLedger(store)
+    val many =
+      (1 to 3021).toVector.map(i => EmbeddingFailure("k" + i.toString, 1, "HTTP status 429"))
+    val outcome = stage(
+      attempted = 3021L,
+      written = 0L,
+      skippedUnchanged = 0L,
+      skippedDuplicateKey = 0L,
+      rejected = 3021L,
+      retries = 0L,
+      failures = many
+    )
+    assert(outcome.isReconciled, outcome.toString)
+    assertEquals(ledger.finish(outcome), Right(WriteOutcome.Updated))
+
+    val row = ledger.readStage(runId).toOption.flatten.get
+    assertEquals(row.long("failureCount"), Some(3021L))
+    assertEquals(row.long("failuresStored"), Some(EmbeddingRunLedger.MaxStoredFailures.toLong))
+    assertEquals(
+      row.textList("failures").map(_.size),
+      Some(EmbeddingRunLedger.MaxStoredFailures)
+    )
+    assertEquals(row.textList("failures").flatMap(_.headOption), Some("k1|1|HTTP status 429"))
+  }
 }

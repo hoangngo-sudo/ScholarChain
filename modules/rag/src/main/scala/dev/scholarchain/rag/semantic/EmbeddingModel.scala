@@ -24,6 +24,27 @@ trait EmbeddingModel {
 
   /** Embed one text, or explain why it cannot be embedded. */
   def embed(text: String): Either[SemanticError, Vector[Float]]
+
+  /** Embed several texts in order, one result per text, or explain why the batch failed.
+    *
+    * The default calls [[embed]] once per text and stops at the first failure, so a model that does
+    * not override this behaves exactly as before. A provider whose API accepts several inputs per
+    * request (Voyage) overrides it to send one request for the whole batch, which is what makes
+    * ingestion workable under a requests-per-minute limit (Phase 15).
+    */
+  def embedMany(texts: Vector[String]): Either[SemanticError, Vector[Vector[Float]]] = {
+    val results = Vector.newBuilder[Vector[Float]]
+    var failure: Option[SemanticError] = None
+    var index = 0
+    while (index < texts.size && failure.isEmpty) {
+      embed(texts(index)) match {
+        case Left(error) => failure = Some(error)
+        case Right(vector) => results += vector
+      }
+      index += 1
+    }
+    failure.toLeft(results.result())
+  }
 }
 
 /** A deterministic hashing-trick embedding, for tests and for planning only.

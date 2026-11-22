@@ -46,6 +46,11 @@ object SecretRef {
   /** The environment variable that supplies the Voyage AI key. */
   val VoyageApiKeyEnvironment: String = "SCHOLARCHAIN_VOYAGE_API_KEY"
 
+  /** The environment variable that supplies an OpenRouter key (ingestion routed through OpenRouter
+    * to the same Voyage model, Phase 15).
+    */
+  val OpenRouterApiKeyEnvironment: String = "SCHOLARCHAIN_OPENROUTER_API_KEY"
+
   /** The environment variable that supplies the DeepSeek key. */
   val DeepSeekApiKeyEnvironment: String = "SCHOLARCHAIN_DEEPSEEK_API_KEY"
 

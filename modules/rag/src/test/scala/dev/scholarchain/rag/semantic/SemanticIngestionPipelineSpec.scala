@@ -421,6 +421,117 @@ class SemanticIngestionPipelineSpec extends munit.FunSuite {
     }
   }
 
+  // ------------------------------------------------------------- multi-text requests (Phase 15)
+
+  /** Counts single and multi-text calls and the size of every multi-text request. */
+  private final class BatchCountingModel extends EmbeddingModel {
+    private val underlying = new LocalDeterministicEmbeddingModel
+    val singleCalls = new AtomicInteger(0)
+    val manyCalls = new AtomicInteger(0)
+    val sizes = scala.collection.mutable.ArrayBuffer.empty[Int]
+    val version: EmbeddingModelVersion = underlying.version
+    def embed(text: String): Either[SemanticError, Vector[Float]] = {
+      singleCalls.incrementAndGet()
+      underlying.embed(text)
+    }
+    override def embedMany(texts: Vector[String]): Either[SemanticError, Vector[Vector[Float]]] = {
+      manyCalls.incrementAndGet()
+      sizes.synchronized(sizes += texts.size)
+      val vectors = texts.map(underlying.embed)
+      vectors
+        .collectFirst { case Left(error) => error }
+        .toLeft(vectors.collect { case Right(v) => v })
+    }
+  }
+
+  /** Every multi-text request is rate-limited (retryable), as Voyage's 429 is. */
+  private final class RateLimitedBatchModel extends EmbeddingModel {
+    val manyCalls = new AtomicInteger(0)
+    val version: EmbeddingModelVersion = LocalDeterministicEmbeddingModel.Version
+    def embed(text: String): Either[SemanticError, Vector[Float]] =
+      fail("the batched path must not fall back to single-text calls")
+    override def embedMany(texts: Vector[String]): Either[SemanticError, Vector[Vector[Float]]] = {
+      manyCalls.incrementAndGet()
+      Left(SemanticError.ModelUnavailable(version.id, "HTTP status 429"))
+    }
+  }
+
+  test("requestTexts > 1 embeds through multi-text requests, never one text per request") {
+    withEnv { env =>
+      val documents = Vector("Ada", "Grace", "Alan", "Barbara", "Edsger").map(researcherDocument(_))
+      val settings = config(batchSize = 100).copy(requestTexts = 2)
+      val model = new BatchCountingModel
+      val result = ingest(env, documents, model, settings)
+
+      val chunks = chunkCount(documents, settings.chunking)
+      assertEquals(model.singleCalls.get, 0)
+      assertEquals(model.manyCalls.get.toLong, (chunks + 1L) / 2L)
+      assert(model.sizes.forall(_ <= 2), model.sizes.toString)
+      assertEquals(result.written, chunks)
+      assertEquals(result.rejected, 0L)
+      assertEquals(env.vectors.vectorCount(index).toLong, chunks)
+    }
+  }
+
+  test("the default config keeps one text per request, exactly as before") {
+    withEnv { env =>
+      val documents = Vector("Ada", "Grace").map(researcherDocument(_))
+      val model = new BatchCountingModel
+      val result = ingest(env, documents, model, config())
+      assertEquals(model.manyCalls.get, 0)
+      assertEquals(model.singleCalls.get.toLong, chunkCount(documents, ChunkingPolicy()))
+      assertEquals(result.rejected, 0L)
+    }
+  }
+
+  test("a rate-limited multi-text request retries, then records every item and continues") {
+    withEnv { env =>
+      val documents = Vector("Ada", "Grace", "Alan").map(researcherDocument(_))
+      val settings = config(batchSize = 100, maxAttempts = 3).copy(requestTexts = 128)
+      val model = new RateLimitedBatchModel
+      val result = ingest(env, documents, model, settings)
+
+      val chunks = chunkCount(documents, settings.chunking)
+      assertEquals(model.manyCalls.get, 3, "one group, three attempts")
+      assertEquals(result.written, 0L)
+      assertEquals(result.rejected, chunks)
+      assertEquals(result.stage.failures.size.toLong, chunks)
+      assert(result.stage.failures.forall(_.attempts == 3), result.stage.failures.toString)
+      assertEquals(env.vectors.vectorCount(index), 0)
+    }
+  }
+
+  test("request groups respect both the text count and the approximate token budget") {
+    val texts = Vector("a" * 400, "b" * 400, "c" * 400, "d" * 4000, "e" * 40)
+    // 400 chars is about 100 tokens; budget 250 fits two of them; an oversized text stands alone.
+    val groups = SemanticIngestionPipeline.requestGroups[String](texts, 10, 250, identity)
+    assertEquals(
+      groups.map(_.map(_.head)),
+      Vector(Vector('a', 'b'), Vector('c'), Vector('d'), Vector('e'))
+    )
+    val byCount = SemanticIngestionPipeline.requestGroups[String](texts, 2, Int.MaxValue, identity)
+    assertEquals(byCount.map(_.size), Vector(2, 2, 1))
+  }
+
+  test("multi-text request settings are validated") {
+    withEnv { env =>
+      val bad = config().copy(requestTexts = 0)
+      val outcome = SemanticIngestionPipeline.run(
+        documents = Vector(researcherDocument("Ada")),
+        model = new BatchCountingModel,
+        config = bad,
+        textStore = env.textStore,
+        ledger = env.ledger,
+        vectors = env.vectors,
+        runLedger = env.runLedger,
+        supersession = new InMemorySupersessionLedger,
+        startedAt = startedAt,
+        endedAt = endedAt
+      )
+      assert(outcome.isLeft, "requestTexts = 0 must be refused")
+    }
+  }
+
   test("a transient model failure retries and then writes the item") {
     withEnv { env =>
       val settings = config(maxAttempts = 3, baseDelayMillis = 0L)

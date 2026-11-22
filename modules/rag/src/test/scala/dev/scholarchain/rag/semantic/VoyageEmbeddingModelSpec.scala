@@ -234,4 +234,86 @@ class VoyageEmbeddingModelSpec extends munit.FunSuite {
       case other => fail("an illegal method produced " + other.toString)
     }
   }
+
+  // ------------------------------------------------------------- multi-text requests (Phase 15)
+
+  /** A response with one embedding per (index, value), in the order given. */
+  private def manyResponse(entries: Vector[(Int, Double)]): String =
+    ujson
+      .Obj(
+        "data" -> jsonArray(entries.map { case (index, value) =>
+          ujson.Obj(
+            "embedding" -> jsonArray(
+              Vector.fill(VoyageEmbeddingModel.DefaultDimension)(ujson.Num(value))
+            ),
+            "index" -> ujson.Num(index.toDouble)
+          ): ujson.Value
+        }),
+        "model" -> ujson.Str(testModelId)
+      )
+      .render()
+
+  test("embedMany sends ONE request carrying every text and returns vectors in input order") {
+    // The response lists the items out of order; `index` must decide the order.
+    val transport =
+      RecordingHttpTransport.replying(200, manyResponse(Vector(2 -> 0.3, 0 -> 0.1, 1 -> 0.2)))
+    val voyage = newModel(transport)
+
+    val vectors = voyage
+      .embedMany(Vector("first text", "second text", "third text"))
+      .getOrElse(fail("the batch embedding failed"))
+
+    assertEquals(transport.requestCount, 1)
+    val input = ujson.read(transport.requests.head.body).obj("input").arr.map(_.str).toVector
+    assertEquals(input, Vector("first text", "second text", "third text"))
+    assertEquals(vectors.map(_.head), Vector(0.1f, 0.2f, 0.3f))
+    assert(vectors.forall(_.size == VoyageEmbeddingModel.DefaultDimension))
+  }
+
+  test("embedMany rejects a response whose count or indexes do not match the request") {
+    val tooFew = newModel(RecordingHttpTransport.replying(200, manyResponse(Vector(0 -> 0.1))))
+    assert(tooFew.embedMany(Vector("a", "b")).isLeft, "one vector for two texts must fail")
+
+    val repeated =
+      newModel(RecordingHttpTransport.replying(200, manyResponse(Vector(0 -> 0.1, 0 -> 0.2))))
+    val error = repeated.embedMany(Vector("a", "b")) match {
+      case Left(value) => value
+      case Right(_) => fail("a repeated index must fail")
+    }
+    assert(error.isInstanceOf[SemanticError.ModelOutput], error.toString)
+  }
+
+  test("embedMany keeps 429 retryable and refuses more than the per-request maximum") {
+    val limited = newModel(RecordingHttpTransport.replying(429, "{}"))
+    limited.embedMany(Vector("a", "b")) match {
+      case Left(error) => assert(SemanticError.isRetryable(error), error.toString)
+      case Right(_) => fail("a 429 must not succeed")
+    }
+
+    val transport = RecordingHttpTransport.replying(200, manyResponse(Vector(0 -> 0.1)))
+    val tooMany = Vector.fill(VoyageEmbeddingModel.MaxInputsPerRequest + 1)("x")
+    assert(newModel(transport).embedMany(tooMany).isLeft)
+    assertEquals(transport.requestCount, 0, "an oversized batch must not reach the network")
+  }
+
+  test("a router's wire model name is sent, while the recorded version keeps the model id") {
+    // OpenRouter serves the same Voyage model as `voyageai/voyage-4-lite`. The vectors are the
+    // same model's, so the version recorded on every vector must not change with the route.
+    val transport =
+      RecordingHttpTransport.replying(200, manyResponse(Vector(0 -> 0.1, 1 -> 0.2)))
+    val routed = new VoyageEmbeddingModel(
+      transport,
+      keyRef,
+      testModelId,
+      endpoint = "https://openrouter.ai/api/v1/embeddings",
+      wireModelId = Some("voyageai/voyage-4-lite")
+    )
+
+    assert(routed.embedMany(Vector("first text", "second text")).isRight)
+    val sent = transport.requests.head
+    assertEquals(sent.url, "https://openrouter.ai/api/v1/embeddings")
+    assertEquals(ujson.read(sent.body).obj("model").str, "voyageai/voyage-4-lite")
+    assertEquals(routed.version.id, "voyage-4-lite-d1024")
+    assertEquals(newModel(transport).wireModel, testModelId)
+  }
 }

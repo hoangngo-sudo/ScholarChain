@@ -118,20 +118,25 @@ object ResearcherBuildError {
   */
 object ResearcherProfileDocumentBuilder {
 
+  // Relation names are the exported TABLE names from Spark's load manifest, which carry the
+  // identity scope (`-all`), and are the names the runtime read stores use
+  // (NdjsonResearcherDirectory, NdjsonMetricStore). The bare names were never exported, so
+  // ingestion over a real upload failed before this (Phase 15, 2026-11-21).
+
   /** The exported relation holding the profile rows. */
-  val ProfilesRelation: String = "semantic-researcher-profile"
+  val ProfilesRelation: String = "semantic-researcher-profile-all"
 
   /** The exported relation holding the identity nodes and the derived `displayName`. */
-  val NodesRelation: String = "researcher-nodes"
+  val NodesRelation: String = "researcher-nodes-all"
 
   /** The exported relation holding author -> work edges. */
-  val AuthoredEdgesRelation: String = "authored-edges"
+  val AuthoredEdgesRelation: String = "authored-edges-all"
 
   /** The exported relation holding coauthorship edges. */
-  val CoauthorEdgesRelation: String = "coauthored-with"
+  val CoauthorEdgesRelation: String = "coauthored-with-all"
 
   /** The exported relation holding the per-researcher metrics. */
-  val MetricsRelation: String = "researcher-metrics"
+  val MetricsRelation: String = "researcher-metrics-all"
 
   /** The resolved-only identity scope, as Phase 6 writes it. */
   val ResolvedOnlyScope: String = "resolved-only"

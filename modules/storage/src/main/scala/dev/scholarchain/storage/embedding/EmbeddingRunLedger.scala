@@ -149,7 +149,14 @@ final class EmbeddingRunLedger(
       "totalSkipped" -> StorageValue.long(stage.totalSkipped),
       "retries" -> StorageValue.long(stage.retries),
       "failureCount" -> StorageValue.int(stage.failures.size),
-      "failures" -> StorageValue.TextList(stage.failures.map(EmbeddingRunLedger.renderFailure))
+      "failuresStored" -> StorageValue.int(
+        math.min(stage.failures.size, EmbeddingRunLedger.MaxStoredFailures)
+      ),
+      "failures" -> StorageValue.TextList(
+        stage.failures
+          .take(EmbeddingRunLedger.MaxStoredFailures)
+          .map(EmbeddingRunLedger.renderFailure)
+      )
     )
     failureReason
       .map(value => (base :+ ("failureReason" -> (StorageValue.Text(value): StorageValue))))
@@ -289,6 +296,13 @@ final class EmbeddingRunLedger(
 
 /** Constants and rendering helpers of the embedding run ledger. */
 object EmbeddingRunLedger {
+
+  /** The most failures stored on the `STAGE#embedding` row. `failureCount` is always the full
+    * count; only the list is cut, because DynamoDB refuses an item over 400 KB and a run with
+    * thousands of refused requests then lost its whole stage row (Phase 15, run
+    * `emb-p15-dblp10500-002-002`).
+    */
+  val MaxStoredFailures: Int = 100
 
   /** The stage name recorded on the `STAGE#embedding` row. */
   val StageName: String = "embedding"

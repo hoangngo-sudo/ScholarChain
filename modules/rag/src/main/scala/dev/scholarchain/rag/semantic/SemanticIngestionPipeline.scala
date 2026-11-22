@@ -49,7 +49,10 @@ final case class SemanticIngestionConfig(
     batchSize: Int,
     chunking: ChunkingPolicy,
     maxAttempts: Int,
-    baseDelayMillis: Long
+    baseDelayMillis: Long,
+    requestTexts: Int = 1,
+    requestTokenBudget: Int = Int.MaxValue,
+    minRequestIntervalMillis: Long = 0L
 )
 
 /** The measured outcome of one local semantic-ingestion run.
@@ -367,6 +370,29 @@ object SemanticIngestionPipeline {
 
   private final case class Fatal(error: SemanticError) extends EmbedOutcome
 
+  /** The result of one multi-text request: vectors in input order, or why it failed. */
+  private sealed trait EmbedManyOutcome extends Product with Serializable
+  private final case class EmbeddedMany(vectors: Vector[Vector[Float]], retries: Long)
+      extends EmbedManyOutcome
+  private final case class ExhaustedMany(attempts: Int, retries: Long, reason: String)
+      extends EmbedManyOutcome
+  private final case class FatalMany(error: SemanticError) extends EmbedManyOutcome
+
+  /** Spaces provider requests by a fixed interval, with no clock: the first request is sent at once
+    * and every later one waits `intervalMillis` first. One pacer spans the whole run, so the gap
+    * also holds across batch boundaries.
+    */
+  private final class RequestPacer(intervalMillis: Long) {
+    private var sentAny = false
+    def beforeRequest(): Unit = {
+      if (sentAny && intervalMillis > 0L) {
+        try Thread.sleep(intervalMillis)
+        catch { case _: InterruptedException => Thread.currentThread().interrupt() }
+      }
+      sentAny = true
+    }
+  }
+
   private final case class BatchOutcome(
       prepared: Vector[(PlannedEmbedding, VectorRecord)],
       objectKeys: Vector[String],
@@ -398,6 +424,24 @@ object SemanticIngestionPipeline {
         InvalidInput(
           "baseDelayMillis",
           "must not be negative, found " + config.baseDelayMillis.toString
+        )
+      )
+    else if (config.requestTexts < 1)
+      Left(
+        InvalidInput("requestTexts", "must be at least 1, found " + config.requestTexts.toString)
+      )
+    else if (config.requestTokenBudget < 1)
+      Left(
+        InvalidInput(
+          "requestTokenBudget",
+          "must be at least 1, found " + config.requestTokenBudget.toString
+        )
+      )
+    else if (config.minRequestIntervalMillis < 0L)
+      Left(
+        InvalidInput(
+          "minRequestIntervalMillis",
+          "must not be negative, found " + config.minRequestIntervalMillis.toString
         )
       )
     else if (config.chunking == null) Left(InvalidInput("chunking", "chunking policy is null"))
@@ -655,8 +699,11 @@ object SemanticIngestionPipeline {
     var accumulated = Accumulator()
     var failure: Option[SemanticError] = None
     var batchIndex = 0
+    val pacer = new RequestPacer(config.minRequestIntervalMillis)
     while (batchIndex < plan.batches.size && failure.isEmpty) {
-      val batchOutcome = embedBatch(plan.batches(batchIndex), model, config, textStore)
+      val batchOutcome =
+        if (config.requestTexts <= 1) embedBatch(plan.batches(batchIndex), model, config, textStore)
+        else embedBatchGrouped(plan.batches(batchIndex), model, config, textStore, pacer)
       // Counters and text objects are committed even when this batch aborted: the work happened
       // and an aborted run must still report what it wrote.
       accumulated = accumulated.copy(
@@ -720,6 +767,139 @@ object SemanticIngestionPipeline {
     }
     BatchOutcome(prepared.result(), objectKeys.result(), retries, failures.result(), failure)
   }
+
+  /** Embed one planned batch with MULTI-TEXT requests (`config.requestTexts` > 1).
+    *
+    * The batch is split into request groups of at most `requestTexts` texts and at most
+    * `requestTokenBudget` approximate tokens (characters / 4; one oversized text forms its own
+    * group). Every request is paced by `pacer`. A group whose request outlives the retry budget
+    * records one [[EmbeddingFailure]] per item and the run continues, exactly as a single-text
+    * exhaustion does; a non-retryable error aborts the batch. Successful vectors are stored and
+    * recorded in input order, as in [[embedBatch]].
+    */
+  private def embedBatchGrouped(
+      batch: Vector[PlannedEmbedding],
+      model: EmbeddingModel,
+      config: SemanticIngestionConfig,
+      textStore: SemanticDocumentStore,
+      pacer: RequestPacer
+  ): BatchOutcome = {
+    val prepared = Vector.newBuilder[(PlannedEmbedding, VectorRecord)]
+    val objectKeys = Vector.newBuilder[String]
+    val failures = Vector.newBuilder[EmbeddingFailure]
+    var retries = 0L
+    var failure: Option[SemanticError] = None
+    val groups = requestGroups(batch, config.requestTexts, config.requestTokenBudget)
+    var groupIndex = 0
+    while (groupIndex < groups.size && failure.isEmpty) {
+      val group = groups(groupIndex)
+      embedManyWithRetry(model, group.map(_.item.text), config, pacer) match {
+        case FatalMany(error) => failure = Some(error)
+        case ExhaustedMany(attempts, usedRetries, reason) =>
+          // Every text in the group rode on each retried request, so each item was retried
+          // `usedRetries` times; the run ledger requires the retry count to cover every
+          // failure's attempts.
+          retries += usedRetries * group.size.toLong
+          group.foreach(planned =>
+            failures += EmbeddingFailure(planned.item.ledgerKey, attempts, reason)
+          )
+        case EmbeddedMany(vectors, usedRetries) =>
+          retries += usedRetries * group.size.toLong
+          var offset = 0
+          while (offset < group.size && failure.isEmpty) {
+            val planned = group(offset)
+            storeText(planned, textStore, config) match {
+              case Left(error) => failure = Some(error)
+              case Right(stored) =>
+                objectKeys += stored.textRef
+                recordFor(planned, vectors(offset), stored) match {
+                  case Left(error) => failure = Some(error)
+                  case Right(record) => prepared += ((planned, record))
+                }
+            }
+            offset += 1
+          }
+      }
+      groupIndex += 1
+    }
+    BatchOutcome(prepared.result(), objectKeys.result(), retries, failures.result(), failure)
+  }
+
+  /** Split a batch into request groups by text count and approximate token budget, in order. */
+  private[semantic] def requestGroups[A <: AnyRef](
+      items: Vector[A],
+      maxTexts: Int,
+      tokenBudget: Int,
+      textOf: A => String
+  ): Vector[Vector[A]] = {
+    val groups = Vector.newBuilder[Vector[A]]
+    var current = Vector.empty[A]
+    var tokens = 0L
+    items.foreach { item =>
+      val itemTokens = math.max(1L, textOf(item).length.toLong / 4L)
+      val full = current.size >= maxTexts || (current.nonEmpty && tokens + itemTokens > tokenBudget)
+      if (full) {
+        groups += current
+        current = Vector.empty
+        tokens = 0L
+      }
+      current = current :+ item
+      tokens += itemTokens
+    }
+    if (current.nonEmpty) groups += current
+    groups.result()
+  }
+
+  private def requestGroups(
+      batch: Vector[PlannedEmbedding],
+      maxTexts: Int,
+      tokenBudget: Int
+  ): Vector[Vector[PlannedEmbedding]] =
+    requestGroups[PlannedEmbedding](batch, maxTexts, tokenBudget, _.item.text)
+
+  /** One multi-text request with the same retry rule as [[embedWithRetry]], paced by `pacer`. */
+  private def embedManyWithRetry(
+      model: EmbeddingModel,
+      texts: Vector[String],
+      config: SemanticIngestionConfig,
+      pacer: RequestPacer
+  ): EmbedManyOutcome = {
+    var attempts = 1
+    var retries = 0L
+    pacer.beforeRequest()
+    var result = model.embedMany(texts)
+    while (result.isLeft && isRetryableMany(result) && attempts < config.maxAttempts) {
+      retries += 1L
+      val exponent = math.min(attempts - 1, 30)
+      val delay = config.baseDelayMillis * (1L << exponent)
+      if (delay > 0L) {
+        try Thread.sleep(delay)
+        catch { case _: InterruptedException => Thread.currentThread().interrupt() }
+      }
+      attempts += 1
+      pacer.beforeRequest()
+      result = model.embedMany(texts)
+    }
+    result match {
+      case Right(vectors) if vectors.size == texts.size => EmbeddedMany(vectors, retries)
+      case Right(vectors) =>
+        FatalMany(
+          SemanticError.ModelOutput(
+            model.version.id,
+            "the model returned " + vectors.size.toString + " vectors for " + texts.size.toString +
+              " texts"
+          )
+        )
+      case Left(error) if isRetryableMany(result) => ExhaustedMany(attempts, retries, error.message)
+      case Left(error) => FatalMany(error)
+    }
+  }
+
+  private def isRetryableMany(result: Either[SemanticError, Vector[Vector[Float]]]): Boolean =
+    result match {
+      case Left(error) => SemanticError.isRetryable(error)
+      case Right(_) => false
+    }
 
   /** Write the rendered chunk text to ordinary object storage and return its pointer and hash. */
   private def storeText(

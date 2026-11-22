@@ -79,6 +79,9 @@ object VoyageInputType {
   *   whether the text is a document or a query
   * @param requestTimeout
   *   the per-request timeout
+  * @param wireModelId
+  *   the `model` value to send when a router names the model differently (OpenRouter's
+  *   `voyageai/voyage-4-lite`); `None` sends [[modelId]]
   */
 final class VoyageEmbeddingModel(
     transport: HttpTransport,
@@ -87,8 +90,16 @@ final class VoyageEmbeddingModel(
     val dimension: Int = VoyageEmbeddingModel.DefaultDimension,
     val endpoint: String = VoyageEmbeddingModel.DefaultEndpoint,
     val inputType: VoyageInputType = VoyageInputType.Document,
-    val requestTimeout: FiniteDuration = VoyageEmbeddingModel.DefaultTimeout
+    val requestTimeout: FiniteDuration = VoyageEmbeddingModel.DefaultTimeout,
+    wireModelId: Option[String] = None
 ) extends EmbeddingModel {
+
+  /** The `model` value sent on the wire. It differs from [[modelId]] only behind a router that
+    * prefixes the vendor (OpenRouter: `voyageai/voyage-4-lite`); the recorded [[version]] always
+    * uses [[modelId]], so vectors from the same model carry the same version whichever route
+    * produced them.
+    */
+  val wireModel: String = wireModelId.map(_.trim).filter(_.nonEmpty).getOrElse(modelId)
 
   require(transport != null, "an HTTP transport is required")
   require(apiKey != null, "an API-key reference is required")
@@ -119,7 +130,7 @@ final class VoyageEmbeddingModel(
             method = "POST",
             url = endpoint,
             headers = VoyageEmbeddingModel.headers(key),
-            body = VoyageEmbeddingModel.requestBody(text, modelId, inputType, dimension),
+            body = VoyageEmbeddingModel.requestBody(text, wireModel, inputType, dimension),
             timeout = requestTimeout
           )
           transport.send(request) match {
@@ -145,6 +156,126 @@ final class VoyageEmbeddingModel(
               else parseEmbedding(response.body)
           }
       }
+
+  /** Embed every text in ONE Voyage request (`input` is an array), returning vectors in input
+    * order.
+    *
+    * Status handling is identical to [[embed]]: 429 and 5xx are retryable
+    * [[SemanticError.ModelUnavailable]]; any other non-2xx is a non-retryable output error. The
+    * response's `data[*].index` decides the order, and the batch fails if any index is missing,
+    * repeated or out of range, or if any vector fails the same checks as [[embed]].
+    */
+  override def embedMany(texts: Vector[String]): Either[SemanticError, Vector[Vector[Float]]] =
+    if (texts == null || texts.isEmpty)
+      Left(SemanticError.ModelOutput(version.id, "no texts to embed"))
+    else if (texts.size > VoyageEmbeddingModel.MaxInputsPerRequest)
+      Left(
+        SemanticError.InvalidInput(
+          "texts",
+          "at most " + VoyageEmbeddingModel.MaxInputsPerRequest.toString +
+            " texts per request, found " + texts.size.toString
+        )
+      )
+    else if (texts.exists(text => text == null || text.trim.isEmpty))
+      Left(SemanticError.ModelOutput(version.id, "text is blank"))
+    else
+      apiKey.resolve() match {
+        case Left(error) =>
+          Left(SemanticError.InvalidInput("apiKey", error.message))
+        case Right(key) =>
+          val request = HttpRequest(
+            method = "POST",
+            url = endpoint,
+            headers = VoyageEmbeddingModel.headers(key),
+            body = VoyageEmbeddingModel.requestBodyMany(texts, wireModel, inputType, dimension),
+            timeout = requestTimeout
+          )
+          transport.send(request) match {
+            case Left(error) =>
+              Left(SemanticError.ModelUnavailable(version.id, error.message))
+            case Right(response) =>
+              if (response == null)
+                Left(SemanticError.ModelOutput(version.id, "the transport returned no response"))
+              else if (response.status == 429 || response.status >= 500)
+                Left(
+                  SemanticError.ModelUnavailable(
+                    version.id,
+                    "HTTP status " + response.status.toString
+                  )
+                )
+              else if (response.status < 200 || response.status >= 300)
+                Left(
+                  SemanticError.ModelOutput(
+                    version.id,
+                    "the service rejected the request with HTTP status " + response.status.toString
+                  )
+                )
+              else parseEmbeddings(response.body, texts.size)
+          }
+      }
+
+  private def parseEmbeddings(
+      body: String,
+      expected: Int
+  ): Either[SemanticError, Vector[Vector[Float]]] =
+    JsonSupport.parseObject(body) match {
+      case None =>
+        Left(SemanticError.ModelOutput(version.id, "the response is not a JSON object"))
+      case Some(root) =>
+        JsonSupport.array(root, "data") match {
+          case None => Left(SemanticError.ModelOutput(version.id, "the response has no data array"))
+          case Some(items) if items.size != expected =>
+            Left(
+              SemanticError.ModelOutput(
+                version.id,
+                "the response has " + items.size.toString + " embeddings, expected " +
+                  expected.toString
+              )
+            )
+          case Some(items) =>
+            val indexed = items.map {
+              case item: ujson.Obj =>
+                val index = item.value.get("index").collect {
+                  case n: ujson.Num if n.value.isWhole => n.value.toInt
+                }
+                val values = JsonSupport.array(item, "embedding")
+                (index, values)
+              case _ => (None, None)
+            }
+            val indexes = indexed.flatMap(_._1)
+            if (indexes.size != expected || indexes.sorted != (0 until expected).toVector)
+              Left(
+                SemanticError.ModelOutput(
+                  version.id,
+                  "the response indexes are not exactly 0.." + (expected - 1).toString
+                )
+              )
+            else {
+              val ordered = indexed.sortBy(_._1.getOrElse(Int.MaxValue))
+              val vectors = Vector.newBuilder[Vector[Float]]
+              var failure: Option[SemanticError] = None
+              var position = 0
+              while (position < ordered.size && failure.isEmpty) {
+                ordered(position)._2 match {
+                  case None =>
+                    failure = Some(
+                      SemanticError.ModelOutput(
+                        version.id,
+                        "the response has no data[" + position.toString + "].embedding"
+                      )
+                    )
+                  case Some(values) =>
+                    checkedVector(values) match {
+                      case Left(error) => failure = Some(error)
+                      case Right(vector) => vectors += vector
+                    }
+                }
+                position += 1
+              }
+              failure.toLeft(vectors.result())
+            }
+        }
+    }
 
   private def parseEmbedding(body: String): Either[SemanticError, Vector[Float]] =
     JsonSupport.parseObject(body) match {
@@ -204,6 +335,29 @@ object VoyageEmbeddingModel {
 
   /** The provider name. */
   val Provider: String = "voyage-ai"
+
+  /** The most texts this client sends in one request (Voyage accepts up to 1,000; 128 keeps each
+    * request well inside its per-request token limit).
+    */
+  val MaxInputsPerRequest: Int = 128
+
+  private[semantic] def requestBodyMany(
+      texts: Vector[String],
+      modelId: String,
+      inputType: VoyageInputType,
+      dimension: Int
+  ): String = {
+    val inputs = scala.collection.mutable.ArrayBuffer.empty[ujson.Value]
+    texts.foreach(text => inputs += ujson.Str(text))
+    ujson
+      .Obj(
+        "input" -> ujson.Arr(inputs),
+        "model" -> ujson.Str(modelId),
+        "input_type" -> ujson.Str(inputType.wireName),
+        "output_dimension" -> ujson.Num(dimension.toDouble)
+      )
+      .render()
+  }
 
   private[semantic] def headers(key: String): Map[String, String] =
     Map(

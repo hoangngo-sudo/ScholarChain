@@ -136,6 +136,57 @@ part of signing logs, so the logged values cannot sign a request on their own, a
 rotate automatically. It is still a credential leak into a log group, and it continues on every AWS
 call until fixed.
 
+### Smoke test 1 — real data, `runtime=aws` (`:4`), run by the human 2026-11-21T18:25:18Z
+
+`scripts/smoke/smoke-test.sh --base-url http://3.148.144.10:8080 --with-query --question "Who are the coauthors of Tsung-Yi Ho?"`
+→ **6 PASS, 2 FAIL**, `SMOKE_EXIT=1`:
+
+| Check | Result |
+|---|---|
+| healthz, readyz, auth-required (401) | PASS |
+| query-sync | **FAIL by the script's rule, but a correct answer:** HTTP 200, `"status":"completed"`, answer `"I cannot answer this question because the researcher identity is not established … Tsung-Yi Ho is ambiguous: candidates are sch1:522cd75f…"`. An abstention carries no `ev-*` id |
+| idempotent replay | PASS (`Idempotency-Replayed: true`) |
+| evidence | FAIL: nothing to fetch, because query-sync abstained |
+| query-async, job-result | PASS (`job-d4532982607d496aa4fc`, result on attempt 2) |
+
+**What this shows:** the full request path works on AWS with the real 10.5k data: auth, NDJSON
+directory read from S3, workflow, answer, and idempotency store. The service **refused to guess**
+between two identities rather than inventing an answer.
+
+**Why the name is ambiguous (measured from the export):** entity resolution produced **two**
+resolved identities with display name "Tsung-Yi Ho": `sch1:be8de5039d27a…` (36 mentions) and
+`sch1:522cd75fdf9e9…` (2 mentions), an under-merge. Across the slice, **210 of 2,697 display names
+map to more than one identity**. This is a Phase 16 data-quality finding. It is consistent with the
+declared `--max-block-size 16` bound, which limits which mentions are compared. Next smoke question:
+"Nan Guan" (42 coauthors, exactly one identity).
+
+### Smoke test 2 — real data, `runtime=aws` (`:4`), run by the human 2026-11-21T21:44:30Z — **PASS 8/8**
+
+`scripts/smoke/smoke-test.sh --base-url http://3.148.144.10:8080 --with-query --question "Who are the coauthors of Nan Guan?"`
+
+| Check | Result |
+|---|---|
+| healthz / readyz | HTTP 200 / 200 |
+| auth-required | HTTP 401 without token |
+| query-sync | HTTP 200, evidence id **`ev-1eeceb4e3b27ceb3`** |
+| idempotent replay | HTTP 200, `Idempotency-Replayed: true` |
+| evidence | `GET /v1/evidence/ev-1eeceb4e3b27ceb3` → HTTP 200 |
+| query-async / job-result | HTTP 202 `job-319458b5c7fa4b7abe20` / HTTP 200 (attempt 4) |
+
+`SMOKE_CHECKS=8 SMOKE_FAILURES=0 SMOKE_STATUS=PASS SMOKE_EXIT=0`.
+
+This is the first **evidence-backed answer to a real collaboration question on the live AWS
+deployment**, over the 10.5k DBLP data in S3 and Neptune. It closes Phase 13 gate item 4 and the
+Phase 14 smoke-query gate item.
+
+What it does **not** show:
+
+- the answer text was not captured, so whether the listed coauthors are correct is not checked here
+  (Phase 16);
+- semantic vector retrieval did not contribute, because `researcher-profile-v1` is still empty;
+- it ran on image `9993288`, so this query's AWS calls also wrote signing data to CloudWatch until
+  `0229f9e` is deployed.
+
 Fix (pending): add a `logback.xml` to the services image with root level `INFO` (and the AWS SDK and
 Apache HTTP loggers at `WARN`). Rebuild and push the image with an immutable SHA tag, and redeploy.
 Then the human decides whether to delete the affected log streams. Deleting logs is destructive and
