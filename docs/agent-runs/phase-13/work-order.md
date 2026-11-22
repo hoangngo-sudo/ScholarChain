@@ -118,9 +118,9 @@ may run `check.sh`, `bash -n`, the local pipeline, and read-only smoke checks.
 
 | README gate item | How it will be shown | Planned status |
 |---|---|---|
-| A clean checkout runs all non-cloud validation through one script | `scripts/build/check.sh` from a fresh clone, raw output recorded | P0-2 |
+| A clean checkout runs all non-cloud validation through one script | `scripts/build/check.sh` from a fresh clone, raw output recorded | **Met 2026-11-22** at `8c2fc31`: PASS, 1,978 tests (`fresh-clone-gate-evidence.md`) |
 | Terraform planning reproducible; plan checksum archived | `plan.sh` output plus `archive-evidence.sh` copy | P1-4 |
-| Deployment cannot proceed without human approval | `deploy.sh` without `--approve` → refused, output recorded | Existing; to be recorded |
+| Deployment cannot proceed without human approval | `deploy.sh` without `--approve` → refused, output recorded | **Recorded 2026-11-22**: `DEPLOY_EXIT=2` (`deploy-refusal-evidence.md`) |
 | Smoke tests exercise a real bounded collaboration query | `smoke-test.sh --http-only` against the live service | P0-1; real only after `runtime=aws` |
 | Same scripts used in README reproduction and the final demo | README and demo script cite these paths | Phase 17 |
 

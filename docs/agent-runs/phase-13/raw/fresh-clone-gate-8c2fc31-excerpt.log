@@ -1,0 +1,26 @@
+# Excerpt of target/evidence/fresh-clone-gate-8c2fc31.log (393024 lines, sha256 e09e43f5fc21defc7f9d28a17eb2e63cd8c80c094488b5ce9a413bcfe30e9d62)
+2026-11-22T07:55:05Z
+scripts/build/check.sh: terraform fmt -check -recursive (<fresh-clone>/infra/terraform)
+scripts/build/check.sh: terraform init -backend=false -lockfile=readonly
+scripts/build/check.sh: terraform validate
+scripts/build/check.sh: bash -n PASS for 20 shell files
+scripts/build/check.sh: running `sbt check` in <fresh-clone> (JAVA_HOME=/home/mngo/.local/share/scholarchain/toolchain/jdk17)
+[info] Passed: Total 272, Failed 0, Errors 0, Passed 272
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 107, Failed 0, Errors 0, Passed 107
+[info] Passed: Total 59, Failed 0, Errors 0, Passed 59
+[info] Passed: Total 25, Failed 0, Errors 0, Passed 23, Skipped 2
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+[info] Passed: Total 236, Failed 0, Errors 0, Passed 234, Skipped 2
+[info] Passed: Total 348, Failed 0, Errors 0, Passed 348
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+[info] Passed: Total 103, Failed 0, Errors 0, Passed 84, Skipped 19
+[info] Passed: Total 113, Failed 0, Errors 0, Passed 113
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+scripts/build/check.sh: recorded <fresh-clone>/.github/.last-test-run
+scripts/build/check.sh: recorded <fresh-clone>/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-22T08:18:47.334Z)
+CHECK_EXIT=0
+2026-11-22T08:18:47Z

@@ -1,0 +1,5 @@
+32f6552e274c79c67c9c85a7611f58a83e2316b2
+feat(phase-13): add HTTP query checks to the smoke test, a Terraform and shell step to the gate, and a local pipeline runner
+
+Accepted commit for Phase 13 (the scripts this phase delivered). Later Phase 13 evidence commits
+start with `phase-13`. Recorded 2026-11-22 from `git rev-parse 32f6552`.
