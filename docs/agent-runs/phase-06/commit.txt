@@ -1,0 +1,5 @@
+137fd115da208d2b07291f116875c6260197f0a9
+feat(phase-06): temporal graph, Graph-RAG export, and run evidence
+
+Accepted commit for Phase 06, as recorded in the human-signed `human-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse 137fd11` (committed 2026-11-04).
