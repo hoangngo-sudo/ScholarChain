@@ -1,0 +1,5 @@
+0229f9e515ad99033830d230f5e7f04929e8c317
+fix(services): log at INFO so the AWS SDK cannot write request signing to CloudWatch; add package-image script
+
+Accepted commit for Phase 14: the image `0229f9e` deployed as task definition `:5` was built from
+this clean commit by `scripts/build/package-image.sh`. Recorded 2026-11-22 from `git rev-parse 0229f9e`.

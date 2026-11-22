@@ -24,7 +24,7 @@ ECR push the human explicitly requested.
 | 4 | Neptune egress to S3 | 1 / 0 / 0 | applied | same |
 | 5 | Runner task role, `runtime=aws` settings, secrets by ARN, demo ingress (`:3`) | 3 / 2 / 1 (task-definition revision) | applied; **`:3` refused to start** (missing loader-role setting); circuit breaker rolled back to `:2` | `phase-15/runtime-aws-runbook.md` |
 | 6 | Same, with `SCHOLARCHAIN_NEPTUNE_LOADER_ROLE_ARN` (`:4`) | new revision | applied; **`:4` running with `runtime=aws`** | same |
-| 7 | Image `0229f9e` (INFO logging fix) | new revision (`:5`) | **pending the human apply** | this file, §Results |
+| 7 | Image `0229f9e` (INFO logging fix) | new revision (`:5`) | applied 2026-11-21; **`:5` running** | this file, §Results |
 
 No plan showed an unexplained destroy or replacement of a stateful resource. Every destroy was an ECS
 task-definition revision, which is stateless.
@@ -46,16 +46,16 @@ task-definition revision, which is stateless.
 
 | Tag | Digest | Commit | State |
 |---|---|---|---|
-| `9993288` | `sha256:eb99f37af75d0bc0ceab7659d0ec339e0783aaada47b958a45f7ef938c694b7c` | `9993288` | running on `:4`. **Logs at DEBUG and writes AWS request signing to CloudWatch** (see the security finding) |
-| `0229f9e` | `sha256:e43c5b9c5a37a222135928e999f48ff8175bf92573d1b6604d59355a77fa70f2` | `0229f9e` (clean tree) | built by `package-image.sh`; local check: `/healthz` 200 and 0 DEBUG lines; pushed to ECR 2026-11-21T20:51:13Z; **awaiting apply** |
+| `9993288` | `sha256:eb99f37af75d0bc0ceab7659d0ec339e0783aaada47b958a45f7ef938c694b7c` | `9993288` | ran on `:2`–`:4`; replaced by `:5`. **Logs at DEBUG and writes AWS request signing to CloudWatch** (see the security finding) |
+| `0229f9e` | `sha256:e43c5b9c5a37a222135928e999f48ff8175bf92573d1b6604d59355a77fa70f2` | `0229f9e` (clean tree) | built by `package-image.sh`; local check: `/healthz` 200 and 0 DEBUG lines; pushed to ECR 2026-11-21T20:51:13Z; **running on `:5`** |
 
 ## Gate (README Phase 14)
 
 | Gate item | Status |
 |---|---|
-| Services healthy and ready | **Met on `:4`**: `/healthz` 200, `/readyz` 200 (configuration ok, workflow ok, circuit closed) from the operator host |
+| Services healthy and ready | **Met on `:5`** (2026-11-21 and 2026-11-22, `/healthz` 200, `/readyz` 200); earlier **met on `:4`**: `/healthz` 200, `/readyz` 200 (configuration ok, workflow ok, circuit closed) from the operator host |
 | Deployed image digests match the commit | **Met on `:5`**: image `0229f9e`, digest `sha256:e43c5b9c…`, built from the clean commit `0229f9e` |
-| Smoke query returns an evidence-backed response | **Met on `:4`**, 2026-11-21T21:44:30Z: "Who are the coauthors of Nan Guan?" → 200 with `ev-1eeceb4e3b27ceb3`, evidence fetch 200, **8/8 PASS** (`phase-15/runtime-aws-runbook.md`, smoke test 2). Smoke test 1 ("Tsung-Yi Ho") correctly abstained on an ambiguous identity |
+| Smoke query returns an evidence-backed response | **Met on `:5`**, 2026-11-22T07:49:37Z: same question, **8/8 PASS**, `ev-16f7785fafe85a49` (`phase-15/vector-ingestion.md`). Earlier **met on `:4`**, 2026-11-21T21:44:30Z: "Who are the coauthors of Nan Guan?" → 200 with `ev-1eeceb4e3b27ceb3`, evidence fetch 200, **8/8 PASS** (`phase-15/runtime-aws-runbook.md`, smoke test 2). Smoke test 1 ("Tsung-Yi Ho") correctly abstained on an ambiguous identity |
 | No critical alarm active | **Met** 2026-11-21: `scholarchain-dev-dlq-not-empty` OK, `scholarchain-dev-oldest-message-age` OK |
 | Deployment report archived | This file, plus `scripts/build/archive-evidence.sh` (first archive `target/evidence/20261121T205208Z-0229f9e`, 85 files, manifest verified) |
 
@@ -87,8 +87,20 @@ Deleting the affected log streams is a destructive action and needs the human's 
 `sha256:e43c5b9c5a37a222135928e999f48ff8175bf92573d1b6604d59355a77fa70f2`, built by
 `package-image.sh` from the clean commit `0229f9e`.
 
+### Restart for the new Voyage key (human, 2026-11-21)
+
+`update-service --force-new-deployment` after the Voyage secret's new version
+(`0c645ea1-…`). Agent check, read-only: deployment `COMPLETED`, task
+`159b5a932c4b45208ebe772d250d50c4`, `3.142.194.179`, `/healthz` 200, `/readyz` 200, 0
+`x-amz-security-token` lines.
+
+### Smoke test on `:5` (human, 2026-11-22T07:49:37Z) — PASS 8/8
+
+"Who are the coauthors of Nan Guan?" against `3.142.194.179`: all 8 checks pass, evidence
+`ev-16f7785fafe85a49`, async job `job-b0d9c8a9ffa74a6e857e`. Raw output in
+`phase-15/vector-ingestion.md`. This closes the earlier open item (the previous 8/8 was on `:4`).
+
 ### Still open
 
-- Re-run the smoke query against `:5` (`3.149.244.37`); the 8/8 result above is from `:4`.
 - **Human decision:** delete the `:4` and `:3` task log streams that hold signing data. The log group's
   14-day retention removes them anyway by about 2026-12-05.
