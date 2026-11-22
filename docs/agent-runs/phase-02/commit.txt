@@ -1,0 +1,5 @@
+b749e56cd623aa80bdf4c9d71aebe3d4351af82d
+phase-02: apply ratified amendment 01 (build-policy test ownership and gate envelope)
+
+Accepted commit for Phase 02, as recorded in the human-signed `human-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse b749e56` (committed 2026-10-24).
