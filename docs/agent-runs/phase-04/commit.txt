@@ -1,0 +1,5 @@
+6506a7a66138cd327d7c9c5b1396d3d049966f0b
+phase-04: add Hadoop MapReduce ingestion pipeline, contracts, and tests
+
+Accepted commit for Phase 04, as recorded in the human-signed `phase-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse 6506a7a` (committed 2026-10-27).
