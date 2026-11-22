@@ -1,0 +1,5 @@
+feea5627401d681c9ac97150d08a6eadbd787f60
+feat(phase-08): add semantic embeddings and S3 Vectors ingestion
+
+Accepted commit for Phase 08, as recorded in the human-signed `human-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse feea562` (committed 2026-11-05).
