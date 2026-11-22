@@ -9,7 +9,9 @@ Terraform.
 
 This file is shared project memory. Role authority, one-writer ownership, and
 routing live in @docs/agents.md. The matrix there is authoritative; do not infer
-permission from this summary.
+permission from this summary. The map is imported here:
+
+@docs/agents.md
 
 ## Model policy
 
@@ -81,6 +83,16 @@ Every artifact class has exactly one creating and owning agent, recorded in
 `docs/agents.md`. An agent asked to edit another owner's artifact must decline,
 name the correct owner, and return the request to the top-level orchestrator.
 Subagents never invoke one another. All routing passes through the orchestrator.
+
+## Control model
+
+- The main Claude Code session is the orchestrator. It routes work orders to the owning subagent and
+  never does a specialist's work itself.
+- **One fresh orchestrator session per phase.** A phase starts in a new session (or after `/clear`),
+  from the ratified repository state, so stale conversation context never carries into the next phase.
+- A subagent that cannot finish returns `STATUS: BLOCKED-ON` with `BLOCKED-ON OWNER` and
+  `BLOCKED-ON EVIDENCE`. The orchestrator routes that report to the named owner; the blocked agent is
+  re-run in a fresh context after the repair is validated.
 
 Reviewers are read-only. `code-reviewer` exposes no write, edit, execute,
 terminal, MCP, or delegation tool in either control-plane path set.

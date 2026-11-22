@@ -1,0 +1,90 @@
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -9,7 +9,9 @@
+ 
+ This file is shared project memory. Role authority, one-writer ownership, and
+ routing live in @docs/agents.md. The matrix there is authoritative; do not infer
+-permission from this summary.
++permission from this summary. The map is imported here:
++
++@docs/agents.md
+ 
+ ## Model policy
+ 
+@@ -82,6 +84,16 @@
+ name the correct owner, and return the request to the top-level orchestrator.
+ Subagents never invoke one another. All routing passes through the orchestrator.
+ 
++## Control model
++
++- The main Claude Code session is the orchestrator. It routes work orders to the owning subagent and
++  never does a specialist's work itself.
++- **One fresh orchestrator session per phase.** A phase starts in a new session (or after `/clear`),
++  from the ratified repository state, so stale conversation context never carries into the next phase.
++- A subagent that cannot finish returns `STATUS: BLOCKED-ON` with `BLOCKED-ON OWNER` and
++  `BLOCKED-ON EVIDENCE`. The orchestrator routes that report to the named owner; the blocked agent is
++  re-run in a fresh context after the repair is validated.
++
+ Reviewers are read-only. `code-reviewer` exposes no write, edit, execute,
+ terminal, MCP, or delegation tool in either control-plane path set.
+ 
+--- a/.claude/hooks/guard-dangerous.sh
++++ b/.claude/hooks/guard-dangerous.sh
+@@ -119,6 +119,17 @@
+     (r"\baws\s+cloudformation\s+delete-stack\b", "CloudFormation stack deletion is forbidden"),
+     (r"\baws\s+rds\s+delete-db-(cluster|instance)\b", "RDS deletion is forbidden"),
+     (r"\baws\s+opensearch\s+delete-(domain|serverless-collection)\b", "OpenSearch deletion is forbidden"),
++    # Any AWS CLI delete-*/terminate-* verb, on any service, needs the human gate.
++    (r"(?:^|[\s;&|(])aws\s+[a-z0-9-]+\s+(?:delete|terminate)-[a-z0-9-]+",
++     "AWS delete/terminate operations require a human-approved cleanup order"),
++    # EMR scale-out or a scaling-policy change outside a reviewed plan.
++    (r"\baws\s+emr\s+(modify-instance-groups|modify-instance-fleet|add-instance-groups|add-instance-fleet|put-managed-scaling-policy)\b",
++     "EMR scale-out or scaling-policy changes require a human-approved plan"),
++    # Destructive database statements sent through a database client.
++    (r"\b(psql|mysql|sqlite3|sqlcmd|cqlsh)\b[^\n]*\b(drop\s+(table|database)|truncate|delete\s+from)\b",
++     "destructive database statements (drop table/database, truncate, delete from) are forbidden"),
++    # Destructive graph statements against Neptune (openCypher or Gremlin).
++    (r"\bdetach\s+delete\b|\.drop\(\)", "destructive graph statements against Neptune are forbidden"),
+ ]
+ for pattern, reason in dangerous:
+     if re.search(pattern, command_blob):
+--- a/.github/hooks/guard-dangerous.sh
++++ b/.github/hooks/guard-dangerous.sh
+@@ -119,6 +119,17 @@
+     (r"\baws\s+cloudformation\s+delete-stack\b", "CloudFormation stack deletion is forbidden"),
+     (r"\baws\s+rds\s+delete-db-(cluster|instance)\b", "RDS deletion is forbidden"),
+     (r"\baws\s+opensearch\s+delete-(domain|serverless-collection)\b", "OpenSearch deletion is forbidden"),
++    # Any AWS CLI delete-*/terminate-* verb, on any service, needs the human gate.
++    (r"(?:^|[\s;&|(])aws\s+[a-z0-9-]+\s+(?:delete|terminate)-[a-z0-9-]+",
++     "AWS delete/terminate operations require a human-approved cleanup order"),
++    # EMR scale-out or a scaling-policy change outside a reviewed plan.
++    (r"\baws\s+emr\s+(modify-instance-groups|modify-instance-fleet|add-instance-groups|add-instance-fleet|put-managed-scaling-policy)\b",
++     "EMR scale-out or scaling-policy changes require a human-approved plan"),
++    # Destructive database statements sent through a database client.
++    (r"\b(psql|mysql|sqlite3|sqlcmd|cqlsh)\b[^\n]*\b(drop\s+(table|database)|truncate|delete\s+from)\b",
++     "destructive database statements (drop table/database, truncate, delete from) are forbidden"),
++    # Destructive graph statements against Neptune (openCypher or Gremlin).
++    (r"\bdetach\s+delete\b|\.drop\(\)", "destructive graph statements against Neptune are forbidden"),
+ ]
+ for pattern, reason in dangerous:
+     if re.search(pattern, command_blob):
+--- a/.mcp.json
++++ b/.mcp.json
+@@ -36,7 +36,7 @@
+       "type": "stdio",
+       "command": "uvx",
+       "args": [
+-        "awslabs.aws-api-mcp-server@latest",
++        "awslabs.aws-api-mcp-server@1.6.1",
+         "--read-only"
+       ],
+       "env": {
+@@ -64,7 +64,7 @@
+       "type": "stdio",
+       "command": "uvx",
+       "args": [
+-        "awslabs.aws-documentation-mcp-server@latest"
++        "awslabs.aws-documentation-mcp-server@1.2.6"
+       ],
+       "env": {
+         "FASTMCP_LOG_LEVEL": "ERROR"

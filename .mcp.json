@@ -36,7 +36,7 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "awslabs.aws-api-mcp-server@latest",
+        "awslabs.aws-api-mcp-server@1.6.1",
         "--read-only"
       ],
       "env": {
@@ -64,7 +64,7 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "awslabs.aws-documentation-mcp-server@latest"
+        "awslabs.aws-documentation-mcp-server@1.2.6"
       ],
       "env": {
         "FASTMCP_LOG_LEVEL": "ERROR"

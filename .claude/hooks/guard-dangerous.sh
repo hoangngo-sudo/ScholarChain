@@ -119,6 +119,17 @@ dangerous = [
     (r"\baws\s+cloudformation\s+delete-stack\b", "CloudFormation stack deletion is forbidden"),
     (r"\baws\s+rds\s+delete-db-(cluster|instance)\b", "RDS deletion is forbidden"),
     (r"\baws\s+opensearch\s+delete-(domain|serverless-collection)\b", "OpenSearch deletion is forbidden"),
+    # Any AWS CLI delete-*/terminate-* verb, on any service, needs the human gate.
+    (r"(?:^|[\s;&|(])aws\s+[a-z0-9-]+\s+(?:delete|terminate)-[a-z0-9-]+",
+     "AWS delete/terminate operations require a human-approved cleanup order"),
+    # EMR scale-out or a scaling-policy change outside a reviewed plan.
+    (r"\baws\s+emr\s+(modify-instance-groups|modify-instance-fleet|add-instance-groups|add-instance-fleet|put-managed-scaling-policy)\b",
+     "EMR scale-out or scaling-policy changes require a human-approved plan"),
+    # Destructive database statements sent through a database client.
+    (r"\b(psql|mysql|sqlite3|sqlcmd|cqlsh)\b[^\n]*\b(drop\s+(table|database)|truncate|delete\s+from)\b",
+     "destructive database statements (drop table/database, truncate, delete from) are forbidden"),
+    # Destructive graph statements against Neptune (openCypher or Gremlin).
+    (r"\bdetach\s+delete\b|\.drop\(\)", "destructive graph statements against Neptune are forbidden"),
 ]
 for pattern, reason in dangerous:
     if re.search(pattern, command_blob):
