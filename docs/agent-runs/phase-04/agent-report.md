@@ -2,7 +2,7 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `review-report.md`, `validation.txt`, `reports/`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `reports`, `review-report.md`, `validation.txt`, `reports/`.
 
 STATUS: COMPLETE
 
@@ -10,28 +10,9 @@ OWNER: hadoop-engineer
 
 WORK ORDER: `docs/agent-runs/phase-04/work-order.md`
 
+Evidence files under `docs/agent-runs/phase-04/` are not listed below; they are the phase's records.
+
 FILES CREATED:
-- `docs/agent-runs/phase-04/phase-gate.md`
-- `docs/agent-runs/phase-04/raw/exit-codes.txt`
-- `docs/agent-runs/phase-04/raw/export-counts.txt`
-- `docs/agent-runs/phase-04/raw/export-totals.txt`
-- `docs/agent-runs/phase-04/raw/git-head.txt`
-- `docs/agent-runs/phase-04/raw/git-status.txt`
-- `docs/agent-runs/phase-04/raw/local-pipeline-compile-classpath-attempt.log`
-- `docs/agent-runs/phase-04/raw/local-pipeline-relative-path-attempt.log`
-- `docs/agent-runs/phase-04/raw/local-pipeline-unknown-flag-attempt.log`
-- `docs/agent-runs/phase-04/raw/local-pipeline.log`
-- `docs/agent-runs/phase-04/raw/pipeline-inputs.sha256`
-- `docs/agent-runs/phase-04/raw/pipeline-jobs.txt`
-- `docs/agent-runs/phase-04/raw/sbt-check-final.log.gz`
-- `docs/agent-runs/phase-04/raw/test-suite-summary.txt`
-- `docs/agent-runs/phase-04/reports/order-a1-dependency-updater.md`
-- `docs/agent-runs/phase-04/reports/order-a2-build-engineer.md`
-- `docs/agent-runs/phase-04/reports/order-b-hadoop-engineer.md`
-- `docs/agent-runs/phase-04/reports/order-c-test-engineer.md`
-- `docs/agent-runs/phase-04/review-report.md`
-- `docs/agent-runs/phase-04/validation.txt`
-- `docs/agent-runs/phase-04/work-order.md`
 - `modules/hadoop/src/main/scala/dev/scholarchain/hadoop/blocking/BlockingKeys.scala`
 - `modules/hadoop/src/main/scala/dev/scholarchain/hadoop/cli/LocalPipelineMain.scala`
 - `modules/hadoop/src/main/scala/dev/scholarchain/hadoop/config/JobPaths.scala`
@@ -129,6 +110,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`phase-gate.md`) accepts commit `6506a7a661`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-04`, or the accepted commit):
+- `c7247dd862` phase-04 orchestrator: add index agent report, commit record and gate index
 - `b6229695fc` phase-04 evidence: record human gate commit hash
 - `6506a7a661` phase-04: add Hadoop MapReduce ingestion pipeline, contracts, and tests
 

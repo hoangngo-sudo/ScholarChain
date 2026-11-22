@@ -2,7 +2,7 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `re-review-report.md`, `review-report.md`, `validation.txt`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `re-review-report.md`, `review-report.md`, `validation.txt`.
 
 STATUS: COMPLETE
 
@@ -10,29 +10,11 @@ OWNER: build-engineer
 
 WORK ORDER: `docs/agent-runs/phase-02/work-order.md`
 
+Evidence files under `docs/agent-runs/phase-02/` are not listed below; they are the phase's records.
+
 FILES CREATED:
 - `.scalafmt.conf`
 - `build.sbt`
-- `docs/agent-runs/phase-02/cross-build-record.md`
-- `docs/agent-runs/phase-02/human-gate-02.md`
-- `docs/agent-runs/phase-02/human-gate-03.md`
-- `docs/agent-runs/phase-02/human-gate.md`
-- `docs/agent-runs/phase-02/phase-gate.md`
-- `docs/agent-runs/phase-02/proposed-amendment-02.diff`
-- `docs/agent-runs/phase-02/proposed-amendment-03.diff`
-- `docs/agent-runs/phase-02/proposed-amendment.diff`
-- `docs/agent-runs/phase-02/raw-sbt-check-cross-build-failure.log`
-- `docs/agent-runs/phase-02/raw-sbt-check-cross-build.log`
-- `docs/agent-runs/phase-02/raw-sbt-check-failing.log`
-- `docs/agent-runs/phase-02/raw-sbt-check-green.log`
-- `docs/agent-runs/phase-02/raw-sbt-check-pre-repair.log`
-- `docs/agent-runs/phase-02/raw-spark-classpath-2.12.log`
-- `docs/agent-runs/phase-02/raw-spark-classpath-without-plusplus.log`
-- `docs/agent-runs/phase-02/re-review-report.md`
-- `docs/agent-runs/phase-02/residuals.md`
-- `docs/agent-runs/phase-02/review-report.md`
-- `docs/agent-runs/phase-02/validation.txt`
-- `docs/agent-runs/phase-02/work-order.md`
 - `docs/dependencies/phase-02-version-ledger.md`
 - `modules/core/src/contract/scala/.gitkeep`
 - `modules/core/src/main/scala/.gitkeep`
@@ -80,6 +62,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`human-gate.md`) accepts commit `b749e56cd6`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-02`, or the accepted commit):
+- `bc7f08adb3` phase-02 orchestrator: add index agent report and commit record
 - `dd1b9dc610` phase-02 evidence: record accepted commit hashes for all four gates
 - `ef4bff8baf` phase-02 evidence: add run record, reviews, ledger, and signed gates
 - `67335364ed` phase-02: add cross-build definition and repository skeleton

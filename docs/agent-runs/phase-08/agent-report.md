@@ -2,30 +2,17 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `reviews`, `status.md`, `reports/`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `reports`, `reviews`, `status.md`, `reports/`.
 
 STATUS: COMPLETE
 
-OWNER: storage-engineer + rag-engineer
+OWNER: storage-engineer, rag-engineer
 
 WORK ORDER: `docs/agent-runs/phase-08/work-order.md`
 
+Evidence files under `docs/agent-runs/phase-08/` are not listed below; they are the phase's records.
+
 FILES CREATED:
-- `docs/agent-runs/phase-08/human-gate.md`
-- `docs/agent-runs/phase-08/pending-aws-ingestion.md`
-- `docs/agent-runs/phase-08/raw/gate-run-01.md`
-- `docs/agent-runs/phase-08/raw/gate-run-02.md`
-- `docs/agent-runs/phase-08/raw/gate-run-03.md`
-- `docs/agent-runs/phase-08/reports/S1a-storage-report.md`
-- `docs/agent-runs/phase-08/reports/S1b-storage-report.md`
-- `docs/agent-runs/phase-08/reports/S2-rag-blocked.md`
-- `docs/agent-runs/phase-08/reports/S2a-rag-report.md`
-- `docs/agent-runs/phase-08/reports/S2b-rag-report.md`
-- `docs/agent-runs/phase-08/reviews/S3-review-round-01.md`
-- `docs/agent-runs/phase-08/reviews/S3-review-round-02.md`
-- `docs/agent-runs/phase-08/reviews/S3-review-round-03.md`
-- `docs/agent-runs/phase-08/status.md`
-- `docs/agent-runs/phase-08/work-order.md`
 - `modules/rag/src/contract/scala/dev/scholarchain/rag/semantic/SemanticRetrievalContractSpec.scala`
 - `modules/rag/src/main/scala/dev/scholarchain/rag/semantic/ChunkingPolicy.scala`
 - `modules/rag/src/main/scala/dev/scholarchain/rag/semantic/ContentHashLedgerDirectory.scala`
@@ -67,6 +54,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`human-gate.md`) accepts commit `feea562740`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-08`, or the accepted commit):
+- `24db7c0c9d` phase-08 orchestrator: add index agent report and commit record
 - `feea562740` feat(phase-08): add semantic embeddings and S3 Vectors ingestion
 
 ASSUMPTIONS: none beyond those recorded in the phase's work order and reports.

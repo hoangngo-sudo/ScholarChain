@@ -2,7 +2,7 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `decisions.md`, `reviews`, `reports/`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `decisions.md`, `reports`, `reviews`, `reports/`.
 
 STATUS: COMPLETE
 
@@ -10,21 +10,9 @@ OWNER: storage-engineer
 
 WORK ORDER: `docs/agent-runs/phase-07/work-order.md`
 
+Evidence files under `docs/agent-runs/phase-07/` are not listed below; they are the phase's records.
+
 FILES CREATED:
-- `docs/agent-runs/phase-07/decisions.md`
-- `docs/agent-runs/phase-07/human-gate.md`
-- `docs/agent-runs/phase-07/preconditions.md`
-- `docs/agent-runs/phase-07/proposals/phase-06-ndjson-sibling-export.md`
-- `docs/agent-runs/phase-07/raw/gate-run-01.md`
-- `docs/agent-runs/phase-07/raw/gate-run-02.md`
-- `docs/agent-runs/phase-07/raw/gate-run-03.md`
-- `docs/agent-runs/phase-07/reports/S6-opensearch-omission.md`
-- `docs/agent-runs/phase-07/reports/S9-storage-report.md`
-- `docs/agent-runs/phase-07/reports/data-handoff-limitation.md`
-- `docs/agent-runs/phase-07/reviews/S10-review-request.md`
-- `docs/agent-runs/phase-07/reviews/S10-review-round-01.md`
-- `docs/agent-runs/phase-07/reviews/S10-review-round-02.md`
-- `docs/agent-runs/phase-07/reviews/S10-review-round-03.md`
 - `modules/storage/src/contract/scala/dev/scholarchain/storage/aws/AwsIntegrationGate.scala`
 - `modules/storage/src/contract/scala/dev/scholarchain/storage/aws/DynamoDbAwsIntegrationSpec.scala`
 - `modules/storage/src/contract/scala/dev/scholarchain/storage/aws/S3AwsIntegrationSpec.scala`
@@ -102,6 +90,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`human-gate.md`) accepts commit `e0788650bd`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-07`, or the accepted commit):
+- `9d0ff28a44` phase-07 orchestrator: add index agent report and commit record
 - `e0788650bd` feat(phase-07): add storage adapters, loading ports and the human gate record
 
 ASSUMPTIONS: none beyond those recorded in the phase's work order and reports.

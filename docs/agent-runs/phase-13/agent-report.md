@@ -2,34 +2,21 @@
 
 STATUS: COMPLETE
 
-OWNER: infra-engineer (scripts), with the orchestrator recording evidence. Every AWS-mutating step was
-run by the human.
+OWNER: infra-engineer
+
+Notes on roles: the orchestrator recorded the evidence, and every AWS-mutating step was run by the human.
+`scripts/build/archive-evidence.sh` was written in this phase but committed with Phase 15 (`8c2fc31`).
 
 WORK ORDER: `docs/agent-runs/phase-13/work-order.md` (approved by the human in session on 2026-11-20,
 "Approve, start smoke").
 
 FILES CREATED:
 - `scripts/reproduce/run-local-pipeline.sh`
-- `scripts/build/archive-evidence.sh`
-- `docs/agent-runs/phase-13/work-order.md`
-- `docs/agent-runs/phase-13/smoke-test-evidence.md`
-- `docs/agent-runs/phase-13/check-terraform-step-evidence.md`
-- `docs/agent-runs/phase-13/local-pipeline-runner-evidence.md`
-- `docs/agent-runs/phase-13/archive-evidence-evidence.md`
-- `docs/agent-runs/phase-13/fresh-clone-gate-evidence.md`
-- `docs/agent-runs/phase-13/deploy-refusal-evidence.md`
-- `docs/agent-runs/phase-13/raw/smoke-local-01-service-not-running.log`
-- `docs/agent-runs/phase-13/raw/smoke-local-02-pass.log`
-- `docs/agent-runs/phase-13/raw/fresh-clone-gate-8c2fc31-excerpt.log`
-- `docs/agent-runs/phase-13/agent-report.md`
-- `docs/agent-runs/phase-13/human-gate.md`
-- `docs/agent-runs/phase-13/commit.txt`
+- `README.md`
 
 FILES MODIFIED:
-- `scripts/build/check.sh` (Terraform `fmt -check`, `init -backend=false`, `validate`, and `bash -n` before `sbt check`;
-  on 2026-11-22 switched to `set -euo pipefail`. The first strict-mode run printed PASS but exited 1,
-  because the EXIT trap's last `[[ … ]] && rm` returned false; the trap now uses `if` and `return 0`)
-- `scripts/smoke/smoke-test.sh` (`--with-query`: seven HTTP API checks; default health path `/healthz`)
+- `scripts/build/check.sh`
+- `scripts/smoke/smoke-test.sh`
 
 COMMANDS RUN:
 - `bash scripts/build/check.sh` (repository gate, after every source change)
@@ -44,7 +31,7 @@ TEST RESULTS:
 - Fresh-clone gate at `8c2fc31`: PASS, 1,978 tests, 0 failed, 23 skipped (`fresh-clone-gate-evidence.md`).
 - Smoke test against the deployed service (`:5`): 8/8 PASS, 2026-11-22T07:49:37Z.
 
-VALIDATION RESULTS (README Phase 13 gate):
+VALIDATION RESULTS: (README Phase 13 gate)
 - A clean checkout runs all non-cloud validation through one script: met (`fresh-clone-gate-evidence.md`).
 - Deployment cannot proceed without human approval: met, `DEPLOY_EXIT=2` (`deploy-refusal-evidence.md`).
 - Smoke tests exercise a real bounded collaboration query: met on `runtime=aws`.

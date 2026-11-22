@@ -2,9 +2,10 @@
 
 STATUS: COMPLETE
 
-OWNER: deploy-engineer role. In practice the **human** ran every Terraform apply, the ECR push and the
-service restart; the orchestrator prepared commands and verified results read-only. See
-`deployment-report.md`, deviation 3.
+OWNER: deploy-engineer
+
+Notes on roles: the human ran every infrastructure change, the ECR push and the service restart;
+the orchestrator prepared commands and verified results read-only (`deployment-report.md`, deviation 3).
 
 WORK ORDER: the README Phase 14 work order, recorded in `prompt.md`.
 
@@ -12,16 +13,11 @@ FILES CREATED:
 - `modules/services/src/main/resources/logback.xml`
 - `modules/services/src/test/scala/dev/scholarchain/services/LoggingConfigSpec.scala`
 - `scripts/build/package-image.sh`
-- `docs/agent-runs/phase-14/deployment-report.md`
-- `docs/agent-runs/phase-14/prompt.md`
-- `docs/agent-runs/phase-14/agent-report.md`
-- `docs/agent-runs/phase-14/human-gate.md`
-- `docs/agent-runs/phase-14/commit.txt`
 
-FILES MODIFIED: none in this phase's commits. The Terraform for the applies was committed with Phase 15
-(`8bf69e0`), as `deployment-report.md` deviation 2 records.
+FILES MODIFIED:
+- none
 
-COMMANDS RUN (human unless noted):
+COMMANDS RUN: (human unless noted)
 - seven targeted Terraform applies, each plan reviewed on screen (`deployment-report.md`, table)
 - `scripts/build/package-image.sh`, then the ECR push of image `0229f9e`
 - an ECS force-new-deployment after the Voyage key rotation
@@ -34,7 +30,7 @@ TEST RESULTS:
 - Smoke test on `:5`: 8/8 PASS, 2026-11-22T07:49:37Z, evidence `ev-16f7785fafe85a49`.
 - Log audit of the `:5` task: 0 `x-amz-security-token`, 0 `Authorization`, 0 DEBUG lines.
 
-VALIDATION RESULTS (README Phase 14 gate): services healthy and ready, met; deployed image digest
+VALIDATION RESULTS: (README Phase 14 gate) services healthy and ready, met; deployed image digest
 matches the commit (`0229f9e`, `sha256:e43c5b9c…`), met; smoke query evidence-backed, met; no critical
 alarm, met; deployment report archived, met.
 

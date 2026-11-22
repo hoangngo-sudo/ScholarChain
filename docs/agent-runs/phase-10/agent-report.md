@@ -2,7 +2,7 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `decisions.md`, `review-findings.md`, `review-response.md`, `status.md`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `decisions.md`, `review-findings.md`, `review-response.md`, `status.md`.
 
 STATUS: COMPLETE
 
@@ -10,19 +10,9 @@ OWNER: service-engineer
 
 WORK ORDER: `docs/agent-runs/phase-10/work-order.md`
 
+Evidence files under `docs/agent-runs/phase-10/` are not listed below; they are the phase's records.
+
 FILES CREATED:
-- `docs/agent-runs/phase-10/decisions.md`
-- `docs/agent-runs/phase-10/git-size-audit.md`
-- `docs/agent-runs/phase-10/human-gate.md`
-- `docs/agent-runs/phase-10/raw/README.md`
-- `docs/agent-runs/phase-10/raw/focused-tests-after-repair.txt`
-- `docs/agent-runs/phase-10/raw/gate-command-output.txt`
-- `docs/agent-runs/phase-10/raw/gate-run-01-failed-excerpt.txt`
-- `docs/agent-runs/phase-10/raw/gate-run-02-abandoned.txt`
-- `docs/agent-runs/phase-10/review-findings.md`
-- `docs/agent-runs/phase-10/review-response.md`
-- `docs/agent-runs/phase-10/status.md`
-- `docs/agent-runs/phase-10/work-order.md`
 - `modules/services/src/contract/resources/api-examples.json`
 - `modules/services/src/contract/scala/dev/scholarchain/services/ApiContractSpec.scala`
 - `modules/services/src/main/scala/dev/scholarchain/services/ServiceMain.scala`
@@ -74,6 +64,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`human-gate.md`) accepts commit `cbd04f61da`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-10`, or the accepted commit):
+- `626ef65449` phase-10 orchestrator: add index agent report and commit record
 - `cbd04f61da` feat(phase-10): add RESTful microservices
 
 ASSUMPTIONS: none beyond those recorded in the phase's work order and reports.

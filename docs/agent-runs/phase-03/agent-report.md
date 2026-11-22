@@ -2,13 +2,15 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `review-report.md`, `validation.txt`, `reports/`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `reports`, `review-report.md`, `validation.txt`, `reports/`.
 
 STATUS: COMPLETE
 
-OWNER: dataset-engineer + domain-engineer
+OWNER: dataset-engineer, domain-engineer
 
 WORK ORDER: `docs/agent-runs/phase-03/work-order.md`
+
+Evidence files under `docs/agent-runs/phase-03/` are not listed below; they are the phase's records.
 
 FILES CREATED:
 - `datasets/.gitignore`
@@ -43,22 +45,6 @@ FILES CREATED:
 - `datasets/scripts/generate_sample.py`
 - `datasets/scripts/validate_manifest.py`
 - `datasets/scripts/validate_manifest.sh`
-- `docs/agent-runs/phase-03/phase-gate.md`
-- `docs/agent-runs/phase-03/raw/changed-files.sha256`
-- `docs/agent-runs/phase-03/raw/core-tests-2.12.log`
-- `docs/agent-runs/phase-03/raw/core-tests-3.3.log`
-- `docs/agent-runs/phase-03/raw/dataset-fetch-dryrun.log`
-- `docs/agent-runs/phase-03/raw/dataset-validate.log`
-- `docs/agent-runs/phase-03/raw/exit-codes.txt`
-- `docs/agent-runs/phase-03/raw/git-status.txt`
-- `docs/agent-runs/phase-03/raw/sbt-check.log`
-- `docs/agent-runs/phase-03/reports/order-a-dependency-updater.md`
-- `docs/agent-runs/phase-03/reports/order-b-build-engineer.md`
-- `docs/agent-runs/phase-03/reports/order-c-dataset-engineer.md`
-- `docs/agent-runs/phase-03/reports/order-d-domain-engineer.md`
-- `docs/agent-runs/phase-03/review-report.md`
-- `docs/agent-runs/phase-03/validation.txt`
-- `docs/agent-runs/phase-03/work-order.md`
 - `modules/core/src/contract/scala/dev/scholarchain/core/contract/ConfigPrecedenceContractSpec.scala`
 - `modules/core/src/contract/scala/dev/scholarchain/core/contract/ConfigResourceContractSpec.scala`
 - `modules/core/src/contract/scala/dev/scholarchain/core/contract/ContractFixtures.scala`
@@ -99,6 +85,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`phase-gate.md`) accepts commit `c299e345e2`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-03`, or the accepted commit):
+- `b93c4d3af4` phase-03 dataset-engineer: mark linkage keys in the dataset schema notes; add phase records
 - `f89299fcd6` phase-03 evidence: record human gate commit hash
 - `574803a110` phase-03 evidence: add work order, validation, reports, review, and signed gate
 - `c299e345e2` phase-03: add dataset manifest, shared contracts, and configuration

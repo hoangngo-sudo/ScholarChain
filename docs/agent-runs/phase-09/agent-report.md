@@ -2,7 +2,7 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `reviews`, `status.md`, `reports/`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `reports`, `reviews`, `status.md`, `reports/`.
 
 STATUS: COMPLETE
 
@@ -10,22 +10,9 @@ OWNER: rag-engineer
 
 WORK ORDER: `docs/agent-runs/phase-09/work-order.md`
 
+Evidence files under `docs/agent-runs/phase-09/` are not listed below; they are the phase's records.
+
 FILES CREATED:
-- `docs/agent-runs/phase-09/human-gate.md`
-- `docs/agent-runs/phase-09/raw/README.md`
-- `docs/agent-runs/phase-09/raw/S-gate-run-03-command-output.txt`
-- `docs/agent-runs/phase-09/raw/S-gate-run-04-command-output.txt`
-- `docs/agent-runs/phase-09/raw/S-gate-run-05-command-output.txt`
-- `docs/agent-runs/phase-09/raw/S-gate-run-06-command-output.txt`
-- `docs/agent-runs/phase-09/raw/S-gate-run-07-command-output.txt`
-- `docs/agent-runs/phase-09/raw/S-spark-community-detection-focused.log`
-- `docs/agent-runs/phase-09/reports/S1-runtime-agents-report.md`
-- `docs/agent-runs/phase-09/reviews/S3-review-round-01.md`
-- `docs/agent-runs/phase-09/reviews/S3-review-round-02.md`
-- `docs/agent-runs/phase-09/reviews/S3-review-round-03.md`
-- `docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md`
-- `docs/agent-runs/phase-09/status.md`
-- `docs/agent-runs/phase-09/work-order.md`
 - `modules/rag/src/main/scala/dev/scholarchain/rag/runtime/CollaborationWorkflow.scala`
 - `modules/rag/src/main/scala/dev/scholarchain/rag/runtime/FinalAnswer.scala`
 - `modules/rag/src/main/scala/dev/scholarchain/rag/runtime/answer/AnswerClaim.scala`
@@ -84,6 +71,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`human-gate.md`) accepts commit `948a473279`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-09`, or the accepted commit):
+- `a65dfef126` phase-09 orchestrator: add index agent report and commit record
 - `948a473279` feat(phase-09): add runtime collaboration-analysis agents
 
 ASSUMPTIONS: none beyond those recorded in the phase's work order and reports.

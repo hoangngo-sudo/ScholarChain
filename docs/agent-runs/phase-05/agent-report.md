@@ -2,7 +2,7 @@
 
 > **Reconstructed index, 2026-11-22.** Written by the orchestrator so that this phase has a report in the
 > assignment's 14-field format. It adds no new claims: every fact below comes from git or from the
-> phase's own committed records, which remain the primary evidence: `decisions.md`, `report.md`, `review-queue`, `review-report.md`, `validation.txt`, `reports/`.
+> phase's own committed records, which remain the primary evidence: `agent-report.md`, `decisions.md`, `report.md`, `reports`, `review-queue`, `review-report.md`, `validation.txt`, `reports/`.
 
 STATUS: COMPLETE
 
@@ -10,40 +10,9 @@ OWNER: entity-resolution-engineer
 
 WORK ORDER: `docs/agent-runs/phase-05/work-order.md`
 
+Evidence files under `docs/agent-runs/phase-05/` are not listed below; they are the phase's records.
+
 FILES CREATED:
-- `docs/agent-runs/phase-05/decisions.md`
-- `docs/agent-runs/phase-05/gold-set/.backup-pre-supplement/gold-labels.work.tsv`
-- `docs/agent-runs/phase-05/gold-set/.backup-pre-supplement/review-queue.csv`
-- `docs/agent-runs/phase-05/gold-set/.backup-pre-supplement/review-queue.jsonl`
-- `docs/agent-runs/phase-05/gold-set/.backup-pre-supplement/review-sheet.tsv`
-- `docs/agent-runs/phase-05/gold-set/README.md`
-- `docs/agent-runs/phase-05/gold-set/check-gold-labels.py`
-- `docs/agent-runs/phase-05/gold-set/gold-labels.tsv`
-- `docs/agent-runs/phase-05/gold-set/gold-labels.work.tsv`
-- `docs/agent-runs/phase-05/gold-set/make-review-sheet.py`
-- `docs/agent-runs/phase-05/gold-set/prepare-gold-labels.py`
-- `docs/agent-runs/phase-05/gold-set/promote-gold-labels.py`
-- `docs/agent-runs/phase-05/gold-set/review-sheet.tsv`
-- `docs/agent-runs/phase-05/gold-set/supplement-author-queue.py`
-- `docs/agent-runs/phase-05/phase-gate.md`
-- `docs/agent-runs/phase-05/raw/entity-resolution-212-tests.log`
-- `docs/agent-runs/phase-05/raw/er-eval-labelled.log`
-- `docs/agent-runs/phase-05/raw/er-eval.log`
-- `docs/agent-runs/phase-05/raw/er-run.log`
-- `docs/agent-runs/phase-05/raw/eval-metrics-diff.txt`
-- `docs/agent-runs/phase-05/raw/metrics.json`
-- `docs/agent-runs/phase-05/raw/run-manifest-input.json`
-- `docs/agent-runs/phase-05/raw/run-manifest.json`
-- `docs/agent-runs/phase-05/raw/sbt-check.log.gz`
-- `docs/agent-runs/phase-05/report.md`
-- `docs/agent-runs/phase-05/reports/README.md`
-- `docs/agent-runs/phase-05/review-queue/review-queue-supplement.jsonl`
-- `docs/agent-runs/phase-05/review-queue/review-queue.csv`
-- `docs/agent-runs/phase-05/review-queue/review-queue.jsonl`
-- `docs/agent-runs/phase-05/review-report.md`
-- `docs/agent-runs/phase-05/validation.txt`
-- `docs/agent-runs/phase-05/work-order.md`
-- `docs/agent-runs/phase-06/hand-off-from-phase-05.md`
 - `modules/entity-resolution/src/main/scala/dev/scholarchain/entityresolution/adjudication/AdjudicationCache.scala`
 - `modules/entity-resolution/src/main/scala/dev/scholarchain/entityresolution/adjudication/AdjudicationSchema.scala`
 - `modules/entity-resolution/src/main/scala/dev/scholarchain/entityresolution/adjudication/Adjudicator.scala`
@@ -120,6 +89,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`phase-gate.md`) accepts commit `5ad3e73788`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-05`, or the accepted commit):
+- `4f88b7d27a` phase-05 orchestrator: add index agent report, commit record and gate index
 - `7c399bb7d5` phase-05 evidence: record human gate commit hash
 - `5ad3e73788` phase-05: implement entity resolution with evaluated gold set
 
