@@ -1,0 +1,5 @@
+5ad3e737881c765619b9dfebd5d99ab5b6958158
+phase-05: implement entity resolution with evaluated gold set
+
+Accepted commit for Phase 05, as recorded in the human-signed `phase-gate.md` of this folder.
+Recorded 2026-11-22 by the orchestrator from `git rev-parse 5ad3e73` (committed 2026-10-31).
