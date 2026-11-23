@@ -13,6 +13,7 @@ WORK ORDER: `docs/agent-runs/phase-04/work-order.md`
 Evidence files under `docs/agent-runs/phase-04/` are not listed below; they are the phase's records.
 
 FILES CREATED:
+- `docs/hadoop/job-contracts.md`
 - `modules/hadoop/src/main/scala/dev/scholarchain/hadoop/blocking/BlockingKeys.scala`
 - `modules/hadoop/src/main/scala/dev/scholarchain/hadoop/cli/LocalPipelineMain.scala`
 - `modules/hadoop/src/main/scala/dev/scholarchain/hadoop/config/JobPaths.scala`
@@ -110,6 +111,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`phase-gate.md`) accepts commit `6506a7a661`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-04`, or the accepted commit):
+- `b7b9d216e8` phase-04 hadoop-engineer: document every MapReduce job contract; show the pair cap dropped no real pairs
 - `c7247dd862` phase-04 orchestrator: add index agent report, commit record and gate index
 - `b6229695fc` phase-04 evidence: record human gate commit hash
 - `6506a7a661` phase-04: add Hadoop MapReduce ingestion pipeline, contracts, and tests

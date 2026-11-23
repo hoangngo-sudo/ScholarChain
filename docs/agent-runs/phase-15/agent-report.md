@@ -10,6 +10,12 @@ Notes on roles: the human ran every AWS-mutating step. `factory-engineer` covers
 WORK ORDER: the README Phase 15 work order as narrowed by supervisor ruling 1; see `prompt.md`.
 
 FILES CREATED:
+- `infra/terraform/autoscaling.tf`
+- `experiments/elasticity/manifest.json`
+- `experiments/elasticity/load_test.py`
+- `experiments/elasticity/collect_metrics.py`
+- `experiments/elasticity/summarize.py`
+- `experiments/elasticity/README.md`
 - `datasets/scripts/slice_dblp_dump.py`
 - `docs/assignment/README.md`
 - `infra/terraform/neptune_load.tf`

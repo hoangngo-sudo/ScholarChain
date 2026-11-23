@@ -146,6 +146,7 @@ FILES CREATED:
 - `modules/spark/src/main/scala/dev/scholarchain/spark/temporal/TemporalConfig.scala`
 - `modules/spark/src/main/scala/dev/scholarchain/spark/temporal/TemporalInvariants.scala`
 - `modules/spark/src/main/scala/dev/scholarchain/spark/temporal/TemporalSchemas.scala`
+- `modules/spark/src/main/scala/dev/scholarchain/spark/temporal/TemporalWindows.scala`
 - `modules/spark/src/test/resources/logback-test.xml`
 - `modules/spark/src/test/resources/phase-6-s1-wire/README.md`
 - `modules/spark/src/test/resources/phase-6-s1-wire/author-mention.jsonl`
@@ -172,6 +173,7 @@ FILES CREATED:
 - `modules/spark/src/test/scala/dev/scholarchain/spark/SemanticSpec.scala`
 - `modules/spark/src/test/scala/dev/scholarchain/spark/SparkSessionSmokeSpec.scala`
 - `modules/spark/src/test/scala/dev/scholarchain/spark/TemporalSpec.scala`
+- `modules/spark/src/test/scala/dev/scholarchain/spark/TemporalWindowsSpec.scala`
 - `modules/spark/src/test/scala/dev/scholarchain/spark/support/SparkTestSession.scala`
 - `tests/src/test/scala/dev/scholarchain/tests/phase06/ExportArtifactSpec.scala`
 
@@ -191,6 +193,7 @@ TEST RESULTS: as recorded in those records and accepted at the human gate. Accep
 
 VALIDATION RESULTS: the human gate (`human-gate.md`) accepts commit `137fd115da`; the same commit is in
 `commit.txt`. Commits counted for this phase (subject starts with `phase-06`, or the accepted commit):
+- `6885c8e4d1` phase-06 spark-engineer: take temporal windows from --temporal-windows and rerun every metric per window
 - `a47e2aee4e` phase-06 orchestrator: add index agent report and commit record
 - `137fd115da` feat(phase-06): temporal graph, Graph-RAG export, and run evidence
 - `971be0e950` phase-06 evidence: record human gate commit hash
