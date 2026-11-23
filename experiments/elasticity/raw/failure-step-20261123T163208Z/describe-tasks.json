@@ -1,0 +1,199 @@
+{
+    "tasks": [
+        {
+            "attachments": [
+                {
+                    "id": "4617c90b-4874-4f35-bf39-ad8cb2994808",
+                    "type": "ElasticNetworkInterface",
+                    "status": "DELETED",
+                    "details": [
+                        {
+                            "name": "subnetId",
+                            "value": "subnet-0e41b65996b5ac7c3"
+                        },
+                        {
+                            "name": "networkInterfaceId",
+                            "value": "eni-07996e5bed2be3cfd"
+                        },
+                        {
+                            "name": "macAddress",
+                            "value": "02:ff:f8:cc:68:4d"
+                        },
+                        {
+                            "name": "privateDnsName",
+                            "value": "ip-10-42-240-174.us-east-2.compute.internal"
+                        },
+                        {
+                            "name": "privateIPv4Address",
+                            "value": "10.42.240.174"
+                        }
+                    ]
+                }
+            ],
+            "attributes": [
+                {
+                    "name": "ecs.cpu-architecture",
+                    "value": "x86_64"
+                }
+            ],
+            "availabilityZone": "us-east-2a",
+            "clusterArn": "arn:aws:ecs:us-east-2:183691668206:cluster/scholarchain-dev-cluster",
+            "connectivity": "CONNECTED",
+            "connectivityAt": "2026-11-23T09:12:10.581000-06:00",
+            "containers": [
+                {
+                    "containerArn": "arn:aws:ecs:us-east-2:183691668206:container/scholarchain-dev-cluster/b9fc767b2c4a420da8dce7d3755abf39/b888b51f-44e3-47b4-9c54-bc0a2fbf1f56",
+                    "taskArn": "arn:aws:ecs:us-east-2:183691668206:task/scholarchain-dev-cluster/b9fc767b2c4a420da8dce7d3755abf39",
+                    "name": "scholarchain-runner",
+                    "image": "183691668206.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-runner:0229f9e",
+                    "imageDigest": "sha256:e43c5b9c5a37a222135928e999f48ff8175bf92573d1b6604d59355a77fa70f2",
+                    "runtimeId": "b9fc767b2c4a420da8dce7d3755abf39-4178129379",
+                    "lastStatus": "STOPPED",
+                    "exitCode": 143,
+                    "networkBindings": [],
+                    "networkInterfaces": [
+                        {
+                            "attachmentId": "4617c90b-4874-4f35-bf39-ad8cb2994808",
+                            "privateIpv4Address": "10.42.240.174"
+                        }
+                    ],
+                    "healthStatus": "UNKNOWN",
+                    "cpu": "0"
+                }
+            ],
+            "cpu": "1024",
+            "createdAt": "2026-11-23T09:12:07.198000-06:00",
+            "desiredStatus": "STOPPED",
+            "enableExecuteCommand": false,
+            "executionStoppedAt": "2026-11-23T10:32:20.244000-06:00",
+            "group": "service:scholarchain-dev-runner",
+            "healthStatus": "UNKNOWN",
+            "lastStatus": "STOPPED",
+            "launchType": "FARGATE",
+            "memory": "2048",
+            "overrides": {
+                "containerOverrides": [
+                    {
+                        "name": "scholarchain-runner"
+                    }
+                ],
+                "inferenceAcceleratorOverrides": []
+            },
+            "platformVersion": "1.4.0",
+            "platformFamily": "Linux",
+            "pullStartedAt": "2026-11-23T09:12:20.700000-06:00",
+            "pullStoppedAt": "2026-11-23T09:12:25.040000-06:00",
+            "startedAt": "2026-11-23T09:12:26.576000-06:00",
+            "startedBy": "ecs-svc/8808566438561516480",
+            "stopCode": "UserInitiated",
+            "stoppedAt": "2026-11-23T10:32:43.733000-06:00",
+            "stoppedReason": "Phase 15 failure step",
+            "stoppingAt": "2026-11-23T10:32:08.013000-06:00",
+            "tags": [],
+            "taskArn": "arn:aws:ecs:us-east-2:183691668206:task/scholarchain-dev-cluster/b9fc767b2c4a420da8dce7d3755abf39",
+            "taskDefinitionArn": "arn:aws:ecs:us-east-2:183691668206:task-definition/scholarchain-dev-runner:7",
+            "version": 6,
+            "ephemeralStorage": {
+                "sizeInGiB": 20
+            },
+            "fargateEphemeralStorage": {
+                "sizeInGiB": 20
+            }
+        },
+        {
+            "attachments": [
+                {
+                    "id": "c08d8969-10f5-4a45-8ff5-92d79def45ba",
+                    "type": "ElasticNetworkInterface",
+                    "status": "ATTACHED",
+                    "details": [
+                        {
+                            "name": "subnetId",
+                            "value": "subnet-0e41b65996b5ac7c3"
+                        },
+                        {
+                            "name": "networkInterfaceId",
+                            "value": "eni-06258dd18fc571524"
+                        },
+                        {
+                            "name": "macAddress",
+                            "value": "02:ff:ea:9e:de:f5"
+                        },
+                        {
+                            "name": "privateDnsName",
+                            "value": "ip-10-42-240-233.us-east-2.compute.internal"
+                        },
+                        {
+                            "name": "privateIPv4Address",
+                            "value": "10.42.240.233"
+                        }
+                    ]
+                }
+            ],
+            "attributes": [
+                {
+                    "name": "ecs.cpu-architecture",
+                    "value": "x86_64"
+                }
+            ],
+            "availabilityZone": "us-east-2a",
+            "clusterArn": "arn:aws:ecs:us-east-2:183691668206:cluster/scholarchain-dev-cluster",
+            "connectivity": "CONNECTED",
+            "connectivityAt": "2026-11-23T10:32:14.532000-06:00",
+            "containers": [
+                {
+                    "containerArn": "arn:aws:ecs:us-east-2:183691668206:container/scholarchain-dev-cluster/b61ccba7517b4e5fa0da3b0946bbf06e/2fa86930-ee46-404d-9d57-90258db161df",
+                    "taskArn": "arn:aws:ecs:us-east-2:183691668206:task/scholarchain-dev-cluster/b61ccba7517b4e5fa0da3b0946bbf06e",
+                    "name": "scholarchain-runner",
+                    "image": "183691668206.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-runner:0229f9e",
+                    "imageDigest": "sha256:e43c5b9c5a37a222135928e999f48ff8175bf92573d1b6604d59355a77fa70f2",
+                    "runtimeId": "b61ccba7517b4e5fa0da3b0946bbf06e-4178129379",
+                    "lastStatus": "RUNNING",
+                    "networkBindings": [],
+                    "networkInterfaces": [
+                        {
+                            "attachmentId": "c08d8969-10f5-4a45-8ff5-92d79def45ba",
+                            "privateIpv4Address": "10.42.240.233"
+                        }
+                    ],
+                    "healthStatus": "UNKNOWN",
+                    "cpu": "0"
+                }
+            ],
+            "cpu": "1024",
+            "createdAt": "2026-11-23T10:32:09.333000-06:00",
+            "desiredStatus": "RUNNING",
+            "enableExecuteCommand": false,
+            "group": "service:scholarchain-dev-runner",
+            "healthStatus": "UNKNOWN",
+            "lastStatus": "RUNNING",
+            "launchType": "FARGATE",
+            "memory": "2048",
+            "overrides": {
+                "containerOverrides": [
+                    {
+                        "name": "scholarchain-runner"
+                    }
+                ],
+                "inferenceAcceleratorOverrides": []
+            },
+            "platformVersion": "1.4.0",
+            "platformFamily": "Linux",
+            "pullStartedAt": "2026-11-23T10:32:23.967000-06:00",
+            "pullStoppedAt": "2026-11-23T10:32:28.323000-06:00",
+            "startedAt": "2026-11-23T10:32:29.725000-06:00",
+            "startedBy": "ecs-svc/8808566438561516480",
+            "tags": [],
+            "taskArn": "arn:aws:ecs:us-east-2:183691668206:task/scholarchain-dev-cluster/b61ccba7517b4e5fa0da3b0946bbf06e",
+            "taskDefinitionArn": "arn:aws:ecs:us-east-2:183691668206:task-definition/scholarchain-dev-runner:7",
+            "version": 3,
+            "ephemeralStorage": {
+                "sizeInGiB": 20
+            },
+            "fargateEphemeralStorage": {
+                "sizeInGiB": 20
+            }
+        }
+    ],
+    "failures": []
+}
