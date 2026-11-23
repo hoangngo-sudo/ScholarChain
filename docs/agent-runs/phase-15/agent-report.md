@@ -1,6 +1,6 @@
 # Phase 15 agent report
 
-STATUS: BLOCKED-ON
+STATUS: COMPLETE
 
 OWNER: experiment-engineer, storage-engineer, rag-engineer, service-engineer, infra-engineer, spark-engineer, build-engineer, factory-engineer
 
@@ -10,6 +10,11 @@ Notes on roles: the human ran every AWS-mutating step. `factory-engineer` covers
 WORK ORDER: the README Phase 15 work order as narrowed by supervisor ruling 1; see `prompt.md`.
 
 FILES CREATED:
+- `experiments/elasticity/manifest-02.json`
+- `experiments/elasticity/manifest-03.json`
+- `experiments/elasticity/manifest-04.json`
+- `experiments/elasticity/probe_routes.py`
+- `experiments/elasticity/derived/`
 - `infra/terraform/autoscaling.tf`
 - `experiments/elasticity/manifest.json`
 - `experiments/elasticity/load_test.py`
@@ -92,23 +97,25 @@ TEST RESULTS:
 - Vectors: run `-005` wrote 3,074 vectors for 2,934 researchers; 87 empty provisional profiles rejected.
 - Smoke test on the live service after ingestion: 8/8 PASS.
 
-VALIDATION RESULTS: (README Phase 15 gate)
-- Raw experiment data preserved, failures reported: met for the pipeline, Neptune and vector runs.
-- Costs and limits stated: partly (`scale-comparison.md`); the ruling-2 cost record is still to write.
-- At least one scale-out and one scale-in event, with synchronized metrics: **not met**. No autoscaling
-  policy exists yet and no load test has run.
+VALIDATION RESULTS: (README Phase 15 gate; per line in `elasticity-gate.md`)
+- At least one scale-out and one scale-in: met in elasticity run 04 (1→2→3, then 3→2→1, all successful).
+- Synchronized timestamps: met (UTC throughout, CloudWatch converted, clock offset recorded per run).
+- Raw data preserved: met (four runs and the failure step under `experiments/elasticity/raw/`).
+- Costs and limits stated: met with two open checks (`cost-record.md`: about $6.04 in total; Neptune not
+  shown in the AWS breakdown; credits not stated).
+- Failures reported: met (runs 01-03, the graph-route incident, the 50k entity-resolution failure, failed
+  ingestion runs).
 
 ASSUMPTIONS: the local runner stands in for EMR (Phase 13 deviation D-1); OpenRouter serves the same
 `voyage-4-lite` model, so its vectors are interchangeable with direct Voyage vectors.
 
-RISKS: whether OpenRouter forwards `input_type` is not verified; the 50k size could not be completed
+RISKS: every REST graph route returns 502 on Neptune (open incident `docs/incidents/2026-11-23-graph-routes-502.md`); CPU is a weak scaling signal for this service, so the experiment needed a 5 % target (`elasticity-gate.md`); whether OpenRouter forwards `input_type` is not verified; the 50k size could not be completed
 locally; author-name identity splits (210 of 2,697 names) affect answers.
 
-MANUAL ACTION REQUIRED: approve and apply ECS target-tracking autoscaling and its permissions; run the
-load and failure experiments; read the billing figures for the cost record.
+MANUAL ACTION REQUIRED: the human signs `human-gate.md`; optionally checks the two open cost points (Bills page).
 
-BLOCKED-ON OWNER: human (autoscaling apply and permission-set change), experiment-engineer (load test).
+BLOCKED-ON OWNER: none
 
-BLOCKED-ON EVIDENCE: a scale-out and a scale-in event with synchronized CloudWatch metrics.
+BLOCKED-ON EVIDENCE: none
 
-NEXT GATE: Phase 15 human gate, after the elasticity experiment.
+NEXT GATE: Phase 15 human gate (`human-gate.md`).
