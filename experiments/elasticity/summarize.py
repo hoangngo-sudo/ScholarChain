@@ -87,9 +87,12 @@ def main():
     by_stage = collections.defaultdict(list)
     errors = collections.Counter()
     ok_by_stage = collections.Counter()
+    # A request kind may declare the status it expects (run 03's light request is a 404 by design).
+    expected = {k: str(v.get("expect_status", 200))
+                for k, v in run["manifest"]["workload"].get("requests", {}).items()}
     for r in reqs:
         by_stage[(r["stage"], r["kind"])].append(int(r["latency_ms"]))
-        if r["http_status"] == "200":
+        if r["http_status"] == expected.get(r["kind"], "200"):
             ok_by_stage[(r["stage"], r["kind"])] += 1
         else:
             errors[(r["stage"], r["kind"], r["http_status"] or r["error"])] += 1
@@ -105,7 +108,7 @@ def main():
                  json.dumps(run.get("clock_offset_before", "not measured")),
                  json.dumps(run.get("clock_offset_after", "not measured"))),
              "", "## Stages", "",
-             "| Stage | Kind | Clients | UTC start | UTC end | Requests | 200 | p50 ms | p95 ms | p99 ms |",
+             "| Stage | Kind | Clients | UTC start | UTC end | Requests | Expected status | p50 ms | p95 ms | p99 ms |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for s in run["stages"]:
         mix = s.get("mix") or ({"query": s["clients"]} if s["clients"] else {})
@@ -114,7 +117,7 @@ def main():
             lines.append("| %s | %s | %s | %s | %s | %d | %d | %s | %s | %s |" % (
                 s["name"], kind or "idle", mix.get(kind, 0), s["utc_start"], s["utc_end"], len(lat),
                 ok_by_stage.get((s["name"], kind), 0), pct(lat, 50), pct(lat, 95), pct(lat, 99)))
-    lines += ["", "## Non-200 responses", ""]
+    lines += ["", "## Unexpected responses (not the kind's expected status)", ""]
     lines += ["- %s / %s: %s × %d" % (st, kd, code, n) for (st, kd, code), n in sorted(errors.items())] or ["- none"]
     lines += ["", "## Scaling activities (Application Auto Scaling)", ""]
     for act in sorted(acts, key=lambda x: str(x.get("StartTime"))):
