@@ -100,7 +100,18 @@ Deleting the affected log streams is a destructive action and needs the human's 
 `ev-16f7785fafe85a49`, async job `job-b0d9c8a9ffa74a6e857e`. Raw output in
 `phase-15/vector-ingestion.md`. This closes the earlier open item (the previous 8/8 was on `:4`).
 
+### Token log stream deleted (human, 2026-11-23), as decided at the Phase 14 gate
+
+- Before: of the six oldest runner streams, only `runner/scholarchain-runner/e631af6c8c4e4b149b69880b4bd74e85`
+  (task definition `:4`, image `9993288`) held request-signing lines: **224** `x-amz-security-token` events.
+  The `:3` and older streams held 0. Counts by the agent with `filter-log-events`, values never printed.
+- The deletion with the `ScholarChainDeploy` role was refused (`AccessDeniedException … not authorized to
+  perform: logs:DeleteLogStream`): the deploy role is intentionally not allowed to delete logs. The human
+  deleted the stream with the full-access account login.
+- After (agent, 2026-11-23T19:16Z): the stream no longer exists, and **0** `x-amz-security-token` events
+  remain anywhere in `scholarchain-dev-ecs_runner`. The tokens were temporary task-role credentials that had
+  long expired.
+
 ### Still open
 
-- **Human decision:** delete the `:4` and `:3` task log streams that hold signing data. The log group's
-  14-day retention removes them anyway by about 2026-12-05.
+- none for this phase. (The token log stream was deleted on 2026-11-23, above.)
