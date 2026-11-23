@@ -76,12 +76,20 @@ object SparkAnalyticsMain {
       decisionsDirectory: String,
       outputRoot: String,
       runId: String,
-      window: GraphWindow
-  )
+      window: GraphWindow,
+      temporalWindowSpec: String = dev.scholarchain.spark.temporal.TemporalWindows.Default,
+      perWindowAnalytics: Boolean = false
+  ) {
+
+    /** The analysis windows `--temporal-windows` names, resolved against [[window]]. */
+    def temporalWindows: Either[String, Vector[GraphWindow]] =
+      dev.scholarchain.spark.temporal.TemporalWindows.resolve(temporalWindowSpec, window)
+  }
 
   private val Usage: String =
     "usage: SparkAnalyticsMain --export <dir> --decisions <dir> --out <dir> " +
-      "--run-id <id> --start-year <yyyy> --end-year <yyyy>"
+      "--run-id <id> --start-year <yyyy> --end-year <yyyy> " +
+      "[--temporal-windows halves|yearly|every:N|Y1-Y2,Y3-Y4] [--per-window-analytics true|false]"
 
   /** The collector's output, assigned inside [[run]] before the caches are released.
     *
@@ -111,14 +119,39 @@ object SparkAnalyticsMain {
       case Right(valid) => valid
       case Left(problem) => sys.error(problem + "\n" + Usage)
     }
-    Args(
+    val perWindow = pairs.getOrElse("per-window-analytics", "false") match {
+      case "true" => true
+      case "false" => false
+      case other =>
+        sys.error("--per-window-analytics must be true or false, found '" + other + "'\n" + Usage)
+    }
+    val args = Args(
       exportDirectory = required("export"),
       decisionsDirectory = required("decisions"),
       outputRoot = required("out"),
       runId = required("run-id"),
-      window = window
+      window = window,
+      temporalWindowSpec = pairs
+        .getOrElse("temporal-windows", dev.scholarchain.spark.temporal.TemporalWindows.Default),
+      perWindowAnalytics = perWindow
     )
+    // Refuse a bad window spec before any Spark work starts.
+    args.temporalWindows.left.foreach(problem => sys.error(problem + "\n" + Usage))
+    args
   }
+
+  /** The arguments of the full analytics rerun for one temporal window: the same inputs, the window
+    * as the run window, and an output root and run id qualified by the window label so no window
+    * overwrites another or the whole-range run.
+    */
+  def windowArgs(args: Args, window: GraphWindow): Args =
+    args.copy(
+      outputRoot = args.outputRoot + "/windows/" + window.label,
+      runId = args.runId + "-" + window.label,
+      window = window,
+      temporalWindowSpec = dev.scholarchain.spark.temporal.TemporalWindows.Default,
+      perWindowAnalytics = false
+    )
 
   /** Run every stage, returning the stage records in execution order. */
   def run(session: SparkSession, args: Args): Vector[StageRecord] = {
@@ -428,6 +461,19 @@ object SparkAnalyticsMain {
       val report = renderReport(args, records)
       val path = writeReport(args, report)
       println("RUN STATUS=OK runId=" + args.runId + " report=" + path)
+      // Every metric per period: rerun all stages once per temporal window (SPARK-09). Each window
+      // is its own graph, built from that window's edges, not a slice of the whole-range metrics.
+      if (args.perWindowAnalytics) {
+        val windows = args.temporalWindows.fold(problem => sys.error(problem), identity)
+        windows.foreach { window =>
+          val perWindow = windowArgs(args, window)
+          val windowRecords = run(session, perWindow)
+          val windowPath = writeReport(perWindow, renderReport(perWindow, windowRecords))
+          println(
+            "WINDOW " + window.label + " STATUS=OK runId=" + perWindow.runId + " report=" + windowPath
+          )
+        }
+      }
     } catch {
       case error: Throwable =>
         failure = Some(error)

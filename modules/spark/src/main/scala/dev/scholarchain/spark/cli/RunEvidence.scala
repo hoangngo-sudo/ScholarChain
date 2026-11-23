@@ -364,21 +364,21 @@ private[spark] object RunEvidence {
       graph: CoauthorshipGraph,
       args: SparkAnalyticsMain.Args
   ): TemporalFacts = {
-    // Two decade windows inside the run's own bounds. They are configuration, computed from
-    // `startYear`, never literals at a call site.
-    val span = args.window.endYear - args.window.startYear
-    val half = args.window.startYear + (span / 2)
-    val windows = Vector(
-      GraphWindowWindow(args.window.startYear, half),
-      GraphWindowWindow(half + 1, args.window.endYear)
-    ).filter(window => window.startYear <= window.endYear)
+    // The windows come from the `--temporal-windows` job argument (default `halves`), resolved
+    // against the run's own bounds by `TemporalWindows`; no year is a literal here.
+    val windows = args.temporalWindows match {
+      case Right(resolved) => resolved
+      case Left(problem) =>
+        return TemporalFacts(Vector.empty, Vector.empty, "FAILED", problem)
+    }
 
     if (windows.size < 2) {
       return TemporalFacts(
         Vector.empty,
         Vector.empty,
         "SKIPPED",
-        "the run window is too short to split into two non-overlapping windows"
+        "--temporal-windows " + args.temporalWindowSpec + " gives fewer than two windows, so there " +
+          "is no delta to measure"
       )
     }
 
@@ -423,7 +423,8 @@ private[spark] object RunEvidence {
         windowRows,
         deltaRows,
         status,
-        "two windows over this graph, resolved-only scope"
+        windows.size.toString + " windows (--temporal-windows " + args.temporalWindowSpec +
+          ") over this graph, resolved-only scope"
       )
     } catch {
       case error: Throwable =>
@@ -435,10 +436,6 @@ private[spark] object RunEvidence {
         )
     }
   }
-
-  /** A local alias so the temporal helper reads without an import cycle. */
-  private def GraphWindowWindow(start: Int, end: Int) =
-    dev.scholarchain.spark.model.GraphWindow(start, end)
 
   /** Integrity passes that ran inside this process, and any violation they reported. */
   private def integrityFacts(

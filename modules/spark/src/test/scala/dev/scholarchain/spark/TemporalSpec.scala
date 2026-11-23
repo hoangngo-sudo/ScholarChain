@@ -300,6 +300,40 @@ class TemporalSpec extends SparkSuite {
     result.release()
   }
 
+  test("windows taken from the every:5 argument are each recomputed from their own edges") {
+    val graph = syntheticGraph()
+    val windows = dev.scholarchain.spark.temporal.TemporalWindows
+      .resolve("every:5", GraphWindow(1995, 2014))
+      .fold(problem => fail(problem), identity)
+    assertEquals(
+      windows,
+      Vector(
+        GraphWindow(1995, 1999),
+        GraphWindow(2000, 2004),
+        GraphWindow(2005, 2009),
+        GraphWindow(2010, 2014)
+      )
+    )
+    val result = TemporalBuilder.build(session, graph, cfg(windows), IdentityScope.ResolvedOnly)
+    val rows = result.windowMetrics.take(8).toVector
+    def counts(i: Int) =
+      (
+        rows(i).getLong(rows(i).fieldIndex("nodeCount")),
+        rows(i).getLong(rows(i).fieldIndex("edgeCount"))
+      )
+
+    // Hand-checked against the five synthetic edges:
+    // [1995,1999]: x-y only.                       2 nodes, 1 edge.
+    // [2000,2004]: a-b (2001-03), b-c (2004-08).   3 nodes, 2 edges.
+    // [2005,2009]: b-c, c-d (2006-09).             3 nodes, 2 edges.
+    // [2010,2014]: p-q (2011-13).                  2 nodes, 1 edge.
+    assertEquals((0 until 4).map(counts).toVector, Vector((2L, 1L), (3L, 2L), (3L, 2L), (2L, 1L)))
+    assertEqualsDouble(rows(1).getDouble(rows(1).fieldIndex("meanDegree")), 4.0 / 3.0, 1e-9)
+    assertEquals(rows(1).getLong(rows(1).fieldIndex("maxDegree")), 2L)
+    assertEquals(result.windowDeltas.take(8).length, 3, "one delta per adjacent window pair")
+    result.release()
+  }
+
   test("a window whose earlier mean is zero reports no relative delta") {
     // [1990,1994] contains no edge, so its mean degree is null; [1995,1999] contains e4. The delta
     // from an undefined mean must have a null relative change, not a zero and not an infinity.
