@@ -48,13 +48,22 @@ def main():
     acts = json.load(open(os.path.join(run_dir, "scaling-activities.json"))).get("ScalingActivities", [])
     alarms = json.load(open(os.path.join(run_dir, "alarms.json")))
 
-    per = collections.defaultdict(lambda: {"lat": [], "err": 0, "n": 0, "ips": 0})
+    # Run 01 has no `kind` column: every request was a query.
+    for r in reqs:
+        r.setdefault("kind", "query")
+        if not r["kind"]:
+            r["kind"] = "query"
+    per = collections.defaultdict(lambda: {"lat": [], "err": 0, "n": 0, "ips": 0, "q": [], "qerr": 0})
     for r in reqs:
         b = per[minute(r["utc_start"])]
         b["n"] += 1
         b["lat"].append(int(r["latency_ms"]))
         if r["http_status"] != "200":
             b["err"] += 1
+        if r["kind"] == "query":
+            b["q"].append(int(r["latency_ms"]))
+            if r["http_status"] != "200":
+                b["qerr"] += 1
     for row in ips:
         b = per[minute(row["utc"])]
         b["ips"] = max(b["ips"], int(row["task_count"]))
@@ -65,33 +74,48 @@ def main():
 
     with open(os.path.join(out, "per-minute.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["utc_minute", "requests", "errors", "p50_ms", "p95_ms", "p99_ms", "task_ips_seen",
-                    "cpu_avg_pct", "cpu_max_pct", "mem_avg_pct"])
+        w.writerow(["utc_minute", "requests", "errors", "p50_ms", "p95_ms", "p99_ms", "query_requests",
+                    "query_errors", "query_p50_ms", "query_p95_ms", "task_ips_seen", "cpu_avg_pct",
+                    "cpu_max_pct", "mem_avg_pct"])
         for k in keys:
-            b = per.get(k, {"lat": [], "err": 0, "n": 0, "ips": ""})
+            b = per.get(k, {"lat": [], "err": 0, "n": 0, "ips": "", "q": [], "qerr": 0})
             fmt = lambda sid: ("%.1f" % series[sid][k]) if sid in series and k in series[sid] else ""
             w.writerow([k, b["n"], b["err"], pct(b["lat"], 50), pct(b["lat"], 95), pct(b["lat"], 99),
+                        len(b["q"]), b["qerr"], pct(b["q"], 50), pct(b["q"], 95),
                         b["ips"], fmt("cpuaverage"), fmt("cpumaximum"), fmt("memaverage")])
 
     by_stage = collections.defaultdict(list)
     errors = collections.Counter()
+    ok_by_stage = collections.Counter()
     for r in reqs:
-        by_stage[r["stage"]].append(int(r["latency_ms"]))
-        if r["http_status"] != "200":
-            errors[(r["stage"], r["http_status"] or r["error"])] += 1
+        by_stage[(r["stage"], r["kind"])].append(int(r["latency_ms"]))
+        if r["http_status"] == "200":
+            ok_by_stage[(r["stage"], r["kind"])] += 1
+        else:
+            errors[(r["stage"], r["kind"], r["http_status"] or r["error"])] += 1
+    caps = run["manifest"]["workload"].get("max_requests") or {
+        "query": run["manifest"]["workload"].get("max_total_requests")}
 
     lines = ["# Elasticity run %s" % name, "",
              "Derived by `experiments/elasticity/summarize.py` from `experiments/elasticity/raw/%s/`." % name, "",
              "- Commit: `%s`" % run["git_commit"], "- UTC: %s to %s" % (run["utc_start"], run["utc_end"]),
-             "- Requests sent: %d (cap %d)" % (run["requests_sent"], run["manifest"]["workload"]["max_total_requests"]),
-             "", "## Stages", "", "| Stage | Clients | UTC start | UTC end | Requests | p50 ms | p95 ms | p99 ms |",
-             "|---|---|---|---|---|---|---|---|"]
+             "- Requests sent: %s (caps %s)" % (json.dumps(run.get("requests_sent_by_kind", run["requests_sent"])),
+                                                  json.dumps(caps)),
+             "- Clock offset, AWS minus this host (s): before %s, after %s" % (
+                 json.dumps(run.get("clock_offset_before", "not measured")),
+                 json.dumps(run.get("clock_offset_after", "not measured"))),
+             "", "## Stages", "",
+             "| Stage | Kind | Clients | UTC start | UTC end | Requests | 200 | p50 ms | p95 ms | p99 ms |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for s in run["stages"]:
-        lat = by_stage.get(s["name"], [])
-        lines.append("| %s | %d | %s | %s | %d | %s | %s | %s |" % (
-            s["name"], s["clients"], s["utc_start"], s["utc_end"], len(lat), pct(lat, 50), pct(lat, 95), pct(lat, 99)))
+        mix = s.get("mix") or ({"query": s["clients"]} if s["clients"] else {})
+        for kind in sorted(mix) or [""]:
+            lat = by_stage.get((s["name"], kind), [])
+            lines.append("| %s | %s | %s | %s | %s | %d | %d | %s | %s | %s |" % (
+                s["name"], kind or "idle", mix.get(kind, 0), s["utc_start"], s["utc_end"], len(lat),
+                ok_by_stage.get((s["name"], kind), 0), pct(lat, 50), pct(lat, 95), pct(lat, 99)))
     lines += ["", "## Non-200 responses", ""]
-    lines += ["- %s: %s × %d" % (st, code, n) for (st, code), n in sorted(errors.items())] or ["- none"]
+    lines += ["- %s / %s: %s × %d" % (st, kd, code, n) for (st, kd, code), n in sorted(errors.items())] or ["- none"]
     lines += ["", "## Scaling activities (Application Auto Scaling)", ""]
     for act in sorted(acts, key=lambda x: str(x.get("StartTime"))):
         lines.append("- %s → %s: %s (%s)" % (act.get("StartTime"), act.get("EndTime"), act.get("Description"),

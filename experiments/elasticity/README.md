@@ -93,6 +93,33 @@ python3 -I experiments/elasticity/summarize.py --run experiments/elasticity/raw/
 Plan and apply again with `runner_autoscaling_enabled=false` and `runner_rate_limit_per_minute=60`
 (the same targets). This removes the target and policy and restores the default rate limit.
 
+## Run 02: mixed load, 10 % CPU target (`manifest-02.json`)
+
+Run 01 scaled nothing: the query path waits on Neptune, S3 Vectors and DeepSeek, and its circuit
+breaker opened before CPU rose (`derived/phase15-elasticity-ecs-cpu-01-20261123T024723Z/findings.md`).
+Run 02 keeps CPU target tracking but loads the CPU with graph reads (`GET /v1/graph/nodes/<id>`, a
+Neptune read with no LLM call) while 2 clients keep sending real queries, so query latency is measured
+before, during and after scaling.
+
+1. Plan and apply as in step 2, with `-var 'runner_autoscaling_cpu_target=10'` and
+   `-var 'runner_rate_limit_per_minute=10000'` instead of the run-01 values. Expected plan: the policy
+   updated in place, the task definition replaced (new rate limit), the service updated.
+2. `python3 -I experiments/elasticity/load_test.py --manifest experiments/elasticity/manifest-02.json`
+   (about 40 minutes: 3 min baseline, 12 min load, 5 min cooldown, 20 min idle).
+3. Agent: `collect_metrics.py` and `summarize.py` on the new raw folder.
+
+### Failure step (Experiment F at reduced scale)
+
+After run 02, with the service back at 1 task, the human stops that task:
+
+```bash
+aws ecs list-tasks --profile scholarchain-deploy --region us-east-2 --cluster scholarchain-dev-cluster --service-name scholarchain-dev-runner --query 'taskArns[0]' --output text
+aws ecs stop-task --profile scholarchain-deploy --region us-east-2 --cluster scholarchain-dev-cluster --task <task ARN from above> --reason "Phase 15 failure step"
+```
+
+The agent records the service events, the replacement task, the time until `/readyz` is 200 again,
+and the result in `experiments/elasticity/derived/failure-step-<UTC>.md`.
+
 ## Limits stated up front
 
 - One service, at most 3 tasks of 1 vCPU / 2 GiB; one load-generating host (WSL2), so client-side
