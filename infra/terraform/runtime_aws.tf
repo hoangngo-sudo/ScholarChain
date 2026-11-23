@@ -89,6 +89,9 @@ locals {
     { name = "SCHOLARCHAIN_EMBEDDING_MODEL_ID", value = "voyage-4-lite" },
     { name = "SCHOLARCHAIN_SYNTHESIS_MODEL_ID", value = var.runtime_synthesis_model_id },
     { name = "SCHOLARCHAIN_VERIFICATION_MODEL_ID", value = var.runtime_synthesis_model_id },
+    # Per-task request limit (ServiceConfig, default 60). Raised only for the Phase 15
+    # elasticity experiment (autoscaling.tf), so load reaches the CPU instead of 429s.
+    { name = "SCHOLARCHAIN_RATE_LIMIT_PER_MINUTE", value = tostring(var.runner_rate_limit_per_minute) },
   ]
 
   runtime_secrets = [
