@@ -22,8 +22,8 @@ import dev.scholarchain.storage.s3vectors.S3VectorsSdkRuntime
   */
 trait AwsClientFactory {
 
-  /** A `neptunedata` client for `region`. */
-  def neptune(region: String): NeptunedataClient
+  /** A `neptunedata` client for `region`, addressed to the cluster `endpoint` and `port`. */
+  def neptune(region: String, endpoint: String, port: Int): NeptunedataClient
 
   /** An `s3vectors` client for `region`. */
   def s3Vectors(region: String): S3VectorsClient
@@ -39,7 +39,8 @@ object AwsClientFactory {
 
   /** The production factory, delegating to the storage module's client builders. */
   val live: AwsClientFactory = new AwsClientFactory {
-    def neptune(region: String): NeptunedataClient = NeptuneSdkRuntime.buildClient(region)
+    def neptune(region: String, endpoint: String, port: Int): NeptunedataClient =
+      NeptuneSdkRuntime.buildClient(region, endpoint, port)
     def s3Vectors(region: String): S3VectorsClient = S3VectorsSdkRuntime.buildClient(region)
     def s3(region: String): S3Client = S3BlobStore.buildClient(region)
     def dynamo(region: String): DynamoDbClient =

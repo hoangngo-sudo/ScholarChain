@@ -267,8 +267,29 @@ object NeptuneSdkRuntime {
     * Only a gated or deployed path calls this. The region comes from configuration; no region is
     * hardcoded and no credential is read here.
     */
-  def buildClient(region: String): NeptunedataClient =
-    NeptunedataClient.builder().region(Region.of(region)).build()
+  def buildClient(region: String, endpoint: String, port: Int): NeptunedataClient =
+    NeptunedataClient
+      .builder()
+      .region(Region.of(region))
+      .endpointOverride(endpointUri(endpoint, port))
+      .build()
+
+  /** The cluster's own HTTPS endpoint. `neptunedata` has no usable regional default: a Neptune
+    * cluster is reached only at its cluster endpoint and port, so a client built without an
+    * override resolves a host that does not exist (`UnknownHostException`, found in the Phase 16
+    * live evaluation, `experiments/evaluation/raw/phase16-eval-001/`). A blank endpoint or a port
+    * outside 1..65535 is refused here rather than sent.
+    */
+  def endpointUri(endpoint: String, port: Int): java.net.URI = {
+    val host = Option(endpoint).map(_.trim).getOrElse("")
+    require(host.nonEmpty, "a Neptune cluster endpoint is required")
+    require(
+      !host.contains("://") && !host.contains("/"),
+      "the Neptune endpoint must be a host name"
+    )
+    require(port >= 1 && port <= 65535, "the Neptune port must be between 1 and 65535")
+    java.net.URI.create("https://" + host + ":" + port.toString)
+  }
 }
 
 /** Renders openCypher parameters as the JSON object the `parameters` field expects.

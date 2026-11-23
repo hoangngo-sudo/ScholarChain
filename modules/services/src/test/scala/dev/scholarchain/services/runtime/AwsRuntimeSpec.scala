@@ -23,6 +23,18 @@ class AwsRuntimeSpec extends munit.FunSuite {
 
   private val appConfig = AwsFixture.appConfig
 
+  test("the Neptune client is addressed to the configured cluster endpoint and port") {
+    // Phase 16 live evaluation: a client built from the region alone resolved a host that does not
+    // exist (UnknownHostException on every graph read). The endpoint must reach the factory.
+    val clients = new RecordingAwsClients
+    composed(clients, new RecordingTransport, AwsFixture.ports, Some(AwsFixture.policy))
+    assertEquals(
+      clients.neptuneEndpointSeen,
+      Some((appConfig.neptune.endpoint, appConfig.neptune.port))
+    )
+    assertEquals(appConfig.neptune.endpoint, "neptune-fixture.example.invalid")
+  }
+
   test("a complete binding set composes the production root without issuing a request") {
     val clients = new RecordingAwsClients
     val transport = new RecordingTransport
@@ -520,7 +532,7 @@ class AwsRuntimeSpec extends munit.FunSuite {
 
   test("a client factory failure becomes a typed, redacted error instead of an exception") {
     val clients = new AwsClientFactory {
-      def neptune(region: String): NeptunedataClient =
+      def neptune(region: String, endpoint: String, port: Int): NeptunedataClient =
         throw new IllegalArgumentException(
           "arn:aws:iam::000000000000:role/leaked-credential"
         )

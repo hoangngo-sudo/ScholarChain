@@ -119,6 +119,9 @@ object AwsFixture {
 final class RecordingAwsClients extends AwsClientFactory {
 
   val neptuneFactoryCalls = new AtomicInteger(0)
+
+  /** The cluster endpoint and port the last `neptune` call received. */
+  @volatile var neptuneEndpointSeen: Option[(String, Int)] = None
   val s3VectorsFactoryCalls = new AtomicInteger(0)
   val s3FactoryCalls = new AtomicInteger(0)
   val dynamoFactoryCalls = new AtomicInteger(0)
@@ -146,8 +149,9 @@ final class RecordingAwsClients extends AwsClientFactory {
   private val dynamoClient =
     RecordingAwsClients.recording(classOf[DynamoDbClient], "DynamoDbClient", dynamoCalls, sdkCalls)
 
-  def neptune(region: String): NeptunedataClient = {
+  def neptune(region: String, endpoint: String, port: Int): NeptunedataClient = {
     neptuneFactoryCalls.incrementAndGet()
+    neptuneEndpointSeen = Some((endpoint, port))
     neptuneClient
   }
 

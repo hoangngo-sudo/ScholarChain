@@ -239,4 +239,31 @@ class NeptuneSdkRuntimeSpec extends munit.FunSuite {
     assert(result.left.exists(_.isInstanceOf[StorageError.InvalidConfiguration]))
     assertEquals(calls.calls.size, 0)
   }
+
+  test("the built client is addressed to the cluster endpoint, not a regional default") {
+    // Phase 16: `NeptunedataClient.builder().region(...)` alone targets a host that does not exist
+    // for a private cluster, so every graph read failed with UnknownHostException.
+    val client = NeptuneSdkRuntime.buildClient(
+      "us-east-2",
+      "example.cluster-abc123.us-east-2.neptune.amazonaws.com",
+      8182
+    )
+    try {
+      val seen = client.serviceClientConfiguration().endpointOverride()
+      assert(seen.isPresent, "the client must carry an endpoint override")
+      assertEquals(
+        seen.get.toString,
+        "https://example.cluster-abc123.us-east-2.neptune.amazonaws.com:8182"
+      )
+    } finally client.close()
+  }
+
+  test("an unusable endpoint or port is refused before any client exists") {
+    intercept[IllegalArgumentException](NeptuneSdkRuntime.endpointUri(" ", 8182))
+    intercept[IllegalArgumentException](NeptuneSdkRuntime.endpointUri("https://host", 8182))
+    intercept[IllegalArgumentException](NeptuneSdkRuntime.endpointUri("host/path", 8182))
+    intercept[IllegalArgumentException](NeptuneSdkRuntime.endpointUri("host", 0))
+    intercept[IllegalArgumentException](NeptuneSdkRuntime.endpointUri("host", 70000))
+    assertEquals(NeptuneSdkRuntime.endpointUri(" host ", 8182).toString, "https://host:8182")
+  }
 }

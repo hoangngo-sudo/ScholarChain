@@ -286,7 +286,9 @@ object AwsRuntime {
     val region = appConfig.application.region
     val catalogue = DatasetCatalogueWiring.notRecorded(appConfig)
     val constructed = for {
-      neptuneClient <- construct("the Neptune client")(clients.neptune(region))
+      neptuneClient <- construct("the Neptune client")(
+        clients.neptune(region, appConfig.neptune.endpoint, appConfig.neptune.port)
+      )
       vectorsClient <- construct("the S3 Vectors client")(clients.s3Vectors(region))
       s3Client <- construct("the S3 client")(clients.s3(region))
       dynamoClient <- construct("the DynamoDB client")(clients.dynamo(region))
