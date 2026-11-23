@@ -9,14 +9,14 @@ Derived by `experiments/elasticity/summarize.py` from `experiments/elasticity/ra
 
 ## Stages
 
-| Stage | Kind | Clients | UTC start | UTC end | Requests | 200 | p50 ms | p95 ms | p99 ms |
+| Stage | Kind | Clients | UTC start | UTC end | Requests | Expected status | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|---|---|---|---|---|---|
 | baseline | query | 1 | 2026-11-23T02:47:23.473Z | 2026-11-23T02:49:24.233Z | 31 | 30 | 4705 | 7249 | 10787 |
 | ramp | query | 10 | 2026-11-23T02:49:24.233Z | 2026-11-23T02:54:31.063Z | 2584 | 180 | 35 | 9037 | 12368 |
 | peak | query | 25 | 2026-11-23T02:54:31.063Z | 2026-11-23T03:04:31.066Z | 3385 | 0 | 56 | 75 | 1112 |
 | cooldown | idle | 0 | 2026-11-23T03:04:31.066Z | 2026-11-23T03:29:33.090Z | 0 | 0 |  |  |  |
 
-## Non-200 responses
+## Unexpected responses (not the kind's expected status)
 
 - baseline / query: 504 × 1
 - peak / query: 503 × 3385
