@@ -1,9 +1,12 @@
+85df17cb8b469527022983ec3ae9b2080f4bf33e phase-15 orchestrator: add the cost record and gate checklist; mark the Phase 15 report complete
+
+Accepted commit for Phase 15 (first line; named in human-gate.md). The commits below are the phase's earlier work.
+
 0dc8580042d03cb0ea688af0407d0515c4ce97b5 fix(phase-15): cut Spark lineage in split-component and k-core loops; exempt verbatim titles from the semantic vocabulary guard
 1ce6d4ae3c1c9c14e77734541e857567b1b58d29 feat(phase-15): cut deterministic DBLP slices and run the local pipeline at three sizes
 8bf69e0efbfbbd8f0efe804113c1ad14b1aee9d7 feat(phase-15): load the 10.5k graph into Neptune and run the service with SCHOLARCHAIN_RUNTIME=aws
 8c2fc3176e2703d127120905a8646417337f8914 feat(phase-15): ingest researcher-profile vectors through OpenRouter; batch embedding requests
 e4fb8f206f6c4dc18a5c1f632fd29456a4fcd704 phase-15 factory-engineer: commit the executable bit on hooks and scripts (fresh clones could not run the guard)
 
-Phase 15 commits so far, oldest first. Phase 15 is NOT yet accepted: its human gate waits for the
-elasticity experiment (agent-report.md, STATUS: BLOCKED-ON). The accepted commit will be added at that gate.
+Phase 15 commits so far, oldest first. The accepted commit is the first line of this file.
 Recorded 2026-11-22 from git rev-parse.
