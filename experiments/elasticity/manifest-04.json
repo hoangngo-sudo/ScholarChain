@@ -1,0 +1,117 @@
+{
+  "experiment": "phase15-elasticity-ecs-cpu-04",
+  "purpose": "Show at least one scale-out and one scale-in of the ECS runner under a mixed load: fast authenticated API requests that load the CPU, plus a steady trickle of real queries whose latency is measured before, during and after scaling (README Phase 15 gate; Experiment D at reduced scale, supervisor ruling 1).",
+  "owner": "experiment-engineer",
+  "follows": "phase15-elasticity-ecs-cpu-03 (no scaling: the per-task rate limiter caps one task at about 10-14 % CPU, alternating with 4.7-8.7 % as its one-minute window refills; see derived/phase15-elasticity-ecs-cpu-03-20261123T064645Z/findings.md). Runs 01-03 are kept unchanged.",
+  "region": "us-east-2",
+  "service": {
+    "cluster": "scholarchain-dev-cluster",
+    "service": "scholarchain-dev-runner",
+    "port": 8080,
+    "task_size": "1 vCPU / 2048 MiB Fargate (infra/terraform/modules/ecs, defaults)"
+  },
+  "scaling_policy": {
+    "type": "ECS target tracking, ECSServiceAverageCPUUtilization",
+    "terraform": "infra/terraform/autoscaling.tf",
+    "variables": {
+      "runner_autoscaling_enabled": true,
+      "runner_autoscaling_min": 1,
+      "runner_autoscaling_max": 3,
+      "runner_autoscaling_cpu_target": 5,
+      "runner_rate_limit_per_minute": 10000
+    },
+    "alarm_rules": "created and owned by Application Auto Scaling (TargetTracking-* alarms); their exact definitions are captured in alarms.json rather than assumed here",
+    "cooldowns_seconds": {
+      "scale_out": 60,
+      "scale_in": 120
+    },
+    "why_5_percent": "run 03 measured every load minute at 4.7-14.0 % average CPU and idle at about 0.1 %; the rate limiter (10,000/min, the largest ServiceConfig accepts) caps one task near 10-14 %, so 5 % is the target that the measured load crosses"
+  },
+  "dataset": {
+    "id": "dblp-2026-11-19-slice10500",
+    "run_id": "p15-dblp10500-002",
+    "neptune": "3,021 researchers, 5,687 edges",
+    "vectors": "researcher-profile-v1, 3,074 vectors (ingestion run emb-p15-dblp10500-002-005)"
+  },
+  "workload": {
+    "requests": {
+      "query": {
+        "method": "POST",
+        "path": "/v1/query",
+        "timeout_seconds": 60,
+        "note": "the real Graph-RAG workflow (Neptune, S3 Vectors, two DeepSeek calls); a fresh Idempotency-Key per request",
+        "expect_status": 200
+      },
+      "light": {
+        "method": "GET",
+        "path": "/v1/evidence/ev-0000000000000000",
+        "expect_status": 404,
+        "timeout_seconds": 15,
+        "note": "authenticated read through the full HTTP stack (auth, rate limiter, router, evidence store lookup, JSON error body); no LLM or Neptune call. 404 is the expected answer for an unknown id: about 31 ms in the route probe of 2026-11-23"
+      }
+    },
+    "questions": [
+      "Who are the coauthors of Nan Guan?",
+      "Who are the most frequent coauthors of Nan Guan?",
+      "Which researchers collaborate with Nan Guan on real-time systems?"
+    ],
+    "stages": [
+      {
+        "name": "baseline",
+        "mix": {
+          "query": 2
+        },
+        "seconds": 180
+      },
+      {
+        "name": "load",
+        "mix": {
+          "light": 30,
+          "query": 2
+        },
+        "seconds": 720
+      },
+      {
+        "name": "cooldown",
+        "mix": {
+          "query": 2
+        },
+        "seconds": 300
+      },
+      {
+        "name": "idle",
+        "mix": {},
+        "seconds": 1200
+      }
+    ],
+    "max_requests": {
+      "query": 1500,
+      "light": 400000
+    },
+    "task_ip_refresh_seconds": 20
+  },
+  "failure_step": {
+    "name": "Experiment F at reduced scale: one task stop",
+    "when": "after this run, with autoscaling still on and the service at 1 task",
+    "action": "aws ecs stop-task on the running task (human); the service replaces it",
+    "evidence": "ECS service events, the new task id and IP, /readyz 200 again, recovery time"
+  },
+  "budget": {
+    "fargate": "at most 3 tasks x about 0.7 h at about $0.05 per task-hour: under $0.15",
+    "llm": "at most 1,500 query requests (2 clients at about 4-5 s each over 20 minutes is about 500)",
+    "neptune": "read-only queries on the existing instance; no extra instance cost",
+    "ceiling_usd": 25,
+    "note": "the $25 ceiling is gross of credits (supervisor ruling 2)"
+  },
+  "outputs": {
+    "raw_root": "experiments/elasticity/raw/<experiment>-<UTC start>/",
+    "files": [
+      "requests.csv (one row per request: UTC start, UTC end, latency ms, HTTP status, task IP, stage, clients, kind)",
+      "task-ips.csv (task IPs seen at each refresh)",
+      "run.json (manifest copy, git commit, start/end UTC, totals per kind, clock offset to AWS before and after)",
+      "cloudwatch.json, scaling-activities.json, alarms.json, service-events.json (collect_metrics.py)"
+    ],
+    "immutability": "raw files are written once and never edited; derived tables come from summarize.py"
+  },
+  "probe": "experiments/elasticity/probe_routes.py, 2026-11-23: graph routes 502, evidence route 404 in about 31 ms"
+}
