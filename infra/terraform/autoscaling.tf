@@ -53,14 +53,14 @@ variable "runner_autoscaling_max" {
 }
 
 variable "runner_autoscaling_cpu_target" {
-  description = "Target average CPU utilisation (percent) for the runner service."
+  description = "Target average CPU utilisation (percent) for the runner service. The floor is 5: elasticity run 03 measured that the service's per-task rate limiter caps one task at about 10-14 % CPU, so a higher target cannot fire, and idle is about 0.1 %."
   type        = number
   default     = 40
   nullable    = false
 
   validation {
-    condition     = var.runner_autoscaling_cpu_target >= 10 && var.runner_autoscaling_cpu_target <= 80
-    error_message = "runner_autoscaling_cpu_target must be between 10 and 80 percent."
+    condition     = var.runner_autoscaling_cpu_target >= 5 && var.runner_autoscaling_cpu_target <= 80
+    error_message = "runner_autoscaling_cpu_target must be between 5 and 80 percent."
   }
 }
 
