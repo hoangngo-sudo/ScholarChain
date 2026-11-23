@@ -1,4 +1,4 @@
-utc_minute,requests,errors,p50_ms,p95_ms,p99_ms,query_requests,query_errors,query_p50_ms,query_p95_ms,task_ips_seen,cpu_avg_pct,cpu_max_pct,mem_avg_pct
+utc_minute,requests,unexpected_status,p50_ms,p95_ms,p99_ms,query_requests,query_errors,query_p50_ms,query_p95_ms,task_ips_seen,cpu_avg_pct,cpu_max_pct,mem_avg_pct
 2026-11-23T04:57Z,0,0,,,,0,0,,,,0.1,0.1,12.2
 2026-11-23T04:58Z,0,0,,,,0,0,,,,0.1,0.1,12.2
 2026-11-23T04:59Z,0,0,,,,0,0,,,,0.1,0.1,12.2

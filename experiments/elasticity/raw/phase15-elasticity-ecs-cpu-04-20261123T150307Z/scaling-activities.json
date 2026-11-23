@@ -1,0 +1,52 @@
+{
+  "ScalingActivities": [
+    {
+      "ActivityId": "6738c386-1a7a-4191-a7ec-f972702be4a5",
+      "ServiceNamespace": "ecs",
+      "ResourceId": "service/scholarchain-dev-cluster/scholarchain-dev-runner",
+      "ScalableDimension": "ecs:service:DesiredCount",
+      "Description": "Setting desired count to 1.",
+      "Cause": "monitor alarm TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmLow-26a6da70-06aa-4bbd-bed4-e3a8eb1c21c3 in state ALARM triggered policy scholarchain-dev-runner-cpu-target",
+      "StartTime": "2026-11-23T09:38:54.894000-06:00",
+      "EndTime": "2026-11-23T09:39:30.686000-06:00",
+      "StatusCode": "Successful",
+      "StatusMessage": "Successfully set desired count to 1. Change successfully fulfilled by ecs."
+    },
+    {
+      "ActivityId": "ba25cfc4-5d76-4b2d-8419-a7ef6f142429",
+      "ServiceNamespace": "ecs",
+      "ResourceId": "service/scholarchain-dev-cluster/scholarchain-dev-runner",
+      "ScalableDimension": "ecs:service:DesiredCount",
+      "Description": "Setting desired count to 2.",
+      "Cause": "monitor alarm TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmLow-26a6da70-06aa-4bbd-bed4-e3a8eb1c21c3 in state ALARM triggered policy scholarchain-dev-runner-cpu-target",
+      "StartTime": "2026-11-23T09:35:54.903000-06:00",
+      "EndTime": "2026-11-23T09:36:28.775000-06:00",
+      "StatusCode": "Successful",
+      "StatusMessage": "Successfully set desired count to 2. Change successfully fulfilled by ecs."
+    },
+    {
+      "ActivityId": "69250ef7-a120-44dc-8317-9d9052e53029",
+      "ServiceNamespace": "ecs",
+      "ResourceId": "service/scholarchain-dev-cluster/scholarchain-dev-runner",
+      "ScalableDimension": "ecs:service:DesiredCount",
+      "Description": "Setting desired count to 3.",
+      "Cause": "monitor alarm TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmHigh-e23a443b-5592-4750-93f0-1a65356aeea7 in state ALARM triggered policy scholarchain-dev-runner-cpu-target",
+      "StartTime": "2026-11-23T09:13:57.922000-06:00",
+      "EndTime": "2026-11-23T09:14:28.730000-06:00",
+      "StatusCode": "Successful",
+      "StatusMessage": "Successfully set desired count to 3. Change successfully fulfilled by ecs."
+    },
+    {
+      "ActivityId": "b417c370-988d-4dd7-8979-d7c11eb63331",
+      "ServiceNamespace": "ecs",
+      "ResourceId": "service/scholarchain-dev-cluster/scholarchain-dev-runner",
+      "ScalableDimension": "ecs:service:DesiredCount",
+      "Description": "Setting desired count to 2.",
+      "Cause": "monitor alarm TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmHigh-e23a443b-5592-4750-93f0-1a65356aeea7 in state ALARM triggered policy scholarchain-dev-runner-cpu-target",
+      "StartTime": "2026-11-23T09:11:57.963000-06:00",
+      "EndTime": "2026-11-23T09:12:29.947000-06:00",
+      "StatusCode": "Successful",
+      "StatusMessage": "Successfully set desired count to 2. Change successfully fulfilled by ecs."
+    }
+  ]
+}

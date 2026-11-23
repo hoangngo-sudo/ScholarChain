@@ -63,16 +63,19 @@ def main():
         r.setdefault("kind", "query")
         if not r["kind"]:
             r["kind"] = "query"
+    # A request kind may declare the status it expects (run 03's light request is a 404 by design).
+    expected = {k: str(v.get("expect_status", 200))
+                for k, v in run["manifest"]["workload"].get("requests", {}).items()}
     per = collections.defaultdict(lambda: {"lat": [], "err": 0, "n": 0, "ips": 0, "q": [], "qerr": 0})
     for r in reqs:
         b = per[minute(r["utc_start"])]
         b["n"] += 1
         b["lat"].append(int(r["latency_ms"]))
-        if r["http_status"] != "200":
+        if r["http_status"] != expected.get(r["kind"], "200"):
             b["err"] += 1
         if r["kind"] == "query":
             b["q"].append(int(r["latency_ms"]))
-            if r["http_status"] != "200":
+            if r["http_status"] != expected.get("query", "200"):
                 b["qerr"] += 1
     for row in ips:
         b = per[minute(row["utc"])]
@@ -84,7 +87,7 @@ def main():
 
     with open(os.path.join(out, "per-minute.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["utc_minute", "requests", "errors", "p50_ms", "p95_ms", "p99_ms", "query_requests",
+        w.writerow(["utc_minute", "requests", "unexpected_status", "p50_ms", "p95_ms", "p99_ms", "query_requests",
                     "query_errors", "query_p50_ms", "query_p95_ms", "task_ips_seen", "cpu_avg_pct",
                     "cpu_max_pct", "mem_avg_pct"])
         for k in keys:
@@ -97,9 +100,6 @@ def main():
     by_stage = collections.defaultdict(list)
     errors = collections.Counter()
     ok_by_stage = collections.Counter()
-    # A request kind may declare the status it expects (run 03's light request is a 404 by design).
-    expected = {k: str(v.get("expect_status", 200))
-                for k, v in run["manifest"]["workload"].get("requests", {}).items()}
     for r in reqs:
         by_stage[(r["stage"], r["kind"])].append(int(r["latency_ms"]))
         if r["http_status"] == expected.get(r["kind"], "200"):
