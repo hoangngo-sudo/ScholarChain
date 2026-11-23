@@ -14,6 +14,7 @@ All timestamps are UTC, taken from the same clock sources the raw files name.
 import argparse
 import collections
 import csv
+import datetime as dt
 import json
 import os
 import sys
@@ -28,7 +29,16 @@ def pct(values, p):
 
 
 def minute(ts):
-    return ts[:16] + "Z"  # "YYYY-MM-DDTHH:MM" + Z
+    """The UTC minute "YYYY-MM-DDTHH:MMZ" of a timestamp. CloudWatch values come back from the AWS
+    CLI in the caller's local zone (for example "-06:00"), so an offset is converted to UTC first;
+    the load generator's own times are already UTC ("...Z")."""
+    text = str(ts).strip()
+    if text.endswith("Z"):
+        return text[:16] + "Z"
+    parsed = dt.datetime.fromisoformat(text)
+    if parsed.tzinfo is None:
+        raise ValueError("timestamp without a time zone: " + text)
+    return parsed.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
 
 def main():
@@ -69,7 +79,7 @@ def main():
         b["ips"] = max(b["ips"], int(row["task_count"]))
     series = {}
     for res in cw.get("MetricDataResults", []):
-        series[res["Id"]] = {minute(str(t).replace("+00:00", "Z")): v for t, v in zip(res["Timestamps"], res["Values"])}
+        series[res["Id"]] = {minute(t): v for t, v in zip(res["Timestamps"], res["Values"])}
     keys = sorted(set(per) | set().union(*[set(v) for v in series.values()] or [set()]))
 
     with open(os.path.join(out, "per-minute.csv"), "w", newline="") as f:

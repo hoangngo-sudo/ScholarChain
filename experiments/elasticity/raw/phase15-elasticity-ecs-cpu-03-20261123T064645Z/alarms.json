@@ -1,0 +1,103 @@
+{
+  "alarms": {
+    "MetricAlarms": [
+      {
+        "AlarmName": "TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmHigh-dbe8b659-4fd4-46f4-bc87-35c443d0c1e2",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-2:183691668206:alarm:TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmHigh-dbe8b659-4fd4-46f4-bc87-35c443d0c1e2",
+        "AlarmDescription": "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-2:183691668206:scalingPolicy:468f1fb7-577e-49e0-9005-48f85dfb759c:resource/ecs/service/scholarchain-dev-cluster/scholarchain-dev-runner:policyName/scholarchain-dev-runner-cpu-target:createdBy/1891ead4-db8a-41ec-ac65-b94e06ff7852.",
+        "AlarmConfigurationUpdatedTimestamp": "2026-11-22T22:49:55.952000-06:00",
+        "ActionsEnabled": true,
+        "OKActions": [],
+        "AlarmActions": [
+          "arn:aws:autoscaling:us-east-2:183691668206:scalingPolicy:468f1fb7-577e-49e0-9005-48f85dfb759c:resource/ecs/service/scholarchain-dev-cluster/scholarchain-dev-runner:policyName/scholarchain-dev-runner-cpu-target:createdBy/1891ead4-db8a-41ec-ac65-b94e06ff7852"
+        ],
+        "InsufficientDataActions": [],
+        "StateValue": "OK",
+        "StateReason": "Threshold Crossed: 3 datapoints [0.1182802418867747 (23/11/26 04:48:00), 0.11735198646783829 (23/11/26 04:47:00), 0.12029377867778142 (23/11/26 04:46:00)] were not greater than the threshold (10.0).",
+        "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-23T04:51:17.988+0000\",\"startDate\":\"2026-11-23T04:46:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[0.12029377867778142,0.11735198646783829,0.1182802418867747],\"threshold\":10.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-23T04:48:00.000+0000\",\"sampleCount\":1.0,\"value\":0.1182802418867747}]}",
+        "StateUpdatedTimestamp": "2026-11-22T22:51:17.990000-06:00",
+        "MetricName": "CPUUtilization",
+        "Namespace": "AWS/ECS",
+        "Statistic": "Average",
+        "Dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "scholarchain-dev-cluster"
+          },
+          {
+            "Name": "ServiceName",
+            "Value": "scholarchain-dev-runner"
+          }
+        ],
+        "Period": 60,
+        "Unit": "Percent",
+        "EvaluationPeriods": 3,
+        "Threshold": 10.0,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "StateTransitionedTimestamp": "2026-11-22T22:51:17.990000-06:00"
+      },
+      {
+        "AlarmName": "TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmLow-c0c1235a-fb44-49af-a75f-893e4ef33954",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-2:183691668206:alarm:TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmLow-c0c1235a-fb44-49af-a75f-893e4ef33954",
+        "AlarmDescription": "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-2:183691668206:scalingPolicy:468f1fb7-577e-49e0-9005-48f85dfb759c:resource/ecs/service/scholarchain-dev-cluster/scholarchain-dev-runner:policyName/scholarchain-dev-runner-cpu-target:createdBy/1891ead4-db8a-41ec-ac65-b94e06ff7852.",
+        "AlarmConfigurationUpdatedTimestamp": "2026-11-22T22:49:56.074000-06:00",
+        "ActionsEnabled": true,
+        "OKActions": [],
+        "AlarmActions": [
+          "arn:aws:autoscaling:us-east-2:183691668206:scalingPolicy:468f1fb7-577e-49e0-9005-48f85dfb759c:resource/ecs/service/scholarchain-dev-cluster/scholarchain-dev-runner:policyName/scholarchain-dev-runner-cpu-target:createdBy/1891ead4-db8a-41ec-ac65-b94e06ff7852"
+        ],
+        "InsufficientDataActions": [],
+        "StateValue": "ALARM",
+        "StateReason": "Threshold Crossed: 15 datapoints were less than the threshold (9.0). The most recent datapoints which crossed the threshold: [0.12282469868659973 (23/11/26 07:15:00), 0.12077343215545018 (23/11/26 07:14:00), 0.11820326497157414 (23/11/26 07:13:00), 0.1219008540113767 (23/11/26 07:12:00), 0.12395130594571431 (23/11/26 07:11:00)].",
+        "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-23T07:18:39.820+0000\",\"startDate\":\"2026-11-23T07:01:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[8.650093237559,0.9187240997950236,1.174708366394043,1.1965518792470295,0.9665615757306417,1.289052387078603,0.14904444913069406,0.11856193592151006,0.11872510612010956,0.12012324978907903,0.12395130594571431,0.1219008540113767,0.11820326497157414,0.12077343215545018,0.12282469868659973],\"threshold\":9.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-23T07:15:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12282469868659973},{\"timestamp\":\"2026-11-23T07:14:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12077343215545018},{\"timestamp\":\"2026-11-23T07:13:00.000+0000\",\"sampleCount\":1.0,\"value\":0.11820326497157414},{\"timestamp\":\"2026-11-23T07:12:00.000+0000\",\"sampleCount\":1.0,\"value\":0.1219008540113767},{\"timestamp\":\"2026-11-23T07:11:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12395130594571431},{\"timestamp\":\"2026-11-23T07:10:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12012324978907903},{\"timestamp\":\"2026-11-23T07:09:00.000+0000\",\"sampleCount\":1.0,\"value\":0.11872510612010956},{\"timestamp\":\"2026-11-23T07:08:00.000+0000\",\"sampleCount\":1.0,\"value\":0.11856193592151006},{\"timestamp\":\"2026-11-23T07:07:00.000+0000\",\"sampleCount\":1.0,\"value\":0.14904444913069406},{\"timestamp\":\"2026-11-23T07:06:00.000+0000\",\"sampleCount\":1.0,\"value\":1.289052387078603},{\"timestamp\":\"2026-11-23T07:05:00.000+0000\",\"sampleCount\":1.0,\"value\":0.9665615757306417},{\"timestamp\":\"2026-11-23T07:04:00.000+0000\",\"sampleCount\":1.0,\"value\":1.1965518792470295},{\"timestamp\":\"2026-11-23T07:03:00.000+0000\",\"sampleCount\":1.0,\"value\":1.174708366394043},{\"timestamp\":\"2026-11-23T07:02:00.000+0000\",\"sampleCount\":1.0,\"value\":0.9187240997950236},{\"timestamp\":\"2026-11-23T07:01:00.000+0000\",\"sampleCount\":1.0,\"value\":8.650093237559}]}",
+        "StateUpdatedTimestamp": "2026-11-23T01:18:39.821000-06:00",
+        "MetricName": "CPUUtilization",
+        "Namespace": "AWS/ECS",
+        "Statistic": "Average",
+        "Dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "scholarchain-dev-cluster"
+          },
+          {
+            "Name": "ServiceName",
+            "Value": "scholarchain-dev-runner"
+          }
+        ],
+        "Period": 60,
+        "Unit": "Percent",
+        "EvaluationPeriods": 15,
+        "Threshold": 9.0,
+        "ComparisonOperator": "LessThanThreshold",
+        "StateTransitionedTimestamp": "2026-11-23T01:18:39.821000-06:00"
+      }
+    ],
+    "CompositeAlarms": [],
+    "LogAlarms": []
+  },
+  "state_history": {
+    "TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmHigh-dbe8b659-4fd4-46f4-bc87-35c443d0c1e2": {
+      "AlarmHistoryItems": []
+    },
+    "TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmLow-c0c1235a-fb44-49af-a75f-893e4ef33954": {
+      "AlarmHistoryItems": [
+        {
+          "AlarmName": "TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmLow-c0c1235a-fb44-49af-a75f-893e4ef33954",
+          "AlarmType": "MetricAlarm",
+          "Timestamp": "2026-11-23T01:18:39.821000-06:00",
+          "HistoryItemType": "StateUpdate",
+          "HistorySummary": "Alarm updated from OK to ALARM",
+          "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [14.019042332967123 (23/11/26 06:50:00)] was not less than the threshold (9.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-11-23T06:53:39.819+0000\",\"startDate\":\"2026-11-23T06:36:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[0.12597345064083734,0.12326788653930028,0.12227781116962433,0.11826558907826741,0.12566588322321573,0.12297527492046356,0.12132640431324641,0.12060705075661342,0.12201927602291107,0.12124947210152943,0.5137326444188753,3.073119839032491,1.334184169769287,1.3322317202885945,14.019042332967123],\"threshold\":9.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-23T06:50:00.000+0000\",\"sampleCount\":1.0,\"value\":14.019042332967123}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 15 datapoints were less than the threshold (9.0). The most recent datapoints which crossed the threshold: [0.12282469868659973 (23/11/26 07:15:00), 0.12077343215545018 (23/11/26 07:14:00), 0.11820326497157414 (23/11/26 07:13:00), 0.1219008540113767 (23/11/26 07:12:00), 0.12395130594571431 (23/11/26 07:11:00)].\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-11-23T07:18:39.820+0000\",\"startDate\":\"2026-11-23T07:01:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[8.650093237559,0.9187240997950236,1.174708366394043,1.1965518792470295,0.9665615757306417,1.289052387078603,0.14904444913069406,0.11856193592151006,0.11872510612010956,0.12012324978907903,0.12395130594571431,0.1219008540113767,0.11820326497157414,0.12077343215545018,0.12282469868659973],\"threshold\":9.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-23T07:15:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12282469868659973},{\"timestamp\":\"2026-11-23T07:14:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12077343215545018},{\"timestamp\":\"2026-11-23T07:13:00.000+0000\",\"sampleCount\":1.0,\"value\":0.11820326497157414},{\"timestamp\":\"2026-11-23T07:12:00.000+0000\",\"sampleCount\":1.0,\"value\":0.1219008540113767},{\"timestamp\":\"2026-11-23T07:11:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12395130594571431},{\"timestamp\":\"2026-11-23T07:10:00.000+0000\",\"sampleCount\":1.0,\"value\":0.12012324978907903},{\"timestamp\":\"2026-11-23T07:09:00.000+0000\",\"sampleCount\":1.0,\"value\":0.11872510612010956},{\"timestamp\":\"2026-11-23T07:08:00.000+0000\",\"sampleCount\":1.0,\"value\":0.11856193592151006},{\"timestamp\":\"2026-11-23T07:07:00.000+0000\",\"sampleCount\":1.0,\"value\":0.14904444913069406},{\"timestamp\":\"2026-11-23T07:06:00.000+0000\",\"sampleCount\":1.0,\"value\":1.289052387078603},{\"timestamp\":\"2026-11-23T07:05:00.000+0000\",\"sampleCount\":1.0,\"value\":0.9665615757306417},{\"timestamp\":\"2026-11-23T07:04:00.000+0000\",\"sampleCount\":1.0,\"value\":1.1965518792470295},{\"timestamp\":\"2026-11-23T07:03:00.000+0000\",\"sampleCount\":1.0,\"value\":1.174708366394043},{\"timestamp\":\"2026-11-23T07:02:00.000+0000\",\"sampleCount\":1.0,\"value\":0.9187240997950236},{\"timestamp\":\"2026-11-23T07:01:00.000+0000\",\"sampleCount\":1.0,\"value\":8.650093237559}]}}}"
+        },
+        {
+          "AlarmName": "TargetTracking-service/scholarchain-dev-cluster/scholarchain-dev-runner-AlarmLow-c0c1235a-fb44-49af-a75f-893e4ef33954",
+          "AlarmType": "MetricAlarm",
+          "Timestamp": "2026-11-23T00:53:39.821000-06:00",
+          "HistoryItemType": "StateUpdate",
+          "HistorySummary": "Alarm updated from ALARM to OK",
+          "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 15 datapoints were less than the threshold (9.0). The most recent datapoints which crossed the threshold: [1.0435829361279805 (23/11/26 05:22:00), 1.2022264798482258 (23/11/26 05:21:00), 1.254716436068217 (23/11/26 05:20:00), 1.2904746135075886 (23/11/26 05:19:00), 1.5478747288386028 (23/11/26 05:18:00)].\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-11-23T05:25:39.818+0000\",\"startDate\":\"2026-11-23T05:08:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[6.083055178324382,7.528727372487386,5.717341581980388,6.7666700681050616,5.317873636881511,7.665411154429118,6.098683516184489,4.949882984161377,5.121910413106282,4.874050299326579,1.5478747288386028,1.2904746135075886,1.254716436068217,1.2022264798482258,1.0435829361279805],\"threshold\":9.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-23T05:22:00.000+0000\",\"sampleCount\":1.0,\"value\":1.0435829361279805},{\"timestamp\":\"2026-11-23T05:21:00.000+0000\",\"sampleCount\":1.0,\"value\":1.2022264798482258},{\"timestamp\":\"2026-11-23T05:20:00.000+0000\",\"sampleCount\":1.0,\"value\":1.254716436068217},{\"timestamp\":\"2026-11-23T05:19:00.000+0000\",\"sampleCount\":1.0,\"value\":1.2904746135075886},{\"timestamp\":\"2026-11-23T05:18:00.000+0000\",\"sampleCount\":1.0,\"value\":1.5478747288386028},{\"timestamp\":\"2026-11-23T05:17:00.000+0000\",\"sampleCount\":1.0,\"value\":4.874050299326579},{\"timestamp\":\"2026-11-23T05:16:00.000+0000\",\"sampleCount\":1.0,\"value\":5.121910413106282},{\"timestamp\":\"2026-11-23T05:15:00.000+0000\",\"sampleCount\":1.0,\"value\":4.949882984161377},{\"timestamp\":\"2026-11-23T05:14:00.000+0000\",\"sampleCount\":1.0,\"value\":6.098683516184489},{\"timestamp\":\"2026-11-23T05:13:00.000+0000\",\"sampleCount\":1.0,\"value\":7.665411154429118},{\"timestamp\":\"2026-11-23T05:12:00.000+0000\",\"sampleCount\":1.0,\"value\":5.317873636881511},{\"timestamp\":\"2026-11-23T05:11:00.000+0000\",\"sampleCount\":1.0,\"value\":6.7666700681050616},{\"timestamp\":\"2026-11-23T05:10:00.000+0000\",\"sampleCount\":1.0,\"value\":5.717341581980388},{\"timestamp\":\"2026-11-23T05:09:00.000+0000\",\"sampleCount\":1.0,\"value\":7.528727372487386},{\"timestamp\":\"2026-11-23T05:08:00.000+0000\",\"sampleCount\":1.0,\"value\":6.083055178324382}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [14.019042332967123 (23/11/26 06:50:00)] was not less than the threshold (9.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-11-23T06:53:39.819+0000\",\"startDate\":\"2026-11-23T06:36:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[0.12597345064083734,0.12326788653930028,0.12227781116962433,0.11826558907826741,0.12566588322321573,0.12297527492046356,0.12132640431324641,0.12060705075661342,0.12201927602291107,0.12124947210152943,0.5137326444188753,3.073119839032491,1.334184169769287,1.3322317202885945,14.019042332967123],\"threshold\":9.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-23T06:50:00.000+0000\",\"sampleCount\":1.0,\"value\":14.019042332967123}]}}}"
+        }
+      ]
+    }
+  }
+}
