@@ -71,3 +71,25 @@ BLOCKED-ON OWNER: none
 BLOCKED-ON EVIDENCE: none
 
 NEXT GATE: live verification, then the Phase 16 evaluation rerun (`phase16-eval-002`) and the Phase 16 gate.
+
+## Live verification after deployment (task definition `:9`, image `54722d3`, 2026-11-23)
+
+- `/healthz` and `/readyz` 200 on task `c4a66cea…` (`18.191.110.22`).
+- The `UnknownHostException` is gone: the client now reaches Neptune. Neptune then refused every path
+  query with **HTTP 400** (`graph_check.py`, run by the human):
+  `BadRequestException … Unsupported reduce expression . Only 'key <op> other' or 'other <op> key' with
+  <op> in {+, *} are supported.` (request id `54d105c5-0b60-bf0e-b445-3ca61a7a9ce3`).
+- Route probe (`experiments/elasticity/probe_routes.py`): every graph route 502 in about 0.3 s (a fast
+  rejection, not a timeout); the first query after start returned 504, the next 200 with that error in
+  its uncertainties.
+
+## Repair 01b: the path key's `reduce` step
+
+`NeptuneBoundedGraph.pathQuery` built `pathKey` with `reduce(key = '', n IN nodes(path) | key + id(n) + '>')`,
+two operators in one step. Changed to `key + id(n)`: node ids are fixed-length stable ids, so the
+concatenation is unambiguous, and the key is only used to group and order hop rows. New test in
+`NeptuneBoundedGraphSpec` checks the emitted text of every path query (direct collaborators, neighbourhood,
+shortest path at depths 1-6); it fails on the old text and passes on the new (rag 28/28).
+
+RISK: the rest of this query (`UNWIND range(...)`, list indexing, relationship properties) has never run
+against Neptune either; a further incompatibility would show the same way in the live check.

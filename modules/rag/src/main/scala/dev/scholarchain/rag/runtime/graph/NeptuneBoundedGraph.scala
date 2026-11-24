@@ -545,6 +545,13 @@ object NeptuneBoundedGraph {
     * its relationships so a row carries only scalars and a string array, which the storage row
     * model can represent.
     */
+  /** The path key is the concatenation of the path's node ids. Neptune's openCypher accepts a
+    * `reduce` step only of the form `key <op> other` (one operator); `key + id(n) + '>'` was
+    * refused with HTTP 400 "Unsupported reduce expression" on every graph read (Phase 16 live
+    * check). No separator is needed: every node id is a stable id of fixed length (`sch1:` plus 64
+    * hex characters, `StorageKeys.requireStableId`), so the concatenation is unambiguous. The key
+    * is only used to group and order hop rows, never parsed.
+    */
   private def pathQuery(depth: Int, endpoints: String): String =
     s"""MATCH (start:Researcher)
       |MATCH (finish:Researcher)
@@ -552,7 +559,7 @@ object NeptuneBoundedGraph {
       |MATCH path = (start)-[:$RelationType*1..$depth]-(finish)
       |WITH path,
       |     length(path) AS hopCount,
-      |     reduce(key = '', n IN nodes(path) | key + id(n) + '>') AS pathKey
+      |     reduce(key = '', n IN nodes(path) | key + id(n)) AS pathKey
       |ORDER BY hopCount ASC, pathKey ASC
       |LIMIT $$resultLimit
       |UNWIND range(0, hopCount - 1) AS hopIndex

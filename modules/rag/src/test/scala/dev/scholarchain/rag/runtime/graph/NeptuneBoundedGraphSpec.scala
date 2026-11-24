@@ -575,4 +575,23 @@ class NeptuneBoundedGraphSpec extends munit.FunSuite {
     assert(error.isInstanceOf[GraphError.StoreFailure], error.toString)
     assert(error.message.contains("chain"), error.message)
   }
+
+  test("every path query uses a reduce step Neptune accepts: one operator, key + id(n)") {
+    // Phase 16 live check: Neptune refused `reduce(key = '', n IN nodes(path) | key + id(n) + '>')`
+    // with HTTP 400 "Unsupported reduce expression. Only 'key <op> other' ... are supported".
+    val runtime = new ScriptedRuntime(responder(Set(Ada._1, Grace._1), Vector.empty))
+    val graph = graphOn(runtime)
+    graph.run(GraphQueryTemplate.DirectCollaborators, bindingsFor(Ada._1, 5), 1000L)
+    graph.run(GraphQueryTemplate.Neighbourhood, bindingsFor(Ada._1, 5), 1000L)
+    (1 to GraphQueryTemplate.ShortestPath.maxDepth).foreach { depth =>
+      graph.run(GraphQueryTemplate.ShortestPath, pathBindings(Ada._1, Grace._1, depth, 5), 1000L)
+    }
+    val pathQueries = runtime.calls.map(_.cypher).filter(_.contains("reduce("))
+    assertEquals(pathQueries.size, 2 + GraphQueryTemplate.ShortestPath.maxDepth)
+    val allowed = "reduce(key = '', n IN nodes(path) | key + id(n)) AS pathKey"
+    pathQueries.foreach { cypher =>
+      assert(cypher.contains(allowed), cypher)
+      assert(!cypher.contains("+ '>'"), "a second operator in the reduce step: " + cypher)
+    }
+  }
 }
