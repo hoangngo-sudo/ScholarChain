@@ -423,14 +423,30 @@ final class S3VectorsSdkRuntime(
     Document.fromMap(map)
   }
 
-  private def filterDocument(filter: Vector[(String, String)]): Document = {
-    val map = new java.util.LinkedHashMap[String, Document]()
-    filter.foreach { case (name, value) =>
-      map.put(name, Document.fromString(value))
-      ()
+  /** The S3 Vectors filter document for a flat equality filter.
+    *
+    * One condition is sent as `{"key": "value"}`. Several are sent as
+    * `{"$and": [{"key": {"$eq": "value"}}, ...]}`: S3 Vectors refuses a document with more than one
+    * top-level field with `ValidationException: Invalid filter`. Found in the Phase 16 live
+    * evaluation, where every researcher query carries `researcherId` plus the `modelVersion` scope
+    * that `RetrievalService` adds, so no semantic evidence was ever returned; confirmed against the
+    * live index with the AWS CLI (two top-level fields refused, the `$and` form accepted).
+    */
+  private[s3vectors] def filterDocument(filter: Vector[(String, String)]): Document =
+    if (filter.size == 1) {
+      val (name, value) = filter.head
+      Document.fromMap(java.util.Collections.singletonMap(name, Document.fromString(value)))
+    } else {
+      val conditions = new java.util.ArrayList[Document]()
+      filter.foreach { case (name, value) =>
+        val eq = java.util.Collections.singletonMap("$eq", Document.fromString(value))
+        conditions.add(
+          Document.fromMap(java.util.Collections.singletonMap(name, Document.fromMap(eq)))
+        )
+        ()
+      }
+      Document.fromMap(java.util.Collections.singletonMap("$and", Document.fromList(conditions)))
     }
-    Document.fromMap(map)
-  }
 
   private def requireName(value: String): Either[StorageError, String] =
     Option(value)

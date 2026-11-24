@@ -274,6 +274,30 @@ class S3VectorsSdkRuntimeSpec extends munit.FunSuite {
     assert(request.overrideConfiguration().isPresent)
   }
 
+  test(
+    "a filter with several conditions is sent as $and of $eq, never as several top-level fields"
+  ) {
+    // Phase 16: S3 Vectors answers `{"researcherId": ..., "modelVersion": ...}` with
+    // ValidationException "Invalid filter"; the same conditions under `$and` are accepted.
+    val (rt, calls) =
+      runtime(Vector(Right(queryResponse(key("v1"), 0.25f, Vector("researcherId" -> id)))))
+    rt.query(
+      index,
+      Vector(1.0f, 0.0f),
+      topK = 3,
+      filter = Vector("researcherId" -> id, "modelVersion" -> "voyage-4-lite-d1024")
+    )
+    val sent = calls.requests.head.asInstanceOf[QueryVectorsRequest].filter().asMap()
+    assertEquals(sent.keySet().asScala.toSet, Set("$and"))
+    val conditions = sent.get("$and").asList().asScala.toVector.map(_.asMap())
+    assertEquals(
+      conditions.map(c =>
+        c.keySet().asScala.head -> c.values().asScala.head.asMap().get("$eq").asString()
+      ),
+      Vector("researcherId" -> id, "modelVersion" -> "voyage-4-lite-d1024")
+    )
+  }
+
   test("a missing index on query maps to MissingTable") {
     val (rt, calls) = runtime(Vector(Left(missingIndex)))
     val result = rt.query(index, Vector(1.0f, 0.0f), 1, Vector.empty)
