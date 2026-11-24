@@ -1,0 +1,17 @@
+7a798674b358263c4fb6adb423a4bcf74b0d8ff6 phase-16 documentation-engineer: update docs/evaluation.md with eval-003 (Order 16-E)
+
+Accepted commit for Phase 16 (named in human-gate.md). Earlier Phase 16 commits, oldest first:
+54722d3bda9895dbcafc0f356074d86c572bdf2f phase-16 storage-engineer: build the Neptune client with the cluster endpoint (every graph read failed with UnknownHostException)
+e3c6618bec5d8e473765c74076880f992f4020c9 phase-16 rag-engineer: use a single-operator reduce for the path key (Neptune refused every path query with HTTP 400)
+9ab35d749dd3dfa9d7c14a8b86a30a80a5c3f973 phase-16 infra-engineer: set the query budget to 30 s now that Neptune evidence reaches synthesis
+161efc0665b3f1df8108756cd276562343b6e41a phase-16 orchestrator: record the live Neptune result (graph evidence end to end) and resolve the graph-route incident
+49f73f5482ebf10075bbd750744259f487b80f27 phase-16 experiment-engineer: add benchmark v1, scorer, live runs eval-001 and eval-002, derived tables and run report (Order 16-A)
+d8685dd171d41b5a3d6989dfbf75c71998929f21 phase-16 documentation-engineer: add docs/evaluation.md, the 16-B label review record and the Phase 16 report
+4f3a0de16eb66a007e4c0c5b8c9c32f475d30ecb phase-16 storage-engineer: send several vector filter conditions as $and (S3 Vectors refused every researcher query)
+4c6529a213c66d3f5d15e32ef579813304600f63 phase-16 rag-engineer: keep semantic hits when one vector index is refused (repair 02b)
+373c52236dc74653ca14b9b3c4254ef28cd12f07 phase-16 rag-engineer: put the verified profile text into the semantic evidence item (repair 02c)
+4a2bab029ce94bdbe00fde60497464279b86b69b phase-16 orchestrator: record the live semantic result (Q11 verified) and add Order 16-D for eval-003
+351cd8e2539852ab27557998d52acbc77bd6dd1f phase-16 experiment-engineer: rerun phase16-eval-003 with semantic retrieval live (Order 16-D)
+b86283d3b786e2b45620068b063e8a897994e1f2 phase-16 orchestrator: add Order 16-E (evaluation.md update with eval-003)
+
+Recorded 2026-11-24 from git rev-parse.

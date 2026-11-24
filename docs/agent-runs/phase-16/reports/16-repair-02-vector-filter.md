@@ -84,7 +84,7 @@ hits from the first.
 OWNER: rag-engineer (`modules/rag/**`), same human-approved exception.
 
 Change: each request is isolated. A failed request adds `index '<name>' failed: <reason>` to the
-evidence's `missing` list and the other indexes' hits are kept; retrieval returns the failure only
+`SemanticEvidence.missing` list (the agent's result, which the workflow carries into the answer's uncertainties; evidence items have no such field) and the other indexes' hits are kept; retrieval returns the failure only
 when every request failed. The IAM scope is deliberately not widened.
 
 FILES MODIFIED:

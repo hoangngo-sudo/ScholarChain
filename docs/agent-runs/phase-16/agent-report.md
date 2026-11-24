@@ -347,12 +347,245 @@ VALIDATION RESULTS: (README Phase 16 gate)
 
 ASSUMPTIONS: one run per question bounds no variance; eval-001 and eval-002 differ in service version and query budget, so only the fixed subset isolates the repair.
 
-RISKS: open defects stay unrepaired: metric names not mapped (`max-team-size`), S3 Vectors "Invalid filter", resolver floating-point comparison, malformed model output on Q01; minor 16-B findings (coauthor retrieval unscored, unused inputs checksummed). Latency p95 near 19 s.
+RISKS: open defects stay unrepaired: metric names not mapped (`max-team-size`), resolver floating-point comparison, malformed model output (Q01 in eval-002, Q12 in eval-003), Q13 component abstention, 43 of 56 numeric claims unscored; minor 16-B findings (coauthor retrieval unscored, unused inputs checksummed). S3 Vectors "Invalid filter" is repaired (addendum below). Vector-only retrieval is not separable through the API. The Voyage account allows 3 embedding requests per minute.
 
 MANUAL ACTION REQUIRED: the human signs `human-gate.md`.
 
 BLOCKED-ON OWNER: none
 
 BLOCKED-ON EVIDENCE: none
+
+## Addendum (2026-11-24): repairs 02, 02b, 02c and Orders 16-D, 16-E
+
+Semantic retrieval never reached synthesis in eval-001 and eval-002. Three defects in one chain were
+repaired by the Claude Code orchestrator session under the human-approved exception ("can you do the
+vector fix now?"), each with a test that fails before and passes after, and deployed by the human
+(task definitions `:12`, `:13`, `:14`): 02 (`storage-engineer`) sends several vector filter conditions
+as `$and`; 02b (`rag-engineer`) keeps one index's hits when another index is refused; 02c
+(`rag-engineer`) puts the hash-verified profile text into the semantic evidence item. Record:
+`reports/16-repair-02-vector-filter.md`. Live Q11 then returned `verified` with a semantic-context item.
+
+Order 16-D (`experiment-engineer`, VS Code Copilot) reran the unchanged benchmark as
+`phase16-eval-003` on image `373c522`; Order 16-E (`documentation-engineer`, VS Code Copilot)
+updated `docs/evaluation.md`. The orchestrator verified 144/144 raw checksums, the 21 derived-table
+hashes in `manifest.json`, the benchmark SHA-256 (`8d4a9292…`, unchanged), eval-001 and eval-002
+unchanged in git, and no bearer token in any raw or derived file.
+
+FILES CREATED:
+- `experiments/evaluation/derive/retrieval_modes.py`
+- `experiments/evaluation/derived/phase16-eval-003/METHODS.json`
+- `experiments/evaluation/derived/phase16-eval-003/abstention.csv`
+- `experiments/evaluation/derived/phase16-eval-003/answers.csv`
+- `experiments/evaluation/derived/phase16-eval-003/entity-resolution-export.csv`
+- `experiments/evaluation/derived/phase16-eval-003/entity-resolution.csv`
+- `experiments/evaluation/derived/phase16-eval-003/factory-events.csv`
+- `experiments/evaluation/derived/phase16-eval-003/factory-review-findings.csv`
+- `experiments/evaluation/derived/phase16-eval-003/factory-summary.json`
+- `experiments/evaluation/derived/phase16-eval-003/graph-correctness.csv`
+- `experiments/evaluation/derived/phase16-eval-003/graph-provenance-sample.csv`
+- `experiments/evaluation/derived/phase16-eval-003/graph-spark-report.csv`
+- `experiments/evaluation/derived/phase16-eval-003/performance-measures.csv`
+- `experiments/evaluation/derived/phase16-eval-003/performance-runs.csv`
+- `experiments/evaluation/derived/phase16-eval-003/performance-stages.csv`
+- `experiments/evaluation/derived/phase16-eval-003/raw-checksums.txt`
+- `experiments/evaluation/derived/phase16-eval-003/reproducibility.json`
+- `experiments/evaluation/derived/phase16-eval-003/retrieval-modes.csv`
+- `experiments/evaluation/derived/phase16-eval-003/retrieval-modes.json`
+- `experiments/evaluation/derived/phase16-eval-003/retrieval.csv`
+- `experiments/evaluation/derived/phase16-eval-003/runtime-failures.csv`
+- `experiments/evaluation/derived/phase16-eval-003/summary.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-03151a1d41c892ad.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-045b70d42af5c361.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-36141e5909ebd5ff.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-55ca5f39f2f73cd2.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-5c9bc9f0fc7dc93e.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-5ec8914753fa3f54.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-82de33b66414a49e.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-8323b73b8db88e1e.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-8e53b08a877b92f3.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-c2bf8c518b769452.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-e3c6f5d762852066.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-evidence-ev-e84fde876f6a7ab8.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q01-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-16cbb864b3071f2a.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-1bf6f81be603c479.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-1da8ab1012681d29.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-1f73c90094a8cdf2.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-531f8d2e4cafbb12.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-54c771c0d3ce17fc.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-7cf191bc1c9f7dd0.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-7e49dc13b4174e58.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-b68997d828656a5f.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-bbdb41d2e3f37774.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-c2a77e9326cfef6e.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-evidence-ev-ec7aa0e280a35c63.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q02-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-089ffcd22aeb2cb8.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-160d177384adcd18.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-2379cb30a051b86a.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-331289063165243f.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-38bd038818a3927a.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-3bc0896ebac474e3.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-6279b80dac65bae6.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-6d8e6b968e7f7845.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-8c7050f35dbfb3b7.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-8c919750f7f10650.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-a8b2b0618952452a.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-evidence-ev-c17ef586b5a10fbc.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q03-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-36781ae8e4d5abfa.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-3ee4bade7eee6d23.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-4427ca43d99b1f31.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-4478c49fa28e6194.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-5a1fcf63c684c80a.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-6136584c89abc554.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-8ddfc3461b9b1b5d.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-9a756b71d158ea39.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-bab9ca912c6b55ae.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-c109ae04ac9804d6.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-c912211c77aa67bf.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-evidence-ev-fdd3725795510254.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q04-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q05-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q05-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q06-evidence-ev-062c260e5278dab5.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q06-evidence-ev-ad6eda10db9c87e9.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q06-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q06-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q07-evidence-ev-31e404c549b3f80b.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q07-evidence-ev-7104fd04c05e2a27.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q07-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q07-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q08-evidence-ev-4668cdb3aff31ac2.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q08-evidence-ev-bd9b31e37139bb33.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q08-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q08-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q09-evidence-ev-063384f64906820f.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q09-evidence-ev-111bfcc71fb83ac8.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q09-evidence-ev-9bb9561bc6a49d00.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q09-evidence-ev-d210d4d640ab276b.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q09-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q09-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q10-evidence-ev-0faab681f6edd8fd.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q10-evidence-ev-3b2b3128edafed86.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q10-evidence-ev-7d48645b325681d4.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q10-evidence-ev-cddee928e3d7d700.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q10-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q10-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-evidence-ev-06f4d7d7556db707.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-evidence-ev-2a59d2a6a869d658.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-evidence-ev-51566ea4731dea5e.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-evidence-ev-594c961d6e109fa0.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-evidence-ev-9fb767c8127f211d.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-evidence-ev-efe2cfcf13786d8e.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q11-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-145f37e9ff42449b.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-24c4e779153b1f9a.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-654c9c932397b2dc.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-8a611e08ef334f50.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-a2318eadb3cc04c4.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-a571188af6a4db89.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-abab23d26335e99c.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-d447bf7e5818ad2d.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-e2e7ae0fed811831.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-evidence-ev-fb1e2e7d10440ef7.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q12-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-0b69e6dbc8e9fcbf.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-3c7016643b1a7c5b.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-404c179919cfb919.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-463ef74677821360.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-9b81fe8280d581f7.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-9c5dc508037ab358.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-b24d009d2f5fb8b4.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-b6ba39c27ee47d65.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-cec9eb35fafee5df.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-e183eba86134cb5b.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-f9056e3d04a9b542.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-f94073862381416b.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-evidence-ev-fcac88a28751e6c8.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q13-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-evidence-ev-2027d2803f121cd0.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-evidence-ev-3924b983a2fb42f3.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-evidence-ev-7800128cf43015a2.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-evidence-ev-91a935826245edc9.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-evidence-ev-a095ab1e9d83af01.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-evidence-ev-aed46fa20d97d6e7.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q14-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-evidence-ev-0a32a96979b1e163.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-evidence-ev-191f52979d39bbe5.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-evidence-ev-821262dd43187f3b.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-evidence-ev-b0e18caae20ad28d.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-evidence-ev-b4998c95ffc4a369.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-evidence-ev-c90e60c8bb937b58.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q15-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q16-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q16-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q17-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q17-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q18-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q18-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q19-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q19-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q20-explain.json`
+- `experiments/evaluation/raw/phase16-eval-003/Q20-query.json`
+- `experiments/evaluation/raw/phase16-eval-003/RUN-STATUS.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-evidence-ev-0fa4888509dc7a41.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-evidence-ev-56f2ad1a75151968.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-evidence-ev-80fe382ed9d1e39d.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-evidence-ev-8a0eeeb66db20cd5.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-evidence-ev-acd3f7175e63a73a.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-evidence-ev-d366390bf10bcd04.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-explain.json`
+- `experiments/evaluation/raw/phase16-smoke-003/Q11-query.json`
+- `experiments/evaluation/raw/phase16-smoke-003/RUN-STATUS.json`
+
+FILES MODIFIED:
+- `docs/evaluation.md`
+- `experiments/evaluation/RUN-REPORT.md`
+- `experiments/evaluation/manifest.json`
+- `experiments/evaluation/regenerate.sh`
+- `experiments/evaluation/run_live.py`
+- `experiments/evaluation/write_manifest.py`
+- `modules/rag/src/main/scala/dev/scholarchain/rag/runtime/evidence/EvidenceBuilderAgent.scala`
+- `modules/rag/src/main/scala/dev/scholarchain/rag/runtime/semantic/SemanticContextAgent.scala`
+- `modules/rag/src/test/scala/dev/scholarchain/rag/runtime/evidence/EvidenceBuilderSpec.scala`
+- `modules/rag/src/test/scala/dev/scholarchain/rag/runtime/semantic/SemanticContextAgentSpec.scala`
+- `modules/storage/src/main/scala/dev/scholarchain/storage/s3vectors/S3VectorsSdkRuntime.scala`
+- `modules/storage/src/test/scala/dev/scholarchain/storage/s3vectors/S3VectorsSdkRuntimeSpec.scala`
+
+COMMANDS RUN:
+- three read-only `aws s3vectors query-vectors` calls (repair 02 diagnosis)
+- `sbt "storage/testOnly *S3VectorsSdkRuntimeSpec"`, `sbt "rag/testOnly *SemanticContextAgentSpec *CollaborationWorkflow*"`, `sbt "rag/testOnly *EvidenceBuilderSpec"`, `sbt rag/test`
+- `bash scripts/build/package-image.sh` (images `4f3a0de`, `4c6529a`, `373c522`); ECR pushes and three targeted deployments (human)
+- Q11 live checks by the human (`curl` to `/v1/query`, token in their shell)
+- `python3 -I experiments/evaluation/run_live.py --run-id phase16-eval-003 --per-minute 50 --query-interval 45`, `freeze_raw.sh`, `score.py`, `regenerate.sh` (Copilot)
+- `bash scripts/build/check.sh` after every source change
+
+TEST RESULTS:
+- Gate PASS for each repair (`recorded_at` 2026-11-24T17:31:26Z, 19:31:24Z, 20:32:25Z) and after 16-D (22:08:14Z) and 16-E (23:21:00Z).
+
+| | eval-001 | eval-002 | eval-003 |
+|---|---|---|---|
+| correct decisions | 7/20 | 12/20 | 14/20 |
+| claims supported | 10/10 | 51/51 | 66/68 |
+| identifiers valid | 27/27 | 143/143 | 143/143 |
+| path edges / supporting works valid | | | 50/50, 110/110 |
+| latency p50 / p95 | 4.5 s / 7.1 s | 7.1 s / 18.9 s | 6.3 s / 14.9 s |
+| fused retrieval (Q11, Q12) | not measurable | not measurable | R@10 0.571, P@5 1.000, claim support 0.800 |
+
+VALIDATION RESULTS: the four README Phase 16 gate lines still hold with eval-003 added (labels unchanged, run versioned and frozen, facts and interpretation separated in `docs/evaluation.md` sections 3 and 9, negative results kept).
+
+DEVIATION: Order 16-D set 45 s between queries. A semantic question makes two embedding calls, so Q11 and Q12 together put four calls inside about 60 s and Q12's community-index request received a Voyage 429 (`raw/phase16-eval-003/Q12-query.json`). The spacing figure was the orchestrator's error; at least 60 s after each semantic question was needed. Q12's researcher-profile retrieval succeeded. `RUN-REPORT.md` 7.6 ("under the Voyage limit by construction") is contradicted; recorded in `docs/evaluation.md` section 11, not edited.
+
+MANUAL ACTION REQUIRED: the human signs `human-gate.md`.
 
 NEXT GATE: Phase 16 human gate (`human-gate.md`).
