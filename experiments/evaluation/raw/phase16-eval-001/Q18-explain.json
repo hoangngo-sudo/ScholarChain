@@ -1,0 +1,74 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-dba6afd8fd44332eb3a28744c25311b8",
+  "question_id": "Q18",
+  "recorded_utc": "2026-11-23T21:28:37Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-dba6afd8fd44332eb3a28744c25311b8",
+    "counters": {
+      "answer.chars": 177,
+      "answer.latencyMillis": 10,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 0,
+      "evidence.items": 0
+    },
+    "evidenceIds": [],
+    "latencyMillis": 10,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ludwig Wittgenstein"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: direct-collaborators\nresearcherNames: Ludwig Wittgenstein\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-dba6afd8fd44332eb3a28744c25311b8",
+    "removedClaimIds": [],
+    "requestId": "req-f4e05f964b754524a9f7",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 0
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 10
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "traceId": "req-f4e05f964b754524a9f7",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

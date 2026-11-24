@@ -1,0 +1,24 @@
+{
+  "base_url": "http://52.14.102.177:8080",
+  "benchmark_path": "experiments/evaluation/benchmark-v1.json",
+  "benchmark_version": "v1",
+  "counts": {
+    "evidence_failed": 0,
+    "evidence_ok": 97,
+    "explain_failed": 0,
+    "explain_ok": 20,
+    "query_failed": 0,
+    "query_ok": 20,
+    "questions": 20
+  },
+  "finished_utc": "2026-11-24T05:05:34Z",
+  "git_sha": "161efc0665b3f1df8108756cd276562343b6e41a",
+  "per_minute": 50,
+  "python": "3.10.12",
+  "question_filter": null,
+  "run_id": "phase16-eval-002",
+  "started_utc": "2026-11-24T05:00:14Z",
+  "task_public_ips": [],
+  "timeout_seconds": 120,
+  "token_source": "environment"
+}

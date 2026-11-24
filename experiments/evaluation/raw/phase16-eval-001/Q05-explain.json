@@ -1,0 +1,74 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-701a72bb5d43cfcb695bbd7065009709",
+  "question_id": "Q05",
+  "recorded_utc": "2026-11-23T21:26:37Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-701a72bb5d43cfcb695bbd7065009709",
+    "counters": {
+      "answer.chars": 349,
+      "answer.latencyMillis": 30,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 0,
+      "evidence.items": 0
+    },
+    "evidenceIds": [],
+    "latencyMillis": 30,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Kwang-Ting Cheng"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: collaboration-counts\nresearcherNames: Kwang-Ting Cheng\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-701a72bb5d43cfcb695bbd7065009709",
+    "removedClaimIds": [],
+    "requestId": "req-53543a2e266f43e9bd42",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 0
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 30
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "traceId": "req-53543a2e266f43e9bd42",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

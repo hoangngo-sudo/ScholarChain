@@ -1,0 +1,80 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-c4f1b1a61a12befdfcc630c6c5481715",
+  "question_id": "Q06",
+  "recorded_utc": "2026-11-23T21:26:44Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-c4f1b1a61a12befdfcc630c6c5481715",
+    "counters": {
+      "answer.chars": 962,
+      "answer.latencyMillis": 3220,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 2,
+      "evidence.items": 2
+    },
+    "evidenceIds": [
+      "ev-2e719852ac3566a2",
+      "ev-24cec0d180ff3c43"
+    ],
+    "latencyMillis": 3220,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Xiaofei Liao"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: collaboration-counts\nresearcherNames: Xiaofei Liao\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-c4f1b1a61a12befdfcc630c6c5481715",
+    "removedClaimIds": [],
+    "requestId": "req-80c1a29a431f4a49b9d8",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 2
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 3220
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-80c1a29a431f4a49b9d8",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

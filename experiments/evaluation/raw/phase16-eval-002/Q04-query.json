@@ -1,0 +1,228 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 14562,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Wei W. Xing?",
+  "question_id": "Q04",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:02:23Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Wei W. Xing?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q04",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-a1a179c5488204c0"
+          ],
+          "measure": null,
+          "subjectId": "sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0",
+          "text": "\"Wei W Xing\" resolves to researcher sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0, displayed as \"Wei W. Xing\" (resolution policy phase-09-resolver-1, scope resolved-only, confidence 0.900).",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c2",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-596c88312d1afa2b"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:1894ad4dfd118494482f31ba17fb2915e6cb802057d2491da0ec2d51999fccca",
+          "text": "Coauthor identifier sch1:1894ad4dfd118494482f31ba17fb2915e6cb802057d2491da0ec2d51999fccca sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tag 2025 and two listed works.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-18a6eb3d971ea732"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:21575be6c8fe450dbfcdbcaebf204c8292b0362203a4e2e4ecbe1e37dc3cf530",
+          "text": "Coauthor identifier sch1:21575be6c8fe450dbfcdbcaebf204c8292b0362203a4e2e4ecbe1e37dc3cf530 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tags 2024,2026 and two listed works.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c4",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-df4a8f96898feefc"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:2bc0262880d762636f1c910425926de632f03ad0f5f63f0c16beb9e069bd71bc",
+          "text": "Coauthor identifier sch1:2bc0262880d762636f1c910425926de632f03ad0f5f63f0c16beb9e069bd71bc sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[6]-> with year tags 2024,2026 and six listed works.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c5",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-0f2740cb697feffd"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:2c563e07386be84fcd48ffa3cc7547adbcfd2b643113126ef4c301e8aea5ca9b",
+          "text": "Coauthor identifier sch1:2c563e07386be84fcd48ffa3cc7547adbcfd2b643113126ef4c301e8aea5ca9b sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[3]-> with year tags 2022,2024 and three listed works.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c6",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-64df92b1e6a28596"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:5ade1a46fe88b1a015e168c793bbc889824f07103208dbe59f08e06674f23dcc",
+          "text": "Coauthor identifier sch1:5ade1a46fe88b1a015e168c793bbc889824f07103208dbe59f08e06674f23dcc sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[1]-> with year tag 2026 and one listed work.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c7",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-d88e9deab29b0c0f"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:70081409c013c259daf8291daaa60e79a9882534ef9f4e9e8959af6b569a19f9",
+          "text": "Coauthor identifier sch1:70081409c013c259daf8291daaa60e79a9882534ef9f4e9e8959af6b569a19f9 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tag 2026 and two listed works.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c8",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-78dc57f6b3755616"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:735948ea5083f24b06f9d37fba729a372b0aae52530a4c884c9116634693f5d7",
+          "text": "Coauthor identifier sch1:735948ea5083f24b06f9d37fba729a372b0aae52530a4c884c9116634693f5d7 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[1]-> with year tag 2026 and one listed work.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c9",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-108aef50f35f37f7"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:77e06eda614b6d832f1dfdd45baef49f54316e7616cd02c39e7ac79feb3466e7",
+          "text": "Coauthor identifier sch1:77e06eda614b6d832f1dfdd45baef49f54316e7616cd02c39e7ac79feb3466e7 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tag 2025 and two listed works.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c10",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-453e116c912af918"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:7d5907450b3698643f4c7aa0c5cbd5f57a420071964080ff9503c1c5b02680f2",
+          "text": "Coauthor identifier sch1:7d5907450b3698643f4c7aa0c5cbd5f57a420071964080ff9503c1c5b02680f2 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[1]-> with year tag 2024 and one listed work.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c11",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-2ff7968826865ca9"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:8487928d8b0e121ee8ae6aab6838de557ab7eac1896ef3ac1545704d750c2685",
+          "text": "Coauthor identifier sch1:8487928d8b0e121ee8ae6aab6838de557ab7eac1896ef3ac1545704d750c2685 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tags 2024,2026 and two listed works.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "The bundle resolves Wei W. Xing to sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0 and contains ten direct (hops=1) collaboration paths from that node to ten distinct coauthor identifiers (EV-path-3 through EV-path-12). The bundle carries no display name for any of those ten coauthor identifiers, so the coauthors of Wei W. Xing can be identified here only by researcher id, not named. No collaboration-breadth, intensity or team-size metric is rendered, so those dimensions cannot be compared.\n- \"Wei W Xing\" resolves to researcher sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0, displayed as \"Wei W. Xing\" (resolution policy phase-09-resolver-1, scope resolved-only, confidence 0.900).\n- Coauthor identifier sch1:1894ad4dfd118494482f31ba17fb2915e6cb802057d2491da0ec2d51999fccca sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tag 2025 and two listed works.\n- Coauthor identifier sch1:21575be6c8fe450dbfcdbcaebf204c8292b0362203a4e2e4ecbe1e37dc3cf530 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tags 2024,2026 and two listed works.\n- Coauthor identifier sch1:2bc0262880d762636f1c910425926de632f03ad0f5f63f0c16beb9e069bd71bc sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[6]-> with year tags 2024,2026 and six listed works.\n- Coauthor identifier sch1:2c563e07386be84fcd48ffa3cc7547adbcfd2b643113126ef4c301e8aea5ca9b sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[3]-> with year tags 2022,2024 and three listed works.\n- Coauthor identifier sch1:5ade1a46fe88b1a015e168c793bbc889824f07103208dbe59f08e06674f23dcc sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[1]-> with year tag 2026 and one listed work.\n- Coauthor identifier sch1:70081409c013c259daf8291daaa60e79a9882534ef9f4e9e8959af6b569a19f9 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tag 2026 and two listed works.\n- Coauthor identifier sch1:735948ea5083f24b06f9d37fba729a372b0aae52530a4c884c9116634693f5d7 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[1]-> with year tag 2026 and one listed work.\n- Coauthor identifier sch1:77e06eda614b6d832f1dfdd45baef49f54316e7616cd02c39e7ac79feb3466e7 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tag 2025 and two listed works.\n- Coauthor identifier sch1:7d5907450b3698643f4c7aa0c5cbd5f57a420071964080ff9503c1c5b02680f2 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[1]-> with year tag 2024 and one listed work.\n- Coauthor identifier sch1:8487928d8b0e121ee8ae6aab6838de557ab7eac1896ef3ac1545704d750c2685 sits on a direct collaboration path of hops=1 from Wei W. Xing; the edge is rendered -[2]-> with year tags 2024,2026 and two listed works.\nUncertainty and missing evidence:\n- The bundle provides no display name, affiliation or any other label for the ten hop-1 coauthor identifiers, so the coauthors cannot be named from this evidence; only their researcher ids can be reported.\n- Ten distinct hop-1 neighbour identifiers appear across EV-path-3 to EV-path-12, but the bundle renders no collaboration-breadth (distinct coauthors), collaboration-intensity (weighted degree) or team-size metric, and metricVersion is null, so no such figure is claimed and none can be cross-checked.\n- The catalogue item reports every coverage count as -1, meaning 'not recorded' rather than zero; the total number of collaborators in the underlying graph is therefore unknown and the ten paths may not be an exhaustive list (topK in the plan was 10).\n- Edge renderings differ in multiplicity across coauthors (-[6]->, -[3]->, -[2]->, -[1]->), which would suggest unequal collaboration intensity, but since no intensity measure is declared in the bundle this cannot be asserted as a metric or compared against breadth.\n- No evidence item states a coauthorship tie for any node other than the ten hop-1 paths to Wei W. Xing; nothing here indicates team size or bridge importance, and adoption of such statements would require evidence that is absent.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle provides no display name, affiliation or any other label for the ten hop-1 coauthor identifiers, so the coauthors cannot be named from this evidence; only their researcher ids can be reported.",
+        "Ten distinct hop-1 neighbour identifiers appear across EV-path-3 to EV-path-12, but the bundle renders no collaboration-breadth (distinct coauthors), collaboration-intensity (weighted degree) or team-size metric, and metricVersion is null, so no such figure is claimed and none can be cross-checked.",
+        "The catalogue item reports every coverage count as -1, meaning 'not recorded' rather than zero; the total number of collaborators in the underlying graph is therefore unknown and the ten paths may not be an exhaustive list (topK in the plan was 10).",
+        "Edge renderings differ in multiplicity across coauthors (-[6]->, -[3]->, -[2]->, -[1]->), which would suggest unequal collaboration intensity, but since no intensity measure is declared in the bundle this cannot be asserted as a metric or compared against breadth.",
+        "No evidence item states a coauthorship tie for any node other than the ten hop-1 paths to Wei W. Xing; nothing here indicates team size or bridge importance, and adoption of such statements would require evidence that is absent.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-a1a179c5488204c0",
+      "ev-e36288bea6a22ca6",
+      "ev-596c88312d1afa2b",
+      "ev-18a6eb3d971ea732",
+      "ev-df4a8f96898feefc",
+      "ev-0f2740cb697feffd",
+      "ev-64df92b1e6a28596",
+      "ev-d88e9deab29b0c0f",
+      "ev-78dc57f6b3755616",
+      "ev-108aef50f35f37f7",
+      "ev-453e116c912af918",
+      "ev-2ff7968826865ca9"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Wei W Xing"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-78003c502fee5cdd22820ad7f1b508bc",
+    "requestId": "req-bb7bcea1821542bc9e9a",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0",
+            "confidence": 0.9,
+            "displayName": "Wei W. Xing"
+          }
+        ],
+        "canonicalId": "sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0",
+        "confidence": 0.9,
+        "displayName": "Wei W. Xing",
+        "name": "Wei W Xing",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-bb7bcea1821542bc9e9a",
+    "verificationStatus": "verified"
+  }
+}

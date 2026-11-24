@@ -1,0 +1,79 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-2196435e4d63ce083d7028a9d0b42bb2",
+  "question_id": "Q04",
+  "recorded_utc": "2026-11-23T21:26:35Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-2196435e4d63ce083d7028a9d0b42bb2",
+    "counters": {
+      "answer.chars": 1138,
+      "answer.latencyMillis": 3916,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 2,
+      "evidence.items": 2
+    },
+    "evidenceIds": [
+      "ev-48868ddb8545ab9b",
+      "ev-bddc1b351ece2779"
+    ],
+    "latencyMillis": 3916,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Wei W Xing"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: direct-collaborators\nresearcherNames: Wei W Xing\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-2196435e4d63ce083d7028a9d0b42bb2",
+    "removedClaimIds": [],
+    "requestId": "req-282d5ddf0aff4a7997eb",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 2
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 3916
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-282d5ddf0aff4a7997eb",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

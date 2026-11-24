@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-03b0bc4adaf19fa9",
+  "http_status": 200,
+  "question_id": "Q01",
+  "recorded_utc": "2026-11-23T21:26:06Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-03b0bc4adaf19fa9",
+    "kind": "identity",
+    "label": "resolved researcher Nan Guan",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-b29acbef1b530330b79f72744f4b5170",
+    "sourceUri": null,
+    "subjectId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+    "supportingWorkIds": [],
+    "value": "Nan Guan | scope=resolved-only | confidence=0.900"
+  }
+}

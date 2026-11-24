@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-a1a179c5488204c0",
+  "http_status": 200,
+  "question_id": "Q04",
+  "recorded_utc": "2026-11-24T05:02:23Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-a1a179c5488204c0",
+    "kind": "identity",
+    "label": "resolved researcher Wei W Xing",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-78003c502fee5cdd22820ad7f1b508bc",
+    "sourceUri": null,
+    "subjectId": "sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0",
+    "supportingWorkIds": [],
+    "value": "Wei W. Xing | scope=resolved-only | confidence=0.900"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-d6b83dac4dcfcea02efcca8174e40a6b",
+  "question_id": "Q01",
+  "recorded_utc": "2026-11-24T05:00:52Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-d6b83dac4dcfcea02efcca8174e40a6b",
+    "counters": {
+      "answer.chars": 249,
+      "answer.latencyMillis": 22409,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 12,
+      "evidence.items": 12
+    },
+    "evidenceIds": [
+      "ev-55d5c2ae79e874b4",
+      "ev-acfbf6baeb472954",
+      "ev-675bc8b4397925ab",
+      "ev-8de1cbd6b5eb4c5c",
+      "ev-53a6ad1c5c984141",
+      "ev-da69b43e45e31a04",
+      "ev-4a4d46fd9b84f20c",
+      "ev-018057ace91d6a46",
+      "ev-8d23cea42bcc8813",
+      "ev-6de2acf669d197a4",
+      "ev-f1e2ab1219fdcf7c",
+      "ev-9ba5a8d72a254955"
+    ],
+    "latencyMillis": 22409,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Nan Guan"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: direct-collaborators\nresearcherNames: Nan Guan\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-d6b83dac4dcfcea02efcca8174e40a6b",
+    "removedClaimIds": [],
+    "requestId": "req-d3d509267e484523ae5b",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 12
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 22409
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-d3d509267e484523ae5b",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

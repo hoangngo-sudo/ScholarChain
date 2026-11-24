@@ -1,0 +1,74 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-fe1f41132aa36b5939c18aff86d3bc27",
+  "question_id": "Q17",
+  "recorded_utc": "2026-11-24T05:05:24Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-fe1f41132aa36b5939c18aff86d3bc27",
+    "counters": {
+      "answer.chars": 325,
+      "answer.latencyMillis": 9,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 0,
+      "evidence.items": 0
+    },
+    "evidenceIds": [],
+    "latencyMillis": 9,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leilei Jin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: direct-collaborators\nresearcherNames: Leilei Jin\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-fe1f41132aa36b5939c18aff86d3bc27",
+    "removedClaimIds": [],
+    "requestId": "req-465b3e851b5c4336abfb",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 0
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 9
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "traceId": "req-465b3e851b5c4336abfb",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

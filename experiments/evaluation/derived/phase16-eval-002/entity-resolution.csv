@@ -1,0 +1,11 @@
+accepted,author_predicted_positive,conflict,f1,fn,fp,group,pairs,precision,recall,rejected,source,table,tn,tp,unresolved,variant,work_predicted_positive,work_tp
+,,,1.000000,0,0,entity-resolution,,1.000000,1.000000,,docs/agent-runs/phase-05/report.md:136,researcher-identity,220,9,,raw (labelled sample),,
+,,,1.000000,0.0,0.0,entity-resolution,,1.000000,1.000000,,docs/agent-runs/phase-05/report.md:136,researcher-identity,8816.112120,9.0,,inverse-probability weighted,,
+,,,—,0,0,entity-resolution,,undefined,undefined,,docs/agent-runs/phase-05/report.md:143,work-identity,240,0,,raw,,
+,,,—,0.0,0.0,entity-resolution,,undefined,undefined,,docs/agent-runs/phase-05/report.md:143,work-identity,333.000006,0.0,,weighted,,
+9,,6,,,,entity-resolution,11103,0.1351%,99.8649%,0,docs/agent-runs/phase-05/report.md:171,coverage,,,11088,author,,
+0,,0,,,,entity-resolution,333,22.2222%,77.7778%,74,docs/agent-runs/phase-05/report.md:171,coverage,,,259,work,,
+,0,,,,,entity-resolution,,,,,docs/agent-runs/phase-05/report.md:183,by-match-path,,0,,`exact-id`,0,0
+,3,,,,,entity-resolution,,,,,docs/agent-runs/phase-05/report.md:183,by-match-path,,3,,`deterministic-bibliographic`,0,0
+,6,,,,,entity-resolution,,,,,docs/agent-runs/phase-05/report.md:183,by-match-path,,6,,`probabilistic`,0,0
+,0,,,,,entity-resolution,,,,,docs/agent-runs/phase-05/report.md:183,by-match-path,,0,,`llm-adjudicated`,0,0

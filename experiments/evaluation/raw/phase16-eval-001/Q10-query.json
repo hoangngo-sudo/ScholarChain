@@ -1,0 +1,99 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 5038,
+  "error": null,
+  "http_status": 200,
+  "question": "What is the shortest path between Leibo Liu and Yibo Lin?",
+  "question_id": "Q10",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:27:13Z",
+  "request": {
+    "body": {
+      "question": "What is the shortest path between Leibo Liu and Yibo Lin?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q10",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves both names to researcher ids but contains no coauthorship graph data, so no shortest path between Leibo Liu and Yibo Lin can be reported.\n- The evidence bundle contains no coauthorship edges, adjacency data or path result, so the shortest path length and intermediate researchers cannot be determined.\n- The dataset catalogue records resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components as -1, meaning 'not recorded', so graph coverage and connectivity cannot be assessed.\n- No metricVersion and no observation window are recorded for this run, so even a reported path could not be attributed to a declared metric version or time window.\n- metric store does not hold metric 'component-id'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n",
+      "uncertainties": [
+        "The bundle resolves both names to researcher ids but contains no coauthorship graph data, so no shortest path between Leibo Liu and Yibo Lin can be reported.",
+        "The evidence bundle contains no coauthorship edges, adjacency data or path result, so the shortest path length and intermediate researchers cannot be determined.",
+        "The dataset catalogue records resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components as -1, meaning 'not recorded', so graph coverage and connectivity cannot be assessed.",
+        "No metricVersion and no observation window are recorded for this run, so even a reported path could not be attributed to a declared metric version or time window.",
+        "metric store does not hold metric 'component-id'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-b64e441b75024f02",
+      "ev-ff8524c00356357b",
+      "ev-3105159ea11444f4"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "shortest-path",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu",
+        "Yibo Lin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-7b92099bbe877f9ebf5c1e8f38251a6e",
+    "requestId": "req-b57ea9fe3d1a4a7ba654",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+            "confidence": 0.9,
+            "displayName": "Leibo Liu"
+          }
+        ],
+        "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+        "confidence": 0.9,
+        "displayName": "Leibo Liu",
+        "name": "Leibo Liu",
+        "reason": null,
+        "status": "resolved"
+      },
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+            "confidence": 0.9,
+            "displayName": "Yibo Lin"
+          }
+        ],
+        "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+        "confidence": 0.9,
+        "displayName": "Yibo Lin",
+        "name": "Yibo Lin",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-b57ea9fe3d1a4a7ba654",
+    "verificationStatus": "abstained"
+  }
+}

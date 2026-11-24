@@ -1,0 +1,81 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-14917be0d7558af275e5713d47ee7663",
+  "question_id": "Q13",
+  "recorded_utc": "2026-11-23T21:28:00Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-14917be0d7558af275e5713d47ee7663",
+    "counters": {
+      "answer.chars": 1973,
+      "answer.latencyMillis": 9375,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 3,
+      "evidence.items": 3
+    },
+    "evidenceIds": [
+      "ev-2ec7657cf023cfb8",
+      "ev-a4512d391d44c728",
+      "ev-b09b172a6034f940"
+    ],
+    "latencyMillis": 9375,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "components",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: components\nresearcherNames: Leibo Liu\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-14917be0d7558af275e5713d47ee7663",
+    "removedClaimIds": [],
+    "requestId": "req-b6210d00e8324b18884a",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 3
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 9375
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "community",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-b6210d00e8324b18884a",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

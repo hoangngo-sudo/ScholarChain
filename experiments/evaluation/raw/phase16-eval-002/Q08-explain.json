@@ -1,0 +1,80 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-8c670a882df43090fe4961cc9605cd8a",
+  "question_id": "Q08",
+  "recorded_utc": "2026-11-24T05:03:03Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-8c670a882df43090fe4961cc9605cd8a",
+    "counters": {
+      "answer.chars": 1062,
+      "answer.latencyMillis": 2967,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 2,
+      "evidence.items": 2
+    },
+    "evidenceIds": [
+      "ev-a447839ec8f520b5",
+      "ev-480a367b4b86043a"
+    ],
+    "latencyMillis": 2967,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Tinghuan Chen"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: collaboration-counts\nresearcherNames: Tinghuan Chen\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-8c670a882df43090fe4961cc9605cd8a",
+    "removedClaimIds": [],
+    "requestId": "req-46ff60d7b133429a8212",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 2
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 2967
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-46ff60d7b133429a8212",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

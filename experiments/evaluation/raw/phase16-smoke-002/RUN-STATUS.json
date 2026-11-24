@@ -1,0 +1,28 @@
+{
+  "base_url": "http://13.184.184.219:8080",
+  "benchmark_path": "experiments/evaluation/benchmark-v1.json",
+  "benchmark_version": "v1",
+  "counts": {
+    "evidence_failed": 0,
+    "evidence_ok": 2,
+    "explain_failed": 0,
+    "explain_ok": 1,
+    "query_failed": 0,
+    "query_ok": 1,
+    "questions": 1
+  },
+  "finished_utc": "2026-11-23T21:23:40Z",
+  "git_sha": "f69ab3ef1f89af947c70292db0721b91433048bd",
+  "per_minute": 30,
+  "python": "3.10.12",
+  "question_filter": [
+    "Q01"
+  ],
+  "run_id": "phase16-smoke-002",
+  "started_utc": "2026-11-23T21:23:30Z",
+  "task_public_ips": [
+    "13.184.184.219"
+  ],
+  "timeout_seconds": 120,
+  "token_source": "environment"
+}

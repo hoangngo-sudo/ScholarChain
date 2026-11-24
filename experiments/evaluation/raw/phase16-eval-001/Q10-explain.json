@@ -1,0 +1,81 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-7b92099bbe877f9ebf5c1e8f38251a6e",
+  "question_id": "Q10",
+  "recorded_utc": "2026-11-23T21:27:17Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-7b92099bbe877f9ebf5c1e8f38251a6e",
+    "counters": {
+      "answer.chars": 1249,
+      "answer.latencyMillis": 4249,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 3,
+      "evidence.items": 3
+    },
+    "evidenceIds": [
+      "ev-b64e441b75024f02",
+      "ev-ff8524c00356357b",
+      "ev-3105159ea11444f4"
+    ],
+    "latencyMillis": 4249,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "shortest-path",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu",
+        "Yibo Lin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: shortest-path\nresearcherNames: Leibo Liu, Yibo Lin\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-7b92099bbe877f9ebf5c1e8f38251a6e",
+    "removedClaimIds": [],
+    "requestId": "req-ac0bfcf2a50f480cb2e7",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 3
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 4249
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-ac0bfcf2a50f480cb2e7",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

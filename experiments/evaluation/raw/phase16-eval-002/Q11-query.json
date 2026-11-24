@@ -1,0 +1,86 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 14468,
+  "error": null,
+  "http_status": 200,
+  "question": "Explain who the researcher Ziran Zhu is and what they work on.",
+  "question_id": "Q11",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:03:46Z",
+  "request": {
+    "body": {
+      "question": "Explain who the researcher Ziran Zhu is and what they work on."
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q11",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- Ziran Zhu is resolved as researcher sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5 under identity policy phase-09-resolver-1. The bundle records 8 publications, 17 distinct coauthors, and weighted degree 33 for this researcher. It contains no works, titles, topics, venues, or semantic descriptions, so the researcher's topical focus cannot be stated from this bundle.\n- No works, titles, topics, venues, or semantic-context evidence are present, so the researcher's research topics cannot be described.\n- Team-size and bridge-importance metrics are not present; collaboration breadth (17 distinct coauthors) and intensity (33 weighted degree) therefore cannot be compared with team size or bridge importance.\n- Coverage counts are not recorded by this deployment, so no dataset coverage statement is made.\n- semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 193e2449-0f6c-853c-8efd-7a8207541992) (SDK Attempt Count: 1)\n",
+      "uncertainties": [
+        "Ziran Zhu is resolved as researcher sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5 under identity policy phase-09-resolver-1. The bundle records 8 publications, 17 distinct coauthors, and weighted degree 33 for this researcher. It contains no works, titles, topics, venues, or semantic descriptions, so the researcher's topical focus cannot be stated from this bundle.",
+        "No works, titles, topics, venues, or semantic-context evidence are present, so the researcher's research topics cannot be described.",
+        "Team-size and bridge-importance metrics are not present; collaboration breadth (17 distinct coauthors) and intensity (33 weighted degree) therefore cannot be compared with team size or bridge importance.",
+        "Coverage counts are not recorded by this deployment, so no dataset coverage statement is made.",
+        "semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 193e2449-0f6c-853c-8efd-7a8207541992) (SDK Attempt Count: 1)"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-3a3c0cbd8579265f",
+      "ev-303dfb98c9c6eba6",
+      "ev-1f5c75d7e8b47ab4",
+      "ev-52667392b10771b1",
+      "ev-d246793f2554964e"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ziran Zhu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-fdc2e2035bdc6900e7a6f26b36f95731",
+    "requestId": "req-92b02a58f739481e9c64",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+            "confidence": 0.9,
+            "displayName": "Ziran Zhu"
+          }
+        ],
+        "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+        "confidence": 0.9,
+        "displayName": "Ziran Zhu",
+        "name": "Ziran Zhu",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-92b02a58f739481e9c64",
+    "verificationStatus": "abstained"
+  }
+}

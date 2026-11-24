@@ -1,0 +1,150 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 8995,
+  "error": null,
+  "http_status": 200,
+  "question": "Explain who the researcher Lawrence T. Pileggi is and what they work on.",
+  "question_id": "Q12",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:04:05Z",
+  "request": {
+    "body": {
+      "question": "Explain who the researcher Lawrence T. Pileggi is and what they work on."
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q12",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-f685d41aa8b21486"
+          ],
+          "measure": null,
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "The name Lawrence T Pileggi resolves to the researcher Lawrence T. Pileggi, subject sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876, with confidence 0.900 under identity resolution policy phase-09-resolver-1 and scope resolved-only.",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c2",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-150cbc52e7149397"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "Lawrence T. Pileggi's publication-count is 48 (metric version phase-06-s3-researcher-metrics-1, run p15-dblp10500-002, window 1900-2026, scope resolved-only).",
+          "value": "48",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c3",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-2bcaf95f943a59cc"
+          ],
+          "measure": "distinct-coauthors",
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "Lawrence T. Pileggi's collaboration breadth, measured as distinct-coauthors, is 16 (metric version phase-06-s3-researcher-metrics-1, run p15-dblp10500-002, window 1900-2026, scope resolved-only).",
+          "value": "16",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c4",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-a5f46c1f59a110e5"
+          ],
+          "measure": "weighted-degree",
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "Lawrence T. Pileggi's collaboration intensity, measured as weighted-degree, is 32 (metric version phase-06-s3-researcher-metrics-1, run p15-dblp10500-002, window 1900-2026, scope resolved-only).",
+          "value": "32",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c5",
+          "claimType": "abstention",
+          "evidenceIds": [
+            "ev-f685d41aa8b21486",
+            "ev-59768eabb3b5b053"
+          ],
+          "measure": null,
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "No claim about Lawrence T. Pileggi's research topics, subfields, venues or affiliations can be made: the bundle contains identity, catalogue and count metrics only, with no topical or venue evidence.",
+          "value": null,
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "Lawrence T Pileggi resolves to the researcher Lawrence T. Pileggi (sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876) at confidence 0.900 under resolver policy phase-09-resolver-1. The bundle records 48 publications, 16 distinct coauthors and a weighted degree of 32 for this researcher. The bundle contains no topical, venue or affiliation evidence, so what the researcher works on cannot be stated from this evidence; the catalogue item records coverage counts as -1 ('not recorded'), which must not be read as zero.\n- The name Lawrence T Pileggi resolves to the researcher Lawrence T. Pileggi, subject sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876, with confidence 0.900 under identity resolution policy phase-09-resolver-1 and scope resolved-only.\n- Lawrence T. Pileggi's publication-count is 48 (metric version phase-06-s3-researcher-metrics-1, run p15-dblp10500-002, window 1900-2026, scope resolved-only).\n- Lawrence T. Pileggi's collaboration breadth, measured as distinct-coauthors, is 16 (metric version phase-06-s3-researcher-metrics-1, run p15-dblp10500-002, window 1900-2026, scope resolved-only).\n- Lawrence T. Pileggi's collaboration intensity, measured as weighted-degree, is 32 (metric version phase-06-s3-researcher-metrics-1, run p15-dblp10500-002, window 1900-2026, scope resolved-only).\n- No claim about Lawrence T. Pileggi's research topics, subfields, venues or affiliations can be made: the bundle contains identity, catalogue and count metrics only, with no topical or venue evidence.\nUncertainty and missing evidence:\n- The 'what they work on' component of the question is unsupported: no topic, keyword, venue or abstract evidence appears in the bundle, so research areas cannot be described.\n- Team size and bridge-importance metrics are absent, so collaboration breadth (16 distinct coauthors) and intensity (weighted degree 32) cannot be cross-checked against team size or brokerage; where such measures would disagree, this bundle cannot adjudicate.\n- The catalogue item EV-catalogue-2 records coverage counts as -1, which means 'not recorded' rather than zero; no coverage figures are quoted and the dataset's overall composition cannot be characterised.\n- Identity is resolved at confidence 0.900 under scope resolved-only, so name-variant merges outside that scope are not accounted for.\n- semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 1df3dcf5-f886-81a4-8e32-a164aa47a7cf) (SDK Attempt Count: 1)\n",
+      "uncertainties": [
+        "The 'what they work on' component of the question is unsupported: no topic, keyword, venue or abstract evidence appears in the bundle, so research areas cannot be described.",
+        "Team size and bridge-importance metrics are absent, so collaboration breadth (16 distinct coauthors) and intensity (weighted degree 32) cannot be cross-checked against team size or brokerage; where such measures would disagree, this bundle cannot adjudicate.",
+        "The catalogue item EV-catalogue-2 records coverage counts as -1, which means 'not recorded' rather than zero; no coverage figures are quoted and the dataset's overall composition cannot be characterised.",
+        "Identity is resolved at confidence 0.900 under scope resolved-only, so name-variant merges outside that scope are not accounted for.",
+        "semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 1df3dcf5-f886-81a4-8e32-a164aa47a7cf) (SDK Attempt Count: 1)"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-f685d41aa8b21486",
+      "ev-59768eabb3b5b053",
+      "ev-150cbc52e7149397",
+      "ev-2bcaf95f943a59cc",
+      "ev-a5f46c1f59a110e5"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Lawrence T Pileggi"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-cf9a3bab11d0b69b0f1c6a11bc133715",
+    "requestId": "req-d5a81e9a2c7142c88932",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+            "confidence": 0.9,
+            "displayName": "Lawrence T. Pileggi"
+          }
+        ],
+        "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+        "confidence": 0.9,
+        "displayName": "Lawrence T. Pileggi",
+        "name": "Lawrence T Pileggi",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-d5a81e9a2c7142c88932",
+    "verificationStatus": "verified"
+  }
+}

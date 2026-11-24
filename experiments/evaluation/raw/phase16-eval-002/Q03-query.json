@@ -1,0 +1,227 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 18920,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Ulf Schlichtmann?",
+  "question_id": "Q03",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:01:51Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Ulf Schlichtmann?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q03",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "C1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-0ecc6873bbecc6d3"
+          ],
+          "measure": null,
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann resolves to researcher node sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 with confidence 0.900 under identity resolution policy phase-09-resolver-1, scope resolved-only.",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C2",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-a6f2f7a6164e8a03"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:16516b18b41ac85fe562044ca13ae7be0c977b0cf8f00e0c3df21ac59f53b4aa",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann (sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2) to coauthor node sch1:16516b18b41ac85fe562044ca13ae7be0c977b0cf8f00e0c3df21ac59f53b4aa; path length 1; edge weight as rendered 1; year shown 2019.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-5f6527af8280face"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:184393cc539dcc8a9e06c06ea644956460a1e3823d73311e1fc11901be3f4430",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:184393cc539dcc8a9e06c06ea644956460a1e3823d73311e1fc11901be3f4430; path length 1; edge weight as rendered 2; year shown 2024.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C4",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-ec31ed72d4e89e69"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:1f37828a176584a347cd59b0e7611cf43bb81ecf75f9bddd654dabd8f4ef5846",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:1f37828a176584a347cd59b0e7611cf43bb81ecf75f9bddd654dabd8f4ef5846; path length 1; edge weight as rendered 9; years shown 2015,2026.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C5",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-5c58778c0ec50e6d"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:1f708594f97b33ed10081bb4635403c1e4e1fa97ce686ae1b58d0c50216dfad2",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:1f708594f97b33ed10081bb4635403c1e4e1fa97ce686ae1b58d0c50216dfad2; path length 1; edge weight as rendered 4; years shown 2024,2026.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C6",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-6ab41c1a3ca1a0ff"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:28daec7dee5018ea00801bd0aec7f909a4820c7ed49199ab097d260174511ee1",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:28daec7dee5018ea00801bd0aec7f909a4820c7ed49199ab097d260174511ee1; path length 1; edge weight as rendered 2; years shown 2005,2006.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C7",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-6825b7751d963f9c"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:28fc7239aabdedefdb4ffc935b0c5f09712262bb74642cc58d9ee64216d757d3",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:28fc7239aabdedefdb4ffc935b0c5f09712262bb74642cc58d9ee64216d757d3; path length 1; edge weight as rendered 2; year shown 2024.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C8",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-d26413cb5514e3fa"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:30589e3b62e9e9f9415561db7f63da30597c3795d20f4b84abb1ff1b7cbbee4f",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:30589e3b62e9e9f9415561db7f63da30597c3795d20f4b84abb1ff1b7cbbee4f; path length 1; edge weight as rendered 1; year shown 2024.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C9",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-ea115dcb46cce384"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:318ddcbd8c5ddbd31950acca2fbbf682ba78dd032f2ae43735f2ffbc813968e4",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:318ddcbd8c5ddbd31950acca2fbbf682ba78dd032f2ae43735f2ffbc813968e4; path length 1; edge weight as rendered 2; year shown 2024.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C10",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-79cce78661254e28"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:4f9fd6f365a4d3d769e8ff0d85e1d3276682fdc8d8526c8a2dc1e319beca5e88",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:4f9fd6f365a4d3d769e8ff0d85e1d3276682fdc8d8526c8a2dc1e319beca5e88; path length 1; edge weight as rendered 5; years shown 2016,2024.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C11",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-3b50f517aea57aab"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:5c3b35f1b203f263d7e30b03e7ee86484b0aca7fb23cd861c7f9963f0827abe5",
+          "text": "Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:5c3b35f1b203f263d7e30b03e7ee86484b0aca7fb23cd861c7f9963f0827abe5; path length 1; edge weight as rendered 1; year shown 2026.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "Ulf Schlichtmann resolves to researcher node sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 (confidence 0.900). The bundle returns ten one-hop coauthorship edges from that node under the direct-collaborators template, each with a rendered edge weight and year span. However, the bundle supplies only opaque researcher node identifiers for those collaborators and no display names, and coverage counts are not recorded, so the coauthor set can only be listed at node level and must be treated as truncated at topK=10 rather than as a complete collaborator roster.\n- Ulf Schlichtmann resolves to researcher node sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 with confidence 0.900 under identity resolution policy phase-09-resolver-1, scope resolved-only.\n- Direct coauthorship edge from Ulf Schlichtmann (sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2) to coauthor node sch1:16516b18b41ac85fe562044ca13ae7be0c977b0cf8f00e0c3df21ac59f53b4aa; path length 1; edge weight as rendered 1; year shown 2019.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:184393cc539dcc8a9e06c06ea644956460a1e3823d73311e1fc11901be3f4430; path length 1; edge weight as rendered 2; year shown 2024.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:1f37828a176584a347cd59b0e7611cf43bb81ecf75f9bddd654dabd8f4ef5846; path length 1; edge weight as rendered 9; years shown 2015,2026.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:1f708594f97b33ed10081bb4635403c1e4e1fa97ce686ae1b58d0c50216dfad2; path length 1; edge weight as rendered 4; years shown 2024,2026.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:28daec7dee5018ea00801bd0aec7f909a4820c7ed49199ab097d260174511ee1; path length 1; edge weight as rendered 2; years shown 2005,2006.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:28fc7239aabdedefdb4ffc935b0c5f09712262bb74642cc58d9ee64216d757d3; path length 1; edge weight as rendered 2; year shown 2024.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:30589e3b62e9e9f9415561db7f63da30597c3795d20f4b84abb1ff1b7cbbee4f; path length 1; edge weight as rendered 1; year shown 2024.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:318ddcbd8c5ddbd31950acca2fbbf682ba78dd032f2ae43735f2ffbc813968e4; path length 1; edge weight as rendered 2; year shown 2024.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:4f9fd6f365a4d3d769e8ff0d85e1d3276682fdc8d8526c8a2dc1e319beca5e88; path length 1; edge weight as rendered 5; years shown 2016,2024.\n- Direct coauthorship edge from Ulf Schlichtmann to coauthor node sch1:5c3b35f1b203f263d7e30b03e7ee86484b0aca7fb23cd861c7f9963f0827abe5; path length 1; edge weight as rendered 1; year shown 2026.\nUncertainty and missing evidence:\n- Coauthor names are not in the bundle: every collaborator evidence item carries only an opaque researcher node id (sch1:...), with no display name, so the coauthors can be identified at node level only and not named as persons.\n- Collaboration breadth cannot be stated: EV-catalogue-2 renders every coverage field as -1, which means 'not recorded' (never zero), and the direct-collaborators result is truncated at topK=10, so the returned set must not be reported as Ulf Schlichtmann's complete coauthor list.\n- Breadth, intensity, team size and bridge importance disagree and partly are absent: all returned edges have the same path length (hops=1), yet the rendered edge weights differ (1, 2, 4, 5 and 9), and the bundle contains no team-size or bridge-importance metric, so edge weight, hop distance and any breadth reading cannot be treated as interchangeable.\n- Year values are those rendered on the edge records (e.g. 2019; 2024; 2015,2026; 2024,2026; 2005,2006; 2016,2024; 2026) and are not accompanied by a declared observation window (metricVersion=null, window=-1--1).\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "Coauthor names are not in the bundle: every collaborator evidence item carries only an opaque researcher node id (sch1:...), with no display name, so the coauthors can be identified at node level only and not named as persons.",
+        "Collaboration breadth cannot be stated: EV-catalogue-2 renders every coverage field as -1, which means 'not recorded' (never zero), and the direct-collaborators result is truncated at topK=10, so the returned set must not be reported as Ulf Schlichtmann's complete coauthor list.",
+        "Breadth, intensity, team size and bridge importance disagree and partly are absent: all returned edges have the same path length (hops=1), yet the rendered edge weights differ (1, 2, 4, 5 and 9), and the bundle contains no team-size or bridge-importance metric, so edge weight, hop distance and any breadth reading cannot be treated as interchangeable.",
+        "Year values are those rendered on the edge records (e.g. 2019; 2024; 2015,2026; 2024,2026; 2005,2006; 2016,2024; 2026) and are not accompanied by a declared observation window (metricVersion=null, window=-1--1).",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-0ecc6873bbecc6d3",
+      "ev-93c9633634c68a78",
+      "ev-a6f2f7a6164e8a03",
+      "ev-5f6527af8280face",
+      "ev-ec31ed72d4e89e69",
+      "ev-5c58778c0ec50e6d",
+      "ev-6ab41c1a3ca1a0ff",
+      "ev-6825b7751d963f9c",
+      "ev-d26413cb5514e3fa",
+      "ev-ea115dcb46cce384",
+      "ev-79cce78661254e28",
+      "ev-3b50f517aea57aab"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ulf Schlichtmann"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-d20f22734876835f6667abad4b0eab62",
+    "requestId": "req-dfc44758981142358325",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+            "confidence": 0.9,
+            "displayName": "Ulf Schlichtmann"
+          }
+        ],
+        "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+        "confidence": 0.9,
+        "displayName": "Ulf Schlichtmann",
+        "name": "Ulf Schlichtmann",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-dfc44758981142358325",
+    "verificationStatus": "verified"
+  }
+}

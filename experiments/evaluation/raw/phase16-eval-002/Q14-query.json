@@ -1,0 +1,130 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 7982,
+  "error": null,
+  "http_status": 200,
+  "question": "Which researchers have the most distinct coauthors? Top 5.",
+  "question_id": "Q14",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:04:54Z",
+  "request": {
+    "body": {
+      "question": "Which researchers have the most distinct coauthors? Top 5."
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q14",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-5efb19f9dcb14028"
+          ],
+          "measure": "distinct-coauthors",
+          "subjectId": "sch1:7d5907450b3698643f4c7aa0c5cbd5f57a420071964080ff9503c1c5b02680f2",
+          "text": "sch1:7d5907450b3698643f4c7aa0c5cbd5f57a420071964080ff9503c1c5b02680f2 has 71 distinct coauthors.",
+          "value": "71",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c2",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-dc9edbe2535d7b5e"
+          ],
+          "measure": "distinct-coauthors",
+          "subjectId": "sch1:be8de5039d27ad3ab63d0dc87c578dc85091594260ec1cc97edc265556a69156",
+          "text": "sch1:be8de5039d27ad3ab63d0dc87c578dc85091594260ec1cc97edc265556a69156 has 46 distinct coauthors.",
+          "value": "46",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c3",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-e0dda40b02e696c7"
+          ],
+          "measure": "distinct-coauthors",
+          "subjectId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+          "text": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226 has 42 distinct coauthors.",
+          "value": "42",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c4",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-badb3709bc21f6af"
+          ],
+          "measure": "distinct-coauthors",
+          "subjectId": "sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788",
+          "text": "sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 has 40 distinct coauthors.",
+          "value": "40",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c5",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-e4c6a3a86183315b"
+          ],
+          "measure": "distinct-coauthors",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 has 33 distinct coauthors.",
+          "value": "33",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "Using the distinct-coauthors metric, the top five researcher identifiers in the evidence bundle are sch1:7d5907450b3698643f4c7aa0c5cbd5f57a420071964080ff9503c1c5b02680f2 (71), sch1:be8de5039d27ad3ab63d0dc87c578dc85091594260ec1cc97edc265556a69156 (46), sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226 (42), sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 (40), and sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 (33).\n- sch1:7d5907450b3698643f4c7aa0c5cbd5f57a420071964080ff9503c1c5b02680f2 has 71 distinct coauthors.\n- sch1:be8de5039d27ad3ab63d0dc87c578dc85091594260ec1cc97edc265556a69156 has 46 distinct coauthors.\n- sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226 has 42 distinct coauthors.\n- sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 has 40 distinct coauthors.\n- sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 has 33 distinct coauthors.\nUncertainty and missing evidence:\n- The bundle provides only opaque scholar identifiers, not display names, so the researchers are reported by ID.\n- Catalogue coverage counts are not recorded in this deployment and are rendered as -1; they are not used here as values.\n- No collaboration-intensity, team-size, or bridge-importance metrics were supplied, so disagreement among those measures cannot be assessed.\n",
+      "uncertainties": [
+        "The bundle provides only opaque scholar identifiers, not display names, so the researchers are reported by ID.",
+        "Catalogue coverage counts are not recorded in this deployment and are rendered as -1; they are not used here as values.",
+        "No collaboration-intensity, team-size, or bridge-importance metrics were supplied, so disagreement among those measures cannot be assessed."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-9d24a795c4c310bf",
+      "ev-5efb19f9dcb14028",
+      "ev-dc9edbe2535d7b5e",
+      "ev-e0dda40b02e696c7",
+      "ev-badb3709bc21f6af",
+      "ev-e4c6a3a86183315b"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "researcher-ranking",
+      "rankingMetric": "distinct-coauthors",
+      "rejected": [],
+      "researcherNames": [],
+      "topK": 5,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-b4f1ce501176c781d0ad0ab6c07052b6",
+    "requestId": "req-1ba3e4ff95d542e2abdf",
+    "resolutions": [],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-1ba3e4ff95d542e2abdf",
+    "verificationStatus": "verified"
+  }
+}

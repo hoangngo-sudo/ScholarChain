@@ -1,0 +1,15 @@
+id,category,text
+Q01,model-malformed-output,answer model 'deepseek-flash' produced malformed output: numeric claim C14 has no value
+Q01,metric-not-held,metric store does not hold metric 'max-team-size'
+Q02,metric-not-held,metric store does not hold metric 'max-team-size'
+Q03,metric-not-held,metric store does not hold metric 'max-team-size'
+Q04,metric-not-held,metric store does not hold metric 'max-team-size'
+Q06,metric-not-held,metric store does not hold metric 'max-team-size'
+Q07,metric-not-held,metric store does not hold metric 'max-team-size'
+Q08,metric-not-held,metric store does not hold metric 'max-team-size'
+Q09,model-malformed-output,answer model 'deepseek-flash' produced malformed output: numeric claim c4 has no value; numeric claim c5 has no value
+Q09,metric-not-held,metric store does not hold metric 'component-id'
+Q10,metric-not-held,metric store does not hold metric 'component-id'
+Q11,s3-vectors-invalid-filter,"semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 193e2449-0f6c-853c-8efd-7a8207541992) (SDK Attempt Count: 1)"
+Q12,s3-vectors-invalid-filter,"semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 1df3dcf5-f886-81a4-8e32-a164aa47a7cf) (SDK Attempt Count: 1)"
+Q13,metric-not-held,metric store does not hold metric 'component-id'

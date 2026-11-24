@@ -1,0 +1,150 @@
+phase,file,line,finding,severity,excerpt
+phase-04,docs/agent-runs/phase-04/review-report.md,14,B1,BLOCKING,"| B1 | BLOCKER | `GraphExportPrepJob` export identities ignored `blockKey`, collapsing distinct block memberships and match candidates |"
+phase-04,docs/agent-runs/phase-04/review-report.md,15,B2,BLOCKING,| B2 | BLOCKER | `runId`/`snapshotId` were unvalidated path components; `clearForOverwrite` could delete outside the run base |
+phase-04,docs/agent-runs/phase-04/review-report.md,16,M1,MAJOR,| M1 | MAJOR | `PublicationTeamJob` was map-only although the work order required map + reduce |
+phase-04,docs/agent-runs/phase-04/review-report.md,17,M2,MAJOR,"| M2 | MAJOR | Venue output, topics, institutions, abstracts, URLs and Crossref affiliations were missing from ingestion/export |"
+phase-04,docs/agent-runs/phase-04/review-report.md,18,M3,MAJOR,| M3 | MAJOR | Pair expansion could overflow `Int` and was not bounded by a cap |
+phase-04,docs/agent-runs/phase-04/review-report.md,19,M4,MAJOR,| M4 | MAJOR | Match `identifier-agreement` used work DOI/arXiv as author identity evidence |
+phase-04,docs/agent-runs/phase-04/review-report.md,20,M5,MAJOR,| M5 | MAJOR | `DBLP_DUPLICATE_KEY` was declared reachable but no job emitted it |
+phase-04,docs/agent-runs/phase-04/review-report.md,21,M6,MAJOR,| M6 | MAJOR | Editor-only `proceedings`/`book` records were rejected |
+phase-04,docs/agent-runs/phase-04/review-report.md,22,M7,MAJOR,"| M7 | MAJOR | Order reports, validation record and complete export counts were absent |"
+phase-04,docs/agent-runs/phase-04/review-report.md,23,M8,MAJOR,| M8 | MAJOR | `ExternalNormalizeJob` could fabricate a mention id |
+phase-04,docs/agent-runs/phase-04/review-report.md,24,M9,MAJOR,| M9 | MAJOR | Identifier-join survivor ordering was not total |
+phase-04,docs/agent-runs/phase-04/review-report.md,25,m1,MINOR,"| m1-m6 | MINOR | Counter semantics, explicit partitioners, relative output base, test gaps, provenance checksum, validation test |"
+phase-04,docs/agent-runs/phase-04/review-report.md,90,N1,UNLABELLED,| N1 gate said 536 tests | corrected to 539 |
+phase-04,docs/agent-runs/phase-04/review-report.md,91,N2,UNLABELLED,"| N2 ""every record decodes with `Provenance`"" was false for the bare `IdentifierKey` | claim scoped to observation records; limitation 18 records the bare-key contract and the Phase 5 constraint |"
+phase-04,docs/agent-runs/phase-04/review-report.md,92,N3,UNLABELLED,| N3 R1-R3 vs R1-R4 | gate and order report reconciled to R1-R4 |
+phase-04,docs/agent-runs/phase-04/review-report.md,93,N4,UNLABELLED,| N4/N5 report counts and repair provenance | corrected to 539 and R1-R4 |
+phase-04,docs/agent-runs/phase-04/review-report.md,94,N6,UNLABELLED,| N6 quoted pipeline command omitted `--max-pairs-per-work 5000000` | added |
+phase-04,docs/agent-runs/phase-04/review-report.md,95,N7,UNLABELLED,| N7 gate said `module-candidate` | corrected to `match-candidate` |
+phase-04,docs/agent-runs/phase-04/review-report.md,96,N8,UNLABELLED,| N8/N9 evidence extracts lacked context | headers added to `test-suite-summary.txt` and `exit-codes.txt` |
+phase-04,docs/agent-runs/phase-04/review-report.md,97,N10,UNLABELLED,| N10 work order said `block/` | reconciled to `block-member/` |
+phase-05,docs/agent-runs/phase-05/review-report.md,20,B1,BLOCKING,| B1 | The cross-built `entityResolution` test suite was never executed under Scala 2.12.21; `sbt check` only compiles it. `CLAUDE.md` defines done as compiling **and testing** under both compilers. |
+phase-05,docs/agent-runs/phase-05/review-report.md,26,M1,MAJOR,"| M1 | Review queue carried only the available features, so ""not observed"" was indistinguishable from ""measured 0.0"" | **Repaired.** `decided-pairs` and the review queue now carry the full vector with `available`; the run shows 10 author and 6 work features with both flag values |"
+phase-05,docs/agent-runs/phase-05/review-report.md,27,M2,MAJOR,"| M2 | `affiliation-compatibility` never scored the institution-id branch, because Phase 4 stores an id in `affiliation` and the adapter passed it as text | **Repaired.** `EntityResolutionMain.affiliationEvidence` classifies `I<n>` as an institution id and everything else as text; covered by a test "
+phase-05,docs/agent-runs/phase-05/review-report.md,28,M3,MAJOR,| M3 | Work candidate pairs are a stage the order does not specify | **Recorded** as decision E9 and gate limitation 3; needs ratification |
+phase-05,docs/agent-runs/phase-05/review-report.md,29,M4,MAJOR,"| M4 | The deterministic work rule used the alphabetically first author, because `authorNames` is sorted | **Repaired.** `WorkProfile.firstAuthorName` keeps the observed order; `firstAuthorFamilyKey` uses it, with the sorted head only as a documented fallback; covered by a test where the two differ "
+phase-05,docs/agent-runs/phase-05/review-report.md,30,M5,MAJOR,"| M5 | The name floor forces UNRESOLVED even below the reject threshold, so the author reject band is unreachable | **Recorded** as decision E10 and gate limitation 5. Changing it is a policy change and is left to the human |"
+phase-05,docs/agent-runs/phase-05/review-report.md,31,M6,MAJOR,"| M6 | A name-floor pair could be accepted by adjudication | **Repaired.** `NAME_FLOOR` and `NO_EVIDENCE` pairs are ineligible, and `DecisionEngine.revise` refuses to accept a hard-rule-bound record; covered by a test |"
+phase-05,docs/agent-runs/phase-05/review-report.md,32,M7,MAJOR,| M7 | The work-identity weight table is invented; the class claimed the whole policy was reproduced field by field | **Repaired in documentation.** The doc comment now states the work table is an implementation decision; recorded as E8 and gate limitation 4 |
+phase-05,docs/agent-runs/phase-05/review-report.md,33,M8,MAJOR,"| M8 | The evaluation refusal depended on the parser, so a forged `GoldSet` or unmatched labels could still produce `OK` | **Repaired.** `Evaluation.evaluate` re-checks the label minimum and gates each entity kind on its own matched count; unmatched labels yield `INSUFFICIENT_GOLD_SET`; covered by a"
+phase-05,docs/agent-runs/phase-05/review-report.md,34,M9,MAJOR,"| M9 | Provenance carried no input checksum, licence or code revision | **Repaired.** `Phase4Reader` digests every file it reads and exposes `contentDigest`; the run manifest records `exportDigest`, `datasetLicense`, `codeRevision`, `ignoredEntities` and the adjudication statistics |"
+phase-05,docs/agent-runs/phase-05/review-report.md,35,M10,MAJOR,"| M10 | The review queue is 9/116/115, not the specified 80/80/80 | **Recorded** as decision E11 and gate limitation 6: only 9 pairs reach `0.86`, so 80/80/80 is arithmetically impossible |"
+phase-05,docs/agent-runs/phase-05/review-report.md,36,M11,MAJOR,| M11 | `gold-set/README.md` documented a command the CLI rejects | **Repaired.** The README now documents the real two-command sequence |
+phase-05,docs/agent-runs/phase-05/review-report.md,59,B1,MINOR,"| B1 — 2.12 test evidence | VERIFIED (`raw/entity-resolution-212-tests.log`: `Setting Scala version to 2.12.21`, `Passed: Total 331, Failed 0`) |"
+phase-05,docs/agent-runs/phase-05/review-report.md,60,M1,MINOR,"| M1 — full feature vector with availability | VERIFIED (wire, queue row and evidence: 10 author / 6 work features, both `available` values present) |"
+phase-05,docs/agent-runs/phase-05/review-report.md,61,M2,MINOR,"| M2 — institution id | VERIFIED (`^I[0-9]{4,}$` → `affiliationIds`, else text; covered by a test) |"
+phase-05,docs/agent-runs/phase-05/review-report.md,62,M4,MINOR,| M4 — first author | VERIFIED (`firstAuthorName` preserved; test uses authors whose alphabetical first differs) |
+phase-05,docs/agent-runs/phase-05/review-report.md,63,M6,MINOR,| M6 — name floor not adjudicable | VERIFIED in code and by the eligibility test |
+phase-05,docs/agent-runs/phase-05/review-report.md,64,M8,MINOR,| M8 — evaluation guard | VERIFIED (per-kind gate plus `researcherStatus`/`workStatus`; unmatched-label test) |
+phase-05,docs/agent-runs/phase-05/review-report.md,65,M9,MINOR,"| M9 — provenance inputs | VERIFIED (`exportDigest`, `datasetLicense`, `codeRevision`, `ignoredEntities`, adjudication stats) |"
+phase-05,docs/agent-runs/phase-05/review-report.md,66,M11,MINOR,| M11 — gold-set README | VERIFIED (two real commands) |
+phase-05,docs/agent-runs/phase-05/review-report.md,67,M3,MINOR,"| M3/M5/M7/M10 — disclosed, not silently changed | VERIFIED (`decisions.md` E9/E10/E8/E11; gate limitations 3, 5, 4, 6) |"
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,63,m1,MINOR,"- **m1** `IdentifierJoinPrepJob` counters do not reconcile (input 619, accepted"
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,65,m2,MINOR,"- **m2** P3 determinism asserted, not evidenced; no committed diff or per-part"
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,67,m3,MINOR,- **m3** No committed `sbt check` log for P2 or P4; only quoted lines.
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,68,m4,MINOR,- **m4** `raw/dataset-validation-run-04.log:28-31` prints
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,71,m5,MINOR,"- **m5** ""+239 (40.83x)"" is a cross-corpus delta against the synthetic corpus,"
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,73,m6,MINOR,- **m6** The 50 work labels rest on a block-member join with a first-record
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,75,m7,MINOR,"- **m7** P4 order says ""the same ten columns"" (the sheet has nine) and ""ordered"
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,77,n1,MINOR,- **n1** The DBLP file is labelled observed although its prolog/wrapper is
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,79,n2,MINOR,"- **n2** Correction 1 authorises ""one further bounded range request"" that run 03"
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,81,n3,MINOR,"- **n3** H5 ""5 ORCIDs x up to 5 works"" vs 59 DBLP + 25 OpenAlex + 10 Crossref"
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,83,n4,MINOR,- **n4** `researcherMetrics.labelled = 250` includes 50 work labels; the P4
+phase-06,docs/agent-runs/phase-06/preconditions/review-findings-code-reviewer.md,85,n5,MINOR,"- **n5** `raw/gold-set-summary.txt` ""rows citing a one-sided identifier only: 0"""
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,23,B1,UNLABELLED,"| B1 report claimed no S1 file was touched | **Closed** — erratum accurate, inventory sufficient as a change-detection snapshot, ""six of ten uncertified"" is the honest reading |"
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,24,M2,UNLABELLED,| M2 conflicted-cluster suppression | **Decided D1(b)** and implemented; the metrics/rankings clause remains as condition C1 |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,25,M1,UNLABELLED,| M1 counter identity algebraic | **Closed** — `out-of-window-dropped` has its own predicate; `requireReconciled()` runs inside `build` |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,26,M3,UNLABELLED,| M3 unbounded costs | **Open by design** — conditions C2 (S11/S12) |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,27,m1,UNLABELLED,| m1 equal-`edgeId` pairs silent | **Closed** — counted and split; the count is a pair-observation count and named as such |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,28,m2,UNLABELLED,| m2 untested behaviour | **Closed** — all 18 invariants shown to fire; global `pairKey` ordering asserted across partitions |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,29,m3,UNLABELLED,| m3 `pairs-deduplicated` | **Closed** — the counter is removed and replaced by two precisely defined counters |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,30,m4,UNLABELLED,| m4 unlabelled `1.0/1.0` | **Closed** — erratum carries the mandated label |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,31,m5,UNLABELLED,"| m5 inconsistent line counts | **Closed** — measured 390,476 |"
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,32,m6,UNLABELLED,| m6 reconciliation record | **Closed** by the round-1 correction |
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,33,n1,BLOCKING,"| n1-n4 | Unchanged, non-blocking; n3 (`jointPublicationCount` counts work records) must be stated in S12 |"
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,114,M3,UNLABELLED,- M3's EMR risk **grows** under D1(b): provisional pairs now survive into the pair
+phase-06,docs/agent-runs/phase-06/review-findings-round-2.md,117,n3,UNLABELLED,"- n3: `jointPublicationCount` counts distinct work **records**, so one publication supplied"
+phase-06,docs/agent-runs/phase-06/review-findings-round-3.md,80,n3,UNLABELLED,"- **n3 at S12**: `P_r`/`T_r`/`W_r`/`jointPublicationCount` count work records, so one"
+phase-06,docs/agent-runs/phase-06/review-findings-round-4.md,207,n3,MINOR,"| n3 (work records, not distinct publications) | **RESTATED** |"
+phase-06,docs/agent-runs/phase-06/review-findings.md,142,M2,NIT,- **M2 / RR5 / RR6 substance.** No gold-set artefact is read; no matcher-quality figure is
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,13,B1,BLOCKING,### B1 — A wrong number verifies as VERIFIED
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,24,B2,BLOCKING,### B2 — `subjectId` is reconstructed by regex and comes back empty
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,31,B3,BLOCKING,### B3 — `finish()` discards the audit append failure
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,35,B4,BLOCKING,### B4 — A descriptive claim can assert a number in `text`
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,42,M1,MAJOR,"- **M1** `rankedTotal` is set to the size of the *cut* ranking, not the measured population, so"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,45,M2,MAJOR,"- **M2** `PathFinderAgent` binds the plan's `topK` (a result count) as the path **depth**, so"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,47,M3,MAJOR,"- **M3** `DeterministicAnswerModel` re-parses the rendered prompt instead of reading the bundle,"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,49,M4,MAJOR,- **M4** The resolver's affiliation/coauthor disambiguation is unreachable from the workflow: it is
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,54,m1,MINOR,- **m1** `InjectionGuard` covers only a handful of phrasings; the structural guarantee is not
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,56,m2,MINOR,"- **m2** No template declares a `FilterValue`, so `FilterValuePolicy` is never exercised end to end;"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,58,m3,MINOR,- **m3** `collaborationMetricSet(ranking)` ignores its argument.
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,59,m4,MINOR,- **m4** Test-quality issues: several assertions are true by construction; one test name contradicts
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,64,m5,MINOR,- **m5** The abstaining answer text and hash formatting are untethered; a formatting change silently
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,66,m6,MINOR,- **m6** `CommunityAnalystAgent.ScopeCaveat` is never emitted into the answer or the audit record.
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-01.md,67,m7,MINOR,"- **m7** `omissions` records only a count, not the dropped evidence ids."
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,32,m1,UNLABELLED,| m1 | OPEN | `InjectionGuard` unchanged. |
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,33,m2,UNLABELLED,"| m2 | OPEN | No template declares `FilterValue` (`GraphQueryTemplate.scala:78-101`); `FilterValuePolicy.Forbidden` (`:207-208`) still omits `""` and `'`. |"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,34,m3,UNLABELLED,| m3 | OPEN | `collaborationMetricSet(ranking)` still ignores `ranking` (`CollaborationMetricsAgent.scala:218`). |
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,35,m4,UNLABELLED,"| m4 | **PARTIAL** | Fixed: `CommunityAnalystSpec.scala:84` unused binding gone; spec name corrected (`CollaborationMetricsSpec.scala:157`). Not fixed: `popularityWithoutBridging(0.0, 1.0)` (`CommunityAnalystSpec.scala:113`) is still degenerate — `degreeQ = 0.0` admits every bridge; passes unchanged"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,36,m5,UNLABELLED,"| m5 | OPEN | Abstention text still literals (`answer/AnswerSynthesisAgent.scala:309,331`); hash formatting still in `audit/AuditRecord.scala`. |"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,37,m6,UNLABELLED,"| m6 | OPEN | `ScopeCaveat` still has no consumer (`CommunityAnalystAgent.scala:217`); the spec asserts only its own text (`CommunityAnalystSpec.scala:101`). No output is emitted, so nothing proves emission. |"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,38,m7,UNLABELLED,| m7 | CLOSED | `EvidenceBuilderAgent.scala:66-74` records dropped evidence ids. |
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,94,n1,MINOR,- **n1** `rankedTotal` is not in the audit record; `finish` (`CollaborationWorkflow.scala:400-455`)
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,96,n2,MINOR,"- **n2** The ""Top 1 shortest path"" end-to-end test is still true by construction"
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,99,n3,MINOR,- **n3** The B4 test at `ClaimVerificationSpec.scala:406` passes unchanged on pre-fix code — it puts
+phase-09,docs/agent-runs/phase-09/reviews/S3-review-round-02.md,102,N7,MINOR,- **N7** `DeclaredValue` does not invalidate stored hashes: `AuditRecord.hash` input is
+phase-09,docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md,26,N1,BLOCKING,"### N1 (BLOCKING in the review) — DOWNGRADED to cosmetic, on evidence"
+phase-09,docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md,45,N2,MAJOR,### N2 (MAJOR in the review) — REFUTED on the render order
+phase-09,docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md,66,N3,MAJOR,"### N3 (MAJOR) — CONFIRMED, and it is a real correctness risk"
+phase-09,docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md,85,M3,UNLABELLED,### M3 (PARTIAL in the review) — CONFIRMED as still open
+phase-09,docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md,95,M4,UNLABELLED,### M4 (PARTIAL) — CONFIRMED as a contract conflict
+phase-09,docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md,104,B1,UNLABELLED,"### B1–B4, m7 — CLOSED, concurring with the review"
+phase-09,docs/agent-runs/phase-09/reviews/orchestrator-verification-round-02.md,111,m1,UNLABELLED,"### m1, m2, m3, m5, m6 — OPEN, concurring"
+phase-10,docs/agent-runs/phase-10/review-findings.md,19,B1,BLOCKING,### B1 — Idempotency check-then-act race allows double execution
+phase-10,docs/agent-runs/phase-10/review-findings.md,26,M1,MAJOR,### M1 — Circuit breaker half-open can latch permanently
+phase-10,docs/agent-runs/phase-10/review-findings.md,31,M2,MAJOR,### M2 — `depth` is validated but never applied
+phase-10,docs/agent-runs/phase-10/review-findings.md,35,M3,MAJOR,### M3 — Documented status mapping disagrees with implementation
+phase-10,docs/agent-runs/phase-10/review-findings.md,39,M4,MAJOR,### M4 — Published contract examples are not producible by the service
+phase-10,docs/agent-runs/phase-10/review-findings.md,44,M5,MAJOR,### M5 — Adapter fallback 500 omits trace identifiers
+phase-10,docs/agent-runs/phase-10/review-findings.md,48,M6,MAJOR,### M6 — Focused-test counts have no raw evidence
+phase-10,docs/agent-runs/phase-10/review-findings.md,56,m1,MINOR,"| m1 | Evidence-id collision when identical questions share a millisecond | `core/Stores.scala:114–131`, `core/Ids.scala` |"
+phase-10,docs/agent-runs/phase-10/review-findings.md,57,m2,MINOR,"| m2 | Replayed body carries the original request/trace ids | `QueryService.scala:155–173`, `Router.scala:210–214` |"
+phase-10,docs/agent-runs/phase-10/review-findings.md,58,m3,MINOR,"| m3 | Accepted `queryId` changed on job success | `api/Responses.scala:31`, `QueryService.scala:337` |"
+phase-10,docs/agent-runs/phase-10/review-findings.md,59,m4,MINOR,"| m4 | Unresolvable bundle ids can appear in claim evidence | `api/Views.scala:65,113` |"
+phase-10,docs/agent-runs/phase-10/review-findings.md,60,m5,MINOR,"| m5 | Graph fetch used a hard-coded 100; cursor range ignored configured cap | `service/GraphService.scala:58,64,~140` |"
+phase-10,docs/agent-runs/phase-10/review-findings.md,61,m6,MINOR,"| m6 | Role isolation can leak route existence via 405 | `Router.scala:93,96,115,130,149,167` |"
+phase-10,docs/agent-runs/phase-10/review-findings.md,62,m7,MINOR,| m7 | Async `Throwable` bypasses the breaker; sync `recordSuccess` precedes `registry.put` | `QueryService.scala:384` |
+phase-10,docs/agent-runs/phase-10/review-findings.md,63,m8,MINOR,| m8 | `JobStore.create` can evict a running job | `core/Stores.scala:221–225` |
+phase-10,docs/agent-runs/phase-10/review-findings.md,64,m9,MINOR,"| m9 | Shared Phase 9 stores across concurrent workflows unverified | `WorkflowGateway.scala:60–95`, `LocalRuntime.scala` |"
+phase-10,docs/agent-runs/phase-10/review-response.md,11,B1,BLOCKING,### B1 — Idempotency check-then-act race → **REPAIRED**
+phase-10,docs/agent-runs/phase-10/review-response.md,23,M1,MAJOR,### M1 — Circuit half-open could latch → **REPAIRED**
+phase-10,docs/agent-runs/phase-10/review-response.md,36,M2,MAJOR,### M2 — `depth` accepted and ignored → **REPAIRED (narrowed contract)**
+phase-10,docs/agent-runs/phase-10/review-response.md,44,M3,MAJOR,### M3 — Documented status mapping disagreed with behavior → **REPAIRED (docs aligned)**
+phase-10,docs/agent-runs/phase-10/review-response.md,53,M4,MAJOR,### M4 — Contract examples were not producible → **REPAIRED**
+phase-10,docs/agent-runs/phase-10/review-response.md,65,M5,MAJOR,### M5 — Adapter fallback dropped trace ids → **REPAIRED**
+phase-10,docs/agent-runs/phase-10/review-response.md,73,M6,MAJOR,### M6 — Focused-test counts had no raw evidence → **REPAIRED (evidence attached)**
+phase-10,docs/agent-runs/phase-10/review-response.md,84,m1,MINOR,| m1 evidence-id collision on identical question + millisecond | `ResultRegistry` adds a monotonic per-store nonce to every evidence-id derivation |
+phase-10,docs/agent-runs/phase-10/review-response.md,85,m2,MINOR,| m2 replay body carried the original ids | Replay re-serialises the stored payload with the current request/trace ids |
+phase-10,docs/agent-runs/phase-10/review-response.md,86,m3,MINOR,| m3 accepted query id changed | Job `queryId` is stable at the job id; the audit id is a registry alias |
+phase-10,docs/agent-runs/phase-10/review-response.md,87,m4,MINOR,| m4 unresolved evidence ids leaked | Claim and verification views emit only ids that resolve in the registry |
+phase-10,docs/agent-runs/phase-10/review-response.md,88,m5,MINOR,| m5 graph fetch ignored configured cap | Fetch and cursor validation both bound by `graphMaxResults` |
+phase-10,docs/agent-runs/phase-10/review-response.md,89,m6,MINOR,| m6 role isolation leaked via 405 | Authorization and role filter run before the method check on every protected route |
+phase-10,docs/agent-runs/phase-10/review-response.md,90,m7,MINOR,| m7 async `Throwable` bypassed the breaker | Every worker outcome records success or failure |
+phase-10,docs/agent-runs/phase-10/review-response.md,91,m8,MINOR,| m8 job capacity could evict a running job | Eviction removes a terminal job only; capacity may temporarily exceed |
+phase-10,docs/agent-runs/phase-10/review-response.md,92,m9,MINOR,| m9 shared stores unverified | `WorkflowGateway` documents the read-only assumption; only the audit sink is wrapped |
+phase-10,docs/agent-runs/phase-10/review-response.md,93,n1,MINOR,| n1 double authentication | `gate` returns the authenticated principal and the route reuses it |
+phase-10,docs/agent-runs/phase-10/review-response.md,94,n2,MINOR,| n2 metrics missed adapter errors | `payloadTooLarge` and `internalError` record status |
+phase-10,docs/agent-runs/phase-10/review-response.md,95,n3,MINOR,| n3 dead over-size header | removed |
+phase-10,docs/agent-runs/phase-10/review-response.md,96,n4,MINOR,| n4 non-canonical paths | a path containing `//` is `404` |
+phase-10,docs/agent-runs/phase-10/review-response.md,97,n5,MINOR,| n5 plaintext HTTP / `0.0.0.0` | disclosed in `decisions.md` D1 as a deployment risk: TLS terminates at the load balancer; the token must not cross an untrusted network |
+phase-10,docs/agent-runs/phase-10/review-response.md,98,n6,MINOR,| n6 token length side channel | both values are SHA-256 hashed before the constant-time compare |
+phase-10,docs/agent-runs/phase-10/review-response.md,99,n7,MINOR,| n7 evidence/node bodies omit ids | headers carry both ids on every response; noted as a shape choice |
+phase-10,docs/agent-runs/phase-10/review-response.md,100,n8,MINOR,| n8 explain on an incomplete job is 404 | accepted: the run does not exist yet; the job endpoint reports `409 JOB_NOT_FINISHED` |
+phase-10,docs/agent-runs/phase-10/review-response.md,116,N1,MINOR,| N1 reservation leak when work throws | `execute` releases the reservation in a `catch` around the work; `FailureApiSpec` adds a throw-then-retry test |
+phase-10,docs/agent-runs/phase-10/review-response.md,117,N2,MINOR,| N2 `complete` could evict a pending reservation | eviction skips pending entries and stops if none is evictable |
+phase-10,docs/agent-runs/phase-10/review-response.md,118,N3,MINOR,| N3 async recorded success before storing the result | async worker stores the result and alias before `recordSuccess` |
+phase-10,docs/agent-runs/phase-10/review-response.md,119,N4,MINOR,| N4 async result body reported the audit id | `JobService.result` reports the stable job id; explain echoes the requested id and keeps the audit id in `auditQueryId` |
+phase-10,docs/agent-runs/phase-10/review-response.md,120,N5,MINOR,| N5 config advertised depth 2 | `SCHOLARCHAIN_GRAPH_MAX_DEPTH` now defaults to 1 and accepts 1 only |
+phase-10,docs/agent-runs/phase-10/review-response.md,121,N6,MINOR,| N6 replayed `202` lacked `Location`/`Retry-After` | replay of an accepted response sets both headers |
+phase-10,docs/agent-runs/phase-10/review-response.md,122,N7,MINOR,| N7 evidence excerpt lacked a hash | the focused excerpt records the log SHA-256 and per-suite totals; the final gate excerpt records its own |

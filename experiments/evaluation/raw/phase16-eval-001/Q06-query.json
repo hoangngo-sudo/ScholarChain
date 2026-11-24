@@ -1,0 +1,82 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 4114,
+  "error": null,
+  "http_status": 200,
+  "question": "How many distinct coauthors does Xiaofei Liao have?",
+  "question_id": "Q06",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:26:41Z",
+  "request": {
+    "body": {
+      "question": "How many distinct coauthors does Xiaofei Liao have?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q06",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves Xiaofei Liao to a single researcher identity but contains no coauthorship evidence: the only other item is a dataset catalogue whose coverage counts are recorded as -1 (not recorded). No distinct-coauthor count can be produced without guessing, so the question is abstained.\n- The bundle contains only an identity item and a dataset catalogue item; there is no coauthorship edge data or collaboration-count evidence for Xiaofei Liao.\n- The catalogue records coverage counts as -1, meaning 'not recorded' rather than zero, and the run manifest's metric version and observation window are also unrecorded, so no numeric collaboration measure can be derived.\n- Because no breadth (distinct coauthors), intensity (weighted degree), team-size or bridge measure is available, no comparison among those measures can be made.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle resolves Xiaofei Liao to a single researcher identity but contains no coauthorship evidence: the only other item is a dataset catalogue whose coverage counts are recorded as -1 (not recorded). No distinct-coauthor count can be produced without guessing, so the question is abstained.",
+        "The bundle contains only an identity item and a dataset catalogue item; there is no coauthorship edge data or collaboration-count evidence for Xiaofei Liao.",
+        "The catalogue records coverage counts as -1, meaning 'not recorded' rather than zero, and the run manifest's metric version and observation window are also unrecorded, so no numeric collaboration measure can be derived.",
+        "Because no breadth (distinct coauthors), intensity (weighted degree), team-size or bridge measure is available, no comparison among those measures can be made.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-2e719852ac3566a2",
+      "ev-24cec0d180ff3c43"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Xiaofei Liao"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-c4f1b1a61a12befdfcc630c6c5481715",
+    "requestId": "req-92d1d7868c9f477a96d5",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:6077ac6e286cb2b3b1c75b5052959ecaf1caedd31c27651c5caeda0b7843422a",
+            "confidence": 0.9,
+            "displayName": "Xiaofei Liao"
+          }
+        ],
+        "canonicalId": "sch1:6077ac6e286cb2b3b1c75b5052959ecaf1caedd31c27651c5caeda0b7843422a",
+        "confidence": 0.9,
+        "displayName": "Xiaofei Liao",
+        "name": "Xiaofei Liao",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-92d1d7868c9f477a96d5",
+    "verificationStatus": "abstained"
+  }
+}

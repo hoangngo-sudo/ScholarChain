@@ -1,0 +1,83 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 4229,
+  "error": null,
+  "http_status": 200,
+  "question": "How many distinct coauthors does Sachin S. Sapatnekar have?",
+  "question_id": "Q07",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:02:54Z",
+  "request": {
+    "body": {
+      "question": "How many distinct coauthors does Sachin S. Sapatnekar have?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q07",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves Sachin S Sapatnekar to a single researcher identity, but it contains no coauthorship data: the only other item is a catalogue record whose coverage figures are all rendered as -1 (\"not recorded\"), so no distinct-coauthor count can be produced.\n- The bundle contains no coauthorship edge data, coauthor list, or computed collaboration-count metric for this researcher.\n- Catalogue coverage figures (resolvedResearchers, works, coauthorshipEdges, etc.) are all -1, i.e. not recorded by this deployment, and must not be read as zero or used to derive a count.\n- metricVersion and observation window are null, so even a recorded count would lack a declared measure and window.\n- Collaboration breadth, intensity, team size and bridge importance cannot be compared because none of these measures is available.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle resolves Sachin S Sapatnekar to a single researcher identity, but it contains no coauthorship data: the only other item is a catalogue record whose coverage figures are all rendered as -1 (\"not recorded\"), so no distinct-coauthor count can be produced.",
+        "The bundle contains no coauthorship edge data, coauthor list, or computed collaboration-count metric for this researcher.",
+        "Catalogue coverage figures (resolvedResearchers, works, coauthorshipEdges, etc.) are all -1, i.e. not recorded by this deployment, and must not be read as zero or used to derive a count.",
+        "metricVersion and observation window are null, so even a recorded count would lack a declared measure and window.",
+        "Collaboration breadth, intensity, team size and bridge importance cannot be compared because none of these measures is available.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-9da74bb1fb93fedf",
+      "ev-c9dc2d01008cd0a6"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Sachin S Sapatnekar"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-c01a6b7c67869bc5603330f275733d94",
+    "requestId": "req-62ccb107d9d7476780cc",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:bf1da2ec9def17730e52d80570675bc0c1f6a8aac82d8e0c7a8f5a86b2c01aa9",
+            "confidence": 0.9,
+            "displayName": "Sachin S. Sapatnekar"
+          }
+        ],
+        "canonicalId": "sch1:bf1da2ec9def17730e52d80570675bc0c1f6a8aac82d8e0c7a8f5a86b2c01aa9",
+        "confidence": 0.9,
+        "displayName": "Sachin S. Sapatnekar",
+        "name": "Sachin S Sapatnekar",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-62ccb107d9d7476780cc",
+    "verificationStatus": "abstained"
+  }
+}

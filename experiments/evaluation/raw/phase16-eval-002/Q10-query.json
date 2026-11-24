@@ -1,0 +1,146 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 8370,
+  "error": null,
+  "http_status": 200,
+  "question": "What is the shortest path between Leibo Liu and Yibo Lin?",
+  "question_id": "Q10",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:03:27Z",
+  "request": {
+    "body": {
+      "question": "What is the shortest path between Leibo Liu and Yibo Lin?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q10",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "C1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-14a15897b4c1e84f"
+          ],
+          "measure": null,
+          "subjectId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+          "text": "Leibo Liu is resolved to researcher id sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc under identity resolution policy phase-09-resolver-1 with confidence 0.900 (scope resolved-only).",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C2",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-9fac4b18d3852830"
+          ],
+          "measure": null,
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin is resolved to researcher id sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 under identity resolution policy phase-09-resolver-1 with confidence 0.900 (scope resolved-only).",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-1ae06de0ff249f4e"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+          "text": "The shortest path between Leibo Liu (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc) and Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) is 3 hops long.",
+          "value": "3",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "text": "The bundle supports a shortest-path answer: Leibo Liu and Yibo Lin are linked in 3 hops, according to the bounded shortest-path evidence. The route runs from Leibo Liu over an edge of multiplicity 4 to an intermediate coauthor (2020-2026), then over a single edge (2024) to a second intermediate coauthor, then over a single edge (2026) to Yibo Lin. Intermediate node names are not rendered in the bundle, so the two middle researchers can only be identified by their node identifiers.\n- Leibo Liu is resolved to researcher id sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc under identity resolution policy phase-09-resolver-1 with confidence 0.900 (scope resolved-only).\n- Yibo Lin is resolved to researcher id sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 under identity resolution policy phase-09-resolver-1 with confidence 0.900 (scope resolved-only).\n- The shortest path between Leibo Liu (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc) and Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) is 3 hops long.\nUncertainty and missing evidence:\n- The bundle renders the two intermediate path nodes only as identifiers (sch1:b34de84e103a36747aaa5daab23ee5336d2d4b7756c4c76e896df68a442570d3 and sch1:e153c433120f63c4b83e7eb7a9694e919ec7be6bf782be0954b8a1f07ef2a3be); no display names are supplied, so the route cannot be described by name.\n- No collaboration breadth (distinct coauthors), collaboration intensity (weighted degree) or bridge-importance figures are present in the bundle, so those measures cannot be compared with the reported 3-hop distance; only the hop count and per-edge weights are available.\n- Dataset coverage counts, metric version and observation window are not recorded by this deployment, so the completeness of the underlying coauthorship graph cannot be assessed and no coverage figures are quoted.\n- The path evidence is a bounded template shortest-path computation (elapsedMillis=205), so the result is the shortest path found by that bounded search rather than a verified global optimum.\n- claim C4 was removed: the stated hop count does not match the declared hop count in the cited path evidence\n- claim C5 was removed: the stated hop count does not match the declared hop count in the cited path evidence\n- claim C6 was removed: the stated hop count does not match the declared hop count in the cited path evidence\n- metric store does not hold metric 'component-id'\n",
+      "uncertainties": [
+        "The bundle renders the two intermediate path nodes only as identifiers (sch1:b34de84e103a36747aaa5daab23ee5336d2d4b7756c4c76e896df68a442570d3 and sch1:e153c433120f63c4b83e7eb7a9694e919ec7be6bf782be0954b8a1f07ef2a3be); no display names are supplied, so the route cannot be described by name.",
+        "No collaboration breadth (distinct coauthors), collaboration intensity (weighted degree) or bridge-importance figures are present in the bundle, so those measures cannot be compared with the reported 3-hop distance; only the hop count and per-edge weights are available.",
+        "Dataset coverage counts, metric version and observation window are not recorded by this deployment, so the completeness of the underlying coauthorship graph cannot be assessed and no coverage figures are quoted.",
+        "The path evidence is a bounded template shortest-path computation (elapsedMillis=205), so the result is the shortest path found by that bounded search rather than a verified global optimum.",
+        "claim C4 was removed: the stated hop count does not match the declared hop count in the cited path evidence",
+        "claim C5 was removed: the stated hop count does not match the declared hop count in the cited path evidence",
+        "claim C6 was removed: the stated hop count does not match the declared hop count in the cited path evidence",
+        "metric store does not hold metric 'component-id'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-14a15897b4c1e84f",
+      "ev-9fac4b18d3852830",
+      "ev-cb31fb54c8d803b1",
+      "ev-1ae06de0ff249f4e"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "shortest-path",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu",
+        "Yibo Lin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-12f137aa02e468ec9db03a1df0fd6891",
+    "requestId": "req-13dcf33469bf4e7d959a",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+            "confidence": 0.9,
+            "displayName": "Leibo Liu"
+          }
+        ],
+        "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+        "confidence": 0.9,
+        "displayName": "Leibo Liu",
+        "name": "Leibo Liu",
+        "reason": null,
+        "status": "resolved"
+      },
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+            "confidence": 0.9,
+            "displayName": "Yibo Lin"
+          }
+        ],
+        "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+        "confidence": 0.9,
+        "displayName": "Yibo Lin",
+        "name": "Yibo Lin",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-13dcf33469bf4e7d959a",
+    "verificationStatus": "unverified"
+  }
+}

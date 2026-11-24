@@ -1,0 +1,81 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 4746,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Wei W. Xing?",
+  "question_id": "Q04",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:26:32Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Wei W. Xing?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q04",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The evidence bundle confirms the identity of Wei W. Xing but contains no coauthorship data, so the coauthor list cannot be produced from this bundle.\n- The bundle has no coauthorship or collaborator evidence items, so no coauthor identities, collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size or bridge importance can be reported or compared.\n- The dataset catalogue records coverage counts, metric version and observation window as -1, meaning 'not recorded'; these figures must not be quoted and cannot be used to assess completeness of any collaborator list.\n- metric store does not hold metric 'max-team-size'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n",
+      "uncertainties": [
+        "The evidence bundle confirms the identity of Wei W. Xing but contains no coauthorship data, so the coauthor list cannot be produced from this bundle.",
+        "The bundle has no coauthorship or collaborator evidence items, so no coauthor identities, collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size or bridge importance can be reported or compared.",
+        "The dataset catalogue records coverage counts, metric version and observation window as -1, meaning 'not recorded'; these figures must not be quoted and cannot be used to assess completeness of any collaborator list.",
+        "metric store does not hold metric 'max-team-size'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-48868ddb8545ab9b",
+      "ev-bddc1b351ece2779"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Wei W Xing"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-2196435e4d63ce083d7028a9d0b42bb2",
+    "requestId": "req-f400425de02648588c02",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0",
+            "confidence": 0.9,
+            "displayName": "Wei W. Xing"
+          }
+        ],
+        "canonicalId": "sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0",
+        "confidence": 0.9,
+        "displayName": "Wei W. Xing",
+        "name": "Wei W Xing",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-f400425de02648588c02",
+    "verificationStatus": "abstained"
+  }
+}

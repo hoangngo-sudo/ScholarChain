@@ -1,0 +1,26 @@
+{
+  "error": null,
+  "evidence_id": "ev-1f5c75d7e8b47ab4",
+  "http_status": 200,
+  "question_id": "Q11",
+  "recorded_utc": "2026-11-24T05:03:52Z",
+  "response": {
+    "bundleEvidenceId": "EV-metric-3",
+    "declaredValues": [
+      {
+        "measure": "publication-count",
+        "value": "8"
+      }
+    ],
+    "deterministic": true,
+    "evidenceId": "ev-1f5c75d7e8b47ab4",
+    "kind": "metric",
+    "label": "metric publication-count for sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+    "provenance": "metric=publication-count scope=resolved-only version=phase-06-s3-researcher-metrics-1 run=p15-dblp10500-002 window=1900-2026",
+    "queryId": "q-fdc2e2035bdc6900e7a6f26b36f95731",
+    "sourceUri": null,
+    "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+    "supportingWorkIds": [],
+    "value": "8"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 3882,
+  "error": null,
+  "http_status": 200,
+  "question": "How many distinct coauthors does Tinghuan Chen have?",
+  "question_id": "Q08",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:03:00Z",
+  "request": {
+    "body": {
+      "question": "How many distinct coauthors does Tinghuan Chen have?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q08",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle does not contain a coauthor count for Tinghuan Chen. It holds only an identity-resolution record and a dataset catalogue whose coverage counts are all rendered as -1, meaning 'not recorded' rather than zero. No deterministic evidence item supplies a distinct-coauthor figure, so the question cannot be answered from this bundle.\n- The bundle contains no coauthorship edge list or degree table for Tinghuan Chen, so neither collaboration breadth (distinct coauthors) nor collaboration intensity (weighted degree) can be computed.\n- All catalogue coverage fields (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are -1, meaning 'not recorded' by this deployment; they cannot be read as zero or used as a count.\n- Because no breadth, intensity, team-size or bridge measure is present, there is no disagreement among them to report \u2014 the measures are simply absent.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle does not contain a coauthor count for Tinghuan Chen. It holds only an identity-resolution record and a dataset catalogue whose coverage counts are all rendered as -1, meaning 'not recorded' rather than zero. No deterministic evidence item supplies a distinct-coauthor figure, so the question cannot be answered from this bundle.",
+        "The bundle contains no coauthorship edge list or degree table for Tinghuan Chen, so neither collaboration breadth (distinct coauthors) nor collaboration intensity (weighted degree) can be computed.",
+        "All catalogue coverage fields (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are -1, meaning 'not recorded' by this deployment; they cannot be read as zero or used as a count.",
+        "Because no breadth, intensity, team-size or bridge measure is present, there is no disagreement among them to report \u2014 the measures are simply absent.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-a447839ec8f520b5",
+      "ev-480a367b4b86043a"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Tinghuan Chen"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-8c670a882df43090fe4961cc9605cd8a",
+    "requestId": "req-4801ba69019745438b09",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:edb047cf8a5d0faa3d0360c769ae1ca6da2c49b1212091cf9c24c019780cb49d",
+            "confidence": 0.9,
+            "displayName": "Tinghuan Chen"
+          }
+        ],
+        "canonicalId": "sch1:edb047cf8a5d0faa3d0360c769ae1ca6da2c49b1212091cf9c24c019780cb49d",
+        "confidence": 0.9,
+        "displayName": "Tinghuan Chen",
+        "name": "Tinghuan Chen",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-4801ba69019745438b09",
+    "verificationStatus": "abstained"
+  }
+}

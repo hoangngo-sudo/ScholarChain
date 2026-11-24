@@ -1,0 +1,82 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 4192,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Nan Guan?",
+  "question_id": "Q01",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:26:06Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Nan Guan?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q01",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves Nan Guan to a single researcher identity but contains no coauthorship evidence, so the list of coauthors cannot be produced from this bundle.\n- The bundle contains no coauthorship edge list, adjacency records or collaborator entries for sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226, so no coauthor identities or collaboration counts can be stated.\n- Coverage counts in EV-catalogue-2 are recorded as -1 ('not recorded'), not zero; resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components are unavailable, so collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size and bridge importance cannot be compared or reported.\n- metricVersion and observation window are null/-1--1 for this run, so no metric-based claim about Nan Guan's collaborations would be admissible even if edges were present.\n- metric store does not hold metric 'max-team-size'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n",
+      "uncertainties": [
+        "The bundle resolves Nan Guan to a single researcher identity but contains no coauthorship evidence, so the list of coauthors cannot be produced from this bundle.",
+        "The bundle contains no coauthorship edge list, adjacency records or collaborator entries for sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226, so no coauthor identities or collaboration counts can be stated.",
+        "Coverage counts in EV-catalogue-2 are recorded as -1 ('not recorded'), not zero; resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components are unavailable, so collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size and bridge importance cannot be compared or reported.",
+        "metricVersion and observation window are null/-1--1 for this run, so no metric-based claim about Nan Guan's collaborations would be admissible even if edges were present.",
+        "metric store does not hold metric 'max-team-size'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-03b0bc4adaf19fa9",
+      "ev-50c3e647983174a6"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Nan Guan"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-b29acbef1b530330b79f72744f4b5170",
+    "requestId": "req-4f2167ef2b324c92ba88",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+            "confidence": 0.9,
+            "displayName": "Nan Guan"
+          }
+        ],
+        "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+        "confidence": 0.9,
+        "displayName": "Nan Guan",
+        "name": "Nan Guan",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-4f2167ef2b324c92ba88",
+    "verificationStatus": "abstained"
+  }
+}

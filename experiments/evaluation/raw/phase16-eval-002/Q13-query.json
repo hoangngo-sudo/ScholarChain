@@ -1,0 +1,97 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 16889,
+  "error": null,
+  "http_status": 200,
+  "question": "Which researcher shares the connected component of Leibo Liu?",
+  "question_id": "Q13",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:04:31Z",
+  "request": {
+    "body": {
+      "question": "Which researcher shares the connected component of Leibo Liu?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q13",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- Leibo Liu resolves to a single resolved researcher node (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc, confidence 0.900), and the bundle shows that node tied at hop distance 1 to 10 distinct neighbouring researcher nodes, all of which therefore share its connected component. However, the bundle never renders a display name for any of those 10 neighbours \u2014 only opaque sch1 identifiers \u2014 and no component-level count is recorded, so the question cannot be answered with a researcher name.\n- No display name is present for any of the ten hop-1 neighbours; the bundle carries only sch1 identifiers, so naming the researcher who shares Leibo Liu's component is not possible from this evidence.\n- The community record describes only one neighbour's community (members=8, internalEdges=14, crossCommunityEdges=14) and is not a full component census; the number of researchers in Leibo Liu's connected component is not recorded.\n- Catalogue coverage counts, metric version and observation window are unrecorded for this run, so no component or coverage figure can be cited.\n- Only hop-1 ties are shown (bounded template neighbourhood, hops=1); component membership beyond distance 1 is not evidenced.\n- Breadth (ten distinct neighbours) and per-tie weight (1 to 3) are not consistent indicators of collaboration strength here, so no single intensity ranking can be asserted.\n- metric store does not hold metric 'component-id'\n- the bridge store records no bridge score for researcher sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc\n",
+      "uncertainties": [
+        "Leibo Liu resolves to a single resolved researcher node (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc, confidence 0.900), and the bundle shows that node tied at hop distance 1 to 10 distinct neighbouring researcher nodes, all of which therefore share its connected component. However, the bundle never renders a display name for any of those 10 neighbours \u2014 only opaque sch1 identifiers \u2014 and no component-level count is recorded, so the question cannot be answered with a researcher name.",
+        "No display name is present for any of the ten hop-1 neighbours; the bundle carries only sch1 identifiers, so naming the researcher who shares Leibo Liu's component is not possible from this evidence.",
+        "The community record describes only one neighbour's community (members=8, internalEdges=14, crossCommunityEdges=14) and is not a full component census; the number of researchers in Leibo Liu's connected component is not recorded.",
+        "Catalogue coverage counts, metric version and observation window are unrecorded for this run, so no component or coverage figure can be cited.",
+        "Only hop-1 ties are shown (bounded template neighbourhood, hops=1); component membership beyond distance 1 is not evidenced.",
+        "Breadth (ten distinct neighbours) and per-tie weight (1 to 3) are not consistent indicators of collaboration strength here, so no single intensity ranking can be asserted.",
+        "metric store does not hold metric 'component-id'",
+        "the bridge store records no bridge score for researcher sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-beda462e0f813f23",
+      "ev-7da4044102bd2580",
+      "ev-fb096da321ef0d02",
+      "ev-cec9d922c4cb6200",
+      "ev-f768f915c90a92c6",
+      "ev-b82296bd3d1077f3",
+      "ev-36b4c0f591d7f7ef",
+      "ev-344978888810fa77",
+      "ev-ffcee9d428585afc",
+      "ev-e9a0e867d7b4aee8",
+      "ev-5cbb72b5fcb81dc0",
+      "ev-aac57da6493dd263",
+      "ev-d8a761e24fd63bb1"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "components",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-7e9272ea1c920eda406410109c1fc612",
+    "requestId": "req-cb5fce9a7fc646649631",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+            "confidence": 0.9,
+            "displayName": "Leibo Liu"
+          }
+        ],
+        "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+        "confidence": 0.9,
+        "displayName": "Leibo Liu",
+        "name": "Leibo Liu",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "community",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-cb5fce9a7fc646649631",
+    "verificationStatus": "abstained"
+  }
+}

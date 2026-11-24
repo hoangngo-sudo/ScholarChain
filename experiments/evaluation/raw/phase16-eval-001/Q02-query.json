@@ -1,0 +1,83 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 5848,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Yibo Lin?",
+  "question_id": "Q02",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:26:15Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Yibo Lin?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q02",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves 'Yibo Lin' to a single researcher node but carries no coauthorship, work or edge records, so the coauthor list cannot be produced from this evidence.\n- The bundle contains only an identity item and a dataset catalogue item; there is no per-collaborator evidence (no coauthorship edges, no work records) for Yibo Lin.\n- All catalogue coverage counts (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) render as -1, meaning 'not recorded', so collaboration breadth, collaboration intensity, team size and bridge importance cannot be computed or compared.\n- Metric version and observation window are not recorded for this run, so any ranking or breadth statement would be unsupported.\n- Because no collaborator data exists, the disagreement check between collaboration breadth, collaboration intensity, team size and bridge importance cannot be performed.\n- metric store does not hold metric 'max-team-size'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n",
+      "uncertainties": [
+        "The bundle resolves 'Yibo Lin' to a single researcher node but carries no coauthorship, work or edge records, so the coauthor list cannot be produced from this evidence.",
+        "The bundle contains only an identity item and a dataset catalogue item; there is no per-collaborator evidence (no coauthorship edges, no work records) for Yibo Lin.",
+        "All catalogue coverage counts (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) render as -1, meaning 'not recorded', so collaboration breadth, collaboration intensity, team size and bridge importance cannot be computed or compared.",
+        "Metric version and observation window are not recorded for this run, so any ranking or breadth statement would be unsupported.",
+        "Because no collaborator data exists, the disagreement check between collaboration breadth, collaboration intensity, team size and bridge importance cannot be performed.",
+        "metric store does not hold metric 'max-team-size'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-9c2bccc61843f347",
+      "ev-eea6c6d33b60fe08"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Yibo Lin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-3fdfb1da3b46c889acde20663d56ba59",
+    "requestId": "req-101abece0b0e4c61800b",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+            "confidence": 0.9,
+            "displayName": "Yibo Lin"
+          }
+        ],
+        "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+        "confidence": 0.9,
+        "displayName": "Yibo Lin",
+        "name": "Yibo Lin",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-101abece0b0e4c61800b",
+    "verificationStatus": "abstained"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "abstention": "The expected decision from the benchmark (answer / abstain / refuse) is compared with the response. Candidate recall is the share of the gold identity ids the response named as candidates.",
+  "claim_support": "A claim is supported when one cited evidence item, fetched through GET /v1/evidence/<id>, declares the claim's measure and an equal numeric value, or (identity claims) names the claim's subject.",
+  "contradiction": "A numeric claim whose (subject, measure) has a gold fact with a different value.",
+  "identifiers": "Every sch1: id in claims, evidence subjects, supporting works and resolutions must exist in researcher-nodes, works or venues.",
+  "modes": {
+    "fused": "the fetched evidence includes a semantic item (deterministic plus descriptive)",
+    "graph-only": "the fetched evidence includes a metric, path or community item, and no semantic item (deterministic evidence)",
+    "no-retrieval": "the fetched evidence contains only identity and catalogue items, so no retrieval stage produced a fact"
+  },
+  "mrr": "Reciprocal rank of the first item that covers any gold fact.",
+  "ndcg": "NOT COMPUTED. The benchmark labels are binary (relevant / not relevant), so a graded measure would be invented.",
+  "precision_at_k": "Fraction of the first K labelable items (identity, metric, path, semantic-context) whose subject is a gold subject, or whose path matches the gold pair and hop count. Catalogue items are question-independent and excluded from the denominator.",
+  "provenance": "A supporting work id must exist in works. For a one-hop path item it must be authored by at least one endpoint in authored-edges (authorKind=RESEARCHER); for a multi-hop item, whose works belong to intermediate hops, it must have at least one recorded author. A one-hop path item's subject pair must exist in coauthored-with; a multi-hop pair is not expected to be a direct edge and is not counted as one.",
+  "recall_at_k": "Fraction of gold facts covered by the first K items. A fact is an identity, metric (subject, measure, value) or path (subject pair, hops) read from the export tables.",
+  "retrieval_unit": "One evidence item of the response's evidenceIds list, in the order the bundle returned it. The deployed workflow's bundle is the retrieval output; there is no separate ranked list.",
+  "vector_only": "NOT MEASURED. The deployed service exposes no vector-only retrieval route; the workflow always resolves identities and requires deterministic evidence, and no local adapter for the S3 Vectors index or export of its vectors exists. Simulating it was forbidden."
+}

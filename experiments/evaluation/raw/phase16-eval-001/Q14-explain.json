@@ -1,0 +1,152 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-805f19270cbd2be748b540a9fa63133b",
+  "question_id": "Q14",
+  "recorded_utc": "2026-11-23T21:28:16Z",
+  "response": {
+    "abstained": false,
+    "auditPersisted": true,
+    "auditQueryId": "q-805f19270cbd2be748b540a9fa63133b",
+    "counters": {
+      "answer.chars": 2032,
+      "answer.latencyMillis": 5176,
+      "claims.removed": 1,
+      "claims.shown": 5,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 6,
+      "evidence.items": 6
+    },
+    "evidenceIds": [
+      "ev-3c9fdce6bbd51d75",
+      "ev-107b202ada89fbf8",
+      "ev-32f54b63ed3fe891",
+      "ev-cf61b1fc93c8bd8b",
+      "ev-ffd4d719c7c0784e",
+      "ev-1e0aa2cafa33adff"
+    ],
+    "latencyMillis": 5176,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "researcher-ranking",
+      "rankingMetric": "distinct-coauthors",
+      "rejected": [],
+      "researcherNames": [],
+      "topK": 5,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: researcher-ranking\nresearcherNames: none\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: distinct-coauthors\ntopK: 5\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-805f19270cbd2be748b540a9fa63133b",
+    "removedClaimIds": [
+      "C6"
+    ],
+    "requestId": "req-e60eafbf32904b6497f9",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 6
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 5176
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "traceId": "req-e60eafbf32904b6497f9",
+    "verification": [
+      {
+        "citedEvidenceIds": [
+          "ev-107b202ada89fbf8"
+        ],
+        "claimId": "C1",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'distinct-coauthors' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-32f54b63ed3fe891"
+        ],
+        "claimId": "C2",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'distinct-coauthors' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-cf61b1fc93c8bd8b"
+        ],
+        "claimId": "C3",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'distinct-coauthors' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-ffd4d719c7c0784e"
+        ],
+        "claimId": "C4",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'distinct-coauthors' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-1e0aa2cafa33adff"
+        ],
+        "claimId": "C5",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'distinct-coauthors' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-107b202ada89fbf8",
+          "ev-32f54b63ed3fe891",
+          "ev-cf61b1fc93c8bd8b",
+          "ev-ffd4d719c7c0784e",
+          "ev-1e0aa2cafa33adff"
+        ],
+        "claimId": "C6",
+        "outcome": "UNSUPPORTED",
+        "reasons": [
+          "an identity claim cites no identity evidence"
+        ]
+      }
+    ],
+    "verificationStatus": "unverified",
+    "weakenedClaimIds": []
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 1215,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Leilei Jin?",
+  "question_id": "Q17",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:05:22Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Leilei Jin?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q17",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot answer this question because the researcher identity is not established.\nUncertainty and missing evidence:\n- Leilei Jin is ambiguous: candidates are sch1:988a13a74bafc311665f330ec88b4cf9c239b2dfb6968f651b7eadb25526f8eb (Leilei Jin), sch1:de9c1852c9fa4126e47d14d6a26ef3bb71eb48dedb4b8aade3c708c232572215 (Leilei Jin)\n",
+      "uncertainties": [
+        "Leilei Jin is ambiguous: candidates are sch1:988a13a74bafc311665f330ec88b4cf9c239b2dfb6968f651b7eadb25526f8eb (Leilei Jin), sch1:de9c1852c9fa4126e47d14d6a26ef3bb71eb48dedb4b8aade3c708c232572215 (Leilei Jin)"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leilei Jin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-fe1f41132aa36b5939c18aff86d3bc27",
+    "requestId": "req-c60cbc83489645c6844e",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:988a13a74bafc311665f330ec88b4cf9c239b2dfb6968f651b7eadb25526f8eb",
+            "confidence": 0.9,
+            "displayName": "Leilei Jin"
+          },
+          {
+            "canonicalId": "sch1:de9c1852c9fa4126e47d14d6a26ef3bb71eb48dedb4b8aade3c708c232572215",
+            "confidence": 0.9,
+            "displayName": "Leilei Jin"
+          }
+        ],
+        "canonicalId": null,
+        "confidence": 0.9,
+        "displayName": null,
+        "name": "Leilei Jin",
+        "reason": "several researchers match 'Leilei Jin' and none is clearly the intended one",
+        "status": "ambiguous"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "status": "completed",
+    "traceId": "req-c60cbc83489645c6844e",
+    "verificationStatus": "abstained"
+  }
+}

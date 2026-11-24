@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-9da74bb1fb93fedf",
+  "http_status": 200,
+  "question_id": "Q07",
+  "recorded_utc": "2026-11-24T05:02:54Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-9da74bb1fb93fedf",
+    "kind": "identity",
+    "label": "resolved researcher Sachin S Sapatnekar",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-c01a6b7c67869bc5603330f275733d94",
+    "sourceUri": null,
+    "subjectId": "sch1:bf1da2ec9def17730e52d80570675bc0c1f6a8aac82d8e0c7a8f5a86b2c01aa9",
+    "supportingWorkIds": [],
+    "value": "Sachin S. Sapatnekar | scope=resolved-only | confidence=0.900"
+  }
+}

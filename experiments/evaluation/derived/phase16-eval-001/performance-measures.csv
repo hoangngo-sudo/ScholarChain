@@ -1,0 +1,5 @@
+run_id,table,measure,value,source
+failure-step-20261123T163208Z,failure-step,Detection and replacement,**1.3 s** from the stop request to the replacement task being created.,experiments/elasticity/derived/failure-step-20261123T163208Z.md:19
+failure-step-20261123T163208Z,failure-step,Replacement running,**21.7 s** after the stop.,experiments/elasticity/derived/failure-step-20261123T163208Z.md:20
+failure-step-20261123T163208Z,failure-step,Service ready again,**at most 37 s** after the stop (`/readyz` 200 at the first check; the true time,experiments/elasticity/derived/failure-step-20261123T163208Z.md:21
+failure-step-20261123T163208Z,failure-step,"With one task and no load balancer, the service was unavailable from the stop until the replacement",,experiments/elasticity/derived/failure-step-20261123T163208Z.md:23

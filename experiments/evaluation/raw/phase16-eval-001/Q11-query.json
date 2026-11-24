@@ -1,0 +1,88 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 6882,
+  "error": null,
+  "http_status": 200,
+  "question": "Explain who the researcher Ziran Zhu is and what they work on.",
+  "question_id": "Q11",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:27:24Z",
+  "request": {
+    "body": {
+      "question": "Explain who the researcher Ziran Zhu is and what they work on."
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q11",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- Ziran Zhu is resolved as a single researcher in this run (sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5, confidence 0.900, resolved-only scope). The deterministic record gives 8 publications, 17 distinct coauthors and a weighted degree of 33 over the 1900-2026 window. The bundle contains no topical, venue or affiliation evidence, so what this researcher actually works on cannot be stated from the supplied material, and the claims about research subject matter are therefore withheld.\n- No semantic-context, topic, title, venue or affiliation evidence is present in the bundle (descriptive items = 0), so the 'what they work on' half of the question cannot be answered; no research areas, keywords, publication titles or institutions may be stated.\n- Team size and bridge importance are not reported for this researcher, so collaboration breadth (distinct-coauthors = 17) and intensity (weighted-degree = 33) cannot be reconciled against team size or brokerage; no disagreement between those measures can be assessed.\n- Catalogue coverage counts in the bundle are rendered as -1, which the caveat states means 'not recorded', never zero; no coverage figures are quoted and the dataset scale of this run is unknown.\n- Identity is resolved-only at confidence 0.900 under policy phase-09-resolver-1; no alternative name variants or provisional identities were supplied for disambiguation.\n- The answer is partial: identity and collaboration metrics are supported deterministically, but the descriptive research-profile portion is abstained.\n- semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 1b59d74e-aa8c-845f-96cb-058005d38f73) (SDK Attempt Count: 1)\n",
+      "uncertainties": [
+        "Ziran Zhu is resolved as a single researcher in this run (sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5, confidence 0.900, resolved-only scope). The deterministic record gives 8 publications, 17 distinct coauthors and a weighted degree of 33 over the 1900-2026 window. The bundle contains no topical, venue or affiliation evidence, so what this researcher actually works on cannot be stated from the supplied material, and the claims about research subject matter are therefore withheld.",
+        "No semantic-context, topic, title, venue or affiliation evidence is present in the bundle (descriptive items = 0), so the 'what they work on' half of the question cannot be answered; no research areas, keywords, publication titles or institutions may be stated.",
+        "Team size and bridge importance are not reported for this researcher, so collaboration breadth (distinct-coauthors = 17) and intensity (weighted-degree = 33) cannot be reconciled against team size or brokerage; no disagreement between those measures can be assessed.",
+        "Catalogue coverage counts in the bundle are rendered as -1, which the caveat states means 'not recorded', never zero; no coverage figures are quoted and the dataset scale of this run is unknown.",
+        "Identity is resolved-only at confidence 0.900 under policy phase-09-resolver-1; no alternative name variants or provisional identities were supplied for disambiguation.",
+        "The answer is partial: identity and collaboration metrics are supported deterministically, but the descriptive research-profile portion is abstained.",
+        "semantic retrieval failed: storage failure: backend 's3-vectors' unavailable: query index 'researcher-profile-v1': ValidationException (status 400 code ValidationException): Invalid filter (Service: S3Vectors, Status Code: 400, Request ID: 1b59d74e-aa8c-845f-96cb-058005d38f73) (SDK Attempt Count: 1)"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-4fa3048a62db6d54",
+      "ev-f7f096eb21baf2cf",
+      "ev-31c09c7dfdfb8315",
+      "ev-82466ccd7e46cd4e",
+      "ev-b7d6f77e85077f14"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ziran Zhu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-9e95682d3d9efe906a4917871d6d661f",
+    "requestId": "req-8fca1a02cb70448ea104",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+            "confidence": 0.9,
+            "displayName": "Ziran Zhu"
+          }
+        ],
+        "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+        "confidence": 0.9,
+        "displayName": "Ziran Zhu",
+        "name": "Ziran Zhu",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-8fca1a02cb70448ea104",
+    "verificationStatus": "abstained"
+  }
+}

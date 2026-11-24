@@ -1,0 +1,74 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-de1300098a6e01854967bc16eb591dde",
+  "question_id": "Q16",
+  "recorded_utc": "2026-11-24T05:05:21Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-de1300098a6e01854967bc16eb591dde",
+    "counters": {
+      "answer.chars": 328,
+      "answer.latencyMillis": 15,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 0,
+      "evidence.items": 0
+    },
+    "evidenceIds": [],
+    "latencyMillis": 15,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Tsung-Yi Ho"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: direct-collaborators\nresearcherNames: Tsung-Yi Ho\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-de1300098a6e01854967bc16eb591dde",
+    "removedClaimIds": [],
+    "requestId": "req-080d64998b1142c2b9de",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 0
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 15
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "traceId": "req-080d64998b1142c2b9de",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

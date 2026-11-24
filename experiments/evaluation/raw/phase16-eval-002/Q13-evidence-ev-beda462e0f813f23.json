@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-beda462e0f813f23",
+  "http_status": 200,
+  "question_id": "Q13",
+  "recorded_utc": "2026-11-24T05:04:31Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-beda462e0f813f23",
+    "kind": "identity",
+    "label": "resolved researcher Leibo Liu",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-7e9272ea1c920eda406410109c1fc612",
+    "sourceUri": null,
+    "subjectId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+    "supportingWorkIds": [],
+    "value": "Leibo Liu | scope=resolved-only | confidence=0.900"
+  }
+}

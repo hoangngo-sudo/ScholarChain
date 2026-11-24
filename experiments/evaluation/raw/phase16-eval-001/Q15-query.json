@@ -1,0 +1,131 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 6708,
+  "error": null,
+  "http_status": 200,
+  "question": "Which researchers have the most publications? Top 5.",
+  "question_id": "Q15",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:28:23Z",
+  "request": {
+    "body": {
+      "question": "Which researchers have the most publications? Top 5."
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q15",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-0a12a9cc5ac98357"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881",
+          "text": "sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 has the highest publication-count in the bundle, 62 publications (rank 1 of 5).",
+          "value": "62",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c2",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-ed9066ed1579e51f"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788",
+          "text": "sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 ranks second with a publication-count of 50 publications.",
+          "value": "50",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c3",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-3808b2c77be83452"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 ranks third with a publication-count of 48 publications.",
+          "value": "48",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c4",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-8c7acbed01a4c50a"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af",
+          "text": "sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af ranks fourth with a publication-count of 42 publications.",
+          "value": "42",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c5",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-2b73cd05d4307a98"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541",
+          "text": "sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541 ranks fifth with a publication-count of 36 publications.",
+          "value": "36",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "The bundle carries exactly five publication-count metrics for run p15-dblp10500-002 (window 1900-2026, scope resolved-only), so the requested top 5 can be given only as resolved scholar identifiers in descending order: sch1:ffc0385d\u2026(62), sch1:e4f82785\u2026(50), sch1:eb273eab\u2026(48), sch1:f6219c50\u2026(42), sch1:ac91a8b7\u2026(36). No human-readable names appear anywhere in the bundle, so the ranking is stated by identifier only.\n- sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 has the highest publication-count in the bundle, 62 publications (rank 1 of 5).\n- sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 ranks second with a publication-count of 50 publications.\n- sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 ranks third with a publication-count of 48 publications.\n- sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af ranks fourth with a publication-count of 42 publications.\n- sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541 ranks fifth with a publication-count of 36 publications.\nUncertainty and missing evidence:\n- No human-readable researcher names are present in the bundle; all five researchers are identified only by sch1 identifiers, so the top-5 cannot be reported by name without inventing an identity.\n- The catalogue item (EV-catalogue-1) records coverage counts as -1, which the evidence explicitly defines as 'not recorded' rather than zero; the size of the resolved population is therefore unknown and the completeness of this top-5 cannot be verified.\n- All five metrics are scope=resolved-only, so researchers not resolved into the graph are excluded and could in principle outrank these five.\n- The bundle contains only publication-count metrics; collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size and bridge importance are absent, so no comparison or disagreement among those measures can be assessed here.\n",
+      "uncertainties": [
+        "No human-readable researcher names are present in the bundle; all five researchers are identified only by sch1 identifiers, so the top-5 cannot be reported by name without inventing an identity.",
+        "The catalogue item (EV-catalogue-1) records coverage counts as -1, which the evidence explicitly defines as 'not recorded' rather than zero; the size of the resolved population is therefore unknown and the completeness of this top-5 cannot be verified.",
+        "All five metrics are scope=resolved-only, so researchers not resolved into the graph are excluded and could in principle outrank these five.",
+        "The bundle contains only publication-count metrics; collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size and bridge importance are absent, so no comparison or disagreement among those measures can be assessed here."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-0fc6f60099839844",
+      "ev-0a12a9cc5ac98357",
+      "ev-ed9066ed1579e51f",
+      "ev-3808b2c77be83452",
+      "ev-8c7acbed01a4c50a",
+      "ev-2b73cd05d4307a98"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "researcher-ranking",
+      "rankingMetric": "publication-count",
+      "rejected": [],
+      "researcherNames": [],
+      "topK": 5,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-f11276c77c08ad119d8c0aa4e67d3671",
+    "requestId": "req-7feb740530eb44b2bd1f",
+    "resolutions": [],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-7feb740530eb44b2bd1f",
+    "verificationStatus": "verified"
+  }
+}

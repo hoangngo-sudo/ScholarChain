@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-2e719852ac3566a2",
+  "http_status": 200,
+  "question_id": "Q06",
+  "recorded_utc": "2026-11-23T21:26:41Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-2e719852ac3566a2",
+    "kind": "identity",
+    "label": "resolved researcher Xiaofei Liao",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-c4f1b1a61a12befdfcc630c6c5481715",
+    "sourceUri": null,
+    "subjectId": "sch1:6077ac6e286cb2b3b1c75b5052959ecaf1caedd31c27651c5caeda0b7843422a",
+    "supportingWorkIds": [],
+    "value": "Xiaofei Liao | scope=resolved-only | confidence=0.900"
+  }
+}

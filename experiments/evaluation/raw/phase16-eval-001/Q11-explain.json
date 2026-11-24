@@ -1,0 +1,84 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-9e95682d3d9efe906a4917871d6d661f",
+  "question_id": "Q11",
+  "recorded_utc": "2026-11-23T21:27:30Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-9e95682d3d9efe906a4917871d6d661f",
+    "counters": {
+      "answer.chars": 1940,
+      "answer.latencyMillis": 6303,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 5,
+      "evidence.items": 5
+    },
+    "evidenceIds": [
+      "ev-4fa3048a62db6d54",
+      "ev-f7f096eb21baf2cf",
+      "ev-31c09c7dfdfb8315",
+      "ev-82466ccd7e46cd4e",
+      "ev-b7d6f77e85077f14"
+    ],
+    "latencyMillis": 6303,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ziran Zhu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: semantic-explanation\nresearcherNames: Ziran Zhu\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-9e95682d3d9efe906a4917871d6d661f",
+    "removedClaimIds": [],
+    "requestId": "req-47d9cded05774d32a1a9",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 5
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 6303
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-47d9cded05774d32a1a9",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

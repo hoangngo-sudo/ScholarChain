@@ -1,0 +1,138 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-cf9a3bab11d0b69b0f1c6a11bc133715",
+  "question_id": "Q12",
+  "recorded_utc": "2026-11-24T05:04:11Z",
+  "response": {
+    "abstained": false,
+    "auditPersisted": true,
+    "auditQueryId": "q-cf9a3bab11d0b69b0f1c6a11bc133715",
+    "counters": {
+      "answer.chars": 2669,
+      "answer.latencyMillis": 8648,
+      "claims.removed": 0,
+      "claims.shown": 5,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 5,
+      "evidence.items": 5
+    },
+    "evidenceIds": [
+      "ev-f685d41aa8b21486",
+      "ev-59768eabb3b5b053",
+      "ev-150cbc52e7149397",
+      "ev-2bcaf95f943a59cc",
+      "ev-a5f46c1f59a110e5"
+    ],
+    "latencyMillis": 8648,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Lawrence T Pileggi"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: semantic-explanation\nresearcherNames: Lawrence T Pileggi\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-cf9a3bab11d0b69b0f1c6a11bc133715",
+    "removedClaimIds": [],
+    "requestId": "req-49099ca0a47a48e7b482",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 5
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 8648
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "traceId": "req-49099ca0a47a48e7b482",
+    "verification": [
+      {
+        "citedEvidenceIds": [
+          "ev-f685d41aa8b21486"
+        ],
+        "claimId": "c1",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the identity is resolved by the cited identity evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-150cbc52e7149397"
+        ],
+        "claimId": "c2",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'publication-count' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-2bcaf95f943a59cc"
+        ],
+        "claimId": "c3",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'distinct-coauthors' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-a5f46c1f59a110e5"
+        ],
+        "claimId": "c4",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'weighted-degree' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-f685d41aa8b21486",
+          "ev-59768eabb3b5b053"
+        ],
+        "claimId": "c5",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "an abstention statement needs no evidence"
+        ]
+      }
+    ],
+    "verificationStatus": "verified",
+    "weakenedClaimIds": []
+  }
+}

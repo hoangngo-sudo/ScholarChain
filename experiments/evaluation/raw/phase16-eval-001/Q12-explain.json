@@ -1,0 +1,84 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-176d5b8ba252520186977090d312f0ff",
+  "question_id": "Q12",
+  "recorded_utc": "2026-11-23T21:27:46Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-176d5b8ba252520186977090d312f0ff",
+    "counters": {
+      "answer.chars": 1683,
+      "answer.latencyMillis": 6548,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 5,
+      "evidence.items": 5
+    },
+    "evidenceIds": [
+      "ev-cd28ede26fe6a018",
+      "ev-08ccb2598c7f4f69",
+      "ev-ce9ecb283fd6f250",
+      "ev-40300c012c4b8a77",
+      "ev-ede7b6834a3874e3"
+    ],
+    "latencyMillis": 6548,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Lawrence T Pileggi"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: semantic-explanation\nresearcherNames: Lawrence T Pileggi\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-176d5b8ba252520186977090d312f0ff",
+    "removedClaimIds": [],
+    "requestId": "req-68597a18e1394a6b8c58",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 5
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 6548
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-68597a18e1394a6b8c58",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

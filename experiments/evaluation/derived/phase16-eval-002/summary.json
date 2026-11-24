@@ -1,0 +1,97 @@
+{
+  "aggregates": {
+    "abstention": {
+      "candidate_recall": 1.0,
+      "correct_decisions": 5,
+      "questions": 5,
+      "reason_present": 5
+    },
+    "graph-only": {
+      "claim_support_rate": 1.0,
+      "contradiction_rate": 0.0,
+      "decision_accuracy": 0.6363636363636364,
+      "identifiers_checked": 138,
+      "identifiers_valid": 138,
+      "mrr": 0.7727272727272727,
+      "path_edges_checked": 50,
+      "path_edges_valid": 50,
+      "precision_at_10": 0.5959595959595959,
+      "precision_at_5": 0.6590909090909091,
+      "questions": 11,
+      "recall_at_1": 0.10822510822510821,
+      "recall_at_10": 0.3819513819513819,
+      "recall_at_5": 0.3455877455877456,
+      "supporting_works_checked": 110,
+      "supporting_works_valid": 110
+    },
+    "no-retrieval": {
+      "claim_support_rate": null,
+      "contradiction_rate": 0.0,
+      "decision_accuracy": 0.0,
+      "identifiers_checked": 5,
+      "identifiers_valid": 5,
+      "mrr": 1.0,
+      "path_edges_checked": 0,
+      "path_edges_valid": 0,
+      "precision_at_10": 1.0,
+      "precision_at_5": 1.0,
+      "questions": 4,
+      "recall_at_1": 0.14285714285714285,
+      "recall_at_10": 0.14285714285714285,
+      "recall_at_5": 0.14285714285714285,
+      "supporting_works_checked": 0,
+      "supporting_works_valid": 0
+    },
+    "overall": {
+      "abstained": 13,
+      "answered": 7,
+      "decision_accuracy": 0.6,
+      "errors": 0,
+      "questions": 20,
+      "refused": 1,
+      "responses": 20
+    }
+  },
+  "benchmark_sha256": "8d4a929262749f08a4642410df382b087ba6c7881790735c9365029412be2911",
+  "benchmark_version": "v1",
+  "contradiction_examples": {},
+  "gaps": {
+    "ndcg": "NOT COMPUTED. The benchmark labels are binary (relevant / not relevant), so a graded measure would be invented.",
+    "vector_only": "NOT MEASURED. The deployed service exposes no vector-only retrieval route; the workflow always resolves identities and requires deterministic evidence, and no local adapter for the S3 Vectors index or export of its vectors exists. Simulating it was forbidden."
+  },
+  "raw_dir": "experiments/evaluation/raw/phase16-eval-002",
+  "run_id": "phase16-eval-002",
+  "run_status": {
+    "base_url": "http://52.14.102.177:8080",
+    "benchmark_path": "experiments/evaluation/benchmark-v1.json",
+    "benchmark_version": "v1",
+    "counts": {
+      "evidence_failed": 0,
+      "evidence_ok": 97,
+      "explain_failed": 0,
+      "explain_ok": 20,
+      "query_failed": 0,
+      "query_ok": 20,
+      "questions": 20
+    },
+    "finished_utc": "2026-11-24T05:05:34Z",
+    "git_sha": "161efc0665b3f1df8108756cd276562343b6e41a",
+    "per_minute": 50,
+    "python": "3.10.12",
+    "question_filter": null,
+    "run_id": "phase16-eval-002",
+    "started_utc": "2026-11-24T05:00:14Z",
+    "task_public_ips": [],
+    "timeout_seconds": 120,
+    "token_source": "environment"
+  },
+  "runtime_failures": {
+    "by_category": {
+      "metric-not-held": 10,
+      "model-malformed-output": 2,
+      "s3-vectors-invalid-filter": 2
+    },
+    "rows": 14
+  },
+  "unknown_identifiers": {}
+}

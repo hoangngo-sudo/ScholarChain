@@ -1,0 +1,86 @@
+{
+  "artifacts": {
+    "benchmark": {
+      "path": "experiments/evaluation/benchmark-v1.json",
+      "sha256": "8d4a929262749f08a4642410df382b087ba6c7881790735c9365029412be2911"
+    },
+    "derived_scripts": {
+      "entity_resolution.py": "67393065ded3976919f83e970efad47f8c90c5f45edbcb87f01b732004b93545",
+      "factory_metrics.py": "ca3d9af04ba1f59cacd8d97d0ee1debc06aadad4328de06f43646e7c9ed8215f",
+      "graph_correctness.py": "3328eab5ead5645f7dc8081b2fd1b498ec9a5680f7777fbbc90cc33b07f52815",
+      "performance.py": "f597886e64fddbe4bd31768a3f18083a9a932971df3c6921ca9308d0dfbd4d27",
+      "reproducibility.py": "922106e5669fe0cbe1574fe47069a4bf123bb454d0363ce6e81b45b95e780e7a"
+    },
+    "raw_checksums": "experiments/evaluation/derived/phase16-eval-001/raw-checksums.txt",
+    "raw_files": 86,
+    "scripts": {
+      "build_benchmark.py": "7a360fa93d5f14a1a1fcac2a2c6f338b3a89b8668a0972c626e905ce3cb31a0e",
+      "regenerate.sh": "02ae0f7ee01a74afccb41f2e70ad6d0218b08c655161b00bef63f28b880c073f",
+      "run_live.py": "9079849c7086180e04e0384cca8a757111be43259c9af9d9ae3031bd64ab8d75",
+      "score.py": "ed19f646170ee9a4872184f7cf4d8690c7dc2848dfba3214102b5d02125f73f9"
+    }
+  },
+  "environment": {
+    "java": "unavailable: FileNotFoundError",
+    "machine": "x86_64",
+    "os": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "sbt_launcher": "sbt.version=1.13.0"
+  },
+  "gate_markers": {
+    ".claude/.last-test-run": "status=PASS\nrecorded_at=2026-11-24T04:34:42.902Z\nsbt_version=1.13.0\nscala3_line=3.3.9\nscala212_line=2.12.21\ngate=sbt check EXIT 0 via scripts/build/check.sh\nterraform_fmt=PASS\nterraform_validate=PASS\nshell_syntax=PASS files=20\nwrapper=scripts/build/check.sh\nscala3_projects=core:3.3.9,hadoop:3.3.9,entityResolution:3.3.9,storage:3.3.9,rag:3.3.9,services:3.3.9,tests:3.3.9,root:3.3.9\nspark_evidence_recorded_at=2026-11-24T04:30:34.665211644Z\nsuite=core/Test scala=3.3.9 tests=6 names=dev.scholarchain.core.config.ConfigLoaderSpec,dev.scholarchain.core.validation.ValidationSpec,dev.scholarchain.core.version.SchemaVersionSpec,dev.scholarchain.core.ids.StableIdSpec,dev.scholarchain.core.ids.StableIdentifiersSpec,dev.scholarchain.core.domain.CoauthorPairSpec\nsuite=core/Contract scala=3.3.9 tests=4 names=dev.scholarchain.core.contract.ConfigPrecedenceContractSpec,dev.scholarchain.core.contract.ConfigResourceContractSpec,dev.scholarchain.core.contract.RecordRoundTripContractSpec,dev.scholarchain.core.contract.JsonWireContractSpec\nsuite=hadoop/Test scala=3.3.9 tests=28 names=dev.scholarchain.hadoop.job.PublicationTeamJobSpec,dev.scholarchain.hadoop.io.JsonOutputSpec,dev.scholarchain.hadoop.dblp.DblpXmlDecoderSpec,dev.scholarchain.hadoop.dblp.DblpRecordParserSpec,dev.scholarchain.hadoop.ids.HadoopStableIdsSpec,dev.scholarchain.hadoop.contract.HadoopContractSpec,dev.scholarchain.hadoop.normalize.OpenAlexNormalizerSpec,dev.scholarchain.hadoop.job.GraphExportPrepJobSpec,dev.scholarchain.hadoop.job.BlockingJobSpec,dev.scholarchain.hadoop.cluster.MiniClusterIntegrationSpec,dev.scholarchain.hadoop.ids.NameNormalizerSpec,dev.scholarchain.hadoop.counter.HadoopCountersSpec,dev.scholarchain.hadoop.job.ExternalNormalizeJobSpec,dev.scholarchain.hadoop.job.IdentifierJoinPrepJobSpec,dev.scholarchain.hadoop.job.DblpExtractJobSpec,dev.scholarchain.hadoop.cli.LocalPipelineMainSpec,dev.scholarchain.hadoop.blocking.BlockingKeysSpec,dev.scholarchain.hadoop.normalize.DblpNormalizerSpec,dev.scholarchai",
+    ".github/.last-test-run": "status=PASS\nrecorded_at=2026-11-24T04:34:42.902Z\nsbt_version=1.13.0\nscala3_line=3.3.9\nscala212_line=2.12.21\ngate=sbt check EXIT 0 via scripts/build/check.sh\nterraform_fmt=PASS\nterraform_validate=PASS\nshell_syntax=PASS files=20\nwrapper=scripts/build/check.sh\nscala3_projects=core:3.3.9,hadoop:3.3.9,entityResolution:3.3.9,storage:3.3.9,rag:3.3.9,services:3.3.9,tests:3.3.9,root:3.3.9\nspark_evidence_recorded_at=2026-11-24T04:30:34.665211644Z\nsuite=core/Test scala=3.3.9 tests=6 names=dev.scholarchain.core.config.ConfigLoaderSpec,dev.scholarchain.core.validation.ValidationSpec,dev.scholarchain.core.version.SchemaVersionSpec,dev.scholarchain.core.ids.StableIdSpec,dev.scholarchain.core.ids.StableIdentifiersSpec,dev.scholarchain.core.domain.CoauthorPairSpec\nsuite=core/Contract scala=3.3.9 tests=4 names=dev.scholarchain.core.contract.ConfigPrecedenceContractSpec,dev.scholarchain.core.contract.ConfigResourceContractSpec,dev.scholarchain.core.contract.RecordRoundTripContractSpec,dev.scholarchain.core.contract.JsonWireContractSpec\nsuite=hadoop/Test scala=3.3.9 tests=28 names=dev.scholarchain.hadoop.job.PublicationTeamJobSpec,dev.scholarchain.hadoop.io.JsonOutputSpec,dev.scholarchain.hadoop.dblp.DblpXmlDecoderSpec,dev.scholarchain.hadoop.dblp.DblpRecordParserSpec,dev.scholarchain.hadoop.ids.HadoopStableIdsSpec,dev.scholarchain.hadoop.contract.HadoopContractSpec,dev.scholarchain.hadoop.normalize.OpenAlexNormalizerSpec,dev.scholarchain.hadoop.job.GraphExportPrepJobSpec,dev.scholarchain.hadoop.job.BlockingJobSpec,dev.scholarchain.hadoop.cluster.MiniClusterIntegrationSpec,dev.scholarchain.hadoop.ids.NameNormalizerSpec,dev.scholarchain.hadoop.counter.HadoopCountersSpec,dev.scholarchain.hadoop.job.ExternalNormalizeJobSpec,dev.scholarchain.hadoop.job.IdentifierJoinPrepJobSpec,dev.scholarchain.hadoop.job.DblpExtractJobSpec,dev.scholarchain.hadoop.cli.LocalPipelineMainSpec,dev.scholarchain.hadoop.blocking.BlockingKeysSpec,dev.scholarchain.hadoop.normalize.DblpNormalizerSpec,dev.scholarchai"
+  },
+  "git": {
+    "branch": "master",
+    "dirty_paths": 7,
+    "dirty_sample": [
+      "?? .claude/worktrees/",
+      "?? .vscode/tasks.json",
+      "?? docs/agent-runs/phase-12-prep/",
+      "?? docs/agent-runs/phase-16/HANDOFF.md",
+      "?? docs/agent-runs/phase-16/prompt.md",
+      "?? docs/agent-runs/phase-16/reports/16A-experiment-engineer-blocked.md",
+      "?? experiments/evaluation/"
+    ],
+    "head": "161efc0665b3f1df8108756cd276562343b6e41a",
+    "note": "the working tree includes the uncommitted Phase 16 artifacts by design"
+  },
+  "pointers": {
+    "contract_test_command": "bash scripts/build/check.sh",
+    "elasticity_derived": "experiments/elasticity/derived/",
+    "elasticity_raw": "experiments/elasticity/raw/",
+    "entity_resolution_gold_set": "docs/agent-runs/phase-05/report.md (sections 4-6)",
+    "live_run_status": "experiments/evaluation/raw/phase16-eval-001/RUN-STATUS.json",
+    "scale_comparison": "docs/agent-runs/phase-15/scale-comparison.md",
+    "spark_pipeline_run": "target/phase-15-runs/p15-dblp10500-002/spark/run-report.md"
+  },
+  "regenerate": "bash experiments/evaluation/regenerate.sh --run-id phase16-eval-001",
+  "run": {
+    "base_url": "http://13.184.184.219:8080",
+    "benchmark_path": "experiments/evaluation/benchmark-v1.json",
+    "benchmark_version": "v1",
+    "counts": {
+      "evidence_failed": 0,
+      "evidence_ok": 45,
+      "explain_failed": 0,
+      "explain_ok": 20,
+      "query_failed": 0,
+      "query_ok": 20,
+      "questions": 20
+    },
+    "finished_utc": "2026-11-23T21:28:45Z",
+    "git_sha": "f69ab3ef1f89af947c70292db0721b91433048bd",
+    "per_minute": 50,
+    "python": "3.10.12",
+    "question_filter": null,
+    "run_id": "phase16-eval-001",
+    "started_utc": "2026-11-23T21:26:02Z",
+    "task_public_ips": [
+      "13.184.184.219"
+    ],
+    "timeout_seconds": 120,
+    "token_source": "environment"
+  },
+  "run_id": "phase16-eval-001"
+}

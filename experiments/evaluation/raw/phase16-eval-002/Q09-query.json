@@ -1,0 +1,98 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 7639,
+  "error": null,
+  "http_status": 200,
+  "question": "What is the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi?",
+  "question_id": "Q09",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:03:10Z",
+  "request": {
+    "body": {
+      "question": "What is the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q09",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The answer could not be generated.\n- answer model 'deepseek-flash' produced malformed output: numeric claim c4 has no value; numeric claim c5 has no value\n- metric store does not hold metric 'component-id'\n",
+      "uncertainties": [
+        "The answer could not be generated.",
+        "answer model 'deepseek-flash' produced malformed output: numeric claim c4 has no value; numeric claim c5 has no value",
+        "metric store does not hold metric 'component-id'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-5e50aee1a25de1e2",
+      "ev-b8fa882f2f0ac43a",
+      "ev-ee8374f086c69f05",
+      "ev-e442ba381bb05fd6"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "shortest-path",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ulf Schlichtmann",
+        "Lawrence T Pileggi"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-4a52e84bb61e0afb09b0c1d967a7f2ef",
+    "requestId": "req-7bb0763d57a54d2795a8",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+            "confidence": 0.9,
+            "displayName": "Ulf Schlichtmann"
+          }
+        ],
+        "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+        "confidence": 0.9,
+        "displayName": "Ulf Schlichtmann",
+        "name": "Ulf Schlichtmann",
+        "reason": null,
+        "status": "resolved"
+      },
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+            "confidence": 0.9,
+            "displayName": "Lawrence T. Pileggi"
+          }
+        ],
+        "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+        "confidence": 0.9,
+        "displayName": "Lawrence T. Pileggi",
+        "name": "Lawrence T Pileggi",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-7bb0763d57a54d2795a8",
+    "verificationStatus": "abstained"
+  }
+}

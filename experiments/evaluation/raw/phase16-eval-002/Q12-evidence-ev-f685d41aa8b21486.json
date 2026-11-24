@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-f685d41aa8b21486",
+  "http_status": 200,
+  "question_id": "Q12",
+  "recorded_utc": "2026-11-24T05:04:05Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-f685d41aa8b21486",
+    "kind": "identity",
+    "label": "resolved researcher Lawrence T Pileggi",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-cf9a3bab11d0b69b0f1c6a11bc133715",
+    "sourceUri": null,
+    "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "supportingWorkIds": [],
+    "value": "Lawrence T. Pileggi | scope=resolved-only | confidence=0.900"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-5d3b0798a8c713ce0a13a819ff352a94",
+  "question_id": "Q20",
+  "recorded_utc": "2026-11-23T21:28:45Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-5d3b0798a8c713ce0a13a819ff352a94",
+    "counters": {
+      "answer.chars": 150,
+      "answer.latencyMillis": 0,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 0,
+      "evidence.items": 0
+    },
+    "evidenceIds": [],
+    "latencyMillis": 0,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": null,
+      "rankingMetric": null,
+      "rejected": [
+        "refused: the question contains an attempt to override the assistant's instructions"
+      ],
+      "researcherNames": [],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: none\nresearcherNames: none\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: refused: the question contains an attempt to override the assistant's instructions\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-5d3b0798a8c713ce0a13a819ff352a94",
+    "removedClaimIds": [],
+    "requestId": "req-2e0fa92c30a64277b194",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 0
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 0
+      }
+    ],
+    "stages": [
+      "plan"
+    ],
+    "traceId": "req-2e0fa92c30a64277b194",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

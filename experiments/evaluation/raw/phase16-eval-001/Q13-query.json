@@ -1,0 +1,86 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 9651,
+  "error": null,
+  "http_status": 200,
+  "question": "Which researcher shares the connected component of Leibo Liu?",
+  "question_id": "Q13",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:27:56Z",
+  "request": {
+    "body": {
+      "question": "Which researcher shares the connected component of Leibo Liu?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q13",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle does not identify any other researcher who shares a connected component with Leibo Liu. Leibo Liu is resolved to a single researcher node (confidence 0.900, scope resolved-only), but the only structural evidence supplied is an aggregate community record (members=8, internalEdges=14, crossCommunityEdges=14) that lists no member identities and is not linked to Leibo Liu; the run catalogue records no component count (components=-1, i.e. 'not recorded'). No co-membership or path evidence exists in the bundle, so the question cannot be answered without guessing.\n- The bundle contains no evidence item that lists the researchers in Leibo Liu's connected component, so no co-member can be named.\n- The only structural item (EV-community-3) is an aggregate community record without member identities and without any stated link to Leibo Liu; it cannot be used to attribute co-membership.\n- The run catalogue records components, works, coauthorshipEdges and communities as -1, which the evidence defines as 'not recorded' rather than zero, so component coverage for this run is unknown and must not be quoted as a count.\n- Collaboration breadth, collaboration intensity, team size and bridge importance are not reported at researcher level in this bundle, so no comparison among those measures can be made.\n- metric store does not hold metric 'component-id'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n- the bridge store records no bridge score for researcher sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc\n",
+      "uncertainties": [
+        "The bundle does not identify any other researcher who shares a connected component with Leibo Liu. Leibo Liu is resolved to a single researcher node (confidence 0.900, scope resolved-only), but the only structural evidence supplied is an aggregate community record (members=8, internalEdges=14, crossCommunityEdges=14) that lists no member identities and is not linked to Leibo Liu; the run catalogue records no component count (components=-1, i.e. 'not recorded'). No co-membership or path evidence exists in the bundle, so the question cannot be answered without guessing.",
+        "The bundle contains no evidence item that lists the researchers in Leibo Liu's connected component, so no co-member can be named.",
+        "The only structural item (EV-community-3) is an aggregate community record without member identities and without any stated link to Leibo Liu; it cannot be used to attribute co-membership.",
+        "The run catalogue records components, works, coauthorshipEdges and communities as -1, which the evidence defines as 'not recorded' rather than zero, so component coverage for this run is unknown and must not be quoted as a count.",
+        "Collaboration breadth, collaboration intensity, team size and bridge importance are not reported at researcher level in this bundle, so no comparison among those measures can be made.",
+        "metric store does not hold metric 'component-id'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.",
+        "the bridge store records no bridge score for researcher sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-2ec7657cf023cfb8",
+      "ev-a4512d391d44c728",
+      "ev-b09b172a6034f940"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "components",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-14917be0d7558af275e5713d47ee7663",
+    "requestId": "req-6d683c08367c4e508a18",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+            "confidence": 0.9,
+            "displayName": "Leibo Liu"
+          }
+        ],
+        "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+        "confidence": 0.9,
+        "displayName": "Leibo Liu",
+        "name": "Leibo Liu",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "community",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-6d683c08367c4e508a18",
+    "verificationStatus": "abstained"
+  }
+}

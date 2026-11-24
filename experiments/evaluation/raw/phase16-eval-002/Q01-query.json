@@ -1,0 +1,90 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 20250,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Nan Guan?",
+  "question_id": "Q01",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:00:38Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Nan Guan?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q01",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The answer could not be generated.\n- answer model 'deepseek-flash' produced malformed output: numeric claim C14 has no value\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The answer could not be generated.",
+        "answer model 'deepseek-flash' produced malformed output: numeric claim C14 has no value",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-55d5c2ae79e874b4",
+      "ev-acfbf6baeb472954",
+      "ev-675bc8b4397925ab",
+      "ev-8de1cbd6b5eb4c5c",
+      "ev-53a6ad1c5c984141",
+      "ev-da69b43e45e31a04",
+      "ev-4a4d46fd9b84f20c",
+      "ev-018057ace91d6a46",
+      "ev-8d23cea42bcc8813",
+      "ev-6de2acf669d197a4",
+      "ev-f1e2ab1219fdcf7c",
+      "ev-9ba5a8d72a254955"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Nan Guan"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-d6b83dac4dcfcea02efcca8174e40a6b",
+    "requestId": "req-577eb33a257e459b93c1",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+            "confidence": 0.9,
+            "displayName": "Nan Guan"
+          }
+        ],
+        "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+        "confidence": 0.9,
+        "displayName": "Nan Guan",
+        "name": "Nan Guan",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-577eb33a257e459b93c1",
+    "verificationStatus": "abstained"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 18344,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Yibo Lin?",
+  "question_id": "Q02",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T05:01:14Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Yibo Lin?"
+    },
+    "idempotency_key": "phase16-phase16-eval-002-Q02",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-729ec4460b67cb60"
+          ],
+          "measure": null,
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "The name Yibo Lin resolves to researcher node sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 under resolution policy phase-09-resolver-1 with confidence 0.900 and scope resolved-only.",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c2",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-5e335ec669353fe1"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:06ad07614ec6880c4da62acfd1165d2df987472f45097332af820cedfd129b70",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:06ad07614ec6880c4da62acfd1165d2df987472f45097332af820cedfd129b70; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-79696641f2e97348"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:07378995ca53688e96f93a1422d27711c313c8245ed93b5fdaf60fb6357fb10b",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:07378995ca53688e96f93a1422d27711c313c8245ed93b5fdaf60fb6357fb10b; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c4",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-bdd916bb28381764"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:1fa6be5ff04f7eaf46e17c89b08b68322bc14df95f003927579d419cce8bfd6a",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:1fa6be5ff04f7eaf46e17c89b08b68322bc14df95f003927579d419cce8bfd6a; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c5",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-e48f6e4c2aa0d7ba"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:31a4282d9df1791c16da044a08214f5902a715c4de5bcdfef038820881339361",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:31a4282d9df1791c16da044a08214f5902a715c4de5bcdfef038820881339361; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c6",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-ebbb3b16f637b094"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:322bf064eee778614b5c44bdb341128c3e65cae42e011725ea4b9f0f7b84ac55",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:322bf064eee778614b5c44bdb341128c3e65cae42e011725ea4b9f0f7b84ac55; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c7",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-e47b31adda26932d"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:35400dba770c10f614e6532e5588ae5f1b8c223e57c26ddcd6d7a72283048dde",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:35400dba770c10f614e6532e5588ae5f1b8c223e57c26ddcd6d7a72283048dde; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c8",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-9b244e139f828481"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:3780ced4ad890dfc221b8b82212e10624c69569ae79956ade1b6530beab39a40",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:3780ced4ad890dfc221b8b82212e10624c69569ae79956ade1b6530beab39a40; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c9",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-1d564f6afda05fad"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:457def8cb32a724dc58c7e4cec2dd6acbd291870105ae65198e8a500673ed208",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:457def8cb32a724dc58c7e4cec2dd6acbd291870105ae65198e8a500673ed208; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c10",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-38bda265b4e3fb70"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:4e0f642679676f1f3c30f58a11088e4e945ccf4ab9cfb6ac647c572c33cfb211",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:4e0f642679676f1f3c30f58a11088e4e945ccf4ab9cfb6ac647c572c33cfb211; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c11",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-1ee71e374cb1ed17"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:5e7c965a2322fcecdbc5dbcda49aecdb9a644f56a43a40c64bf281459c3e710e",
+          "text": "A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:5e7c965a2322fcecdbc5dbcda49aecdb9a644f56a43a40c64bf281459c3e710e; the coauthor's display name is not given in the bundle.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "Yibo Lin resolves to researcher node sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 (confidence 0.900, policy phase-09-resolver-1). The bounded direct-collaborators run returns 10 one-hop coauthorship edges from that node, each of length 1 hop. However, the bundle carries only hashed coauthor node identifiers \u2014 no display names for any of the ten coauthors are present, so the coauthors can be enumerated by id but cannot be named from this evidence.\n- The name Yibo Lin resolves to researcher node sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 under resolution policy phase-09-resolver-1 with confidence 0.900 and scope resolved-only.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:06ad07614ec6880c4da62acfd1165d2df987472f45097332af820cedfd129b70; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:07378995ca53688e96f93a1422d27711c313c8245ed93b5fdaf60fb6357fb10b; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:1fa6be5ff04f7eaf46e17c89b08b68322bc14df95f003927579d419cce8bfd6a; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:31a4282d9df1791c16da044a08214f5902a715c4de5bcdfef038820881339361; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:322bf064eee778614b5c44bdb341128c3e65cae42e011725ea4b9f0f7b84ac55; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:35400dba770c10f614e6532e5588ae5f1b8c223e57c26ddcd6d7a72283048dde; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:3780ced4ad890dfc221b8b82212e10624c69569ae79956ade1b6530beab39a40; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:457def8cb32a724dc58c7e4cec2dd6acbd291870105ae65198e8a500673ed208; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:4e0f642679676f1f3c30f58a11088e4e945ccf4ab9cfb6ac647c572c33cfb211; the coauthor's display name is not given in the bundle.\n- A direct coauthorship edge of length 1 hop links Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) to coauthor node sch1:5e7c965a2322fcecdbc5dbcda49aecdb9a644f56a43a40c64bf281459c3e710e; the coauthor's display name is not given in the bundle.\nUncertainty and missing evidence:\n- The bundle supplies only hashed coauthor node identifiers; no display names for the ten coauthors appear in any evidence item, so the coauthors cannot be named, only enumerated by id.\n- Identity resolution policy is resolved-only with 0.900 confidence for Yibo Lin; coauthors that exist only as provisional researchers would be excluded, so the list may omit real collaborators.\n- The run was bounded at topK=10, so additional coauthors beyond these ten may exist and are not shown; collaboration breadth (distinct coauthor count) is therefore not established.\n- Dataset catalogue coverage counts, metric version and observation window are recorded as -1 ('not recorded') and must not be quoted, so breadth, intensity (weighted degree), team size and bridge importance cannot be reported or cross-checked for disagreement.\n- Per-coauthor shared-work weights are rendered in the path evidence but were not converted into claims here; no ranked intensity comparison is available from the declared measures.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle supplies only hashed coauthor node identifiers; no display names for the ten coauthors appear in any evidence item, so the coauthors cannot be named, only enumerated by id.",
+        "Identity resolution policy is resolved-only with 0.900 confidence for Yibo Lin; coauthors that exist only as provisional researchers would be excluded, so the list may omit real collaborators.",
+        "The run was bounded at topK=10, so additional coauthors beyond these ten may exist and are not shown; collaboration breadth (distinct coauthor count) is therefore not established.",
+        "Dataset catalogue coverage counts, metric version and observation window are recorded as -1 ('not recorded') and must not be quoted, so breadth, intensity (weighted degree), team size and bridge importance cannot be reported or cross-checked for disagreement.",
+        "Per-coauthor shared-work weights are rendered in the path evidence but were not converted into claims here; no ranked intensity comparison is available from the declared measures.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-729ec4460b67cb60",
+      "ev-1474e57381ded08f",
+      "ev-5e335ec669353fe1",
+      "ev-79696641f2e97348",
+      "ev-bdd916bb28381764",
+      "ev-e48f6e4c2aa0d7ba",
+      "ev-ebbb3b16f637b094",
+      "ev-e47b31adda26932d",
+      "ev-9b244e139f828481",
+      "ev-1d564f6afda05fad",
+      "ev-38bda265b4e3fb70",
+      "ev-1ee71e374cb1ed17"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Yibo Lin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-673c58f5e90a64acc169e3317db39ce9",
+    "requestId": "req-7ca5780b540e4b7fb7d9",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+            "confidence": 0.9,
+            "displayName": "Yibo Lin"
+          }
+        ],
+        "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+        "confidence": 0.9,
+        "displayName": "Yibo Lin",
+        "name": "Yibo Lin",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-7ca5780b540e4b7fb7d9",
+    "verificationStatus": "verified"
+  }
+}

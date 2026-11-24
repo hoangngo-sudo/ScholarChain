@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-3a3c0cbd8579265f",
+  "http_status": 200,
+  "question_id": "Q11",
+  "recorded_utc": "2026-11-24T05:03:46Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-3a3c0cbd8579265f",
+    "kind": "identity",
+    "label": "resolved researcher Ziran Zhu",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-fdc2e2035bdc6900e7a6f26b36f95731",
+    "sourceUri": null,
+    "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+    "supportingWorkIds": [],
+    "value": "Ziran Zhu | scope=resolved-only | confidence=0.900"
+  }
+}

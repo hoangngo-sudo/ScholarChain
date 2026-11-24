@@ -1,0 +1,99 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 5933,
+  "error": null,
+  "http_status": 200,
+  "question": "What is the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi?",
+  "question_id": "Q09",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:27:01Z",
+  "request": {
+    "body": {
+      "question": "What is the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q09",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves both researchers' identities but contains no coauthorship edge, adjacency, or path evidence, so the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi cannot be determined from this bundle.\n- The bundle contains no coauthorship edge list, adjacency data, or computed shortest-path result for this run (p15-dblp10500-002), so neither a path nor a hop count can be stated.\n- Catalogue coverage fields (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are rendered as -1, which the catalogue caveat defines as 'not recorded' rather than zero, so graph coverage cannot be assessed.\n- Metric version and observation window are null/not recorded for this run, so even if a path existed its provenance window could not be characterised.\n- metric store does not hold metric 'component-id'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n",
+      "uncertainties": [
+        "The bundle resolves both researchers' identities but contains no coauthorship edge, adjacency, or path evidence, so the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi cannot be determined from this bundle.",
+        "The bundle contains no coauthorship edge list, adjacency data, or computed shortest-path result for this run (p15-dblp10500-002), so neither a path nor a hop count can be stated.",
+        "Catalogue coverage fields (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are rendered as -1, which the catalogue caveat defines as 'not recorded' rather than zero, so graph coverage cannot be assessed.",
+        "Metric version and observation window are null/not recorded for this run, so even if a path existed its provenance window could not be characterised.",
+        "metric store does not hold metric 'component-id'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-7d97943bd98c2535",
+      "ev-c801a0d7ed4266cb",
+      "ev-6369b32102b73327"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "shortest-path",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ulf Schlichtmann",
+        "Lawrence T Pileggi"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-605c201ad9a51b6e6ceaa5f8301f40a5",
+    "requestId": "req-977fe3a520334a47bd48",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+            "confidence": 0.9,
+            "displayName": "Ulf Schlichtmann"
+          }
+        ],
+        "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+        "confidence": 0.9,
+        "displayName": "Ulf Schlichtmann",
+        "name": "Ulf Schlichtmann",
+        "reason": null,
+        "status": "resolved"
+      },
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+            "confidence": 0.9,
+            "displayName": "Lawrence T. Pileggi"
+          }
+        ],
+        "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+        "confidence": 0.9,
+        "displayName": "Lawrence T. Pileggi",
+        "name": "Lawrence T Pileggi",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-977fe3a520334a47bd48",
+    "verificationStatus": "abstained"
+  }
+}

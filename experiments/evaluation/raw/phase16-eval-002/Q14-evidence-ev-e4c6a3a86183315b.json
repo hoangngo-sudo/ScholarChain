@@ -1,0 +1,26 @@
+{
+  "error": null,
+  "evidence_id": "ev-e4c6a3a86183315b",
+  "http_status": 200,
+  "question_id": "Q14",
+  "recorded_utc": "2026-11-24T05:05:04Z",
+  "response": {
+    "bundleEvidenceId": "EV-metric-6",
+    "declaredValues": [
+      {
+        "measure": "distinct-coauthors",
+        "value": "33"
+      }
+    ],
+    "deterministic": true,
+    "evidenceId": "ev-e4c6a3a86183315b",
+    "kind": "metric",
+    "label": "metric distinct-coauthors for sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+    "provenance": "metric=distinct-coauthors scope=resolved-only version=phase-06-s3-researcher-metrics-1 run=p15-dblp10500-002 window=1900-2026",
+    "queryId": "q-b4f1ce501176c781d0ad0ab6c07052b6",
+    "sourceUri": null,
+    "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+    "supportingWorkIds": [],
+    "value": "33"
+  }
+}

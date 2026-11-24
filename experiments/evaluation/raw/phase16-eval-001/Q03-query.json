@@ -1,0 +1,82 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 4984,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Ulf Schlichtmann?",
+  "question_id": "Q03",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:26:22Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Ulf Schlichtmann?"
+    },
+    "idempotency_key": "phase16-phase16-eval-001-Q03",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves Ulf Schlichtmann to a single researcher identity but contains no coauthorship records, so the coauthor list cannot be produced from the supplied evidence.\n- The bundle contains only an identity resolution item and a run catalogue item; there are zero coauthorship or works evidence items, so no coauthor names can be cited.\n- Catalogue counts (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are all recorded as -1, meaning 'not recorded' rather than zero, and must not be quoted as coverage figures.\n- Metric version and observation window are null/not recorded, so collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size and bridge importance cannot be computed or compared.\n- metric store does not hold metric 'max-team-size'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n",
+      "uncertainties": [
+        "The bundle resolves Ulf Schlichtmann to a single researcher identity but contains no coauthorship records, so the coauthor list cannot be produced from the supplied evidence.",
+        "The bundle contains only an identity resolution item and a run catalogue item; there are zero coauthorship or works evidence items, so no coauthor names can be cited.",
+        "Catalogue counts (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are all recorded as -1, meaning 'not recorded' rather than zero, and must not be quoted as coverage figures.",
+        "Metric version and observation window are null/not recorded, so collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team size and bridge importance cannot be computed or compared.",
+        "metric store does not hold metric 'max-team-size'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-ce9ed6f7abd81351",
+      "ev-178b929f3f561070"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ulf Schlichtmann"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-026926a9df9e0d315f9fee729fa2d744",
+    "requestId": "req-080f5c9ee3f14134bc9f",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+            "confidence": 0.9,
+            "displayName": "Ulf Schlichtmann"
+          }
+        ],
+        "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+        "confidence": 0.9,
+        "displayName": "Ulf Schlichtmann",
+        "name": "Ulf Schlichtmann",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-080f5c9ee3f14134bc9f",
+    "verificationStatus": "abstained"
+  }
+}

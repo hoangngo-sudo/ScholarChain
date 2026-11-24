@@ -1,0 +1,82 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 5316,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Nan Guan?",
+  "question_id": "Q01",
+  "raw_body": null,
+  "recorded_utc": "2026-11-23T21:23:36Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Nan Guan?"
+    },
+    "idempotency_key": "phase16-phase16-smoke-002-Q01",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves 'Nan Guan' to a single researcher identity but contains no coauthorship records, so the coauthor list cannot be produced from this evidence.\n- The bundle contains no evidence item of kind coauthorship/edge/neighbour listing the collaborators of the resolved Nan Guan node.\n- The dataset catalogue reports coverage counters as -1 ('not recorded'), so the size of the coauthorship graph backing this run cannot be verified and is not quoted.\n- Because no collaborator records exist, collaboration breadth, collaboration intensity, team size and bridge importance cannot be compared or reconciled for this question.\n- metric store does not hold metric 'max-team-size'\n- graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long.\n",
+      "uncertainties": [
+        "The bundle resolves 'Nan Guan' to a single researcher identity but contains no coauthorship records, so the coauthor list cannot be produced from this evidence.",
+        "The bundle contains no evidence item of kind coauthorship/edge/neighbour listing the collaborators of the resolved Nan Guan node.",
+        "The dataset catalogue reports coverage counters as -1 ('not recorded'), so the size of the coauthorship graph backing this run cannot be verified and is not quoted.",
+        "Because no collaborator records exist, collaboration breadth, collaboration intensity, team size and bridge importance cannot be compared or reconciled for this question.",
+        "metric store does not hold metric 'max-team-size'",
+        "graph store failure: graph store 'neptune' is unavailable: execute openCypher query: SdkClientException: Received an UnknownHostException when attempting to interact with a service. See cause for the exact endpoint that is failing to resolve. If this is happening on an endpoint that previously worked, there may be a network connectivity issue or your DNS cache could be storing endpoints for too long."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-a62cca8229bf4df4",
+      "ev-b891a86ba43a7e95"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Nan Guan"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-0cd6624c1c7a905d2f43c4cd566b9f3d",
+    "requestId": "req-00233a010e1c42cfa64c",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+            "confidence": 0.9,
+            "displayName": "Nan Guan"
+          }
+        ],
+        "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+        "confidence": 0.9,
+        "displayName": "Nan Guan",
+        "name": "Nan Guan",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-00233a010e1c42cfa64c",
+    "verificationStatus": "abstained"
+  }
+}
