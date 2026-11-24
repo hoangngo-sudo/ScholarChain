@@ -55,8 +55,8 @@ TEST RESULTS: new tests fail before the change (they call `buildClient(region, e
 `endpointUri`, which did not exist, so the suites did not compile) and pass after: storage 13/13, services
 31/31; full gate recorded in the commit's marker.
 
-VALIDATION RESULTS: live verification after the new image is deployed: `GET /v1/graph/nodes/<id>` and a
-coauthor query must return graph evidence instead of `UnknownHostException`; recorded below when run.
+VALIDATION RESULTS: **met on 2026-11-24** (task definition `:11`): graph routes 200, and a coauthor query
+answers with graph evidence through every workflow stage; details in the last section below.
 
 ASSUMPTIONS: the task's security group already allows 8182 to Neptune (Phase 12 network module).
 
@@ -107,3 +107,20 @@ against Neptune either; a further incompatibility would show the same way in the
 
 `SCHOLARCHAIN_QUERY_TIMEOUT_MS` is now set by Terraform (`var.runner_query_timeout_ms`, default 30000,
 the largest value `ServiceConfig` accepts). Configuration only; no code or image change.
+
+## Live verification after repair 01c (task definition `:11`, image `e3c6618`, query budget 30 s, 2026-11-24)
+
+Task `2f9c22a5…` at `52.14.102.177`, `/readyz` 200. Two runs of `graph_check.py` (human), "Who are the
+coauthors of Nan Guan?":
+
+| Run | HTTP | Stages | Abstained | Claims | Evidence | Node | Neighbours |
+|---|---|---|---|---|---|---|---|
+| 1 | 200 | plan, resolve, **graph**, evidence, synthesis, verify, audit | no | 12 | 12 | 200, degree 159 | 200, 11 |
+| 2 | 200 | same | no | 11 | 12 | 200, degree 159 | 200, 11 |
+
+Remaining warnings in the answer, both separate known defects (Order 16-A `RUN-REPORT.md`): the metric
+store does not map `max-team-size`, and the dataset catalogue renders coverage counts as -1 ("not recorded").
+
+**Result:** the deployed service reads Neptune for the first time; the Graph-RAG query path works end to
+end. Every earlier live result (Phase 14-15 smoke tests, elasticity runs, `phase16-eval-001`) was measured
+without graph evidence, and is kept as recorded. The Phase 16 evaluation should be re-run (`phase16-eval-002`).
