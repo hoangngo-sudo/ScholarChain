@@ -75,3 +75,28 @@ changes on every task restart); token from `SCHOLARCHAIN_API_TOKEN`, never print
 
 Must not: change production code; relabel the benchmark; write `docs/**`. After this order,
 `documentation-engineer` updates `docs/evaluation.md` (a short Order 16-E with the same rules as 16-C).
+
+## Order 16-E — `documentation-engineer` (update `docs/evaluation.md` with eval-003)
+
+Same rules as 16-C: cite raw and derived paths, keep measured facts (section 3) separate from
+interpretation (section 9), invent nothing, keep negative results. Inputs: commit `351cd8e`,
+`experiments/evaluation/RUN-REPORT.md` section 7, `derived/phase16-eval-003/**`,
+`reports/16-repair-02-vector-filter.md`.
+
+1. Add eval-003 beside eval-001 and eval-002 everywhere the report tabulates runs; eval-001/002 text
+   stays, with eval-003 as the latest measurement.
+2. Retrieval modes: fused is now measured (Q11, Q12); vector-only stays **not measured** with the
+   reason from `retrieval-modes.json`. State the basis of the mode counts explicitly:
+   `retrieval-modes.json` lists 9 no-retrieval questions, while the scored `no-retrieval` aggregate in
+   `summary.json` covers 4 (the abstention questions are scored separately); say which is which.
+3. Move "S3 Vectors Invalid filter" from open defects to repaired, citing repairs 02, 02b and 02c, and
+   record the new facts: the Voyage 3-requests-per-minute limit and the 45 s query spacing; the
+   community index refused by design (only `researcher-profile-v1` is queryable); the profiles of the
+   10.5k DBLP slice carry no topics or institutions, so a semantic answer can describe only what the
+   profile records.
+4. Keep as open: Q13 component abstention, the malformed model output (now Q12), the 43 unscored
+   numeric claims, coauthor gold lists not scored (16-B finding 1), one run per question.
+5. Section 11 discrepancies: add any you find between `RUN-REPORT.md` section 7 and the derived tables;
+   do not edit `RUN-REPORT.md`.
+
+Must not: write outside `docs/**` (and not `docs/agent-runs/**`, `docs/incidents/**`); run the service.
