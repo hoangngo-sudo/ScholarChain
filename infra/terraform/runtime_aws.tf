@@ -92,6 +92,10 @@ locals {
     # Per-task request limit (ServiceConfig, default 60). Raised only for the Phase 15
     # elasticity experiment (autoscaling.tf), so load reaches the CPU instead of 429s.
     { name = "SCHOLARCHAIN_RATE_LIMIT_PER_MINUTE", value = tostring(var.runner_rate_limit_per_minute) },
+    # Total budget for one query (ServiceConfig default 10 s, maximum 30 s). Raised once Neptune
+    # reads worked (Phase 16 repair 01): real graph evidence makes the two DeepSeek calls longer,
+    # and every coauthor question exceeded 10 s with HTTP 504 QUERY_TIMEOUT.
+    { name = "SCHOLARCHAIN_QUERY_TIMEOUT_MS", value = tostring(var.runner_query_timeout_ms) },
   ]
 
   runtime_secrets = [

@@ -93,3 +93,17 @@ shortest path at depths 1-6); it fails on the old text and passes on the new (ra
 
 RISK: the rest of this query (`UNWIND range(...)`, list indexing, relationship properties) has never run
 against Neptune either; a further incompatibility would show the same way in the live check.
+
+## Live verification after repair 01b (task definition `:10`, image `e3c6618`, 2026-11-24)
+
+- Route probe (human): **every graph route returns HTTP 200** in about 0.2 s: node lookups for a
+  62-work and a 2-work researcher, and depth-1 neighbours (7,621 bytes for the best-connected researcher).
+  The graph port reads Neptune for the first time on the deployed service.
+- Two coauthor queries (`graph_check.py`) returned **HTTP 504 `QUERY_TIMEOUT`**: the workflow's 10 s
+  default budget. With real graph evidence the synthesis and verification calls handle much larger
+  bundles; before the fix the graph step failed at once and the workflow finished in about 4 s.
+
+## Repair 01c: query budget
+
+`SCHOLARCHAIN_QUERY_TIMEOUT_MS` is now set by Terraform (`var.runner_query_timeout_ms`, default 30000,
+the largest value `ServiceConfig` accepts). Configuration only; no code or image change.

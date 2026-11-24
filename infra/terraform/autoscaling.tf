@@ -76,6 +76,18 @@ variable "runner_rate_limit_per_minute" {
   }
 }
 
+variable "runner_query_timeout_ms" {
+  description = "Total time budget for one query, passed as SCHOLARCHAIN_QUERY_TIMEOUT_MS. 30000 is the largest value ServiceConfig accepts; 10000 timed out every coauthor question once Neptune evidence flowed (Phase 16)."
+  type        = number
+  default     = 30000
+  nullable    = false
+
+  validation {
+    condition     = var.runner_query_timeout_ms >= 100 && var.runner_query_timeout_ms <= 30000
+    error_message = "runner_query_timeout_ms must be between 100 and 30000, the range ServiceConfig accepts."
+  }
+}
+
 resource "aws_appautoscaling_target" "runner" {
   count = var.runner_autoscaling_enabled ? 1 : 0
 
