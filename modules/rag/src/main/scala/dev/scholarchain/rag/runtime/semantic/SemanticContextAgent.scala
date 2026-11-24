@@ -142,28 +142,33 @@ final class SemanticContextAgent(
     val collected = Vector.newBuilder[DescriptiveEvidence]
     val dropped = Vector.newBuilder[String]
     val missing = Vector.newBuilder[String]
-    var failure: Option[SemanticError] = None
+    // Phase 16 repair 02b: each request is isolated. A request that fails (for example an index
+    // the deployed role may not query) is recorded in `missing` with its reason, and the other
+    // indexes' hits are kept. Retrieval fails only when every request failed, so a store that is
+    // down is still a typed failure rather than a silent empty result.
+    var firstFailure: Option[SemanticError] = None
+    var succeeded = 0
 
     requests.foreach { request =>
-      if (failure.isEmpty)
-        retrieval.retrieve(model, request) match {
-          case Left(error) => failure = Some(error)
-          case Right(context) =>
-            mapped(context) match {
-              case Left(error) => failure = Some(error)
-              case Right(mappedItems) =>
-                collected ++= mappedItems
-                dropped ++= dropReasons(context, request.index)
-                if (mappedItems.isEmpty)
-                  missing += "index '" + request.index + "' returned no usable item for '" +
-                    request.queryText + "'"
-            }
-        }
+      retrieval
+        .retrieve(model, request)
+        .flatMap(context => mapped(context).map(context -> _)) match {
+        case Left(error) =>
+          if (firstFailure.isEmpty) firstFailure = Some(error)
+          missing += "index '" + request.index + "' failed: " + error.message
+        case Right((context, mappedItems)) =>
+          succeeded += 1
+          collected ++= mappedItems
+          dropped ++= dropReasons(context, request.index)
+          if (mappedItems.isEmpty)
+            missing += "index '" + request.index + "' returned no usable item for '" +
+              request.queryText + "'"
+      }
     }
 
-    failure match {
-      case Some(error) => Left(error)
-      case None =>
+    firstFailure match {
+      case Some(error) if succeeded == 0 => Left(error)
+      case _ =>
         val items = collected
           .result()
           .sortBy(item => (item.distance, item.vectorKey))

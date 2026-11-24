@@ -158,6 +158,69 @@ class SemanticContextAgentSpec extends munit.FunSuite {
     }
   }
 
+  test("one refused index is reported as missing and does not discard another index's hits") {
+    // Phase 16 repair 02b: the deployed task role may query only `researcher-profile-v1`, so the
+    // community request of a semantic explanation is refused (403). The refusal used to discard
+    // the researcher-profile hits retrieved just before it.
+    val (inner, documents) = corpus()
+    val refused = SemanticEntityKind.Community.index
+    val vectors = new dev.scholarchain.storage.port.VectorStore {
+      def createIndex(spec: IndexSpec) = inner.createIndex(spec)
+      def describeIndex(name: String) = inner.describeIndex(name)
+      def upsert(index: String, records: Vector[VectorRecord]) = inner.upsert(index, records)
+      def query(
+          index: String,
+          embedding: Vector[Float],
+          topK: Int,
+          filter: Vector[(String, String)]
+      ) =
+        if (index == refused)
+          Left(
+            dev.scholarchain.storage.error.StorageError
+              .BackendUnavailable("s3-vectors", "query index '" + index + "': AccessDenied")
+          )
+        else inner.query(index, embedding, topK, filter)
+    }
+    val agent = new SemanticContextAgent(new RetrievalService(vectors, documents), model)
+    val evidence = agent
+      .retrieveContext(
+        planFor("Explain who Ada Lovelace is and what are their topics"),
+        Vector(CollaborationFixture.Ada.core)
+      )
+      .getOrElse(fail("one refused index must not fail the whole retrieval"))
+
+    assert(evidence.items.nonEmpty, evidence.missing.mkString("; "))
+    assertEquals(evidence.items.head.entityId, CollaborationFixture.AdaId)
+    assert(
+      evidence.missing.exists(reason =>
+        reason.contains(refused) && reason.contains("AccessDenied")
+      ),
+      evidence.missing.mkString("; ")
+    )
+  }
+
+  test("retrieval still fails when every requested index fails") {
+    val (inner, documents) = corpus()
+    val vectors = new dev.scholarchain.storage.port.VectorStore {
+      def createIndex(spec: IndexSpec) = inner.createIndex(spec)
+      def describeIndex(name: String) = inner.describeIndex(name)
+      def upsert(index: String, records: Vector[VectorRecord]) = inner.upsert(index, records)
+      def query(
+          index: String,
+          embedding: Vector[Float],
+          topK: Int,
+          filter: Vector[(String, String)]
+      ) =
+        Left(dev.scholarchain.storage.error.StorageError.BackendUnavailable("s3-vectors", "down"))
+    }
+    val agent = new SemanticContextAgent(new RetrievalService(vectors, documents), model)
+    val result = agent.retrieveContext(
+      planFor("Explain who Ada Lovelace is and what are their topics"),
+      Vector(CollaborationFixture.Ada.core)
+    )
+    assert(result.isLeft, result.toString)
+  }
+
   test("an empty index yields a measured absence, not fabricated text") {
     val blobs = new LocalBlobStore(java.nio.file.Files.createTempDirectory("p9-semantic-empty"))
     val documents = new SemanticDocumentStore(blobs, "b", "run")
