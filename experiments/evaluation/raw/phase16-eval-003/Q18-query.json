@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 57,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Ludwig Wittgenstein?",
+  "question_id": "Q18",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:28:21Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Ludwig Wittgenstein?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q18",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot answer this question because the researcher identity is not established.\nUncertainty and missing evidence:\n- Ludwig Wittgenstein is unknown to the researcher directory\n",
+      "uncertainties": [
+        "Ludwig Wittgenstein is unknown to the researcher directory"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ludwig Wittgenstein"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-d284927328bb375d41336281f5f76ec1",
+    "requestId": "req-1c96100f05f14477a88a",
+    "resolutions": [
+      {
+        "candidates": [],
+        "canonicalId": null,
+        "confidence": 0,
+        "displayName": null,
+        "name": "Ludwig Wittgenstein",
+        "reason": "no researcher in the directory matches 'Ludwig Wittgenstein'",
+        "status": "unresolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "status": "completed",
+    "traceId": "req-1c96100f05f14477a88a",
+    "verificationStatus": "abstained"
+  }
+}

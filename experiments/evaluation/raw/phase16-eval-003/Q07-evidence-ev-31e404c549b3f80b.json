@@ -1,0 +1,50 @@
+{
+  "error": null,
+  "evidence_id": "ev-31e404c549b3f80b",
+  "http_status": 200,
+  "question_id": "Q07",
+  "recorded_utc": "2026-11-24T21:18:06Z",
+  "response": {
+    "bundleEvidenceId": "EV-catalogue-2",
+    "declaredValues": [
+      {
+        "measure": "resolvedResearchers",
+        "value": "-1"
+      },
+      {
+        "measure": "provisionalResearchers",
+        "value": "-1"
+      },
+      {
+        "measure": "researcherNodes",
+        "value": "-1"
+      },
+      {
+        "measure": "works",
+        "value": "-1"
+      },
+      {
+        "measure": "coauthorshipEdges",
+        "value": "-1"
+      },
+      {
+        "measure": "communities",
+        "value": "-1"
+      },
+      {
+        "measure": "components",
+        "value": "-1"
+      }
+    ],
+    "deterministic": true,
+    "evidenceId": "ev-31e404c549b3f80b",
+    "kind": "catalogue",
+    "label": "dataset catalogue",
+    "provenance": "catalogue run=p15-dblp10500-002 metricVersion=null policy=null window=-1--1 caveat=Coverage counts, metric version and observation window are NOT recorded by this deployment: no reader of the run manifest supplies them yet, and they are never computed from export rows. Counts rendered as -1 mean 'not recorded', never zero. Do not quote coverage figures.",
+    "queryId": "q-ec015adb9f7ebc73a7bf613caea991c7",
+    "sourceUri": null,
+    "subjectId": "p15-dblp10500-002",
+    "supportingWorkIds": [],
+    "value": "resolvedResearchers=-1 provisionalResearchers=-1 researcherNodes=-1 works=-1 coauthorshipEdges=-1 communities=-1 components=-1"
+  }
+}

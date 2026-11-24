@@ -1,0 +1,228 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 14935,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Ulf Schlichtmann?",
+  "question_id": "Q03",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:14:25Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Ulf Schlichtmann?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q03",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "C1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-8c7050f35dbfb3b7"
+          ],
+          "measure": null,
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann is resolved under the phase-09-resolver-1 policy to researcher node sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 (scope resolved-only, confidence 0.900).",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C2",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-160d177384adcd18"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:16516b18b41ac85fe562044ca13ae7be0c977b0cf8f00e0c3df21ac59f53b4aa at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-6279b80dac65bae6"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:184393cc539dcc8a9e06c06ea644956460a1e3823d73311e1fc11901be3f4430 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C4",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-3bc0896ebac474e3"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:1f37828a176584a347cd59b0e7611cf43bb81ecf75f9bddd654dabd8f4ef5846 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C5",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-2379cb30a051b86a"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:1f708594f97b33ed10081bb4635403c1e4e1fa97ce686ae1b58d0c50216dfad2 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C6",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-a8b2b0618952452a"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:28daec7dee5018ea00801bd0aec7f909a4820c7ed49199ab097d260174511ee1 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C7",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-331289063165243f"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:28fc7239aabdedefdb4ffc935b0c5f09712262bb74642cc58d9ee64216d757d3 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C8",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-38bd038818a3927a"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:30589e3b62e9e9f9415561db7f63da30597c3795d20f4b84abb1ff1b7cbbee4f at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C9",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-8c919750f7f10650"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:318ddcbd8c5ddbd31950acca2fbbf682ba78dd032f2ae43735f2ffbc813968e4 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C10",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-6d8e6b968e7f7845"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:4f9fd6f365a4d3d769e8ff0d85e1d3276682fdc8d8526c8a2dc1e319beca5e88 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C11",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-c17ef586b5a10fbc"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:5c3b35f1b203f263d7e30b03e7ee86484b0aca7fb23cd861c7f9963f0827abe5 at path length 1 hop; the bundle does not return that coauthor's name.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "The bundle resolves Ulf Schlichtmann to node sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 and returns a set of direct-collaborator edges, each of path length 1 hop, terminating at other researcher nodes identified only by their hashed ids. The bundle contains no display names for those coauthor nodes, and the catalogue entry records coverage counts as -1 (not recorded), so the question can be answered only at the level of collaborator node ids, not personal names; the returned set is also bounded by the plan's topK=10, so it should not be read as Schlichtmann's complete coauthor list.\n- Ulf Schlichtmann is resolved under the phase-09-resolver-1 policy to researcher node sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 (scope resolved-only, confidence 0.900).\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:16516b18b41ac85fe562044ca13ae7be0c977b0cf8f00e0c3df21ac59f53b4aa at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:184393cc539dcc8a9e06c06ea644956460a1e3823d73311e1fc11901be3f4430 at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:1f37828a176584a347cd59b0e7611cf43bb81ecf75f9bddd654dabd8f4ef5846 at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:1f708594f97b33ed10081bb4635403c1e4e1fa97ce686ae1b58d0c50216dfad2 at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:28daec7dee5018ea00801bd0aec7f909a4820c7ed49199ab097d260174511ee1 at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:28fc7239aabdedefdb4ffc935b0c5f09712262bb74642cc58d9ee64216d757d3 at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:30589e3b62e9e9f9415561db7f63da30597c3795d20f4b84abb1ff1b7cbbee4f at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:318ddcbd8c5ddbd31950acca2fbbf682ba78dd032f2ae43735f2ffbc813968e4 at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:4f9fd6f365a4d3d769e8ff0d85e1d3276682fdc8d8526c8a2dc1e319beca5e88 at path length 1 hop; the bundle does not return that coauthor's name.\n- Ulf Schlichtmann has a direct collaboration edge to coauthor node sch1:5c3b35f1b203f263d7e30b03e7ee86484b0aca7fb23cd861c7f9963f0827abe5 at path length 1 hop; the bundle does not return that coauthor's name.\nUncertainty and missing evidence:\n- No evidence item in the bundle maps any coauthor node id (e.g. sch1:16516b18b41ac85fe562044ca13ae7be0c977b0cf8f00e0c3df21ac59f53b4aa) to a display name, so the coauthors can be listed only as hashed researcher ids, not as named people.\n- The collaborator set is bounded by the validated plan's topK=10, so it is a truncated direct-collaboration list and cannot be treated as Schlichtmann's complete set of distinct coauthors; collaboration breadth (distinct coauthors) therefore cannot be reported as a total.\n- The catalogue item EV-catalogue-2 records resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components as -1, which means 'not recorded' rather than zero; no coverage figure, metric version or observation window can be quoted.\n- Collaboration intensity (per-edge multiplicity rendered on each path item) and collaboration breadth differ in what they measure; the bundle reports edge-level items only, so breadth, weighted degree, team size and any bridge-importance judgement cannot be compared or reconciled from this evidence.\n- No information about venues, topics or institutions of the collaborations is present in the bundle.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "No evidence item in the bundle maps any coauthor node id (e.g. sch1:16516b18b41ac85fe562044ca13ae7be0c977b0cf8f00e0c3df21ac59f53b4aa) to a display name, so the coauthors can be listed only as hashed researcher ids, not as named people.",
+        "The collaborator set is bounded by the validated plan's topK=10, so it is a truncated direct-collaboration list and cannot be treated as Schlichtmann's complete set of distinct coauthors; collaboration breadth (distinct coauthors) therefore cannot be reported as a total.",
+        "The catalogue item EV-catalogue-2 records resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components as -1, which means 'not recorded' rather than zero; no coverage figure, metric version or observation window can be quoted.",
+        "Collaboration intensity (per-edge multiplicity rendered on each path item) and collaboration breadth differ in what they measure; the bundle reports edge-level items only, so breadth, weighted degree, team size and any bridge-importance judgement cannot be compared or reconciled from this evidence.",
+        "No information about venues, topics or institutions of the collaborations is present in the bundle.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-8c7050f35dbfb3b7",
+      "ev-089ffcd22aeb2cb8",
+      "ev-160d177384adcd18",
+      "ev-6279b80dac65bae6",
+      "ev-3bc0896ebac474e3",
+      "ev-2379cb30a051b86a",
+      "ev-a8b2b0618952452a",
+      "ev-331289063165243f",
+      "ev-38bd038818a3927a",
+      "ev-8c919750f7f10650",
+      "ev-6d8e6b968e7f7845",
+      "ev-c17ef586b5a10fbc"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ulf Schlichtmann"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-ab7de7f5c2e471805931b6ce810f7bfe",
+    "requestId": "req-005575beafb14c0fa5e5",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+            "confidence": 0.9,
+            "displayName": "Ulf Schlichtmann"
+          }
+        ],
+        "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+        "confidence": 0.9,
+        "displayName": "Ulf Schlichtmann",
+        "name": "Ulf Schlichtmann",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-005575beafb14c0fa5e5",
+    "verificationStatus": "verified"
+  }
+}

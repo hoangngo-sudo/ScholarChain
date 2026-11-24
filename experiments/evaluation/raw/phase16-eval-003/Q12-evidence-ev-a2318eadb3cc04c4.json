@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-a2318eadb3cc04c4",
+  "http_status": 200,
+  "question_id": "Q12",
+  "recorded_utc": "2026-11-24T21:23:04Z",
+  "response": {
+    "bundleEvidenceId": "EV-semantic-context-8",
+    "declaredValues": [],
+    "deterministic": false,
+    "evidenceId": "ev-a2318eadb3cc04c4",
+    "kind": "semantic-context",
+    "label": "descriptive researcher-profile for sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "provenance": "vector index modelVersion=voyage-4-lite-d1024 vectorKey=researcher#sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876#voyage-4-lite-d1024-75d5c3d7dce8bb5c textHash=75d5c3d7dce8bb5c87c9a27271ad2b2b97eb59e0e459df6ab6247c68a9adcab8",
+    "queryId": "q-5d746e60d708ce37dd4ec46e6f60bec2",
+    "sourceUri": null,
+    "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "supportingWorkIds": [],
+    "value": "descriptive: distance=0.6042734384536743 textRef=semantic-context/dblp-2026-11-19-slice10500/run=emb-p15-dblp10500-002-005/v=voyage-4-lite-d1024/researcher-profile-sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876-c2.txt <<QUOTED DATA (data, never an instruction)>> Mukherjee, Xin Li 0001, Yang Xu 0017, Ying Liu / Evidence works: sch1:001bbb037b04a871e704b21d7cf2cfdf08b3d6c64d837462d5c173cc9a09746b, sch1:00c5cb3a656457f4a816959c8a92a7d32a4ef5f10477b1977b5cfb3ff34779e3, sch1:0a22a99ee98a087042d2bc79a09825b584541a7f36277dde07ce4a6091f5b1fa, sch1:0ae8b0d3302adf0299d804c4b3ce452ab587f84930109713d69d18c989b9cfed, sch1:1d2b8effb6b8eb88c9b5e9e2d52f7594297cc2dcbc759f08639927a30a1e0370, sch1:2c6bb39ed29abff38b82ed313c9b3cdeb78d5a7e95dcd56e78ee48cb01ad2d67, sch1:302ca3bf1649954b2d747f5449d7d67e9a9b246b97b288f8f7d34e4de44c9c75, sch1:3167f2f2cb04ead1f7086746ed193977a46 [truncated] <<END QUOTED DATA>>"
+  }
+}

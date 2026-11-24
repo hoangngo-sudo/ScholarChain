@@ -1,0 +1,239 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 12679,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Nan Guan?",
+  "question_id": "Q01",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:12:06Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Nan Guan?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q01",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "C1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-82de33b66414a49e"
+          ],
+          "measure": null,
+          "subjectId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+          "text": "The researcher named in the question resolves to node sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226 under resolution policy phase-09-resolver-1 at confidence 0.900, scope resolved-only.",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C2",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-e3c6f5d762852066"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:0292bfca5963933fcfef0b7e8b073b23843c910185c38dfe61e8898dfd29d129",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:0292bfca5963933fcfef0b7e8b073b23843c910185c38dfe61e8898dfd29d129.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-36141e5909ebd5ff"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:034b99f16607707d6425690e626548fe1ed1f3296247eb228b1b61c76d396e98",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:034b99f16607707d6425690e626548fe1ed1f3296247eb228b1b61c76d396e98.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C4",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-c2bf8c518b769452"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:04b545b3b9d29972268aa84c3eb475d83bc07bc7f61a0cd40d6a1d78dc221066",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:04b545b3b9d29972268aa84c3eb475d83bc07bc7f61a0cd40d6a1d78dc221066.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C5",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-5ec8914753fa3f54"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C6",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-5c9bc9f0fc7dc93e"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:1144190e1d9ca34fd217b669e4ef3facd59687ac9ba18297cec3753d537807a1",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:1144190e1d9ca34fd217b669e4ef3facd59687ac9ba18297cec3753d537807a1.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C7",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-8e53b08a877b92f3"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:135ecda77c92089650069407a0d37cb467485e4e7c3f939cf7a7d9144c485bd2",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:135ecda77c92089650069407a0d37cb467485e4e7c3f939cf7a7d9144c485bd2.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C8",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-045b70d42af5c361"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:2a4e80f8242ac4737e1d74844279fa33ad09c491616a8763de11047607028314",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:2a4e80f8242ac4737e1d74844279fa33ad09c491616a8763de11047607028314.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C9",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-e84fde876f6a7ab8"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:33e566faa1c5d2a02b62257c3c10cfc358f5489b0de9ee68bcf257bef97b7a23",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:33e566faa1c5d2a02b62257c3c10cfc358f5489b0de9ee68bcf257bef97b7a23.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C10",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-8323b73b8db88e1e"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:35a381a3b1a2549fa2897fc6a13fa83b6418e72108383d32a13a3eecd248eac5",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:35a381a3b1a2549fa2897fc6a13fa83b6418e72108383d32a13a3eecd248eac5.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C11",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-03151a1d41c892ad"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:3e543a112849cc62b1d40645b2d28b5d714bfa67d8ae196b9d5348b1b0f393ae",
+          "text": "Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:3e543a112849cc62b1d40645b2d28b5d714bfa67d8ae196b9d5348b1b0f393ae.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C12",
+          "claimType": "semantic-description",
+          "evidenceIds": [
+            "ev-55ca5f39f2f73cd2"
+          ],
+          "measure": null,
+          "subjectId": "p15-dblp10500-002",
+          "text": "Run-level coverage and metric-version information are not recorded by this deployment, so no completeness statement about Nan Guan's full coauthor set can be derived from the run catalogue.",
+          "value": null,
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "Nan Guan (resolved as sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226, confidence 0.900) has direct coauthorship edges of one hop to ten distinct coauthor nodes in the returned top-10 slice. Each edge is backed by a deterministic direct-collaborators path record. The bundle carries only hashed node identifiers for the coauthors and no display names, and no recorded total for collaboration breadth, so the answer lists coauthor node ids rather than names and is explicitly a truncated slice.\n- The researcher named in the question resolves to node sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226 under resolution policy phase-09-resolver-1 at confidence 0.900, scope resolved-only.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:0292bfca5963933fcfef0b7e8b073b23843c910185c38dfe61e8898dfd29d129.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:034b99f16607707d6425690e626548fe1ed1f3296247eb228b1b61c76d396e98.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:04b545b3b9d29972268aa84c3eb475d83bc07bc7f61a0cd40d6a1d78dc221066.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:1144190e1d9ca34fd217b669e4ef3facd59687ac9ba18297cec3753d537807a1.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:135ecda77c92089650069407a0d37cb467485e4e7c3f939cf7a7d9144c485bd2.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:2a4e80f8242ac4737e1d74844279fa33ad09c491616a8763de11047607028314.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:33e566faa1c5d2a02b62257c3c10cfc358f5489b0de9ee68bcf257bef97b7a23.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:35a381a3b1a2549fa2897fc6a13fa83b6418e72108383d32a13a3eecd248eac5.\n- Nan Guan has a direct coauthorship edge of one hop to coauthor node sch1:3e543a112849cc62b1d40645b2d28b5d714bfa67d8ae196b9d5348b1b0f393ae.\n- Run-level coverage and metric-version information are not recorded by this deployment, so no completeness statement about Nan Guan's full coauthor set can be derived from the run catalogue.\nUncertainty and missing evidence:\n- The bundle supplies only hashed coauthor node identifiers; no display names for the ten coauthors appear in any evidence item, so the coauthors cannot be named from this bundle.\n- The returned set is a bounded top-10 direct-collaborators slice, so it is not established as Nan Guan's complete coauthor set; run-level coverage counts are explicitly not recorded (EV-catalogue-2) and must not be quoted as if they were measured.\n- Collaboration intensity and collaboration breadth disagree across the returned ties: one edge carries many more shared works than the others while every edge is a single hop, so the slice reflects neither a ranked intensity table nor a full breadth count.\n- The coauthorship edge weights visible in the path records have no declared measure name in this bundle, so weights are not reported as numeric claims.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle supplies only hashed coauthor node identifiers; no display names for the ten coauthors appear in any evidence item, so the coauthors cannot be named from this bundle.",
+        "The returned set is a bounded top-10 direct-collaborators slice, so it is not established as Nan Guan's complete coauthor set; run-level coverage counts are explicitly not recorded (EV-catalogue-2) and must not be quoted as if they were measured.",
+        "Collaboration intensity and collaboration breadth disagree across the returned ties: one edge carries many more shared works than the others while every edge is a single hop, so the slice reflects neither a ranked intensity table nor a full breadth count.",
+        "The coauthorship edge weights visible in the path records have no declared measure name in this bundle, so weights are not reported as numeric claims.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-82de33b66414a49e",
+      "ev-55ca5f39f2f73cd2",
+      "ev-e3c6f5d762852066",
+      "ev-36141e5909ebd5ff",
+      "ev-c2bf8c518b769452",
+      "ev-5ec8914753fa3f54",
+      "ev-5c9bc9f0fc7dc93e",
+      "ev-8e53b08a877b92f3",
+      "ev-045b70d42af5c361",
+      "ev-e84fde876f6a7ab8",
+      "ev-8323b73b8db88e1e",
+      "ev-03151a1d41c892ad"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Nan Guan"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-b0b33cd169e4887b9e4accf72bbe941e",
+    "requestId": "req-5be7d12618384ded9c21",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+            "confidence": 0.9,
+            "displayName": "Nan Guan"
+          }
+        ],
+        "canonicalId": "sch1:12d176780509be6b1e6c6ae02212dd55387de5d616434609803fab6f67a2e226",
+        "confidence": 0.9,
+        "displayName": "Nan Guan",
+        "name": "Nan Guan",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-5be7d12618384ded9c21",
+    "verificationStatus": "verified"
+  }
+}

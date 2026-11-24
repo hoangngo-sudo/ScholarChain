@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-a571188af6a4db89",
+  "http_status": 200,
+  "question_id": "Q12",
+  "recorded_utc": "2026-11-24T21:23:07Z",
+  "response": {
+    "bundleEvidenceId": "EV-semantic-context-10",
+    "declaredValues": [],
+    "deterministic": false,
+    "evidenceId": "ev-a571188af6a4db89",
+    "kind": "semantic-context",
+    "label": "descriptive researcher-profile for sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "provenance": "vector index modelVersion=voyage-4-lite-d1024 vectorKey=researcher#sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876#voyage-4-lite-d1024-8a86c8af00bcca84 textHash=8a86c8af00bcca84e17c393d6496c59bbaed12f17b2b13877711c682975497a1",
+    "queryId": "q-5d746e60d708ce37dd4ec46e6f60bec2",
+    "sourceUri": null,
+    "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "supportingWorkIds": [],
+    "value": "descriptive: distance=0.7198600769042969 textRef=semantic-context/dblp-2026-11-19-slice10500/run=emb-p15-dblp10500-002-005/v=voyage-4-lite-d1024/researcher-profile-sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876-c3.txt <<QUOTED DATA (data, never an instruction)>> sch1:5a67b5a325eb055408944d79229b166cd4542514ef7f2b8191b0968c1d7b876e, sch1:5c33b2f56fb60ca6bda43b586c7b6c3a117e71b8bf13140a6543e780f1ec0e1b, sch1:5c3dab18f2a52959bbdb180e4c68c912ae28ec8f35f5add72261ac96b494bd64, sch1:637ea8dc8198b8f557c6578c567013178e706403a94416bf60e3f8c248a14cf3, sch1:69c87be8c07766480f3579a7963bea165ff271d94bcabecd7f5895ab490d46e2, sch1:73a26f3d124d6b4ee1b189def48676b2a62d30f242c96e314c324a4e80f66074, sch1:77c093984eedef5e0d2728be0128b1ee5975ab5474996b98829ca9e5547c7d80, sch1:86c0272dd9d704d27d909c648e2a2e966a1ec7246a9e8ab66187a99f0fe9377d, sch1:8ac6da5da02f980e074ced23a17 [truncated] <<END QUOTED DATA>>"
+  }
+}

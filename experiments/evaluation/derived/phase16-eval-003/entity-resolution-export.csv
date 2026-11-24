@@ -1,0 +1,8 @@
+measure,value,rule,source
+researcher-nodes,3021,all identity nodes in the export,target/phase-15-runs/p15-dblp10500-002/spark/export/all/researcher-nodes
+resolved-nodes,2934,identityStatus=resolved,target/phase-15-runs/p15-dblp10500-002/spark/export/all/researcher-nodes
+provisional-nodes,87,identityStatus=provisional,target/phase-15-runs/p15-dblp10500-002/spark/export/all/researcher-nodes
+distinct-display-names,2697,distinct displayName values,target/phase-15-runs/p15-dblp10500-002/spark/export/all/researcher-nodes
+names-with-more-than-one-identity,210,displayName mapped to >1 identityId,target/phase-15-runs/p15-dblp10500-002/spark/export/all/researcher-nodes
+nodes-in-split-names,534,identity nodes whose name is split,target/phase-15-runs/p15-dblp10500-002/spark/export/all/researcher-nodes
+largest-identity-count-for-one-name,9,max identities per split name,target/phase-15-runs/p15-dblp10500-002/spark/export/all/researcher-nodes

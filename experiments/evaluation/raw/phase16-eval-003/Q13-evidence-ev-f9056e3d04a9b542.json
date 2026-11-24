@@ -1,0 +1,34 @@
+{
+  "error": null,
+  "evidence_id": "ev-f9056e3d04a9b542",
+  "http_status": 200,
+  "question_id": "Q13",
+  "recorded_utc": "2026-11-24T21:24:13Z",
+  "response": {
+    "bundleEvidenceId": "EV-community-13",
+    "declaredValues": [
+      {
+        "measure": "members",
+        "value": "8"
+      },
+      {
+        "measure": "internalEdges",
+        "value": "14"
+      },
+      {
+        "measure": "crossCommunityEdges",
+        "value": "14"
+      }
+    ],
+    "deterministic": true,
+    "evidenceId": "ev-f9056e3d04a9b542",
+    "kind": "community",
+    "label": "community sch1:2c6b9c9e2f0db477dda344dcc0089b7102a08c92114254e07595ff0791e9b029",
+    "provenance": "community store run=p15-dblp10500-002 metricVersion=phase-06-s6-label-propagation-1 scope=resolved-only window=1900-2026",
+    "queryId": "q-2a76c2f0b18cca47c204f0d9be83198e",
+    "sourceUri": null,
+    "subjectId": "sch1:2c6b9c9e2f0db477dda344dcc0089b7102a08c92114254e07595ff0791e9b029",
+    "supportingWorkIds": [],
+    "value": "members=8 internalEdges=14 crossCommunityEdges=14"
+  }
+}

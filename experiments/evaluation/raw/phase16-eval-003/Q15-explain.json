@@ -1,0 +1,136 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-f70c0cae2d4848f371fd29205bc2ae92",
+  "question_id": "Q15",
+  "recorded_utc": "2026-11-24T21:25:59Z",
+  "response": {
+    "abstained": false,
+    "auditPersisted": true,
+    "auditQueryId": "q-f70c0cae2d4848f371fd29205bc2ae92",
+    "counters": {
+      "answer.chars": 1464,
+      "answer.latencyMillis": 6698,
+      "claims.removed": 0,
+      "claims.shown": 5,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 6,
+      "evidence.items": 6
+    },
+    "evidenceIds": [
+      "ev-b4998c95ffc4a369",
+      "ev-0a32a96979b1e163",
+      "ev-b0e18caae20ad28d",
+      "ev-821262dd43187f3b",
+      "ev-c90e60c8bb937b58",
+      "ev-191f52979d39bbe5"
+    ],
+    "latencyMillis": 6698,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "researcher-ranking",
+      "rankingMetric": "publication-count",
+      "rejected": [],
+      "researcherNames": [],
+      "topK": 5,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: researcher-ranking\nresearcherNames: none\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: publication-count\ntopK: 5\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-f70c0cae2d4848f371fd29205bc2ae92",
+    "removedClaimIds": [],
+    "requestId": "req-1b46cf1222fa4ef8a511",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 6
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 6698
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "traceId": "req-1b46cf1222fa4ef8a511",
+    "verification": [
+      {
+        "citedEvidenceIds": [
+          "ev-0a32a96979b1e163"
+        ],
+        "claimId": "pub-1",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'publication-count' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-b0e18caae20ad28d"
+        ],
+        "claimId": "pub-2",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'publication-count' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-821262dd43187f3b"
+        ],
+        "claimId": "pub-3",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'publication-count' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-c90e60c8bb937b58"
+        ],
+        "claimId": "pub-4",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'publication-count' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-191f52979d39bbe5"
+        ],
+        "claimId": "pub-5",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'publication-count' value matches the cited stored evidence"
+        ]
+      }
+    ],
+    "verificationStatus": "verified",
+    "weakenedClaimIds": []
+  }
+}

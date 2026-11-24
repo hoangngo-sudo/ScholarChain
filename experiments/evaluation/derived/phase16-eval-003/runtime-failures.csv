@@ -1,0 +1,13 @@
+id,category,text
+Q01,metric-not-held,metric store does not hold metric 'max-team-size'
+Q02,metric-not-held,metric store does not hold metric 'max-team-size'
+Q03,metric-not-held,metric store does not hold metric 'max-team-size'
+Q04,metric-not-held,metric store does not hold metric 'max-team-size'
+Q06,metric-not-held,metric store does not hold metric 'max-team-size'
+Q07,metric-not-held,metric store does not hold metric 'max-team-size'
+Q08,metric-not-held,metric store does not hold metric 'max-team-size'
+Q09,metric-not-held,metric store does not hold metric 'component-id'
+Q10,metric-not-held,metric store does not hold metric 'component-id'
+Q11,s3-vectors-invalid-filter,"index 'collaboration-community-v1' failed: storage failure: backend 's3-vectors' unavailable: query index 'collaboration-community-v1': AccessDeniedException (status 403 code AccessDeniedException): User: arn:aws:sts::183691668206:assumed-role/scholarchain-dev-runner-task/ff1ec20861e84c3f8dd357649607dbbd is not authorized to perform: s3vectors:QueryVectors on resource: arn:aws:s3vectors:us-east-2:183691668206:bucket/scholarchain-dev-vectors-183691668206/index/collaboration-community-v1 because no identity-based policy allows the s3vectors:QueryVectors action (Service: S3Vectors, Status Code: 403, Request ID: 1a75f2f8-6a0c-8feb-802a-c3837cbe28d4) (SDK Attempt Count: 1)"
+Q12,model-malformed-output,answer model 'deepseek-flash' produced malformed output: descriptive claim c5 asserts a number
+Q13,metric-not-held,metric store does not hold metric 'component-id'

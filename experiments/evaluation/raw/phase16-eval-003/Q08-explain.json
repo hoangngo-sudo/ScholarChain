@@ -1,0 +1,80 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-c8a493482b237cb44a387899b0886496",
+  "question_id": "Q08",
+  "recorded_utc": "2026-11-24T21:18:58Z",
+  "response": {
+    "abstained": true,
+    "auditPersisted": true,
+    "auditQueryId": "q-c8a493482b237cb44a387899b0886496",
+    "counters": {
+      "answer.chars": 785,
+      "answer.latencyMillis": 2435,
+      "claims.removed": 0,
+      "claims.shown": 0,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 2,
+      "evidence.items": 2
+    },
+    "evidenceIds": [
+      "ev-4668cdb3aff31ac2",
+      "ev-bd9b31e37139bb33"
+    ],
+    "latencyMillis": 2435,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Tinghuan Chen"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: collaboration-counts\nresearcherNames: Tinghuan Chen\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-c8a493482b237cb44a387899b0886496",
+    "removedClaimIds": [],
+    "requestId": "req-5472d198f30d4c66a2a5",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 2
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 2435
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "traceId": "req-5472d198f30d4c66a2a5",
+    "verification": [],
+    "verificationStatus": "abstained",
+    "weakenedClaimIds": []
+  }
+}

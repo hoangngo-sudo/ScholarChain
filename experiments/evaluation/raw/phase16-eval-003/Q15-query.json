@@ -1,0 +1,130 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 6071,
+  "error": null,
+  "http_status": 200,
+  "question": "Which researchers have the most publications? Top 5.",
+  "question_id": "Q15",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:25:52Z",
+  "request": {
+    "body": {
+      "question": "Which researchers have the most publications? Top 5."
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q15",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "pub-1",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-0a32a96979b1e163"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881",
+          "text": "Publication count for sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 is 62.",
+          "value": "62",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "pub-2",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-b0e18caae20ad28d"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788",
+          "text": "Publication count for sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 is 50.",
+          "value": "50",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "pub-3",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-821262dd43187f3b"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "Publication count for sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 is 48.",
+          "value": "48",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "pub-4",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-c90e60c8bb937b58"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af",
+          "text": "Publication count for sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af is 42.",
+          "value": "42",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "pub-5",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-191f52979d39bbe5"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541",
+          "text": "Publication count for sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541 is 36.",
+          "value": "36",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "Top 5 researchers by publication-count (resolved-only scope): sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 with 62; sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 with 50; sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 with 48; sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af with 42; and sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541 with 36.\n- Publication count for sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 is 62.\n- Publication count for sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 is 50.\n- Publication count for sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 is 48.\n- Publication count for sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af is 42.\n- Publication count for sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541 is 36.\nUncertainty and missing evidence:\n- The bundle provides only researcher identifiers (sch1:...), not display names, so the ranking cannot be presented with human-readable names.\n- The bundle contains publication-count metrics for exactly these five researchers; whether additional researchers tie at the fifth position cannot be determined from the bundle.\n- Coverage counts and metric version are not recorded; per EV-catalogue-1, counts rendered as -1 mean 'not recorded' and are not quoted here.\n",
+      "uncertainties": [
+        "The bundle provides only researcher identifiers (sch1:...), not display names, so the ranking cannot be presented with human-readable names.",
+        "The bundle contains publication-count metrics for exactly these five researchers; whether additional researchers tie at the fifth position cannot be determined from the bundle.",
+        "Coverage counts and metric version are not recorded; per EV-catalogue-1, counts rendered as -1 mean 'not recorded' and are not quoted here."
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-b4998c95ffc4a369",
+      "ev-0a32a96979b1e163",
+      "ev-b0e18caae20ad28d",
+      "ev-821262dd43187f3b",
+      "ev-c90e60c8bb937b58",
+      "ev-191f52979d39bbe5"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "researcher-ranking",
+      "rankingMetric": "publication-count",
+      "rejected": [],
+      "researcherNames": [],
+      "topK": 5,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-f70c0cae2d4848f371fd29205bc2ae92",
+    "requestId": "req-e3ec0e1e4cd14d6f9acc",
+    "resolutions": [],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-e3ec0e1e4cd14d6f9acc",
+    "verificationStatus": "verified"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "by_mode": {
+    "fused": [
+      "Q11",
+      "Q12"
+    ],
+    "graph-only": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q09",
+      "Q10",
+      "Q13",
+      "Q14",
+      "Q15"
+    ],
+    "no-retrieval": [
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20"
+    ]
+  },
+  "counts": {
+    "fused": 2,
+    "graph-only": 9,
+    "no-raw-response": 0,
+    "no-retrieval": 9,
+    "questions": 20,
+    "semantic_items_present": 2,
+    "semantic_items_total": 6,
+    "semantic_stage_present": 2
+  },
+  "mode_rule": {
+    "fused": "the fetched evidence includes at least one semantic-context item",
+    "graph-only": "metric, path or community evidence fetched and no semantic-context item",
+    "no-retrieval": "no labelable evidence fetched at all"
+  },
+  "notes": [
+    "a semantic stage that runs and returns no semantic-context item is recorded as a measured fact, not scored as a retrieval mode",
+    "the classification is derived from fetched evidence kinds, not from the stage list, because a stage can run and contribute nothing"
+  ],
+  "run_id": "phase16-eval-003",
+  "semantic": {
+    "items_present": [
+      "Q11",
+      "Q12"
+    ],
+    "semantic_uncertainty": [
+      "Q12"
+    ],
+    "stage_present": [
+      "Q11",
+      "Q12"
+    ],
+    "stage_present_without_items": []
+  },
+  "source": "experiments/evaluation/raw/phase16-eval-003",
+  "vector_only": {
+    "reason": "the deployed /v1/query runs resolution, graph, metric and semantic stages in one pipeline and exposes no parameter or route that disables the deterministic stages, so no response can be attributed to vectors alone; the fused and graph-only modes are reported instead",
+    "status": "not measured"
+  }
+}

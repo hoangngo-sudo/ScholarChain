@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 114,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Rosalind Franklin?",
+  "question_id": "Q19",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:29:12Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Rosalind Franklin?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q19",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot answer this question because the researcher identity is not established.\nUncertainty and missing evidence:\n- Rosalind Franklin is unknown to the researcher directory\n",
+      "uncertainties": [
+        "Rosalind Franklin is unknown to the researcher directory"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Rosalind Franklin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-38774056ad614d5c5755718a05b38f38",
+    "requestId": "req-f7316f9bcb4f430e9e15",
+    "resolutions": [
+      {
+        "candidates": [],
+        "canonicalId": null,
+        "confidence": 0,
+        "displayName": null,
+        "name": "Rosalind Franklin",
+        "reason": "no researcher in the directory matches 'Rosalind Franklin'",
+        "status": "unresolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "status": "completed",
+    "traceId": "req-f7316f9bcb4f430e9e15",
+    "verificationStatus": "abstained"
+  }
+}

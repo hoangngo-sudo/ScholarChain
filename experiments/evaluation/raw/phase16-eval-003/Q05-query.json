@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 66,
+  "error": null,
+  "http_status": 200,
+  "question": "How many distinct coauthors does Kwang-Ting Cheng have?",
+  "question_id": "Q05",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:16:16Z",
+  "request": {
+    "body": {
+      "question": "How many distinct coauthors does Kwang-Ting Cheng have?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q05",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot answer this question because the researcher identity is not established.\nUncertainty and missing evidence:\n- Kwang-Ting Cheng is ambiguous: candidates are sch1:eec1950bb4d0f7a2c5b2d8a6701bb3dc9219509d7a3d6015d50ee50424d5d2c3 (Kwang-Ting Cheng), sch1:cd13bef5e6b73cd14754e219deebe2b405e6ed99522c27cfb8155aee10b9abc4 (Kwang-Ting (Tim) Cheng)\n",
+      "uncertainties": [
+        "Kwang-Ting Cheng is ambiguous: candidates are sch1:eec1950bb4d0f7a2c5b2d8a6701bb3dc9219509d7a3d6015d50ee50424d5d2c3 (Kwang-Ting Cheng), sch1:cd13bef5e6b73cd14754e219deebe2b405e6ed99522c27cfb8155aee10b9abc4 (Kwang-Ting (Tim) Cheng)"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Kwang-Ting Cheng"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-b8d9aaa5a568bf471bce36f10f28cf09",
+    "requestId": "req-17f95cf871614b22a3bb",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:eec1950bb4d0f7a2c5b2d8a6701bb3dc9219509d7a3d6015d50ee50424d5d2c3",
+            "confidence": 0.9,
+            "displayName": "Kwang-Ting Cheng"
+          },
+          {
+            "canonicalId": "sch1:cd13bef5e6b73cd14754e219deebe2b405e6ed99522c27cfb8155aee10b9abc4",
+            "confidence": 0.8,
+            "displayName": "Kwang-Ting (Tim) Cheng"
+          }
+        ],
+        "canonicalId": null,
+        "confidence": 0.9,
+        "displayName": null,
+        "name": "Kwang-Ting Cheng",
+        "reason": "several researchers match 'Kwang-Ting Cheng' and none is clearly the intended one",
+        "status": "ambiguous"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "status": "completed",
+    "traceId": "req-17f95cf871614b22a3bb",
+    "verificationStatus": "abstained"
+  }
+}

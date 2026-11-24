@@ -1,0 +1,90 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 12021,
+  "error": null,
+  "http_status": 200,
+  "question": "Explain who the researcher Lawrence T. Pileggi is and what they work on.",
+  "question_id": "Q12",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:22:52Z",
+  "request": {
+    "body": {
+      "question": "Explain who the researcher Lawrence T. Pileggi is and what they work on."
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q12",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The answer could not be generated.\n- answer model 'deepseek-flash' produced malformed output: descriptive claim c5 asserts a number\n- index 'collaboration-community-v1' failed: embedding model 'voyage-4-lite-d1024' unavailable: HTTP status 429\n",
+      "uncertainties": [
+        "The answer could not be generated.",
+        "answer model 'deepseek-flash' produced malformed output: descriptive claim c5 asserts a number",
+        "index 'collaboration-community-v1' failed: embedding model 'voyage-4-lite-d1024' unavailable: HTTP status 429"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-fb1e2e7d10440ef7",
+      "ev-8a611e08ef334f50",
+      "ev-d447bf7e5818ad2d",
+      "ev-654c9c932397b2dc",
+      "ev-24c4e779153b1f9a",
+      "ev-e2e7ae0fed811831",
+      "ev-abab23d26335e99c",
+      "ev-a2318eadb3cc04c4",
+      "ev-145f37e9ff42449b",
+      "ev-a571188af6a4db89"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Lawrence T Pileggi"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-5d746e60d708ce37dd4ec46e6f60bec2",
+    "requestId": "req-1c974a7422e7422582e2",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+            "confidence": 0.9,
+            "displayName": "Lawrence T. Pileggi"
+          }
+        ],
+        "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+        "confidence": 0.9,
+        "displayName": "Lawrence T. Pileggi",
+        "name": "Lawrence T Pileggi",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "semantic",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-1c974a7422e7422582e2",
+    "verificationStatus": "abstained"
+  }
+}

@@ -15,6 +15,10 @@
     "bash experiments/evaluation/freeze_raw.sh --run-id phase16-eval-002",
     "python3 -I experiments/evaluation/score.py --run-id phase16-eval-002",
     "bash experiments/evaluation/regenerate.sh --run-id phase16-eval-002",
+    "python3 -I experiments/evaluation/run_live.py --run-id phase16-eval-003 --per-minute 50 --query-interval 45",
+    "bash experiments/evaluation/freeze_raw.sh --run-id phase16-eval-003",
+    "python3 -I experiments/evaluation/score.py --run-id phase16-eval-003",
+    "bash experiments/evaluation/regenerate.sh --run-id phase16-eval-003",
     "bash scripts/build/check.sh"
   ],
   "derived_tables": {
@@ -24,14 +28,14 @@
       "sha256": "32825054ecb6bcf4aade981810bf04a4500b91c74997a9a46cd4808508469baf"
     },
     "abstention.csv": {
-      "bytes": 1864,
+      "bytes": 1865,
       "rows": 20,
-      "sha256": "34196c250fb01947a209aec5e3e6739011b36f6e4e8b2b00810e87ed77c8570c"
+      "sha256": "719eb5112e7d545a0f2dfe20b1e77fcd9f30e28e2bc6dcb790aafd65b601b12c"
     },
     "answers.csv": {
-      "bytes": 2482,
+      "bytes": 2483,
       "rows": 20,
-      "sha256": "7ccb2df39c2e83749d9a258d24a03b9b1399100300a1035ac9c5982e23723bff"
+      "sha256": "366676a853c6cba7e3d665b939f8dd4362ea408c5a8747d49fbfd5746ada8a99"
     },
     "entity-resolution-export.csv": {
       "bytes": 950,
@@ -44,9 +48,9 @@
       "sha256": "a35642d5a77f2fafd76798fed2ca07b8d049336a3fdd2d177fef62e24be069da"
     },
     "factory-events.csv": {
-      "bytes": 27876,
-      "rows": 206,
-      "sha256": "43148ed4629ca9b1d3f1c7b919d52cb18968504e57b58fba5d48ca38d41bafda"
+      "bytes": 28053,
+      "rows": 208,
+      "sha256": "45b17ed39cf453394968e342466bcc9e7c93899b1d9f94abe6987428273af6b4"
     },
     "factory-review-findings.csv": {
       "bytes": 27136,
@@ -56,7 +60,7 @@
     "factory-summary.json": {
       "bytes": 1963,
       "rows": null,
-      "sha256": "651c61890ade9d06ce4d9f4b0a9672a021ba794e76b089be252495515adb7a56"
+      "sha256": "536cbabbf70386685e55c5f4495be307663844214fbfb0a5b0c053f5a860a1c6"
     },
     "graph-correctness.csv": {
       "bytes": 1942,
@@ -89,29 +93,39 @@
       "sha256": "95b0d008d616a688deca6acdc9470bb40c8f08ed486e29d6b899f7d66c16d748"
     },
     "raw-checksums.txt": {
-      "bytes": 19522,
+      "bytes": 20410,
       "rows": null,
-      "sha256": "1c5b154f6074dd9e0e67db9811a4c9904b6f89cc4618f92112d5dd140d95f128"
+      "sha256": "ac480ea15968f112ae5f54e3c00e33d5a74603de4f51bf7c07b6abd48f95a842"
     },
     "reproducibility.json": {
-      "bytes": 7448,
+      "bytes": 7959,
       "rows": null,
-      "sha256": "a565ced34fca474f7db6573a96df27ae37fc837d928e7153afe1107cb77fd975"
+      "sha256": "13a8c0196d4abd731f0efc734871de6aa99731bc4f3868cafeccf780d935787e"
+    },
+    "retrieval-modes.csv": {
+      "bytes": 3894,
+      "rows": 20,
+      "sha256": "2701828a75a5a5fac31eda389cb8e5cc23304136e4a8a3fc695f5b9c0cb413f6"
+    },
+    "retrieval-modes.json": {
+      "bytes": 1769,
+      "rows": null,
+      "sha256": "685c697deef044013fb83918bac46eba664dc6cd10d890c7012fb3ed30dfa3f5"
     },
     "retrieval.csv": {
-      "bytes": 2223,
+      "bytes": 2212,
       "rows": 20,
-      "sha256": "01d96c06577476a273742952de09304ae94362f42e95440f374d46966df8ba0a"
+      "sha256": "36a220607d578072ac800521fd01af031835949884cd7c754e1858502d6f691e"
     },
     "runtime-failures.csv": {
-      "bytes": 1655,
-      "rows": 14,
-      "sha256": "605b5f6252d07b2cd497e9b11539d903e495301631c1c8ed8d98c1ee1d3f60c6"
+      "bytes": 1558,
+      "rows": 12,
+      "sha256": "15d5bdcc97fb5367cc7c686bbe486f9fbe2b5f455a2e8aa38f450f7d94fe1b40"
     },
     "summary.json": {
-      "bytes": 3081,
+      "bytes": 3774,
       "rows": null,
-      "sha256": "8b3801e4036c9777bd45555e4a179e91ec57661a808f6f6a55de5392a731a620"
+      "sha256": "913eda384dadb9df180ab924bc646e27bdd212d01ace3a6a4050bfd5707df16a"
     }
   },
   "environment": {
@@ -125,40 +139,50 @@
     "ndcg": "not computed; binary labels only",
     "opensearch": "not implemented",
     "phase16-eval-001": "measured before the Neptune endpoint fix, so it has no graph evidence; kept as recorded and compared with phase16-eval-002",
-    "vector_only_retrieval": "not measured; no vector-only route or local adapter exists"
+    "phase16-eval-002": "measured after the Neptune endpoint fix but before the vector filter repair; the semantic stage ran and returned no semantic-context item, so no question is scored as fused",
+    "phase16-eval-003": "measured after repairs 02, 02b and 02c; /v1/query calls were spaced 45 s apart for the Voyage 3 requests/min embedding limit",
+    "vector_only_retrieval": "not measured; the deployed /v1/query runs the deterministic and semantic stages in one pipeline with no switch that disables either, so fused and graph-only are reported instead"
   },
-  "generated_utc": "2026-11-24T05:08:20Z",
+  "generated_utc": "2026-11-24T21:30:07Z",
   "git_branch": "master",
-  "git_dirty_paths": 7,
-  "git_sha": "161efc0665b3f1df8108756cd276562343b6e41a",
+  "git_dirty_paths": 12,
+  "git_sha": "4a2bab029ce94bdbe00fde60497464279b86b69b",
   "live_run": {
-    "base_url": "http://52.14.102.177:8080",
+    "base_url": "http://13.184.107.96:8080",
     "benchmark_path": "experiments/evaluation/benchmark-v1.json",
     "benchmark_version": "v1",
     "counts": {
       "evidence_failed": 0,
-      "evidence_ok": 97,
+      "evidence_ok": 103,
+      "evidence_retry_attempts": 0,
       "explain_failed": 0,
       "explain_ok": 20,
+      "explain_retry_attempts": 0,
       "query_failed": 0,
       "query_ok": 20,
+      "query_retry_attempts": 0,
       "questions": 20
     },
-    "finished_utc": "2026-11-24T05:05:34Z",
-    "git_sha": "161efc0665b3f1df8108756cd276562343b6e41a",
+    "finished_utc": "2026-11-24T21:30:02Z",
+    "git_sha": "4a2bab029ce94bdbe00fde60497464279b86b69b",
     "per_minute": 50,
     "python": "3.10.12",
+    "query_interval_seconds": 45.0,
     "question_filter": null,
-    "run_id": "phase16-eval-002",
-    "started_utc": "2026-11-24T05:00:14Z",
+    "run_id": "phase16-eval-003",
+    "started_utc": "2026-11-24T21:11:50Z",
     "task_public_ips": [],
     "timeout_seconds": 120,
     "token_source": "environment"
   },
   "order": "16-A",
+  "orders": [
+    "16-A",
+    "16-D"
+  ],
   "owner": "experiment-engineer",
   "phase": 16,
-  "run_id": "phase16-eval-002",
+  "run_id": "phase16-eval-003",
   "runs": {
     "phase16-eval-001": {
       "commands": [
@@ -427,11 +451,158 @@
         "run_finished_utc": "2026-11-24T05:05:34Z",
         "run_started_utc": "2026-11-24T05:00:14Z"
       }
+    },
+    "phase16-eval-003": {
+      "commands": [
+        "python3 -I experiments/evaluation/run_live.py --run-id phase16-eval-003 --per-minute 50 --query-interval 45",
+        "bash experiments/evaluation/freeze_raw.sh --run-id phase16-eval-003",
+        "python3 -I experiments/evaluation/score.py --run-id phase16-eval-003",
+        "bash experiments/evaluation/regenerate.sh --run-id phase16-eval-003"
+      ],
+      "derived_tables": {
+        "METHODS.json": {
+          "bytes": 2607,
+          "rows": null,
+          "sha256": "32825054ecb6bcf4aade981810bf04a4500b91c74997a9a46cd4808508469baf"
+        },
+        "abstention.csv": {
+          "bytes": 1865,
+          "rows": 20,
+          "sha256": "719eb5112e7d545a0f2dfe20b1e77fcd9f30e28e2bc6dcb790aafd65b601b12c"
+        },
+        "answers.csv": {
+          "bytes": 2483,
+          "rows": 20,
+          "sha256": "366676a853c6cba7e3d665b939f8dd4362ea408c5a8747d49fbfd5746ada8a99"
+        },
+        "entity-resolution-export.csv": {
+          "bytes": 950,
+          "rows": 7,
+          "sha256": "292d65cb2b7faca54e8cb67952c8fd5b1b899b42b8313e04ff0d32cd6c32e7d4"
+        },
+        "entity-resolution.csv": {
+          "bytes": 1396,
+          "rows": 10,
+          "sha256": "a35642d5a77f2fafd76798fed2ca07b8d049336a3fdd2d177fef62e24be069da"
+        },
+        "factory-events.csv": {
+          "bytes": 28053,
+          "rows": 208,
+          "sha256": "45b17ed39cf453394968e342466bcc9e7c93899b1d9f94abe6987428273af6b4"
+        },
+        "factory-review-findings.csv": {
+          "bytes": 27136,
+          "rows": 149,
+          "sha256": "b3b6d6ff7e9210a1c18107bc3fd5fc425e4d06ef58c77eb168b478ff17e27bbe"
+        },
+        "factory-summary.json": {
+          "bytes": 1963,
+          "rows": null,
+          "sha256": "536cbabbf70386685e55c5f4495be307663844214fbfb0a5b0c053f5a860a1c6"
+        },
+        "graph-correctness.csv": {
+          "bytes": 1942,
+          "rows": 17,
+          "sha256": "6f25bfb1969e1917191f4bd632a89be127e1b979844e7e029498e9b55c981f49"
+        },
+        "graph-provenance-sample.csv": {
+          "bytes": 5305,
+          "rows": 20,
+          "sha256": "1209e57f645cb4a79a1a1cdfc6b9dd949a6717b163bf32e126b4251c0f65ae90"
+        },
+        "graph-spark-report.csv": {
+          "bytes": 2543,
+          "rows": 20,
+          "sha256": "d5eb0c8c1f59552dce75e4ca7be0038e152099fdc45367636e98a7d5fdd1e2aa"
+        },
+        "performance-measures.csv": {
+          "bytes": 827,
+          "rows": 4,
+          "sha256": "07baf3800e8399522b4ffd36ee875a5b8f634f89c06ed0a5bd27ddc2c9f43ae1"
+        },
+        "performance-runs.csv": {
+          "bytes": 1329,
+          "rows": 4,
+          "sha256": "55bca79a2e3afeb26e0d184599baa3d474de267045a23a2e8ec06b28447c1c46"
+        },
+        "performance-stages.csv": {
+          "bytes": 4358,
+          "rows": 19,
+          "sha256": "95b0d008d616a688deca6acdc9470bb40c8f08ed486e29d6b899f7d66c16d748"
+        },
+        "raw-checksums.txt": {
+          "bytes": 20410,
+          "rows": null,
+          "sha256": "ac480ea15968f112ae5f54e3c00e33d5a74603de4f51bf7c07b6abd48f95a842"
+        },
+        "reproducibility.json": {
+          "bytes": 7959,
+          "rows": null,
+          "sha256": "13a8c0196d4abd731f0efc734871de6aa99731bc4f3868cafeccf780d935787e"
+        },
+        "retrieval-modes.csv": {
+          "bytes": 3894,
+          "rows": 20,
+          "sha256": "2701828a75a5a5fac31eda389cb8e5cc23304136e4a8a3fc695f5b9c0cb413f6"
+        },
+        "retrieval-modes.json": {
+          "bytes": 1769,
+          "rows": null,
+          "sha256": "685c697deef044013fb83918bac46eba664dc6cd10d890c7012fb3ed30dfa3f5"
+        },
+        "retrieval.csv": {
+          "bytes": 2212,
+          "rows": 20,
+          "sha256": "36a220607d578072ac800521fd01af031835949884cd7c754e1858502d6f691e"
+        },
+        "runtime-failures.csv": {
+          "bytes": 1558,
+          "rows": 12,
+          "sha256": "15d5bdcc97fb5367cc7c686bbe486f9fbe2b5f455a2e8aa38f450f7d94fe1b40"
+        },
+        "summary.json": {
+          "bytes": 3774,
+          "rows": null,
+          "sha256": "913eda384dadb9df180ab924bc646e27bdd212d01ace3a6a4050bfd5707df16a"
+        }
+      },
+      "live_run": {
+        "base_url": "http://13.184.107.96:8080",
+        "benchmark_path": "experiments/evaluation/benchmark-v1.json",
+        "benchmark_version": "v1",
+        "counts": {
+          "evidence_failed": 0,
+          "evidence_ok": 103,
+          "evidence_retry_attempts": 0,
+          "explain_failed": 0,
+          "explain_ok": 20,
+          "explain_retry_attempts": 0,
+          "query_failed": 0,
+          "query_ok": 20,
+          "query_retry_attempts": 0,
+          "questions": 20
+        },
+        "finished_utc": "2026-11-24T21:30:02Z",
+        "git_sha": "4a2bab029ce94bdbe00fde60497464279b86b69b",
+        "per_minute": 50,
+        "python": "3.10.12",
+        "query_interval_seconds": 45.0,
+        "question_filter": null,
+        "run_id": "phase16-eval-003",
+        "started_utc": "2026-11-24T21:11:50Z",
+        "task_public_ips": [],
+        "timeout_seconds": 120,
+        "token_source": "environment"
+      },
+      "timestamps": {
+        "run_finished_utc": "2026-11-24T21:30:02Z",
+        "run_started_utc": "2026-11-24T21:11:50Z"
+      }
     }
   },
   "timestamps": {
-    "manifest_written_utc": "2026-11-24T05:08:21Z",
-    "run_finished_utc": "2026-11-24T05:05:34Z",
-    "run_started_utc": "2026-11-24T05:00:14Z"
+    "manifest_written_utc": "2026-11-24T21:30:08Z",
+    "run_finished_utc": "2026-11-24T21:30:02Z",
+    "run_started_utc": "2026-11-24T21:11:50Z"
   }
 }

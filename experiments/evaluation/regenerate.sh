@@ -37,12 +37,18 @@ python3 -I experiments/evaluation/build_benchmark.py --check
 echo "REGENERATE scoring raw run $RUN_ID"
 python3 -I experiments/evaluation/score.py --run-id "$RUN_ID"
 
-for script in entity_resolution graph_correctness performance factory_metrics reproducibility; do
+for script in entity_resolution graph_correctness performance factory_metrics reproducibility \
+              retrieval_modes; do
   echo "REGENERATE derive/$script.py"
   python3 -I "experiments/evaluation/derive/$script.py" --run-id "$RUN_ID"
 done
 
 echo "REGENERATE manifest"
-python3 -I experiments/evaluation/write_manifest.py --run-id "$RUN_ID"
+RUN_ARGS=()
+for RUN_DIR in experiments/evaluation/raw/phase16-eval-*/; do
+  [ -f "${RUN_DIR}RUN-STATUS.json" ] || continue
+  RUN_ARGS+=(--run-id "$(basename "$RUN_DIR")")
+done
+python3 -I experiments/evaluation/write_manifest.py "${RUN_ARGS[@]}"
 
 echo "REGENERATE done run=$RUN_ID"

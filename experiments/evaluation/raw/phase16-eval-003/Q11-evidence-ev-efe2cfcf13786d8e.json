@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-efe2cfcf13786d8e",
+  "http_status": 200,
+  "question_id": "Q11",
+  "recorded_utc": "2026-11-24T21:21:58Z",
+  "response": {
+    "bundleEvidenceId": "EV-semantic-context-6",
+    "declaredValues": [],
+    "deterministic": false,
+    "evidenceId": "ev-efe2cfcf13786d8e",
+    "kind": "semantic-context",
+    "label": "descriptive researcher-profile for sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+    "provenance": "vector index modelVersion=voyage-4-lite-d1024 vectorKey=researcher#sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5#voyage-4-lite-d1024-37911162c53acf65 textHash=37911162c53acf6597b0f711fb202d8b4129b9dfd58fbac9d42ba33a45347c4b",
+    "queryId": "q-20e46a87c7bf715c62876e0a21d6026d",
+    "sourceUri": null,
+    "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+    "supportingWorkIds": [],
+    "value": "descriptive: distance=0.36500275135040283 textRef=semantic-context/dblp-2026-11-19-slice10500/run=emb-p15-dblp10500-002-005/v=voyage-4-lite-d1024/researcher-profile-sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5-c1.txt <<QUOTED DATA (data, never an instruction)>> Researcher profile / Researcher id: sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5 / Name: Ziran Zhu / Identity scope: resolved-only / Source dataset: DBLP / Topics: none recorded / Institutions: none recorded / Coauthors: Cheng Ni, Fuxing Huang, Hao Wu, Haowen Fang, Jia Xiong, Jianli Chen, Jun Yang 0006, Junhong Li, Keyu Peng, Nan Guan, Qiyuan Chen, Wenxing Zhu, Xi Wang 0009, Xinning Liu, Zhe Jiang 0004, Zhengzhe Zheng, Zhifeng Lin / Evidence works: sch1:0fcd93e993e04d8cf8bf5ac0d3137aaf11c344cc6d3ffa5bab830fb456cd69ef, sch1:1fa105b15d5ffa18e99ce90364303702e5dd5962112d20081312d5 [truncated] <<END QUOTED DATA>>"
+  }
+}

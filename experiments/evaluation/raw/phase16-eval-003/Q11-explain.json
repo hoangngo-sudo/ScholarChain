@@ -1,0 +1,139 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-20e46a87c7bf715c62876e0a21d6026d",
+  "question_id": "Q11",
+  "recorded_utc": "2026-11-24T21:21:59Z",
+  "response": {
+    "abstained": false,
+    "auditPersisted": true,
+    "auditQueryId": "q-20e46a87c7bf715c62876e0a21d6026d",
+    "counters": {
+      "answer.chars": 2780,
+      "answer.latencyMillis": 7891,
+      "claims.removed": 0,
+      "claims.shown": 5,
+      "evidence.descriptive": 1,
+      "evidence.deterministic": 5,
+      "evidence.items": 6
+    },
+    "evidenceIds": [
+      "ev-2a59d2a6a869d658",
+      "ev-06f4d7d7556db707",
+      "ev-594c961d6e109fa0",
+      "ev-51566ea4731dea5e",
+      "ev-9fb767c8127f211d",
+      "ev-efe2cfcf13786d8e"
+    ],
+    "latencyMillis": 7891,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ziran Zhu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: semantic-explanation\nresearcherNames: Ziran Zhu\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-20e46a87c7bf715c62876e0a21d6026d",
+    "removedClaimIds": [],
+    "requestId": "req-d5b14044325b4ed884bd",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 5
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 1
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 7891
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "semantic",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "traceId": "req-d5b14044325b4ed884bd",
+    "verification": [
+      {
+        "citedEvidenceIds": [
+          "ev-2a59d2a6a869d658"
+        ],
+        "claimId": "C1",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the identity is resolved by the cited identity evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-594c961d6e109fa0"
+        ],
+        "claimId": "C2",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'publication-count' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-51566ea4731dea5e"
+        ],
+        "claimId": "C3",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'distinct-coauthors' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-9fb767c8127f211d"
+        ],
+        "claimId": "C4",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the asserted 'weighted-degree' value matches the cited stored evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-efe2cfcf13786d8e"
+        ],
+        "claimId": "C5",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the descriptive claim is supported by cited semantic context"
+        ]
+      }
+    ],
+    "verificationStatus": "verified",
+    "weakenedClaimIds": []
+  }
+}

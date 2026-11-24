@@ -71,9 +71,11 @@ def run_record(run_id):
         with open(status_path, "r", encoding="utf-8") as handle:
             status = json.load(handle)
     discovered = bool((status or {}).get("task_public_ips"))
+    interval = (status or {}).get("query_interval_seconds") or 0
+    interval_flag = " --query-interval " + str(int(interval)) if interval else ""
     commands = [
         "python3 -I experiments/evaluation/run_live.py --run-id " + run_id +
-        (" --discover" if discovered else "") + " --per-minute 50",
+        (" --discover" if discovered else "") + " --per-minute 50" + interval_flag,
         "bash experiments/evaluation/freeze_raw.sh --run-id " + run_id,
         "python3 -I experiments/evaluation/score.py --run-id " + run_id,
         "bash experiments/evaluation/regenerate.sh --run-id " + run_id,
@@ -118,6 +120,7 @@ def main():
     manifest = {
         "phase": 16,
         "order": "16-A",
+        "orders": ["16-A", "16-D"],
         "owner": "experiment-engineer",
         "run_id": latest,
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -145,12 +148,19 @@ def main():
         "derived_tables": records[latest]["derived_tables"],
         "runs": records,
         "gaps": {
-            "vector_only_retrieval": "not measured; no vector-only route or local adapter exists",
+            "vector_only_retrieval": "not measured; the deployed /v1/query runs the deterministic "
+                                     "and semantic stages in one pipeline with no switch that "
+                                     "disables either, so fused and graph-only are reported instead",
             "ndcg": "not computed; binary labels only",
             "emr": "not run; Phase 13 deviation D-1",
             "opensearch": "not implemented",
             "phase16-eval-001": "measured before the Neptune endpoint fix, so it has no graph "
                                  "evidence; kept as recorded and compared with phase16-eval-002",
+            "phase16-eval-002": "measured after the Neptune endpoint fix but before the vector "
+                                 "filter repair; the semantic stage ran and returned no "
+                                 "semantic-context item, so no question is scored as fused",
+            "phase16-eval-003": "measured after repairs 02, 02b and 02c; /v1/query calls were "
+                                 "spaced 45 s apart for the Voyage 3 requests/min embedding limit",
         },
     }
     out = os.path.join(EVALUATION, "manifest.json")

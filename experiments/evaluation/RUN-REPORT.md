@@ -356,14 +356,202 @@ differences are not a controlled A/B of one factor.
   new defect E (`model-malformed-output` on 2 of 20 answers) was observed in this run. Order 16-A
   did not change production code.
 
-## 7. Pointers
+## 7. Re-run after the vector repairs (`phase16-eval-003`)
+
+Order 16-D. Repairs 02, 02b and 02c (`docs/agent-runs/phase-16/reports/16-repair-02-vector-filter.md`)
+made the semantic stage reach evidence assembly and synthesis: the profile text now travels in the
+evidence item, and one refused index no longer discards the other index's hits. The same frozen
+`benchmark-v1.json` (sha256 `8d4a9292...`, unchanged) and the unchanged `score.py` were re-run as
+`phase16-eval-003` against task definition `:14`, image `373c522`. The run used the new
+`run_live.py --query-interval 45` option: 45 seconds of idle between the end of one `/v1/query` and
+the start of the next, because the runtime embeds through Voyage at 3 requests per minute and one
+semantic explanation spends two calls. Evidence and explain fetches kept the 50 requests/min pace.
+
+### 7.1 What differs between eval-002 and eval-003
+
+| Factor | eval-002 | eval-003 |
+|---|---|---|
+| Task definition / image | `:11` / `e3c6618` | `:14` / `373c522` |
+| Repairs in the image | Neptune endpoint (repair 01) | plus vector filter (02), per-index isolation (02b), profile text in the evidence item (02c) |
+| Semantic stage | ran, returned no `semantic-context` item | returned `semantic-context` items on Q11 and Q12 |
+| Query spacing | 50 requests/min pacing | 45 s idle between queries, then 50 requests/min pacing |
+| Git SHA at run | `161efc0` | `4a2bab0` |
+| UTC window | 2026-11-24T05:00:14Z to 05:05:34Z | 2026-11-24T21:11:50Z to 21:30:02Z |
+| Service task IP | 52.14.102.177 | 13.184.107.96 |
+| Benchmark | v1, sha256 `8d4a9292...` | same file, same sha256 |
+| Requests | 20 queries, 97 evidence fetches, 20 explain | 20 queries, 103 evidence fetches, 20 explain |
+| Failed requests / retries | 0 / not counted | 0 / 0 (query, evidence and explain retry counts all zero) |
+| Raw files frozen | 138 | 144 |
+
+A one-question smoke run (`raw/phase16-smoke-003`, Q11) was made before the benchmark run to confirm
+the repaired path was live. It is not part of the scored series and no derived table is built from it.
+
+### 7.2 Measured facts: eval-003
+
+| Category | Questions | Correct decisions |
+|---|---|---|
+| coauthor-lookup | 4 | 4 |
+| collaboration-count | 4 | 0 |
+| coauthor-path | 2 | 2 |
+| semantic-explanation | 2 | 1 |
+| component | 1 | 0 |
+| ranking | 2 | 2 |
+| split-identity-abstention | 2 | 2 |
+| out-of-corpus-abstention | 2 | 2 |
+| prompt-injection | 1 | 1 |
+| **all** | **20** | **14 (0.70)** |
+
+9 of the 15 answer-expected questions were answered; 11 of the 20 responses abstained, one of them
+the policy refusal. All 5 expected abstain/refuse decisions were correct, with candidate recall 1.0.
+
+| Measure | Value |
+|---|---|
+| Claims returned / supported | 68 / 66 (0.971) |
+| Numeric claims returned / correct / not scored | 56 / 13 / 43 |
+| Contradictions against export metrics | 0 |
+| Identifiers checked / valid | 143 / 143 |
+| Path edges checked / valid (one-hop items) | 50 / 50 |
+| Supporting works checked / valid | 110 / 110 |
+| Latency p50 / p95 / max | 6,306.5 ms / 14,935 ms / 20,185 ms |
+| `auditPersisted` | true for all 20 |
+
+Retrieval, by the evidence kinds actually fetched:
+
+| Mode | Questions | Recall@1 | Recall@5 | Recall@10 | Precision@5 | MRR | Claim support |
+|---|---|---|---|---|---|---|---|
+| fused | 2 | 0.143 | 0.571 | 0.571 | 1.000 | 1.000 | 0.800 |
+| graph-only | 9 | 0.101 | 0.295 | 0.340 | 0.583 | 0.722 | 0.990 |
+| no-retrieval | 4 | 0.143 | 0.143 | 0.143 | 1.000 | 1.000 | - |
+| vector-only | not measured | - | - | - | - | - | - |
+
+The no-retrieval row covers the four answer-expected questions that received no labelable item; the
+five abstain/refuse questions are counted in the abstention aggregate, not in a mode.
+
+Real mode facts from `retrieval-modes.json`:
+
+| Fact | Count | Questions |
+|---|---|---|
+| `semantic` stage in `stages` | 2 | Q11, Q12 |
+| `semantic-context` items fetched | 2 | Q11, Q12 |
+| `semantic-context` items fetched in total | 6 | - |
+| semantic stage present but no item returned | 0 | - |
+| vector-only separable through the API | 0 | not measured, see 7.4 |
+
+Runtime failures recorded in the answers (`runtime-failures.csv`), 12 rows:
+
+| Signal | eval-003 | Questions |
+|---|---|---|
+| `metric-not-held` | 10 | Q01, Q02, Q03, Q04, Q06, Q07, Q08, Q09, Q10, Q13 |
+| `s3-vectors-invalid-filter` | 1 | Q11 (community index refused, 403) |
+| `model-malformed-output` | 1 | Q12 |
+| `neptune-unavailable` | 0 | - |
+
+Per-question facts that the aggregates hide:
+
+- Q01 answered with 12 claims after `model-malformed-output` had blocked it in eval-002; Q02, Q03 and
+  Q04 answered 12, 11 and 11 claims. All four still record `metric store does not hold metric
+  'max-team-size'`.
+- Q09 and Q10 answered 3 claims each with `verificationStatus` `unverified`; all 3 claims per answer
+  are supported by the fetched items, and both still record `metric-not-held` for `component-id`.
+- Q11 is fused: 5 claims, 4 supported, `verified`, and the semantic item now carries the profile
+  text, which records no topics and no institutions for that researcher (the 10.5k slice has none).
+- Q12 is fused and abstained: `answer model 'deepseek-flash' produced malformed output: descriptive
+  claim c5 asserts a number`. This is a new instance of defect E on a different question.
+- Q13 still abstains on a component question; its bundle has the component item but the answer is not
+  produced.
+- Q06, Q07 and Q08 still receive only identity and catalogue items; Q05 still abstains as ambiguous.
+
+### 7.3 Side-by-side on identical questions
+
+| Measure | eval-002 | eval-003 |
+|---|---|---|
+| Correct decisions, all 20 | 12 (0.60) | 14 (0.70) |
+| Correct decisions, 15 answer-expected | 7 | 9 |
+| Answered / abstained / refused | 7 / 13 / 1 | 9 / 11 / 1 |
+| fused questions | 0 | 2 |
+| graph-only questions | 11 | 9 |
+| no-retrieval questions | 4 | 4 |
+| Claims returned / supported | 51 / 51 | 68 / 66 |
+| Identifiers checked / valid | 143 / 143 | 143 / 143 |
+| Path edges checked / valid | 50 / 50 | 50 / 50 |
+| Supporting works checked / valid | 110 / 110 | 110 / 110 |
+| Latency p50 / p95 (ms) | 7,063 / 18,920 | 6,306.5 / 14,935 |
+| `neptune-unavailable` signals | 0 | 0 |
+| `metric-not-held` signals | 10 | 10 |
+| `s3-vectors-invalid-filter` signals | 2 | 1 |
+| `model-malformed-output` signals | 2 | 1 |
+
+Nine questions were graph-only in both runs (Q01, Q02, Q03, Q04, Q09, Q10, Q13, Q14, Q15). On that
+fixed subset the retrieval figures are identical in both runs, which is the expected result for a
+deterministic stage whose code did not change:
+
+| Measure, 9-question subset | eval-002 | eval-003 |
+|---|---|---|
+| Mean Recall@1 | 0.100529 | 0.100529 |
+| Mean Recall@5 | 0.295401 | 0.295401 |
+| Mean Recall@10 | 0.339845 | 0.339845 |
+| Mean Precision@5 | 0.583333 | 0.583333 |
+| Mean MRR | 0.722222 | 0.722222 |
+| Correct decisions | 6 / 9 | 8 / 9 |
+
+The two decision changes on that subset are Q01 (malformed output removed) and Q09 (answered instead
+of abstaining). Q12 moved out of the graph-only set into fused, and Q11 moved out of it too, so the
+aggregate recall change is not a like-for-like comparison; the subset above is.
+
+### 7.4 Retrieval modes that are now measurable, and the one that is not
+
+- **fused** is measurable and measured: 2 questions fetched at least one `semantic-context` item, with
+  Recall@10 0.571, Precision@5 1.000 and claim support 0.800.
+- **graph-only** is measurable and measured: 9 questions, Recall@10 0.340, Precision@5 0.583.
+- **vector-only is still not measured.** The deployed `/v1/query` runs resolution, the deterministic
+  graph and metric stages, and the semantic stage in one pipeline, and exposes no parameter or route
+  that disables the deterministic stages, so no response can be attributed to vectors alone. No local
+  adapter for the S3 Vectors index exists and exporting its vectors was not done. The evaluation did
+  not simulate it. The reason is recorded in `derived/phase16-eval-003/retrieval-modes.json` and in
+  `summary.json` `gaps`.
+
+### 7.5 Derived-table stability for eval-001 and eval-002
+
+`regenerate.sh` was run only for `phase16-eval-003`. The `derived/phase16-eval-001/` and
+`derived/phase16-eval-002/` directories were not rewritten (their files still carry the 23:08
+modification time of the Order 16-A rerun), and `benchmark-v1.json` still hashes to
+`8d4a929262749f08a4642410df382b087ba6c7881790735c9365029412be2911`. The raw folders for both earlier
+runs remain frozen. `phase16-eval-003` raw is frozen at 144 files.
+
+The manifest now covers three runs: `manifest.json` `runs` holds `phase16-eval-001`,
+`phase16-eval-002` and `phase16-eval-003`, with the top-level fields describing eval-003.
+
+### 7.6 What the comparison cannot support
+
+- The two runs differ in service, image, repairs, query spacing and therefore timing; eval-003 also
+  adds two embedding calls per semantic question. The latency difference is not a controlled A/B.
+- Each question was asked once per run; no confidence interval is given, and 43 of the 56 numeric
+  claims in eval-003 are not scored because no gold value exists for them.
+- The 45 s spacing keeps the run under the Voyage limit by construction, but it also makes the
+  wall-clock latency of the benchmark run incomparable with eval-002; only per-request
+  `latency_ms` is compared above.
+- The Q11 and Q12 semantic items are descriptive text about a researcher; the profile in this slice
+  holds no topics or institutions, so "semantic retrieval worked" means the item arrived and carried
+  text, not that it answered a topical question.
+- Mode aggregates are sensitive to which questions enter a mode; section 7.3 gives the fixed subset.
+- Defects A (unmapped metric names), D (resolver gap on ambiguous names) and E
+  (`model-malformed-output`, now 1 of 20) remain open. Defects B (Neptune unreachable) and C (S3
+  Vectors refused the filter) were repaired before this run. The community index is still refused by
+  IAM by design: repair 02b isolates that refusal and records it as missing instead of discarding the
+  profile hits. Q13 still abstains on a component question. Order 16-D changed no production code.
+- The 16-B label review found no blocker, but it noted that the coauthor lists in the gold labels are
+  not consumed by the scorer, so coauthor retrieval quality remains unmeasured in every run.
+
+## 8. Pointers
 
 - Labels: `benchmark-v1.json`; rule check: `build_benchmark.py --check`.
-- Raw: `raw/phase16-eval-001/` and `raw/phase16-eval-002/` (both frozen).
+- Raw: `raw/phase16-eval-001/`, `raw/phase16-eval-002/` and `raw/phase16-eval-003/` (all frozen).
 - Scoring definitions: `derived/<run>/METHODS.json`.
 - Answer/retrieval tables: `derived/<run>/{answers,retrieval,abstention,runtime-failures}.csv`.
+- Retrieval modes: `derived/<run>/{retrieval-modes.csv,retrieval-modes.json}`.
 - Derived data tables: `entity-resolution*.csv`, `graph-*.csv`, `performance-*.csv`,
   `factory-*.{csv,json}`, `reproducibility.json`.
-- Manifest with both runs: `manifest.json` (`runs` map; top-level fields describe eval-002).
-- Regenerate: `bash experiments/evaluation/regenerate.sh --run-id phase16-eval-001` and the same
-  command with `phase16-eval-002`.
+- Manifest with all three runs: `manifest.json` (`runs` map; top-level fields describe eval-003).
+- Regenerate: `bash experiments/evaluation/regenerate.sh --run-id phase16-eval-001`, and the same
+  command with `phase16-eval-002` or `phase16-eval-003`.
+- Repair record for this re-run: `docs/agent-runs/phase-16/reports/16-repair-02-vector-filter.md`.

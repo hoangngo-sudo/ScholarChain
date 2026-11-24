@@ -1,0 +1,213 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-b0b33cd169e4887b9e4accf72bbe941e",
+  "question_id": "Q01",
+  "recorded_utc": "2026-11-24T21:12:21Z",
+  "response": {
+    "abstained": false,
+    "auditPersisted": true,
+    "auditQueryId": "q-b0b33cd169e4887b9e4accf72bbe941e",
+    "counters": {
+      "answer.chars": 3256,
+      "answer.latencyMillis": 14019,
+      "claims.removed": 0,
+      "claims.shown": 12,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 12,
+      "evidence.items": 12
+    },
+    "evidenceIds": [
+      "ev-82de33b66414a49e",
+      "ev-55ca5f39f2f73cd2",
+      "ev-e3c6f5d762852066",
+      "ev-36141e5909ebd5ff",
+      "ev-c2bf8c518b769452",
+      "ev-5ec8914753fa3f54",
+      "ev-5c9bc9f0fc7dc93e",
+      "ev-8e53b08a877b92f3",
+      "ev-045b70d42af5c361",
+      "ev-e84fde876f6a7ab8",
+      "ev-8323b73b8db88e1e",
+      "ev-03151a1d41c892ad"
+    ],
+    "latencyMillis": 14019,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Nan Guan"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: direct-collaborators\nresearcherNames: Nan Guan\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-b0b33cd169e4887b9e4accf72bbe941e",
+    "removedClaimIds": [],
+    "requestId": "req-6e72d8ecdcff4516b8ad",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 12
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 14019
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "traceId": "req-6e72d8ecdcff4516b8ad",
+    "verification": [
+      {
+        "citedEvidenceIds": [
+          "ev-82de33b66414a49e"
+        ],
+        "claimId": "C1",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the identity is resolved by the cited identity evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-e3c6f5d762852066"
+        ],
+        "claimId": "C2",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-36141e5909ebd5ff"
+        ],
+        "claimId": "C3",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-c2bf8c518b769452"
+        ],
+        "claimId": "C4",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-5ec8914753fa3f54"
+        ],
+        "claimId": "C5",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-5c9bc9f0fc7dc93e"
+        ],
+        "claimId": "C6",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-8e53b08a877b92f3"
+        ],
+        "claimId": "C7",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-045b70d42af5c361"
+        ],
+        "claimId": "C8",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-e84fde876f6a7ab8"
+        ],
+        "claimId": "C9",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-8323b73b8db88e1e"
+        ],
+        "claimId": "C10",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-03151a1d41c892ad"
+        ],
+        "claimId": "C11",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-55ca5f39f2f73cd2"
+        ],
+        "claimId": "C12",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the descriptive claim is supported by the cited stored evidence"
+        ]
+      }
+    ],
+    "verificationStatus": "verified",
+    "weakenedClaimIds": []
+  }
+}

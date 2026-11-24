@@ -1,0 +1,242 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 20185,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Yibo Lin?",
+  "question_id": "Q02",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:13:18Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Yibo Lin?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q02",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "C1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-7e49dc13b4174e58"
+          ],
+          "measure": "identityResolutionConfidence",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "The name 'Yibo Lin' resolves under policy phase-09-resolver-1 to researcher node sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 with the stated resolution confidence and scope resolved-only.",
+          "value": "0.900",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C2",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-1bf6f81be603c479"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:06ad07614ec6880c4da62acfd1165d2df987472f45097332af820cedfd129b70, evidenced by recorded work sch1:3b5f6646377ab27e6b649f24a0db55499e1be065469ee4dd5866562c89846591.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-1f73c90094a8cdf2"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:07378995ca53688e96f93a1422d27711c313c8245ed93b5fdaf60fb6357fb10b, evidenced by recorded work sch1:5d7816dadb1e9144ba5079f5498119c57a5c9e1401915666bfc253d932524be0.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C4",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-bbdb41d2e3f37774"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:1fa6be5ff04f7eaf46e17c89b08b68322bc14df95f003927579d419cce8bfd6a, evidenced by recorded work sch1:6e7cb40776952ba21fe2d09139e5e4853d01f99edd9fe5a2196c496d647b14aa.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C5",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-1da8ab1012681d29"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:31a4282d9df1791c16da044a08214f5902a715c4de5bcdfef038820881339361, evidenced by the recorded works sch1:37c783a7e34eea22bb53715f3c912b4e8fe9b9504e732d2a144106dc011b83e2 and sch1:641836a88ec212138b8ca3cc7928a54f9fd482abdd727ea066f6fd0cb294178a.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C6",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-b68997d828656a5f"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:322bf064eee778614b5c44bdb341128c3e65cae42e011725ea4b9f0f7b84ac55, evidenced by recorded work sch1:af3365b965b8037c4631523dc69befd3cd00372483f69df811a8350f69797ae6.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C7",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-7cf191bc1c9f7dd0"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:35400dba770c10f614e6532e5588ae5f1b8c223e57c26ddcd6d7a72283048dde, evidenced by recorded work sch1:2cf31f4a9165271f7c2cb932d73a403ab559b2b326b87186aaac7933db47f271.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C8",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-531f8d2e4cafbb12"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:3780ced4ad890dfc221b8b82212e10624c69569ae79956ade1b6530beab39a40, evidenced by recorded work sch1:4132ddd7cc7d793374047a7756bfeda51bae89699a34a56e220537036b0d2d59.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C9",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-c2a77e9326cfef6e"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:457def8cb32a724dc58c7e4cec2dd6acbd291870105ae65198e8a500673ed208, evidenced by the recorded works sch1:2fa4e064bda09d8cc2e0c2cd6322fa3f2269deb1b2896a3812431b2a2fa0bf62, sch1:b64588d2df8f25c6d6cf706bc3eb1da7bebb9d21571dd9a140dcfd22d122a4d8 and sch1:e2a830f0005e5a17583e8585d2162289ce74b0fbab5b3a4f08ea568ad2fdf26c.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C10",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-16cbb864b3071f2a"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:4e0f642679676f1f3c30f58a11088e4e945ccf4ab9cfb6ac647c572c33cfb211, evidenced by recorded work sch1:e2a830f0005e5a17583e8585d2162289ce74b0fbab5b3a4f08ea568ad2fdf26c.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C11",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-54c771c0d3ce17fc"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:5e7c965a2322fcecdbc5dbcda49aecdb9a644f56a43a40c64bf281459c3e710e, evidenced by recorded work sch1:af3365b965b8037c4631523dc69befd3cd00372483f69df811a8350f69797ae6.",
+          "value": "1",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "C12",
+          "claimType": "semantic-description",
+          "evidenceIds": [
+            "ev-ec7aa0e280a35c63",
+            "ev-1bf6f81be603c479",
+            "ev-c2a77e9326cfef6e"
+          ],
+          "measure": null,
+          "subjectId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+          "text": "The collaboration picture in this bundle is limited to node identifiers and link structure: the returned items name coauthor nodes and shared works, but the bundle supplies no coauthor display names, no distinct-coauthor total, no weighted-degree total and no bridge ranking, so collaboration breadth, collaboration intensity, team size and bridge importance cannot be compared or reconciled from this evidence.",
+          "value": null,
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "The bundle resolves 'Yibo Lin' to researcher node sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 (confidence 0.900) and carries ten direct-collaborator path items, each a one-hop coauthorship link from that node to a distinct coauthor node identifier, each backed by one or more recorded work ids. The deterministic evidence therefore identifies the coauthors only by opaque researcher node ids; no display names for those coauthors appear anywhere in the bundle, so the roster cannot be given as names. The collaborator list is also bounded: the validated plan requested a topK of ten and the run returned ten path items, so the list is a ranked/bounded extract rather than a verified complete coauthor set. Collaboration breadth (distinct coauthors), collaboration intensity (weighted degree) and bridge importance cannot be cross-checked because the run catalogue records its coverage counts as not recorded rather than as values.\n- The name 'Yibo Lin' resolves under policy phase-09-resolver-1 to researcher node sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3 with the stated resolution confidence and scope resolved-only.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:06ad07614ec6880c4da62acfd1165d2df987472f45097332af820cedfd129b70, evidenced by recorded work sch1:3b5f6646377ab27e6b649f24a0db55499e1be065469ee4dd5866562c89846591.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:07378995ca53688e96f93a1422d27711c313c8245ed93b5fdaf60fb6357fb10b, evidenced by recorded work sch1:5d7816dadb1e9144ba5079f5498119c57a5c9e1401915666bfc253d932524be0.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:1fa6be5ff04f7eaf46e17c89b08b68322bc14df95f003927579d419cce8bfd6a, evidenced by recorded work sch1:6e7cb40776952ba21fe2d09139e5e4853d01f99edd9fe5a2196c496d647b14aa.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:31a4282d9df1791c16da044a08214f5902a715c4de5bcdfef038820881339361, evidenced by the recorded works sch1:37c783a7e34eea22bb53715f3c912b4e8fe9b9504e732d2a144106dc011b83e2 and sch1:641836a88ec212138b8ca3cc7928a54f9fd482abdd727ea066f6fd0cb294178a.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:322bf064eee778614b5c44bdb341128c3e65cae42e011725ea4b9f0f7b84ac55, evidenced by recorded work sch1:af3365b965b8037c4631523dc69befd3cd00372483f69df811a8350f69797ae6.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:35400dba770c10f614e6532e5588ae5f1b8c223e57c26ddcd6d7a72283048dde, evidenced by recorded work sch1:2cf31f4a9165271f7c2cb932d73a403ab559b2b326b87186aaac7933db47f271.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:3780ced4ad890dfc221b8b82212e10624c69569ae79956ade1b6530beab39a40, evidenced by recorded work sch1:4132ddd7cc7d793374047a7756bfeda51bae89699a34a56e220537036b0d2d59.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:457def8cb32a724dc58c7e4cec2dd6acbd291870105ae65198e8a500673ed208, evidenced by the recorded works sch1:2fa4e064bda09d8cc2e0c2cd6322fa3f2269deb1b2896a3812431b2a2fa0bf62, sch1:b64588d2df8f25c6d6cf706bc3eb1da7bebb9d21571dd9a140dcfd22d122a4d8 and sch1:e2a830f0005e5a17583e8585d2162289ce74b0fbab5b3a4f08ea568ad2fdf26c.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:4e0f642679676f1f3c30f58a11088e4e945ccf4ab9cfb6ac647c572c33cfb211, evidenced by recorded work sch1:e2a830f0005e5a17583e8585d2162289ce74b0fbab5b3a4f08ea568ad2fdf26c.\n- Yibo Lin (sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3) has a direct coauthorship path of the rendered hop length to coauthor node sch1:5e7c965a2322fcecdbc5dbcda49aecdb9a644f56a43a40c64bf281459c3e710e, evidenced by recorded work sch1:af3365b965b8037c4631523dc69befd3cd00372483f69df811a8350f69797ae6.\n- The collaboration picture in this bundle is limited to node identifiers and link structure: the returned items name coauthor nodes and shared works, but the bundle supplies no coauthor display names, no distinct-coauthor total, no weighted-degree total and no bridge ranking, so collaboration breadth, collaboration intensity, team size and bridge importance cannot be compared or reconciled from this evidence.\nUncertainty and missing evidence:\n- Coauthor display names are not present in the bundle: every collaborator is given only as an opaque researcher node id (sch1:...), so the coauthors cannot be named, only identified by node id.\n- The bundle is bounded by the validated plan (direct-collaborators, topK 10); the returned path items are a bounded extract, so the list may not be the complete coauthor set.\n- Each coauthorship edge renders an integer weight annotation, but no measure name for edge weight is declared for this run, so those annotations are not asserted here as a collaboration-intensity metric.\n- Coverage counts in the run catalogue render as -1, meaning 'not recorded'; therefore distinct-coauthor breadth, weighted degree, works count and community structure cannot be verified or compared, and coverage figures must not be quoted.\n- The evidence carries no team-size or bridge-importance values, so no reconciliation between collaboration breadth, collaboration intensity, team size and bridge importance is possible for this researcher.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "Coauthor display names are not present in the bundle: every collaborator is given only as an opaque researcher node id (sch1:...), so the coauthors cannot be named, only identified by node id.",
+        "The bundle is bounded by the validated plan (direct-collaborators, topK 10); the returned path items are a bounded extract, so the list may not be the complete coauthor set.",
+        "Each coauthorship edge renders an integer weight annotation, but no measure name for edge weight is declared for this run, so those annotations are not asserted here as a collaboration-intensity metric.",
+        "Coverage counts in the run catalogue render as -1, meaning 'not recorded'; therefore distinct-coauthor breadth, weighted degree, works count and community structure cannot be verified or compared, and coverage figures must not be quoted.",
+        "The evidence carries no team-size or bridge-importance values, so no reconciliation between collaboration breadth, collaboration intensity, team size and bridge importance is possible for this researcher.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-7e49dc13b4174e58",
+      "ev-ec7aa0e280a35c63",
+      "ev-1bf6f81be603c479",
+      "ev-1f73c90094a8cdf2",
+      "ev-bbdb41d2e3f37774",
+      "ev-1da8ab1012681d29",
+      "ev-b68997d828656a5f",
+      "ev-7cf191bc1c9f7dd0",
+      "ev-531f8d2e4cafbb12",
+      "ev-c2a77e9326cfef6e",
+      "ev-16cbb864b3071f2a",
+      "ev-54c771c0d3ce17fc"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Yibo Lin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-8e36e73d3737ca37555f1b1052b58e29",
+    "requestId": "req-22f496b02493458f9afd",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+            "confidence": 0.9,
+            "displayName": "Yibo Lin"
+          }
+        ],
+        "canonicalId": "sch1:d230c62f76fd1b8e88fa32fd64242b4047cc2d27998fcb7b6d4d62a57d3eedf3",
+        "confidence": 0.9,
+        "displayName": "Yibo Lin",
+        "name": "Yibo Lin",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-22f496b02493458f9afd",
+    "verificationStatus": "verified"
+  }
+}

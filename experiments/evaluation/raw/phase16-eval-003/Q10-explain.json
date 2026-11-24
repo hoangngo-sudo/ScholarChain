@@ -1,0 +1,161 @@
+{
+  "error": null,
+  "http_status": 200,
+  "query_id": "q-1602d95f583a23e37980ae841978f898",
+  "question_id": "Q10",
+  "recorded_utc": "2026-11-24T21:20:58Z",
+  "response": {
+    "abstained": false,
+    "auditPersisted": true,
+    "auditQueryId": "q-1602d95f583a23e37980ae841978f898",
+    "counters": {
+      "answer.chars": 2190,
+      "answer.latencyMillis": 7214,
+      "claims.removed": 4,
+      "claims.shown": 3,
+      "evidence.descriptive": 0,
+      "evidence.deterministic": 4,
+      "evidence.items": 4
+    },
+    "evidenceIds": [
+      "ev-3b2b3128edafed86",
+      "ev-0faab681f6edd8fd",
+      "ev-cddee928e3d7d700",
+      "ev-7d48645b325681d4"
+    ],
+    "latencyMillis": 7214,
+    "modelVersions": {
+      "answerModel": "deepseek-flash",
+      "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "shortest-path",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu",
+        "Yibo Lin"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "planRendered": "operation: shortest-path\nresearcherNames: Leibo Liu, Yibo Lin\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "promptVersions": {
+      "evidenceSchema": "phase-09-evidence-bundle-2",
+      "planner": "phase-09-query-planner-1",
+      "queryPlanSchema": "phase-09-query-plan-1",
+      "synthesis": "phase-09-answer-prompt-1",
+      "verificationSchema": "phase-09-verification-1"
+    },
+    "queryId": "q-1602d95f583a23e37980ae841978f898",
+    "removedClaimIds": [
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "requestId": "req-88014f66077c41fcabec",
+    "scoreComponents": [
+      {
+        "name": "evidence.deterministic",
+        "value": 4
+      },
+      {
+        "name": "evidence.descriptive",
+        "value": 0
+      },
+      {
+        "name": "answer.latencyMillis",
+        "value": 7214
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "traceId": "req-88014f66077c41fcabec",
+    "verification": [
+      {
+        "citedEvidenceIds": [
+          "ev-3b2b3128edafed86"
+        ],
+        "claimId": "C1",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the identity is resolved by the cited identity evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-0faab681f6edd8fd"
+        ],
+        "claimId": "C2",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the identity is resolved by the cited identity evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-7d48645b325681d4"
+        ],
+        "claimId": "C3",
+        "outcome": "VERIFIED",
+        "reasons": [
+          "the stated hop count matches the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-7d48645b325681d4"
+        ],
+        "claimId": "C4",
+        "outcome": "UNSUPPORTED",
+        "reasons": [
+          "the stated hop count does not match the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-7d48645b325681d4"
+        ],
+        "claimId": "C5",
+        "outcome": "UNSUPPORTED",
+        "reasons": [
+          "the stated hop count does not match the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-7d48645b325681d4"
+        ],
+        "claimId": "C6",
+        "outcome": "UNSUPPORTED",
+        "reasons": [
+          "the stated hop count does not match the declared hop count in the cited path evidence"
+        ]
+      },
+      {
+        "citedEvidenceIds": [
+          "ev-7d48645b325681d4"
+        ],
+        "claimId": "C7",
+        "outcome": "UNSUPPORTED",
+        "reasons": [
+          "the stated hop count does not match the declared hop count in the cited path evidence"
+        ]
+      }
+    ],
+    "verificationStatus": "unverified",
+    "weakenedClaimIds": []
+  }
+}

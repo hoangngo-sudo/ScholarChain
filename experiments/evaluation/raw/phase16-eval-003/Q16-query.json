@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 59,
+  "error": null,
+  "http_status": 200,
+  "question": "Who are the coauthors of Tsung-Yi Ho?",
+  "question_id": "Q16",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:26:40Z",
+  "request": {
+    "body": {
+      "question": "Who are the coauthors of Tsung-Yi Ho?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q16",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot answer this question because the researcher identity is not established.\nUncertainty and missing evidence:\n- Tsung-Yi Ho is ambiguous: candidates are sch1:522cd75fdf9e9ad276c6ad0ec509e42159e85c023949d9327b2b83167024c784 (Tsung-Yi Ho), sch1:be8de5039d27ad3ab63d0dc87c578dc85091594260ec1cc97edc265556a69156 (Tsung-Yi Ho)\n",
+      "uncertainties": [
+        "Tsung-Yi Ho is ambiguous: candidates are sch1:522cd75fdf9e9ad276c6ad0ec509e42159e85c023949d9327b2b83167024c784 (Tsung-Yi Ho), sch1:be8de5039d27ad3ab63d0dc87c578dc85091594260ec1cc97edc265556a69156 (Tsung-Yi Ho)"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "direct-collaborators",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Tsung-Yi Ho"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-d974cf1710fdf9d4aaa082644698930b",
+    "requestId": "req-4bf3c490c67d41e081bd",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:522cd75fdf9e9ad276c6ad0ec509e42159e85c023949d9327b2b83167024c784",
+            "confidence": 0.9,
+            "displayName": "Tsung-Yi Ho"
+          },
+          {
+            "canonicalId": "sch1:be8de5039d27ad3ab63d0dc87c578dc85091594260ec1cc97edc265556a69156",
+            "confidence": 0.9,
+            "displayName": "Tsung-Yi Ho"
+          }
+        ],
+        "canonicalId": null,
+        "confidence": 0.9,
+        "displayName": null,
+        "name": "Tsung-Yi Ho",
+        "reason": "several researchers match 'Tsung-Yi Ho' and none is clearly the intended one",
+        "status": "ambiguous"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve"
+    ],
+    "status": "completed",
+    "traceId": "req-4bf3c490c67d41e081bd",
+    "verificationStatus": "abstained"
+  }
+}

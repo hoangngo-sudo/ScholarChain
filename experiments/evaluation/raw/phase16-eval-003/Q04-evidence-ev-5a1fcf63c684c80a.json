@@ -1,0 +1,29 @@
+{
+  "error": null,
+  "evidence_id": "ev-5a1fcf63c684c80a",
+  "http_status": 200,
+  "question_id": "Q04",
+  "recorded_utc": "2026-11-24T21:15:41Z",
+  "response": {
+    "bundleEvidenceId": "EV-path-12",
+    "declaredValues": [
+      {
+        "measure": "hops",
+        "value": "1"
+      }
+    ],
+    "deterministic": true,
+    "evidenceId": "ev-5a1fcf63c684c80a",
+    "kind": "path",
+    "label": "path length 1",
+    "provenance": "bounded template direct-collaborators elapsedMillis=207",
+    "queryId": "q-ef99a0c0e6c64bcdcd937be5de42218e",
+    "sourceUri": null,
+    "subjectId": "sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0->sch1:8487928d8b0e121ee8ae6aab6838de557ab7eac1896ef3ac1545704d750c2685",
+    "supportingWorkIds": [
+      "sch1:bdec7a47843c1e78f6137e96ab7c626e12096ce3961d8396bd125397926cf5df",
+      "sch1:cf06dfabdc0463edcf940634085a3be771ac0b0953fa08c9ec2027e49b99a103"
+    ],
+    "value": "hops=1 | sch1:0715ced819be1fcf19c97534fcb8d87d8898dab8085b53452bfd9988504573f0 -[2]-> sch1:8487928d8b0e121ee8ae6aab6838de557ab7eac1896ef3ac1545704d750c2685 (2024,2026)"
+  }
+}

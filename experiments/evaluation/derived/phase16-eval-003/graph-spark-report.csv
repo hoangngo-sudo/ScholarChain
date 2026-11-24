@@ -1,0 +1,21 @@
+table,key,value,source
+Partition counts,graph-edges (written),4 | 4 | yes,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Partition counts,metrics-rows (written),4 | 4 | yes,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Partition counts,components-resolved (written),4 | 4 | yes,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Partition counts,components-including (written),4 | 4 | yes,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Partition counts,communities-resolved (written),4 | 4 | yes,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Partition counts,communities-including (written),4 | 4 | yes,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Partition counts,researcher-nodes (read from disk),4 | n/a | n/a,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Partition counts,works (read from disk),2 | n/a | n/a,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:48
+Shuffle metrics,`spark.sql.shuffle.partitions`,8,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:62
+Shuffle metrics,exchange stages observed,-1,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:62
+Shuffle metrics,shuffle read bytes,-1,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:62
+Shuffle metrics,shuffle write bytes,-1,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:62
+Shuffle metrics,source,"`spark.sql.shuffle.partitions` from the session configuration. Per-stage shuffle byte counters are NOT reported: SparkStatusTracker exposes only active stages, and this build installs no execution listener, so the figure would be invented. -1 means 'not measured', never zero. probe partitions=1",target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:62
+Graph counts,coauthorship edges,5687,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:73
+Graph counts,pairs emitted,5687,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:73
+Graph counts,pairs emitted (resolved-only),5420,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:73
+Graph counts,identity-provenance conflicts,0,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:73
+Graph counts,conflicted clusters with no claim,27,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:73
+Graph counts,dropped as out-of-window,0,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:73
+Graph counts,dropped for an unresolved endpoint,76268,target/phase-15-runs/p15-dblp10500-002/spark/run-report.md:73

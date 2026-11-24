@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-111bfcc71fb83ac8",
+  "http_status": 200,
+  "question_id": "Q09",
+  "recorded_utc": "2026-11-24T21:19:55Z",
+  "response": {
+    "bundleEvidenceId": "EV-identity-1",
+    "declaredValues": [],
+    "deterministic": true,
+    "evidenceId": "ev-111bfcc71fb83ac8",
+    "kind": "identity",
+    "label": "resolved researcher Ulf Schlichtmann",
+    "provenance": "identity resolution policy phase-09-resolver-1",
+    "queryId": "q-5a045c37b3e8078604722ebb1df5c73b",
+    "sourceUri": null,
+    "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+    "supportingWorkIds": [],
+    "value": "Ulf Schlichtmann | scope=resolved-only | confidence=0.900"
+  }
+}

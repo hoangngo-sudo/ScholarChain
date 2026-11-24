@@ -1,0 +1,18 @@
+measure,value,rule,source
+researcher-nodes,3021,rows in researcher-nodes,export/all/researcher-nodes
+coauthorship-edges,5687,rows in coauthored-with,target/phase-15-runs/p15-dblp10500-002/spark/export/all/coauthored-with
+referential-integrity-violations,0,edges with an endpoint absent from researcher-nodes,target/phase-15-runs/p15-dblp10500-002/spark/export/all/coauthored-with
+duplicate-edge-pairkeys,0,pairKey values seen more than once,target/phase-15-runs/p15-dblp10500-002/spark/export/all/coauthored-with
+orphan-researchers,402,identity nodes with degree 0 in coauthored-with,export/all/researcher-nodes
+orphan-rate,0.133069,orphans / identity nodes,export/all/researcher-nodes
+coauthor-edge-support-rate,1.0,edges whose every evidenceWorkId exists and is authored by both endpoints (identity id or one of its member mentions),target/phase-15-runs/p15-dblp10500-002/spark/export/all/coauthored-with + works + authored-edges
+mean-degree,3.764978,mean distinct coauthors,target/phase-15-runs/p15-dblp10500-002/spark/export/all/coauthored-with
+median-degree,2,median distinct coauthors,target/phase-15-runs/p15-dblp10500-002/spark/export/all/coauthored-with
+max-degree,77,maximum distinct coauthors,target/phase-15-runs/p15-dblp10500-002/spark/export/all/coauthored-with
+component-count,815,distinct componentId (resolved-only),export/resolved-only/components
+component-max-size,1283,max componentSize (resolved-only),export/resolved-only/components
+component-singletons,394,componentIsSingleton=true,export/resolved-only/components
+community-count,1048,distinct communityId (resolved-only),export/resolved-only/community-membership
+community-max-size,35,max communitySize (resolved-only),export/resolved-only/community-membership
+bridge-scores-defined,2540,rows with bridgeDefined=true (resolved-only),export/resolved-only/bridge-scores
+max-coreness,19,max coreNumber (resolved-only),export/resolved-only/k-core-nodes

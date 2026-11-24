@@ -1,0 +1,82 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 2244,
+  "error": null,
+  "http_status": 200,
+  "question": "How many distinct coauthors does Tinghuan Chen have?",
+  "question_id": "Q08",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:18:56Z",
+  "request": {
+    "body": {
+      "question": "How many distinct coauthors does Tinghuan Chen have?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q08",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle identifies Tinghuan Chen but contains no coauthorship evidence, so the number of distinct coauthors cannot be determined.\n- The bundle contains no coauthorship edges or degree/count metric for Tinghuan Chen, so distinct coauthors cannot be counted.\n- Catalogue coverage fields (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are all recorded as -1, meaning 'not recorded' rather than zero; metricVersion and observation window are also unrecorded.\n- Because no collaboration-breadth, intensity, team-size or bridge metric is available, no comparison among those measures can be made.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle identifies Tinghuan Chen but contains no coauthorship evidence, so the number of distinct coauthors cannot be determined.",
+        "The bundle contains no coauthorship edges or degree/count metric for Tinghuan Chen, so distinct coauthors cannot be counted.",
+        "Catalogue coverage fields (resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities, components) are all recorded as -1, meaning 'not recorded' rather than zero; metricVersion and observation window are also unrecorded.",
+        "Because no collaboration-breadth, intensity, team-size or bridge metric is available, no comparison among those measures can be made.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-4668cdb3aff31ac2",
+      "ev-bd9b31e37139bb33"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Tinghuan Chen"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-c8a493482b237cb44a387899b0886496",
+    "requestId": "req-e52d11c2bf7e4b7cac3f",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:edb047cf8a5d0faa3d0360c769ae1ca6da2c49b1212091cf9c24c019780cb49d",
+            "confidence": 0.9,
+            "displayName": "Tinghuan Chen"
+          }
+        ],
+        "canonicalId": "sch1:edb047cf8a5d0faa3d0360c769ae1ca6da2c49b1212091cf9c24c019780cb49d",
+        "confidence": 0.9,
+        "displayName": "Tinghuan Chen",
+        "name": "Tinghuan Chen",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-e52d11c2bf7e4b7cac3f",
+    "verificationStatus": "abstained"
+  }
+}

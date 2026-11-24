@@ -1,0 +1,97 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 11420,
+  "error": null,
+  "http_status": 200,
+  "question": "Which researcher shares the connected component of Leibo Liu?",
+  "question_id": "Q13",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:23:56Z",
+  "request": {
+    "body": {
+      "question": "Which researcher shares the connected component of Leibo Liu?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q13",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- Leibo Liu resolves to a single resolved researcher node (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc), and the run's bounded neighbourhood shows 10 distinct coauthorship partners at exactly 1 hop from that node. However, every partner is returned only as an opaque researcher id with no display name, and the run carries no component-membership listing or coauthor labels, so no named researcher can be reported as sharing Leibo Liu's connected component. The single community record in the bundle describes a community containing one of those neighbours (8 members), not Leibo Liu's component, and its member count is smaller than the 10 one-hop partners observed, so breadth, intensity and community size cannot be reconciled from this bundle.\n- The question asks 'which researcher', but every neighbouring node is given only as a hashed researcher id (e.g. sch1:2c6b9c9e2f0db477dda344dcc0089b7102a08c92114254e07595ff0791e9b029) with no display name, so no person can be identified.\n- No connected-component membership record for Leibo Liu's node (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc) is present; the only community record covers a community containing a neighbour and reports 8 members, which is fewer than the 10 distinct one-hop partners observed, so community size and observed collaboration breadth disagree and cannot be reconciled from this bundle.\n- Collaboration intensity (weighted degree) is not reported anywhere in the bundle, so breadth (10 one-hop partners), community membership (8 members) and bridge importance cannot be cross-checked.\n- The run catalogue records coverage counts as -1 ('not recorded'), so no dataset-level statement about component or researcher counts can be made.\n- The neighbourhood is a bounded template extraction (elapsedMillis=311) and is not guaranteed to be the full connected component.\n- metric store does not hold metric 'component-id'\n- the bridge store records no bridge score for researcher sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc\n",
+      "uncertainties": [
+        "Leibo Liu resolves to a single resolved researcher node (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc), and the run's bounded neighbourhood shows 10 distinct coauthorship partners at exactly 1 hop from that node. However, every partner is returned only as an opaque researcher id with no display name, and the run carries no component-membership listing or coauthor labels, so no named researcher can be reported as sharing Leibo Liu's connected component. The single community record in the bundle describes a community containing one of those neighbours (8 members), not Leibo Liu's component, and its member count is smaller than the 10 one-hop partners observed, so breadth, intensity and community size cannot be reconciled from this bundle.",
+        "The question asks 'which researcher', but every neighbouring node is given only as a hashed researcher id (e.g. sch1:2c6b9c9e2f0db477dda344dcc0089b7102a08c92114254e07595ff0791e9b029) with no display name, so no person can be identified.",
+        "No connected-component membership record for Leibo Liu's node (sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc) is present; the only community record covers a community containing a neighbour and reports 8 members, which is fewer than the 10 distinct one-hop partners observed, so community size and observed collaboration breadth disagree and cannot be reconciled from this bundle.",
+        "Collaboration intensity (weighted degree) is not reported anywhere in the bundle, so breadth (10 one-hop partners), community membership (8 members) and bridge importance cannot be cross-checked.",
+        "The run catalogue records coverage counts as -1 ('not recorded'), so no dataset-level statement about component or researcher counts can be made.",
+        "The neighbourhood is a bounded template extraction (elapsedMillis=311) and is not guaranteed to be the full connected component.",
+        "metric store does not hold metric 'component-id'",
+        "the bridge store records no bridge score for researcher sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-b24d009d2f5fb8b4",
+      "ev-3c7016643b1a7c5b",
+      "ev-463ef74677821360",
+      "ev-fcac88a28751e6c8",
+      "ev-0b69e6dbc8e9fcbf",
+      "ev-e183eba86134cb5b",
+      "ev-f94073862381416b",
+      "ev-9c5dc508037ab358",
+      "ev-cec9eb35fafee5df",
+      "ev-9b81fe8280d581f7",
+      "ev-404c179919cfb919",
+      "ev-b6ba39c27ee47d65",
+      "ev-f9056e3d04a9b542"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "components",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Leibo Liu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-2a76c2f0b18cca47c204f0d9be83198e",
+    "requestId": "req-2df402592f404c3eb29d",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+            "confidence": 0.9,
+            "displayName": "Leibo Liu"
+          }
+        ],
+        "canonicalId": "sch1:8aab6377b787df4148987d63da2bd64699e301be93416d21e5e4c08e1056e0fc",
+        "confidence": 0.9,
+        "displayName": "Leibo Liu",
+        "name": "Leibo Liu",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "community",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-2df402592f404c3eb29d",
+    "verificationStatus": "abstained"
+  }
+}

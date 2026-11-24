@@ -1,0 +1,82 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 2257,
+  "error": null,
+  "http_status": 200,
+  "question": "How many distinct coauthors does Xiaofei Liao have?",
+  "question_id": "Q06",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:17:10Z",
+  "request": {
+    "body": {
+      "question": "How many distinct coauthors does Xiaofei Liao have?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q06",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": true,
+      "allVerified": false,
+      "claims": [],
+      "removedClaimIds": [],
+      "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- The bundle resolves Xiaofei Liao to a single researcher identity but contains no coauthorship data, so the number of distinct coauthors cannot be determined from the evidence provided.\n- The bundle contains no collaboration-counts evidence (no coauthor list, weighted degree, or team-size figure) for the resolved researcher.\n- The catalogue item records coverage fields as -1, which means 'not recorded', never zero; these values cannot be used to derive or bound a coauthor count.\n- Metric version and observation window are null/not recorded, so even a metric-based coauthor figure could not be interpreted against a declared measure.\n- metric store does not hold metric 'max-team-size'\n",
+      "uncertainties": [
+        "The bundle resolves Xiaofei Liao to a single researcher identity but contains no coauthorship data, so the number of distinct coauthors cannot be determined from the evidence provided.",
+        "The bundle contains no collaboration-counts evidence (no coauthor list, weighted degree, or team-size figure) for the resolved researcher.",
+        "The catalogue item records coverage fields as -1, which means 'not recorded', never zero; these values cannot be used to derive or bound a coauthor count.",
+        "Metric version and observation window are null/not recorded, so even a metric-based coauthor figure could not be interpreted against a declared measure.",
+        "metric store does not hold metric 'max-team-size'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-062c260e5278dab5",
+      "ev-ad6eda10db9c87e9"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "collaboration-counts",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Xiaofei Liao"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-c4fa967746e0a1658d5790ff16980df5",
+    "requestId": "req-a4d72c52310e4e19a5fa",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:6077ac6e286cb2b3b1c75b5052959ecaf1caedd31c27651c5caeda0b7843422a",
+            "confidence": 0.9,
+            "displayName": "Xiaofei Liao"
+          }
+        ],
+        "canonicalId": "sch1:6077ac6e286cb2b3b1c75b5052959ecaf1caedd31c27651c5caeda0b7843422a",
+        "confidence": 0.9,
+        "displayName": "Xiaofei Liao",
+        "name": "Xiaofei Liao",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis"
+    ],
+    "status": "completed",
+    "traceId": "req-a4d72c52310e4e19a5fa",
+    "verificationStatus": "abstained"
+  }
+}

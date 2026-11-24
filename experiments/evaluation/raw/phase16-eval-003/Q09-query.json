@@ -1,0 +1,143 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 7530,
+  "error": null,
+  "http_status": 200,
+  "question": "What is the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi?",
+  "question_id": "Q09",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:19:55Z",
+  "request": {
+    "body": {
+      "question": "What is the shortest path between Ulf Schlichtmann and Lawrence T. Pileggi?"
+    },
+    "idempotency_key": "phase16-phase16-eval-003-Q09",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-111bfcc71fb83ac8"
+          ],
+          "measure": null,
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "Ulf Schlichtmann is resolved to researcher id sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 under identity resolution policy phase-09-resolver-1 (confidence 0.900, scope resolved-only).",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c2",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-9bb9561bc6a49d00"
+          ],
+          "measure": null,
+          "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "text": "Lawrence T Pileggi is resolved to researcher id sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 under identity resolution policy phase-09-resolver-1 (confidence 0.900, scope resolved-only).",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c3",
+          "claimType": "path",
+          "evidenceIds": [
+            "ev-063384f64906820f"
+          ],
+          "measure": "hops",
+          "subjectId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+          "text": "The shortest path between Ulf Schlichtmann and Lawrence T. Pileggi has length 2 hops: sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 -> sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd -> sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876, with each hop having edge weight 1.",
+          "value": "2",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [
+        "c4",
+        "c5"
+      ],
+      "text": "The evidence bundle records a shortest coauthorship path of 2 hops between Ulf Schlichtmann (sch1:730bcfc9...) and Lawrence T. Pileggi (sch1:eb273eab...), routed through an intermediate researcher node sch1:79811a44... The two coauthorship edges are dated 2019 and 2017 and rest on two works. The bundle does not name the intermediate researcher, and it records no collaboration breadth, intensity, team-size or bridge-importance figures, so those cannot be compared.\n- Ulf Schlichtmann is resolved to researcher id sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 under identity resolution policy phase-09-resolver-1 (confidence 0.900, scope resolved-only).\n- Lawrence T Pileggi is resolved to researcher id sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 under identity resolution policy phase-09-resolver-1 (confidence 0.900, scope resolved-only).\n- The shortest path between Ulf Schlichtmann and Lawrence T. Pileggi has length 2 hops: sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2 -> sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd -> sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876, with each hop having edge weight 1.\nUncertainty and missing evidence:\n- The intermediate node on the path (sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd) is not given a display name anywhere in the bundle, so the intermediary can be identified only by id.\n- No collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team-size or bridge-importance figures are present, and coverage counts are rendered as -1 meaning 'not recorded' (EV-catalogue-3), so those measures cannot be compared or checked against the 2-hop path.\n- The bundle records only that the two hops are dated 2019 and 2017; it does not supply per-edge weights beyond weight 1 or any alternative path to confirm uniqueness of the 2-hop route.\n- claim c4 was removed: the stated hop count does not match the declared hop count in the cited path evidence\n- claim c5 was removed: the stated hop count does not match the declared hop count in the cited path evidence\n- metric store does not hold metric 'component-id'\n",
+      "uncertainties": [
+        "The intermediate node on the path (sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd) is not given a display name anywhere in the bundle, so the intermediary can be identified only by id.",
+        "No collaboration breadth (distinct coauthors), collaboration intensity (weighted degree), team-size or bridge-importance figures are present, and coverage counts are rendered as -1 meaning 'not recorded' (EV-catalogue-3), so those measures cannot be compared or checked against the 2-hop path.",
+        "The bundle records only that the two hops are dated 2019 and 2017; it does not supply per-edge weights beyond weight 1 or any alternative path to confirm uniqueness of the 2-hop route.",
+        "claim c4 was removed: the stated hop count does not match the declared hop count in the cited path evidence",
+        "claim c5 was removed: the stated hop count does not match the declared hop count in the cited path evidence",
+        "metric store does not hold metric 'component-id'"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-111bfcc71fb83ac8",
+      "ev-9bb9561bc6a49d00",
+      "ev-d210d4d640ab276b",
+      "ev-063384f64906820f"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "shortest-path",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ulf Schlichtmann",
+        "Lawrence T Pileggi"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-5a045c37b3e8078604722ebb1df5c73b",
+    "requestId": "req-1372dfe0e0ac4c92b128",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+            "confidence": 0.9,
+            "displayName": "Ulf Schlichtmann"
+          }
+        ],
+        "canonicalId": "sch1:730bcfc92bbb42a7156275990ffb8f1fc0a187f522c1ab5e4380f3e7a9c578c2",
+        "confidence": 0.9,
+        "displayName": "Ulf Schlichtmann",
+        "name": "Ulf Schlichtmann",
+        "reason": null,
+        "status": "resolved"
+      },
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+            "confidence": 0.9,
+            "displayName": "Lawrence T. Pileggi"
+          }
+        ],
+        "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+        "confidence": 0.9,
+        "displayName": "Lawrence T. Pileggi",
+        "name": "Lawrence T Pileggi",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "graph",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-1372dfe0e0ac4c92b128",
+    "verificationStatus": "unverified"
+  }
+}

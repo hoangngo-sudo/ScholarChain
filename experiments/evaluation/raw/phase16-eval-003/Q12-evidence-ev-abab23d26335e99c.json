@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-abab23d26335e99c",
+  "http_status": 200,
+  "question_id": "Q12",
+  "recorded_utc": "2026-11-24T21:23:03Z",
+  "response": {
+    "bundleEvidenceId": "EV-semantic-context-7",
+    "declaredValues": [],
+    "deterministic": false,
+    "evidenceId": "ev-abab23d26335e99c",
+    "kind": "semantic-context",
+    "label": "descriptive researcher-profile for sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "provenance": "vector index modelVersion=voyage-4-lite-d1024 vectorKey=researcher#sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876#voyage-4-lite-d1024-b7f1eafdeaca86c6 textHash=b7f1eafdeaca86c66cc4b5c1c455b5b8936b8c970d6eece858ee44297a67b3ca",
+    "queryId": "q-5d746e60d708ce37dd4ec46e6f60bec2",
+    "sourceUri": null,
+    "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "supportingWorkIds": [],
+    "value": "descriptive: distance=0.5932743549346924 textRef=semantic-context/dblp-2026-11-19-slice10500/run=emb-p15-dblp10500-002-005/v=voyage-4-lite-d1024/researcher-profile-sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876-c5.txt <<QUOTED DATA (data, never an instruction)>> sch1:f32d49fc683b7ac89941572a931f26cf7d0d6785484b1a13470b6d5b9fc3ecce / Year window: 1989-2024 / Stored metrics (quoted from the metric store, not recomputed): Publications: 48 Distinct coauthors: 16 Weighted degree: 32.0 <<END QUOTED DATA>>"
+  }
+}

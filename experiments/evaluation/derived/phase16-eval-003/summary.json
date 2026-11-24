@@ -1,0 +1,119 @@
+{
+  "aggregates": {
+    "abstention": {
+      "candidate_recall": 1.0,
+      "correct_decisions": 5,
+      "questions": 5,
+      "reason_present": 5
+    },
+    "fused": {
+      "claim_support_rate": 0.8,
+      "contradiction_rate": 0.0,
+      "decision_accuracy": 0.5,
+      "identifiers_checked": 2,
+      "identifiers_valid": 2,
+      "mrr": 1.0,
+      "path_edges_checked": 0,
+      "path_edges_valid": 0,
+      "precision_at_10": 1.0,
+      "precision_at_5": 1.0,
+      "questions": 2,
+      "recall_at_1": 0.14285714285714285,
+      "recall_at_10": 0.5714285714285714,
+      "recall_at_5": 0.5714285714285714,
+      "supporting_works_checked": 0,
+      "supporting_works_valid": 0
+    },
+    "graph-only": {
+      "claim_support_rate": 0.9895833333333333,
+      "contradiction_rate": 0.0,
+      "decision_accuracy": 0.8888888888888888,
+      "identifiers_checked": 136,
+      "identifiers_valid": 136,
+      "mrr": 0.7222222222222222,
+      "path_edges_checked": 50,
+      "path_edges_valid": 50,
+      "precision_at_10": 0.5061728395061729,
+      "precision_at_5": 0.5833333333333334,
+      "questions": 9,
+      "recall_at_1": 0.10052910052910052,
+      "recall_at_10": 0.3398453398453398,
+      "recall_at_5": 0.29540089540089537,
+      "supporting_works_checked": 110,
+      "supporting_works_valid": 110
+    },
+    "no-retrieval": {
+      "claim_support_rate": null,
+      "contradiction_rate": 0.0,
+      "decision_accuracy": 0.0,
+      "identifiers_checked": 5,
+      "identifiers_valid": 5,
+      "mrr": 1.0,
+      "path_edges_checked": 0,
+      "path_edges_valid": 0,
+      "precision_at_10": 1.0,
+      "precision_at_5": 1.0,
+      "questions": 4,
+      "recall_at_1": 0.14285714285714285,
+      "recall_at_10": 0.14285714285714285,
+      "recall_at_5": 0.14285714285714285,
+      "supporting_works_checked": 0,
+      "supporting_works_valid": 0
+    },
+    "overall": {
+      "abstained": 11,
+      "answered": 9,
+      "decision_accuracy": 0.7,
+      "errors": 0,
+      "questions": 20,
+      "refused": 1,
+      "responses": 20
+    }
+  },
+  "benchmark_sha256": "8d4a929262749f08a4642410df382b087ba6c7881790735c9365029412be2911",
+  "benchmark_version": "v1",
+  "contradiction_examples": {},
+  "gaps": {
+    "ndcg": "NOT COMPUTED. The benchmark labels are binary (relevant / not relevant), so a graded measure would be invented.",
+    "vector_only": "NOT MEASURED. The deployed service exposes no vector-only retrieval route; the workflow always resolves identities and requires deterministic evidence, and no local adapter for the S3 Vectors index or export of its vectors exists. Simulating it was forbidden."
+  },
+  "raw_dir": "experiments/evaluation/raw/phase16-eval-003",
+  "run_id": "phase16-eval-003",
+  "run_status": {
+    "base_url": "http://13.184.107.96:8080",
+    "benchmark_path": "experiments/evaluation/benchmark-v1.json",
+    "benchmark_version": "v1",
+    "counts": {
+      "evidence_failed": 0,
+      "evidence_ok": 103,
+      "evidence_retry_attempts": 0,
+      "explain_failed": 0,
+      "explain_ok": 20,
+      "explain_retry_attempts": 0,
+      "query_failed": 0,
+      "query_ok": 20,
+      "query_retry_attempts": 0,
+      "questions": 20
+    },
+    "finished_utc": "2026-11-24T21:30:02Z",
+    "git_sha": "4a2bab029ce94bdbe00fde60497464279b86b69b",
+    "per_minute": 50,
+    "python": "3.10.12",
+    "query_interval_seconds": 45.0,
+    "question_filter": null,
+    "run_id": "phase16-eval-003",
+    "started_utc": "2026-11-24T21:11:50Z",
+    "task_public_ips": [],
+    "timeout_seconds": 120,
+    "token_source": "environment"
+  },
+  "runtime_failures": {
+    "by_category": {
+      "metric-not-held": 10,
+      "model-malformed-output": 1,
+      "s3-vectors-invalid-filter": 1
+    },
+    "rows": 12
+  },
+  "unknown_identifiers": {}
+}

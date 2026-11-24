@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "active_blocks_by_phase": {
+      "phase-01": 1,
+      "phase-06": 4,
+      "phase-16": 1
+    },
+    "events_by_kind": {
+      "blocked_on_event": 46,
+      "hook_denial": 20,
+      "human_decision": 121,
+      "human_gate": 17,
+      "repair_directory": 3,
+      "substantial_rewrite": 1
+    },
+    "events_by_phase": {
+      "phase-00": 2,
+      "phase-01": 8,
+      "phase-02": 3,
+      "phase-03": 2,
+      "phase-04": 2,
+      "phase-05": 2,
+      "phase-06": 18,
+      "phase-07": 2,
+      "phase-08": 11,
+      "phase-09": 2,
+      "phase-10": 2,
+      "phase-11": 2,
+      "phase-12": 2,
+      "phase-13": 1,
+      "phase-14": 1,
+      "phase-15": 2,
+      "phase-16": 4
+    },
+    "markdown_files_scanned": 266,
+    "review_findings_by_severity": {
+      "BLOCKING": 11,
+      "MAJOR": 38,
+      "MINOR": 67,
+      "NIT": 1,
+      "UNLABELLED": 32
+    },
+    "review_findings_total": 149
+  },
+  "disclosure": "Counts are lexical. A finding id that a review repeats in prose is counted once per line; the matched lines are in factory-review-findings.csv so the count is auditable. The lexer cannot tell a new finding from a quoted one.",
+  "rules": {
+    "active_block": "a blocked_on_event whose owner text does not start with 'none'",
+    "blocked_on_event": "line matches ^BLOCKED-ON OWNER: (.)* in docs/agent-runs/**/*.md",
+    "hook_denial": "a line naming a hook/guard and a denial/block word",
+    "human_decision": "a line matching 'human decision|human instruction|the human said|asked|decided|ratified|approved'",
+    "human_gate": "a *-gate.md file recording RATIFIED or APPROVE",
+    "repair_directory": "a directory named repair* under docs/agent-runs/<phase>/",
+    "review_finding": "a line starting a finding id Bn/Mn/mn/nn/Nn, with severity from the line or the enclosing severity heading",
+    "substantial_rewrite": "a line matching 'human ... rewr' or 'rewr ... by ... human'"
+  },
+  "run_id": "phase16-eval-003"
+}

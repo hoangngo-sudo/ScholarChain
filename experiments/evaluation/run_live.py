@@ -14,6 +14,10 @@ Usage:
     # discover the task IP read-only instead of setting the URL:
     python3 -I experiments/evaluation/run_live.py --run-id phase16-eval-001 --discover
 
+    # space /v1/query calls so the runtime's embedding provider is not overloaded
+    # (Voyage allows 3 embedding requests/min; one semantic explanation uses two):
+    python3 -I experiments/evaluation/run_live.py --run-id phase16-eval-003 --query-interval 45
+
 Each run writes experiments/evaluation/raw/<run-id>/ once and refuses to reuse a
 directory. Per question:
     <QID>-query.json            request metadata, status, body, timing
@@ -167,6 +171,10 @@ def main():
     parser.add_argument("--base-url", default=os.environ.get("SCHOLARCHAIN_BASE_URL"))
     parser.add_argument("--per-minute", type=int, default=50,
                         help="request pacing; stay under the service limit of 60 requests/min")
+    parser.add_argument("--query-interval", type=float, default=0.0,
+                        help="minimum idle seconds between the end of one /v1/query and the start "
+                             "of the next, so the runtime's embedding provider (Voyage, 3 "
+                             "requests/min) is not overloaded; 0 keeps plain --per-minute pacing")
     parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--only", nargs="*", help="run only these question ids")
     parser.add_argument("--token-file",
@@ -213,11 +221,19 @@ def main():
     pacer = Pacer(arguments.per_minute)
     started = utc_now()
     counts = {"questions": 0, "query_ok": 0, "query_failed": 0, "evidence_ok": 0,
-              "evidence_failed": 0, "explain_ok": 0, "explain_failed": 0}
+              "evidence_failed": 0, "explain_ok": 0, "explain_failed": 0,
+              "query_retry_attempts": 0, "evidence_retry_attempts": 0,
+              "explain_retry_attempts": 0}
+    previous_query_finished = None
 
     for question in selected:
         qid = question["id"]
         counts["questions"] += 1
+        if arguments.query_interval > 0 and previous_query_finished is not None:
+            delay = arguments.query_interval - (time.monotonic() - previous_query_finished)
+            if delay > 0:
+                print("WAIT " + qid + " query_interval_sleep_s=" + ("%.1f" % delay))
+                time.sleep(delay)
         payload = {"question": question["question"]}
         idempotency_key = "phase16-" + arguments.run_id + "-" + qid
         result = call("POST", base_url + "/v1/query", token, payload, arguments.timeout, pacer,
@@ -237,6 +253,8 @@ def main():
             "recorded_utc": utc_now(),
         }
         write_json(os.path.join(run_dir, qid + "-query.json"), record)
+        counts["query_retry_attempts"] += result["attempts"] - 1
+        previous_query_finished = time.monotonic()
 
         response = result["response"] or {}
         if result["http_status"] == 200 and response:
@@ -255,6 +273,7 @@ def main():
                         "recorded_utc": utc_now(),
                     },
                 )
+                counts["evidence_retry_attempts"] += fetched["attempts"] - 1
                 if fetched["http_status"] == 200:
                     counts["evidence_ok"] += 1
                 else:
@@ -274,6 +293,7 @@ def main():
                         "recorded_utc": utc_now(),
                     },
                 )
+                counts["explain_retry_attempts"] += explained["attempts"] - 1
                 if explained["http_status"] == 200:
                     counts["explain_ok"] += 1
                 else:
@@ -296,6 +316,7 @@ def main():
         "git_sha": git_sha(),
         "python": sys.version.split()[0],
         "per_minute": arguments.per_minute,
+        "query_interval_seconds": arguments.query_interval,
         "timeout_seconds": arguments.timeout,
         "token_source": token_source,
     }

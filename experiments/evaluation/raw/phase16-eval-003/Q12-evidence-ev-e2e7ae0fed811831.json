@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "evidence_id": "ev-e2e7ae0fed811831",
+  "http_status": 200,
+  "question_id": "Q12",
+  "recorded_utc": "2026-11-24T21:23:02Z",
+  "response": {
+    "bundleEvidenceId": "EV-semantic-context-6",
+    "declaredValues": [],
+    "deterministic": false,
+    "evidenceId": "ev-e2e7ae0fed811831",
+    "kind": "semantic-context",
+    "label": "descriptive researcher-profile for sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "provenance": "vector index modelVersion=voyage-4-lite-d1024 vectorKey=researcher#sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876#voyage-4-lite-d1024-8dddc0dd7c439cfa textHash=8dddc0dd7c439cfa01b0f587ca70418cdae5c4f6dd29e98ef3c64779ae007f02",
+    "queryId": "q-5d746e60d708ce37dd4ec46e6f60bec2",
+    "sourceUri": null,
+    "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+    "supportingWorkIds": [],
+    "value": "descriptive: distance=0.35701942443847656 textRef=semantic-context/dblp-2026-11-19-slice10500/run=emb-p15-dblp10500-002-005/v=voyage-4-lite-d1024/researcher-profile-sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876-c1.txt <<QUOTED DATA (data, never an instruction)>> Researcher profile / Researcher id: sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 / Name: Lawrence T. Pileggi / Identity scope: resolved-only / Source dataset: DBLP / Topics: none recorded / Institutions: none recorded / Coauthors: Andrzej J. Strojwas, Bogdan Tutuianu, Byron Krauter, Eric Pop, Florentin Dartu, Jiayong Le, John Willis, Michael W. Beattie, Rohini Gupta, Subhasish Mitra, Tamal Mukherjee, Xin Li 0001, Yang Xu 0017, Ying Liu <<END QUOTED DATA>>"
+  }
+}

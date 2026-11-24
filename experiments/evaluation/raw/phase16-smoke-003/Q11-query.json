@@ -1,0 +1,150 @@
+{
+  "attempts": 1,
+  "elapsed_ms": 11863,
+  "error": null,
+  "http_status": 200,
+  "question": "Explain who the researcher Ziran Zhu is and what they work on.",
+  "question_id": "Q11",
+  "raw_body": null,
+  "recorded_utc": "2026-11-24T21:11:33Z",
+  "request": {
+    "body": {
+      "question": "Explain who the researcher Ziran Zhu is and what they work on."
+    },
+    "idempotency_key": "phase16-phase16-smoke-003-Q11",
+    "method": "POST",
+    "path": "/v1/query"
+  },
+  "response": {
+    "answer": {
+      "abstained": false,
+      "allVerified": true,
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "identity",
+          "evidenceIds": [
+            "ev-d366390bf10bcd04"
+          ],
+          "measure": null,
+          "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+          "text": "Ziran Zhu is resolved as researcher sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5 under resolved-only scope.",
+          "value": null,
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c2",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-8a0eeeb66db20cd5"
+          ],
+          "measure": "publication-count",
+          "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+          "text": "Ziran Zhu has 8 publications in the resolved-only metric set.",
+          "value": "8",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c3",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-80fe382ed9d1e39d"
+          ],
+          "measure": "distinct-coauthors",
+          "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+          "text": "Ziran Zhu has 17 distinct coauthors in the resolved-only metric set.",
+          "value": "17",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c4",
+          "claimType": "metric",
+          "evidenceIds": [
+            "ev-56f2ad1a75151968"
+          ],
+          "measure": "weighted-degree",
+          "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+          "text": "Ziran Zhu has a weighted degree of 33 in the resolved-only metric set.",
+          "value": "33",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claimId": "c5",
+          "claimType": "semantic-description",
+          "evidenceIds": [
+            "ev-0fa4888509dc7a41"
+          ],
+          "measure": null,
+          "subjectId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+          "text": "The descriptive researcher profile records 'Topics: none recorded' and 'Institutions: none recorded' for Ziran Zhu.",
+          "value": null,
+          "verdict": "VERIFIED"
+        }
+      ],
+      "removedClaimIds": [],
+      "text": "Ziran Zhu is resolved as a DBLP researcher in resolved-only scope with confidence 0.900. The bundle reports 8 publications, 17 distinct coauthors, and weighted degree 33. The descriptive profile records no topics and no institutions, so the specific research area cannot be determined from this bundle.\n- Ziran Zhu is resolved as researcher sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5 under resolved-only scope.\n- Ziran Zhu has 8 publications in the resolved-only metric set.\n- Ziran Zhu has 17 distinct coauthors in the resolved-only metric set.\n- Ziran Zhu has a weighted degree of 33 in the resolved-only metric set.\n- The descriptive researcher profile records 'Topics: none recorded' and 'Institutions: none recorded' for Ziran Zhu.\nUncertainty and missing evidence:\n- No research topics or institutions are recorded in the bundle, so the specific research area cannot be determined.\n- Team size and bridge importance are not provided, so collaboration breadth (17 distinct coauthors) and collaboration intensity (weighted degree 33) cannot be compared with those dimensions.\n- Coverage counts in the catalogue are not recorded in this deployment and must not be interpreted as zero.\n- index 'collaboration-community-v1' failed: storage failure: backend 's3-vectors' unavailable: query index 'collaboration-community-v1': AccessDeniedException (status 403 code AccessDeniedException): User: arn:aws:sts::183691668206:assumed-role/scholarchain-dev-runner-task/ff1ec20861e84c3f8dd357649607dbbd is not authorized to perform: s3vectors:QueryVectors on resource: arn:aws:s3vectors:us-east-2:183691668206:bucket/scholarchain-dev-vectors-183691668206/index/collaboration-community-v1 because no identity-based policy allows the s3vectors:QueryVectors action (Service: S3Vectors, Status Code: 403, Request ID: 1375089c-a401-83dd-9927-10b708d9cf6d) (SDK Attempt Count: 1)\n",
+      "uncertainties": [
+        "No research topics or institutions are recorded in the bundle, so the specific research area cannot be determined.",
+        "Team size and bridge importance are not provided, so collaboration breadth (17 distinct coauthors) and collaboration intensity (weighted degree 33) cannot be compared with those dimensions.",
+        "Coverage counts in the catalogue are not recorded in this deployment and must not be interpreted as zero.",
+        "index 'collaboration-community-v1' failed: storage failure: backend 's3-vectors' unavailable: query index 'collaboration-community-v1': AccessDeniedException (status 403 code AccessDeniedException): User: arn:aws:sts::183691668206:assumed-role/scholarchain-dev-runner-task/ff1ec20861e84c3f8dd357649607dbbd is not authorized to perform: s3vectors:QueryVectors on resource: arn:aws:s3vectors:us-east-2:183691668206:bucket/scholarchain-dev-vectors-183691668206/index/collaboration-community-v1 because no identity-based policy allows the s3vectors:QueryVectors action (Service: S3Vectors, Status Code: 403, Request ID: 1375089c-a401-83dd-9927-10b708d9cf6d) (SDK Attempt Count: 1)"
+      ]
+    },
+    "auditPersisted": true,
+    "evidenceIds": [
+      "ev-d366390bf10bcd04",
+      "ev-acd3f7175e63a73a",
+      "ev-8a0eeeb66db20cd5",
+      "ev-80fe382ed9d1e39d",
+      "ev-56f2ad1a75151968",
+      "ev-0fa4888509dc7a41"
+    ],
+    "plan": {
+      "comparisonWindow": null,
+      "institution": null,
+      "operation": "semantic-explanation",
+      "rankingMetric": null,
+      "rejected": [],
+      "researcherNames": [
+        "Ziran Zhu"
+      ],
+      "topK": 10,
+      "topic": null,
+      "venue": null,
+      "yearWindow": null
+    },
+    "queryId": "q-ec11612607e0dbbf7f17f69f98bed060",
+    "requestId": "req-0a6f766e820d4a94a552",
+    "resolutions": [
+      {
+        "candidates": [
+          {
+            "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+            "confidence": 0.9,
+            "displayName": "Ziran Zhu"
+          }
+        ],
+        "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+        "confidence": 0.9,
+        "displayName": "Ziran Zhu",
+        "name": "Ziran Zhu",
+        "reason": null,
+        "status": "resolved"
+      }
+    ],
+    "stages": [
+      "plan",
+      "resolve",
+      "metrics",
+      "graph",
+      "semantic",
+      "evidence",
+      "synthesis",
+      "verify",
+      "audit"
+    ],
+    "status": "completed",
+    "traceId": "req-0a6f766e820d4a94a552",
+    "verificationStatus": "verified"
+  }
+}
