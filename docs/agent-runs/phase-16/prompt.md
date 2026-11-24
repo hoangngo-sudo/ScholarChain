@@ -48,3 +48,30 @@ Independent check that benchmark labels follow from the export tables and not fr
 
 `docs/evaluation.md`: methods, raw-result pointers, tables, uncertainty, threats to validity, missing
 data, negative results. Measured facts and interpretation in separate sections.
+
+## Order 16-D — `experiment-engineer` (rerun `phase16-eval-003`; writes `experiments/evaluation/**` only)
+
+Added 2026-11-24 by the orchestrator after repairs 02, 02b and 02c
+(`reports/16-repair-02-vector-filter.md`). The deployed service is task definition `:14`, image
+`373c522`. Semantic retrieval now reaches synthesis: Q11 returned `verified` with a
+`semantic-context` item at 2026-11-24 21:01 UTC. Base URL: the human gives the current task IP (it
+changes on every task restart); token from `SCHOLARCHAIN_API_TOKEN`, never printed.
+
+1. Run the same `benchmark-v1.json` (unchanged, do not relabel) as a new run `phase16-eval-003`.
+   `phase16-eval-001` and `-002` stay untouched.
+2. **Voyage limit:** the runtime embeds through Voyage directly at **3 requests per minute**, and a
+   semantic explanation uses two embedding calls. Space the `/v1/query` calls so that no two queries
+   that can embed are less than **45 s** apart (the simplest correct choice: 45 s between every
+   query; evidence and explain fetches may stay at the normal pace). Add the option to `run_live.py`
+   rather than editing the service. A 429 in a response's uncertainties is a recorded failure, not a
+   reason to retry silently; record retries in the manifest if you add any.
+3. Score with the unchanged `score.py`. Report vector-only and fused retrieval where the raw
+   responses now let you measure them (the `semantic` stage and `semantic-context` items); report any
+   mode still not separable through the API as **not measured**, with the reason.
+4. Freeze the raw outputs, regenerate the derived tables, update `manifest.json`, append an
+   eval-003 section to `RUN-REPORT.md` with the eval-002 → eval-003 comparison, and keep negative
+   results.
+5. Run `bash scripts/build/check.sh` before reporting.
+
+Must not: change production code; relabel the benchmark; write `docs/**`. After this order,
+`documentation-engineer` updates `docs/evaluation.md` (a short Order 16-E with the same rules as 16-C).

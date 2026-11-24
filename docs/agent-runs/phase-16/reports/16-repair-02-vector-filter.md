@@ -128,3 +128,17 @@ FILES MODIFIED:
 
 TEST RESULTS: the new test fails on the old code (value `descriptive: distance=0.25 textRef=ref`)
 and passes on the new; `rag/test` 352/352; `bash scripts/build/check.sh` PASS (`recorded_at=2026-11-24T20:32:25.486Z`).
+
+## Live verification of 02c (2026-11-24, task definition `:14`, image `373c522`)
+
+Rollout COMPLETED, one task. Q11 after 75 s idle, `q-3e07abeb57bf…`: `verificationStatus` **verified**,
+`abstained` false, `allVerified` true; stages `plan, resolve, metrics, graph, semantic, evidence,
+synthesis, verify, audit`; 6 evidence items. The answer cites the metrics (8 publications, 17 distinct
+coauthors, weighted degree 33) and now reads the profile text: "The descriptive researcher profile
+records no topics and no institutions for Ziran Zhu." That is the stored profile's content, not a
+retrieval failure: the 10.5k DBLP slice carries no topic or institution fields, so the profile
+renders them as "none recorded". The community-index refusal remains listed as missing (by design).
+
+Repair chain 02 → 02b → 02c is confirmed live: semantic retrieval reaches synthesis and the answer is
+verified. NEXT GATE: `phase16-eval-003` (vector-only and fused retrieval measurable), with semantic
+questions spaced at least 45 s apart for the Voyage limit of 3 requests per minute.
