@@ -1,0 +1,15 @@
+module              suites   total  passed  failed  skipped
+core                    10     166     166       0        0
+entityResolution        17     350     350       0        0
+hadoop                  28     332     332       0        0
+rag                     26     364     364       0        0
+root                     2      16      16       0        0
+services                22     119     119       0        0
+sparkAnalytics          18     281     281       0        0
+storage                 34     264     264       0        0
+tests                   14     103     103       0        0
+--------------------------------------------------------------
+GRAND TOTAL            171    1995    1995       0        0
+
+failing suites: 0
+suites with ignored/skipped examples: 0

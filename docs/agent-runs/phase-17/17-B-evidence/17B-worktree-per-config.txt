@@ -1,0 +1,20 @@
+project/config                   scala    suites examples failed ignored
+core/Test                        3.3.9         6      107      0       0
+core/Contract                    3.3.9         4       59      0       0
+hadoop/Test                      3.3.9        28      332      0       0
+entityResolution/Test            3.3.9        17      350      0       0
+storage/Test                     3.3.9        28      239      0       0
+storage/Contract                 3.3.9         6       25      0       0
+rag/Test                         3.3.9        25      352      0       0
+rag/Contract                     3.3.9         1       12      0       0
+services/Test                    3.3.9        21      114      0       0
+services/Contract                3.3.9         1        5      0       0
+tests/Test                       3.3.9        14      103      0       0
+root/Test                        3.3.9         1       10      0       0
+root/Contract                    3.3.9         1        6      0       0
+sparkAnalytics/Test              2.12.21      18      281      0       0
+sparkAnalytics/Contract          2.12.21       0        0      0       0
+------------------------------------------------------------------------------
+TOTAL                                        171     1995      0       0
+
+every suite in the log maps to a marker config; no unlisted suites

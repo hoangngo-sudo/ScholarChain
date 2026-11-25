@@ -1,0 +1,38 @@
+== worktree-check (b7c4a849283eebce71add2d239af1f6f5d1d181ee1921d494a7af65eab8e4ba7, 51281648 bytes)
+[info] Passed: Total 281, Failed 0, Errors 0, Passed 281
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 59, Failed 0, Errors 0, Passed 59
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 107, Failed 0, Errors 0, Passed 107
+[info] Passed: Total 25, Failed 0, Errors 0, Passed 23, Skipped 2
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+[info] Passed: Total 239, Failed 0, Errors 0, Passed 239
+[info] Passed: Total 352, Failed 0, Errors 0, Passed 352
+[info] Passed: Total 103, Failed 0, Errors 0, Passed 103
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] Passed: Total 114, Failed 0, Errors 0, Passed 114
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.github/.last-test-run
+scripts/build/check.sh: recorded /home/mngo/projects/ScholarChain/.claude/.last-test-run
+scripts/build/check.sh: PASS (sbt exit 0, recorded_at=2026-11-25T03:40:04.278Z)
+EXIT_CODE=0
+== fresh-clone-check (d66cec356c2a15eb562376840211a0f010f03fae515f7d8ba3def81b61072762, 50941753 bytes)
+[info] Passed: Total 281, Failed 0, Errors 0, Passed 281
+[info] Passed: Total 6, Failed 0, Errors 0, Passed 6
+[info] Passed: Total 59, Failed 0, Errors 0, Passed 59
+[info] Passed: Total 107, Failed 0, Errors 0, Passed 107
+[info] Passed: Total 25, Failed 0, Errors 0, Passed 23, Skipped 2
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+[info] Passed: Total 239, Failed 0, Errors 0, Passed 237, Skipped 2
+[info] Passed: Total 350, Failed 0, Errors 0, Passed 350
+[info] Passed: Total 103, Failed 0, Errors 0, Passed 84, Skipped 19
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+[info] Passed: Total 352, Failed 0, Errors 0, Passed 352
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+[info] Passed: Total 332, Failed 0, Errors 0, Passed 332
+[info] Passed: Total 114, Failed 0, Errors 0, Passed 114
+[info] markTestRun: recorded /tmp/sc-fresh/.claude/.last-test-run
+[success] Total time: 246 s (0:04:06.0), completed Nov 24, 2026, 10:42:09 PM
+END_UTC=2026-11-25T04:42:09Z
+EXIT_CODE=0

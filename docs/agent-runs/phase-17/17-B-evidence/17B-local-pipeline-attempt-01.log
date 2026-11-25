@@ -1,0 +1,33 @@
+START_UTC=2026-11-25T04:53:01Z
+input_sha256=678e494ec293225af5a0c0fb57e8e499f1d33c955ea9e0d9cea793a8b20396ba (matches expected)
+command=scripts/reproduce/run-local-pipeline.sh --dblp-file /home/mngo/projects/ScholarChain/target/phase-15-runs/p15-dblp2000-001/input/dblp/dblp-slice-2000.xml --run-id p17-dblp2000-001 --snapshot-id dblp-2026-11-19-slice2000 --snapshot-date 2026-11-19 --out-root target/phase-17-runs --external-dir target/phase-06-input --reducers 2 --max-block-size 16 --max-author-team-size 100 --max-pairs-per-work 50000
+
+=== run-local-pipeline.sh ===
+LOCAL_PIPELINE_START
+STAGE hadoop start=2026-11-25T04:53:01Z
+STAGE hadoop rc=1 elapsed_s=22 peak_rss_kb=1083184 log=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-001/logs/hadoop.log
+STAGE hadoop FAILED; last log lines:
+[info] 	at org.apache.hadoop.mapreduce.Job.waitForCompletion(Job.java:1695)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.submit(LocalPipelineMain.scala:684)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.$anonfun$6(LocalPipelineMain.scala:497)
+[info] 	at scala.collection.immutable.Vector1.map(Vector.scala:2141)
+[info] 	at scala.collection.immutable.Vector1.map(Vector.scala:386)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.runPipeline(LocalPipelineMain.scala:480)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.execute(LocalPipelineMain.scala:222)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain$.main(LocalPipelineMain.scala:202)
+[info] 	at dev.scholarchain.hadoop.cli.LocalPipelineMain.main(LocalPipelineMain.scala)
+[info] Caused by: java.io.IOException: Input path does not exist: file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-06-input/openalex
+[error] JOB ExternalNormalizeJob(OPENALEX) FAILED error=Input path does not exist: file:/home/mngo/projects/ScholarChain/modules/hadoop/target/phase-06-input/openalex
+[info] 	at org.apache.hadoop.mapreduce.lib.input.FileInputFormat.singleThreadedListStatus(FileInputFormat.java:315)
+[info] 	... 20 common frames omitted
+[info] 22:53:22.601 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.FilterFileSystem.close(FilterFileSystem.java:529)); Key: (mngo (auth:SIMPLE))@file://; URI: file:///; Object Identity Hash: 5dee0bf2
+[info] 22:53:22.602 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.RawLocalFileSystem.close(RawLocalFileSystem.java:960)); Key: null; URI: file:///; Object Identity Hash: 5329fe3f
+[info] 22:53:22.602 [Thread-2] DEBUG org.apache.hadoop.util.ShutdownHookManager -- Completed shutdown in 0.002 seconds; Timeouts: 0
+[info] 22:53:22.615 [Thread-2] DEBUG org.apache.hadoop.util.ShutdownHookManager -- ShutdownHookManager completed shutdown.
+[error] nonzero exit code returned from runner: 1
+[error] (hadoop / Test / runMain) nonzero exit code returned from runner: 1
+[error] Total time: 9 s, completed Nov 24, 2026, 10:53:22 PM
+LOCAL_PIPELINE_EXIT=1
+
+END_UTC=2026-11-25T04:53:23Z
+EXIT_CODE=1

@@ -1,0 +1,33 @@
+run_id=p17-dblp2000-002
+from_stage=hadoop
+started_utc=2026-11-25T04:53:59Z
+host_cpus=10
+host_mem_kb=28065368
+environment=local (WSL2, sbt-forked JVMs); NOT EMR
+code_revision=6878a13aedde7d68c215a6a31b6d232519ffbc66
+input_file=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/input/dblp/dblp-slice-2000.xml
+input_bytes=1044288
+input_sha256=678e494ec293225af5a0c0fb57e8e499f1d33c955ea9e0d9cea793a8b20396ba
+snapshot_id=dblp-2026-11-19-slice2000
+snapshot_date=2026-11-19
+spark_window=1900-2026
+bounds=reducers:2 max_block_size:16 max_author_team_size:100 max_pairs_per_work:50000
+external_sources= --openalex /home/mngo/projects/ScholarChain/target/phase-06-input/openalex --orcid /home/mngo/projects/ScholarChain/target/phase-06-input/orcid --crossref /home/mngo/projects/ScholarChain/target/phase-06-input/crossref --opencitations /home/mngo/projects/ScholarChain/target/phase-06-input/opencitations
+stage_hadoop=rc:0 start:2026-11-25T04:53:59Z end:2026-11-25T04:56:32Z elapsed_s:153 peak_rss_kb:2975600
+hadoop_JOB DblpExtractJob status=OK input=2000 accepted=1997 rejected=3 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/DblpExtractJob
+hadoop_JOB ExternalNormalizeJob(OPENALEX) status=OK input=25 accepted=25 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/external/OPENALEX/p17-dblp2000-002/dblp-2026-11-19-slice2000/ExternalNormalizeJob
+hadoop_JOB ExternalNormalizeJob(ORCID) status=OK input=5 accepted=5 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/external/ORCID/p17-dblp2000-002/dblp-2026-11-19-slice2000/ExternalNormalizeJob
+hadoop_JOB ExternalNormalizeJob(CROSSREF) status=OK input=10 accepted=10 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/external/CROSSREF/p17-dblp2000-002/dblp-2026-11-19-slice2000/ExternalNormalizeJob
+hadoop_JOB ExternalNormalizeJob(OPENCITATIONS) status=OK input=1 accepted=1 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/external/OPENCITATIONS/p17-dblp2000-002/dblp-2026-11-19-slice2000/ExternalNormalizeJob
+hadoop_JOB IdentifierJoinPrepJob status=OK input=10033 accepted=3915 rejected=0 duplicate=267 conflict=221 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=5950 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/IdentifierJoinPrepJob
+hadoop_JOB BlockingJob status=OK input=9761 accepted=58288 rejected=0 duplicate=15456 conflict=0 oversizeBlock=158 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/BlockingJob
+hadoop_JOB MatchCandidateJob status=OK input=58288 accepted=0 rejected=0 duplicate=0 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=78803 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/MatchCandidateJob
+hadoop_JOB PublicationTeamJob status=OK input=2033 accepted=2023 rejected=0 duplicate=10 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=17159 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/PublicationTeamJob
+hadoop_JOB GraphExportPrepJob status=OK input=191150 accepted=189018 rejected=0 duplicate=2132 conflict=0 oversizeBlock=0 oversizeTeam=0 emittedPair=0 emittedMatchCandidate=0 missingKey=0 schemaFailure=0 out=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/export
+hadoop_PIPELINE status=OK maxTeamSize=33 largestPairExpansion=528 largestBlockingGroup=16 exportRoot=/home/mngo/projects/ScholarChain/target/phase-17-runs/p17-dblp2000-002/hadoop/p17-dblp2000-002/dblp-2026-11-19-slice2000/export reducers=2
+stage_er=rc:0 start:2026-11-25T04:56:33Z end:2026-11-25T04:57:16Z elapsed_s:43 peak_rss_kb:2624532
+er_heap=10g
+spark_heap=16g
+stage_spark=rc:0 start:2026-11-25T04:57:16Z end:2026-11-25T05:03:11Z elapsed_s:355 peak_rss_kb:18149492
+finished_utc=2026-11-25T05:03:11Z
+status=OK

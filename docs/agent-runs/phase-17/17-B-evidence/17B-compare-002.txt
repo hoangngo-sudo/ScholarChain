@@ -1,0 +1,1643 @@
+baseline files: 494  new files: 494
+identical: 114  content-differs: 380  only-baseline: 0  only-new: 0
+
+== IDENTICAL ==
+  er/match-decision/entity=work/outcome=ACCEPTED/part-00000.jsonl  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/IdentifierJoinPrepJob/identifier-key/part-r-00000  lines=1703 bytes=194193
+  hadoop/RUNID/dblp-2026-11-19-slice2000/IdentifierJoinPrepJob/identifier-key/part-r-00001  lines=1747 bytes=199050
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identifier-key/source=CROSSREF/part-r-00000  lines=15 bytes=1818
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identifier-key/source=CROSSREF/part-r-00001  lines=11 bytes=1291
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identifier-key/source=DBLP/part-r-00000  lines=1654 bytes=188945
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identifier-key/source=DBLP/part-r-00001  lines=1619 bytes=185213
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identifier-key/source=OPENALEX/part-r-00000  lines=77 bytes=8160
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identifier-key/source=OPENALEX/part-r-00001  lines=73 bytes=7689
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identifier-key/source=OPENCITATIONS/part-r-00000  lines=1 bytes=127
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00000  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00001  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00002  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00003  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00004  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00005  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00006  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00007  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00008  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/part-m-00009  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00000  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00001  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00002  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00003  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00004  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00005  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00006  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00007  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00008  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00009  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00010  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00011  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00012  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00013  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00014  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00015  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00016  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00017  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00018  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00019  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00020  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00021  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00022  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00023  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/part-m-00024  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENCITATIONS/RUNID/dblp-2026-11-19-slice2000/part-m-00000  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/part-m-00000  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/part-m-00001  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/part-m-00002  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/part-m-00003  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/part-m-00004  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/part-m-00000  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/part-r-00000  lines=0 bytes=0
+  hadoop/RUNID/dblp-2026-11-19-slice2000/part-r-00001  lines=0 bytes=0
+  spark/export/all/coauthored-with/part-00000-UUID-c000.snappy.ndjson  lines=70 bytes=53873
+  spark/export/all/coauthored-with/part-00001-UUID-c000.snappy.ndjson  lines=70 bytes=53369
+  spark/export/all/coauthored-with/part-00002-UUID-c000.snappy.ndjson  lines=70 bytes=52874
+  spark/export/all/coauthored-with/part-00003-UUID-c000.snappy.ndjson  lines=69 bytes=52311
+  spark/export/all/researcher-metrics/part-00000-UUID-c000.snappy.ndjson  lines=74 bytes=81224
+  spark/export/all/researcher-metrics/part-00001-UUID-c000.snappy.ndjson  lines=74 bytes=81139
+  spark/export/all/researcher-metrics/part-00002-UUID-c000.snappy.ndjson  lines=74 bytes=80987
+  spark/export/all/researcher-metrics/part-00003-UUID-c000.snappy.ndjson  lines=73 bytes=81420
+  spark/export/all/researcher-nodes/part-00000-UUID-c000.snappy.ndjson  lines=74 bytes=39857
+  spark/export/all/researcher-nodes/part-00001-UUID-c000.snappy.ndjson  lines=74 bytes=40825
+  spark/export/all/researcher-nodes/part-00002-UUID-c000.snappy.ndjson  lines=74 bytes=39053
+  spark/export/all/researcher-nodes/part-00003-UUID-c000.snappy.ndjson  lines=73 bytes=38513
+  spark/export/all/semantic-researcher-profile/part-00000-UUID-c000.snappy.ndjson  lines=146 bytes=71178
+  spark/export/all/semantic-researcher-profile/part-00001-UUID-c000.snappy.ndjson  lines=145 bytes=70751
+  spark/export/all/semantic-researcher-profile/part-00002-UUID-c000.snappy.ndjson  lines=145 bytes=70949
+  spark/export/all/semantic-researcher-profile/part-00003-UUID-c000.snappy.ndjson  lines=145 bytes=70949
+  spark/export/all/semantic-work-summary/part-00000-UUID-c000.snappy.ndjson  lines=506 bytes=275546
+  spark/export/all/semantic-work-summary/part-00001-UUID-c000.snappy.ndjson  lines=506 bytes=275610
+  spark/export/all/semantic-work-summary/part-00002-UUID-c000.snappy.ndjson  lines=506 bytes=274482
+  spark/export/all/semantic-work-summary/part-00003-UUID-c000.snappy.ndjson  lines=505 bytes=277473
+  spark/export/including-provisional/bridge-participation/part-00000-UUID-c000.snappy.ndjson  lines=38 bytes=13568
+  spark/export/including-provisional/bridge-participation/part-00001-UUID-c000.snappy.ndjson  lines=38 bytes=13475
+  spark/export/including-provisional/bridge-participation/part-00002-UUID-c000.snappy.ndjson  lines=37 bytes=13102
+  spark/export/including-provisional/bridge-participation/part-00003-UUID-c000.snappy.ndjson  lines=37 bytes=13135
+  spark/export/including-provisional/bridge-scores/part-00000-UUID-c000.snappy.ndjson  lines=74 bytes=38593
+  spark/export/including-provisional/bridge-scores/part-00001-UUID-c000.snappy.ndjson  lines=74 bytes=38595
+  spark/export/including-provisional/bridge-scores/part-00002-UUID-c000.snappy.ndjson  lines=74 bytes=38591
+  spark/export/including-provisional/bridge-scores/part-00003-UUID-c000.snappy.ndjson  lines=73 bytes=38181
+  spark/export/including-provisional/community-membership/part-00000-UUID-c000.snappy.ndjson  lines=74 bytes=41508
+  spark/export/including-provisional/community-membership/part-00001-UUID-c000.snappy.ndjson  lines=74 bytes=41519
+  spark/export/including-provisional/community-membership/part-00002-UUID-c000.snappy.ndjson  lines=74 bytes=41513
+  spark/export/including-provisional/community-membership/part-00003-UUID-c000.snappy.ndjson  lines=73 bytes=40954
+  spark/export/including-provisional/components/part-00000-UUID-c000.snappy.ndjson  lines=74 bytes=33747
+  spark/export/including-provisional/components/part-00001-UUID-c000.snappy.ndjson  lines=74 bytes=33746
+  spark/export/including-provisional/components/part-00002-UUID-c000.snappy.ndjson  lines=74 bytes=33744
+  spark/export/including-provisional/components/part-00003-UUID-c000.snappy.ndjson  lines=73 bytes=33302
+  spark/export/including-provisional/k-core-nodes/part-00000-UUID-c000.snappy.ndjson  lines=74 bytes=21538
+  spark/export/including-provisional/k-core-nodes/part-00001-UUID-c000.snappy.ndjson  lines=74 bytes=21535
+  spark/export/including-provisional/k-core-nodes/part-00002-UUID-c000.snappy.ndjson  lines=74 bytes=21532
+  spark/export/including-provisional/k-core-nodes/part-00003-UUID-c000.snappy.ndjson  lines=73 bytes=21251
+  spark/export/resolved-only/bridge-participation/part-00000-UUID-c000.snappy.ndjson  lines=38 bytes=13190
+  spark/export/resolved-only/bridge-participation/part-00001-UUID-c000.snappy.ndjson  lines=37 bytes=12833
+  spark/export/resolved-only/bridge-participation/part-00002-UUID-c000.snappy.ndjson  lines=37 bytes=12839
+  spark/export/resolved-only/bridge-participation/part-00003-UUID-c000.snappy.ndjson  lines=37 bytes=12874
+  spark/export/resolved-only/bridge-scores/part-00000-UUID-c000.snappy.ndjson  lines=72 bytes=36968
+  spark/export/resolved-only/bridge-scores/part-00001-UUID-c000.snappy.ndjson  lines=72 bytes=36963
+  spark/export/resolved-only/bridge-scores/part-00002-UUID-c000.snappy.ndjson  lines=71 bytes=36543
+  spark/export/resolved-only/bridge-scores/part-00003-UUID-c000.snappy.ndjson  lines=71 bytes=36491
+  spark/export/resolved-only/community-membership/part-00000-UUID-c000.snappy.ndjson  lines=72 bytes=39802
+  spark/export/resolved-only/community-membership/part-00001-UUID-c000.snappy.ndjson  lines=72 bytes=39808
+  spark/export/resolved-only/community-membership/part-00002-UUID-c000.snappy.ndjson  lines=71 bytes=39261
+  spark/export/resolved-only/community-membership/part-00003-UUID-c000.snappy.ndjson  lines=71 bytes=39250
+  spark/export/resolved-only/components/part-00000-UUID-c000.snappy.ndjson  lines=72 bytes=32254
+  spark/export/resolved-only/components/part-00001-UUID-c000.snappy.ndjson  lines=72 bytes=32254
+  spark/export/resolved-only/components/part-00002-UUID-c000.snappy.ndjson  lines=71 bytes=31804
+  spark/export/resolved-only/components/part-00003-UUID-c000.snappy.ndjson  lines=71 bytes=31808
+  spark/export/resolved-only/k-core-nodes/part-00000-UUID-c000.snappy.ndjson  lines=72 bytes=20391
+  spark/export/resolved-only/k-core-nodes/part-00001-UUID-c000.snappy.ndjson  lines=72 bytes=20391
+  spark/export/resolved-only/k-core-nodes/part-00002-UUID-c000.snappy.ndjson  lines=71 bytes=20108
+  spark/export/resolved-only/k-core-nodes/part-00003-UUID-c000.snappy.ndjson  lines=71 bytes=20107
+
+== CONTENT DIFFERS ==
+  er/decided-pairs/part-00000.jsonl
+    baseline lines=75178 bytes=247676888 sha256=9689f60c326f7a8bb88e88a7063f55ae8b2599087b0aa592d491cb255eb92f3d
+    new      lines=75178 bytes=247676888 sha256=7642d7f224e830e34f061bacbcf7d6c377ca0a2c1d4ee7162e8efe3a7b14380a
+    line counts equal: ordering-only difference possible
+  er/identity-cluster/part-00000.jsonl
+    baseline lines=289 bytes=229492 sha256=bb58c21ab34a1e321670cb83ea2426a32b00babf1b82221b5410f7af5017cae0
+    new      lines=289 bytes=229492 sha256=315114a806916f7c7cefac1338344dcf105bf40d6f2ebab3a6d7871f4df17681
+    line counts equal: ordering-only difference possible
+  er/match-decision/entity=author/outcome=ACCEPTED/part-00000.jsonl
+    baseline lines=939 bytes=1061721 sha256=836b74c332fe2856193a3f7458b4250dfbfb8b092787c8105fb46ae087a31884
+    new      lines=939 bytes=1061721 sha256=b8a2d2bcb786ca38c911003f65b16939cb8841628ae077525cc4e332ee7da094
+    line counts equal: ordering-only difference possible
+  er/match-decision/entity=author/outcome=CONFLICT/part-00000.jsonl
+    baseline lines=10745 bytes=12166345 sha256=ef389498e4fc53444c83e8efe43eab5aa8e3bc8792a874a0e33c12dc42583439
+    new      lines=10745 bytes=12166345 sha256=88ce81cde27d8aa21b7802c49d61a183923740b365675d9cb74823763b9e40a1
+    line counts equal: ordering-only difference possible
+  er/match-decision/entity=author/outcome=REJECTED/part-00000.jsonl
+    baseline lines=1151 bytes=1274026 sha256=4a06870036798721dff2af5a42ce6a449377e4923f8940c63e88878d3baed167
+    new      lines=1151 bytes=1274026 sha256=7a188b029e1b88397938c69ed11c72fe9d0f95ee6a44fdd6b182b8f95ed0d065
+    line counts equal: ordering-only difference possible
+  er/match-decision/entity=author/outcome=UNRESOLVED/part-00000.jsonl
+    baseline lines=60188 bytes=65052098 sha256=b7b8ae28281f65febfde0ee3db47503073df44e941491f02408ba4258eff6181
+    new      lines=60188 bytes=65052098 sha256=650f63d8492f4c0e7c3cc347ab5eadd5dc35f01a41fb694ae55d0016bc822a26
+    line counts equal: ordering-only difference possible
+  er/match-decision/entity=work/outcome=CONFLICT/part-00000.jsonl
+    baseline lines=1833 bytes=1994304 sha256=6dcc2b228142ed3751e59a2dba4256f5afe1c33615ae034b9b2c055ce966edb3
+    new      lines=1833 bytes=1994304 sha256=04e8baaa3841e627bf78388763ec86b9280cb379db70ee5f22d890d4e71dcbaa
+    line counts equal: ordering-only difference possible
+  er/match-decision/entity=work/outcome=REJECTED/part-00000.jsonl
+    baseline lines=320 bytes=330279 sha256=a7da905a603634a18791ca01e88eef5ef6bbf518fd22e2d88d8f73dd170fe52d
+    new      lines=320 bytes=330279 sha256=459f88090dae041ae990ae683a72e439fa64d31037815532a6ab1fa5d80f0446
+    line counts equal: ordering-only difference possible
+  er/match-decision/entity=work/outcome=UNRESOLVED/part-00000.jsonl
+    baseline lines=2 bytes=2066 sha256=8ca66c9a43295667a5a96b8a2230522751c19cc058b3fe0f112ed224385fe0b3
+    new      lines=2 bytes=2066 sha256=c8e642d61f68a2489c4242d5ef1581c358fead0461725187f7cf3c48fbd9c29f
+    line counts equal: ordering-only difference possible
+  er/run-manifest.json
+    baseline lines=1 bytes=1801 sha256=f56c2894a39396b16b032d5f471dd961d997088c87f2764fdacf729c21470369
+    new      lines=1 bytes=1789 sha256=904deaa296f2441db3cb7fd24feeeccfa31c46d7437f968b43d289d7a9e45556
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/BlockingJob/block-member/part-r-00000
+    baseline lines=28878 bytes=28816826 sha256=d95579754711b041db76b8d1e434aa349fe188ea1a65942caaa6f403974cc087
+    new      lines=28878 bytes=28816826 sha256=05d4ceb08ed5d89dce87b15c485083f024fdb7c56c2406d6501a2dc9c5a3cf07
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/BlockingJob/block-member/part-r-00001
+    baseline lines=29410 bytes=29439446 sha256=b5716ed21530728e91c2589da9dc8c7c5593e6e16da9a0c0ba33e69a199accfa
+    new      lines=29410 bytes=29439446 sha256=cbd39e6436248998fdf93fd38c596025d6d03ed07c956239de6409dafdfcbf15
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/DblpExtractJob/author-mention/part-m-00000
+    baseline lines=7577 bytes=4797244 sha256=913f9d9f10fe842b109c37650009bbe43a88107546c8e3bf56fbe78afd4c752f
+    new      lines=7577 bytes=4797244 sha256=3dfc8f394ecd2cd895ad0cdff387072b04382a434dcdc9508939eda87d3145bb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/DblpExtractJob/source-author/part-m-00000
+    baseline lines=7577 bytes=4543852 sha256=76bf377023ababdf3d7d0ff6213ce995169d97649a17a554d5ee074a492d5bd8
+    new      lines=7577 bytes=4543852 sha256=a94fe43a7944eb5fe8139eb2b01d9d4d39127f476370570410acb2c29b4598a3
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/DblpExtractJob/venue/part-m-00000
+    baseline lines=1997 bytes=933636 sha256=793f8ffca78407844a498bd733b2e237bd878ca1fabc2375dd6d01f7b1fa3ee5
+    new      lines=1997 bytes=933636 sha256=df668a4e05397c92c0c53e64ef93cbee3c9e030f13057988f67a77d10f3a3343
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/DblpExtractJob/work/part-m-00000
+    baseline lines=1997 bytes=6354586 sha256=d9754c68af293f24f4913c2de324a4f206f04500bda07ee5bcc42ebbdf588825
+    new      lines=1997 bytes=6354586 sha256=79a9c790b1536ce1b8ba68b19675a2658a5315e851dd71e5e60fc66c5c9e1450
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/IdentifierJoinPrepJob/conflict/part-r-00000
+    baseline lines=336 bytes=200027 sha256=a98b12acff93a972a1fe3b2323cca5c0d027eb3439f9c85666395cc51d06e6b1
+    new      lines=336 bytes=200027 sha256=5f88360e21621c2330cb0535b5e0427fbb9c7b6997176a959f2fa042f11b143f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/IdentifierJoinPrepJob/conflict/part-r-00001
+    baseline lines=334 bytes=199164 sha256=afb97fa97863bf9b6df51ec8da0a8c0f52a0d31b7ba28d6ee3e483ea9dd908c8
+    new      lines=334 bytes=199164 sha256=fc660d6f66e97974e087c0d355e727aef03b6b2c15b65b2cbe4acb2b80498ff5
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/IdentifierJoinPrepJob/identity-link/part-r-00000
+    baseline lines=1931 bytes=1155187 sha256=35d419780e98e217f0171e345a0b2ee18c07cf7db797436476d97aeb12936ffb
+    new      lines=1931 bytes=1155187 sha256=1292faa6c074a03fa14eef9e1920c47aaf52ac09883821eee138b5c153640f29
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/IdentifierJoinPrepJob/identity-link/part-r-00001
+    baseline lines=1984 bytes=1186621 sha256=c35b51202d4aaf940f27ae75bf9aa15b9f2798621b596218b680105bcdda55ec
+    new      lines=1984 bytes=1186621 sha256=a13128e9c424dc1b0f33fcc71c1235f258ddcc28ef7577e9f300f9558c9fb60c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/MatchCandidateJob/match-candidate/part-r-00000
+    baseline lines=39627 bytes=31703559 sha256=30761dbf257dfdb780c30e89987b47500ccb07b4845fa7ddd4fb7b49e3003048
+    new      lines=39627 bytes=31703559 sha256=e23e7661930b9eafe186c91504cf0ddbfb59a4e97e633afc405630a7b11457eb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/MatchCandidateJob/match-candidate/part-r-00001
+    baseline lines=39176 bytes=31348992 sha256=c40ff8acfa3fe8d67e04745b1f4b9457f75e062d872c5649d36b935e3ea6abe4
+    new      lines=39176 bytes=31348992 sha256=04758075c3e1296a9a4629f76f8f59f1db8a27f5160408be2f3a1c7be513ca15
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/PublicationTeamJob/author-paper/part-r-00000
+    baseline lines=4068 bytes=2053541 sha256=dc336cb520357206a125ddf771e1f2c4f474ed7169003b8636cd659cb9155802
+    new      lines=4068 bytes=2053541 sha256=0a49fddea6336ec4de16891227efbf8ac97ea6e64aeed13b03cc9be10097cee9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/PublicationTeamJob/author-paper/part-r-00001
+    baseline lines=3624 bytes=1827959 sha256=a5603822a907a4dfcd36b7fb8d999dd442eb4ae3c92c3ea667717435a274b438
+    new      lines=3624 bytes=1827959 sha256=b2be80db3ae883d2dc241f47612715f5dd72b44e362e1ce4c64e0ced45800600
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/PublicationTeamJob/pair-observation/part-r-00000
+    baseline lines=9371 bytes=6519869 sha256=b475df189a1920ec46c02bd8c17380b7d7cb4a94680cdf07c3049c370bbe2f77
+    new      lines=9371 bytes=6519869 sha256=a8c0e051571607136fad3686c01ca450a1dbf01d71198af24f82c59944ee2217
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/PublicationTeamJob/pair-observation/part-r-00001
+    baseline lines=7788 bytes=5395988 sha256=da0249f4fea8ca940892911e5ee82dcb955e557e44afb3beebf1d9ff5d67e9bf
+    new      lines=7788 bytes=5395988 sha256=f45662c9ebf0b18344575a72138cdac5f627b3211a56f5c5805664f6a43ca62f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/PublicationTeamJob/team/part-r-00000
+    baseline lines=1067 bytes=850361 sha256=f6f64ec076b44e5f9d26bc1e3841099f5090a96521dfb72037066deb1e21daef
+    new      lines=1067 bytes=850361 sha256=8f72d877a2aca8bb73d69d973bec26cbcfe227ae73fd6cbe1d745372ea66e375
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/PublicationTeamJob/team/part-r-00001
+    baseline lines=956 bytes=760351 sha256=66643ecb54b6fe6bcb79487d5a556310228c9f07562117fefbfefa095f50da72
+    new      lines=956 bytes=760351 sha256=eb20e75d2e67e47b8042f720dbc1e60af292707c53a7626ca238c1bca1adda5f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-mention/source=CROSSREF/part-r-00001
+    baseline lines=3 bytes=2093 sha256=1ac9cb04524980bb577569026ebdb48d906d95c7f7d18d64301744d699eadfb0
+    new      lines=3 bytes=2093 sha256=1ec4ea849ff63aa02929c2f4e625ba9c5fc7e2149f115313a7fe4e66e1ea4eba
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-mention/source=DBLP/part-r-00000
+    baseline lines=3808 bytes=2410593 sha256=3440a46f9a23d76b1cc7b17d27b70f3018deafe747eefea1a1e84df7fb091851
+    new      lines=3808 bytes=2410593 sha256=c80d2d6425eb9e26da87ddbb2f70389b40d714878b3f7017d772b4568615cfc5
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-mention/source=DBLP/part-r-00001
+    baseline lines=3769 bytes=2386651 sha256=0b71000e48b287a35d7f1186bd90186d34dfe5cb7532c22bf079498967016572
+    new      lines=3769 bytes=2386651 sha256=9330aa7d7ce6e7ca57a54649b2a7c7cd1f691a7e3263d334c23431c1ecca8815
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-mention/source=OPENALEX/part-r-00000
+    baseline lines=55 bytes=36572 sha256=178fa03fd511b149132cf2772d14257426f1532e5e5c13efcdae3aa66ae01dcb
+    new      lines=55 bytes=36572 sha256=b8e0b0ed9a3b653f0e693eb1bec87f34b495c24d129fdd694eecf8b7e4159460
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-mention/source=OPENALEX/part-r-00001
+    baseline lines=56 bytes=37267 sha256=71470c29278cb5456d3fe9e2b265eb265c48eb3f91126f034f4513454770d8c0
+    new      lines=56 bytes=37267 sha256=a73d1f50f707d856254fbebf8be120f6b6aed0f41e2024e7e4be9fbf928d2a71
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-mention/source=OPENCITATIONS/part-r-00000
+    baseline lines=2 bytes=1274 sha256=cb267da31c1b55c53253c1a98384c96a2ddde15c0bbf0da28bf8087cd75d7b69
+    new      lines=2 bytes=1274 sha256=31d5bb69890069d07e63009b8e9d267e98f6c711d19deee8a17be60f659fabdb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-mention/source=OPENCITATIONS/part-r-00001
+    baseline lines=2 bytes=1270 sha256=ac0f9c152cc1b9497135d099073fa6ce4fb60470c4447b413620d0526ab256a6
+    new      lines=2 bytes=1270 sha256=f4f91a78d65a0090177c145c1de1f7b3a114b31195b1948c8472d4be8783f5b1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=CROSSREF/part-r-00000
+    baseline lines=26 bytes=13394 sha256=d3fa8fce8d971f283b8a3f245f5b785791f6b657d5cbd547f8d8b90f9d9f8777
+    new      lines=26 bytes=13394 sha256=bf4c61698409631b45d1fb8ec608b27a6e7abf6c15ea611696e585c4c3b56e7c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=CROSSREF/part-r-00001
+    baseline lines=10 bytes=5141 sha256=a73497e87a434f6d1c735895309c922c3000de9ff570387955bf3a3e115f7ed2
+    new      lines=10 bytes=5141 sha256=3dfd09f09d19f96cfd36a0c473226f5195a0774d5ea699cb0ee1958c57f7797a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=DBLP/part-r-00000
+    baseline lines=3778 bytes=1906515 sha256=3ff8e8c53376668a0f8432e172a1a0343138b9ce9b5d8dab53a093802ecce33b
+    new      lines=3778 bytes=1906515 sha256=50c90fa511c957c0b04db101e3222bd7bed8a51e66d086076a1303c0db508d2c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=DBLP/part-r-00001
+    baseline lines=3799 bytes=1916640 sha256=8a88445f441d0a34d673f1ad2440caea8143ea7d8ca8189306b54e6be2163f89
+    new      lines=3799 bytes=1916640 sha256=315d5b726864b2c3f8e454a7223a8cc63e15f616305f4e4a93824ab706cdbe57
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=OPENALEX/part-r-00000
+    baseline lines=36 bytes=18112 sha256=ab8640d6641faa0d9bb919ee0a6dbbf68c83c3bcdbc4e819a294539ee13a0cb7
+    new      lines=36 bytes=18112 sha256=538c5dc018a412427b3752331f3cb17b28d2cf3e3876846e6f8177b30e6387fc
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=OPENALEX/part-r-00001
+    baseline lines=39 bytes=19622 sha256=787b4da4cbd91c25de5793928a499d0f58520931b4fa71f67db3399be33cff15
+    new      lines=39 bytes=19622 sha256=a8392311070911d89a9cec77c890d51cf6037cdd0b96eeafac08c15b4bf9f10c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=OPENCITATIONS/part-r-00000
+    baseline lines=2 bytes=1038 sha256=a42bd0b76435b5094559f748212a318862260689d7a8650992a977685561ae06
+    new      lines=2 bytes=1038 sha256=6a28d8cc756e49e4f22f1044cca2a852c4066980f944f143a976408841d53898
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=author-paper/source=OPENCITATIONS/part-r-00001
+    baseline lines=2 bytes=1038 sha256=00b88002608e682094057fb28fdb4f5e96c5550c08028fa57db71e0dfca38c03
+    new      lines=2 bytes=1038 sha256=ce9f99379e162312c9904408095e94f7e8e585cf2011d05902c9cc065ea8a005
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=CROSSREF/part-r-00000
+    baseline lines=150 bytes=156327 sha256=834b583b7b6ad251eaac6e87ea37c7c5f6b4202af2ce40d6fb11c63bef81effb
+    new      lines=150 bytes=156327 sha256=5cf60c7df12fcbc8ef216bb8037b2e273f8d1a63242f5f9029c3876a4e800dd3
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=CROSSREF/part-r-00001
+    baseline lines=139 bytes=143934 sha256=3d45d0d7a4815c13305944a7cdc76c42be31a7281d514b05ee3d0029b2c006a1
+    new      lines=139 bytes=143934 sha256=034e505c785533fddb3cabff65ba84c107d252087f1a2743b7b477cc395ceead
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=DBLP/part-r-00000
+    baseline lines=28610 bytes=28575268 sha256=a0a94e2b607749339ae2a971d3ca308dbc4ceab23138714dc87911bc8fa02a76
+    new      lines=28610 bytes=28575268 sha256=3021736def96681ccffcb6239e20e8f8df067d2fd0a2f45093b367c9260f89ca
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=DBLP/part-r-00001
+    baseline lines=28573 bytes=28544046 sha256=a1a5b993f608edfbb7fb5a5a5ef198661c3fa463cc8f96ca3d503f433bd55bad
+    new      lines=28573 bytes=28544046 sha256=5e0ce68091741ce489b0cbeaae3c6507f41d6ffd378db94c199d8d2d6cf9ced0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=OPENALEX/part-r-00000
+    baseline lines=366 bytes=374921 sha256=ab4ec13dcaa70f596c0496cec9e4b8002eed3bc503f4655fc04c65a8f37e39fb
+    new      lines=366 bytes=374921 sha256=ead58a727d436a5253b3cc31cea7a014c64bb7846128d3f3d61e8cccfbe34b4e
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=OPENALEX/part-r-00001
+    baseline lines=420 bytes=432761 sha256=345f30bed6942597172a6546789d0dec928816055688fde6026b73e4c7b232fe
+    new      lines=420 bytes=432761 sha256=1db4d39b813c89d2ad947ae7d98804938e5d69f7dd85cd6226509d13f2c8caab
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=OPENCITATIONS/part-r-00000
+    baseline lines=12 bytes=11470 sha256=5e4383d72ab9c1e6b66f97ebd709da0da323c90ec616027872e762a615a37517
+    new      lines=12 bytes=11470 sha256=aeb786824d480b0fe37278c2927f18da019828f9d8fe6f91664232523d6aa65f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=block-member/source=OPENCITATIONS/part-r-00001
+    baseline lines=18 bytes=17545 sha256=38b9ec19ca7b2753e6b20f035851734cdf19dbcbb94ab2d9451b63faf37f6c6f
+    new      lines=18 bytes=17545 sha256=e83038e61e7761c5af946760842e3d32eec350a5ce295239558cb9a7c10d0d7f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=CROSSREF/part-r-00000
+    baseline lines=25 bytes=15430 sha256=803af06d0db986afffc39780348d01b8d3b1833af6ba83e2f91a9ac52877799e
+    new      lines=25 bytes=15430 sha256=fac9acf7059f3f34259347d4cd01299929ccd90f7763cf964054d1c9fa85992e
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=CROSSREF/part-r-00001
+    baseline lines=23 bytes=14191 sha256=3a79b3ce11edc5cb574544189cf474725b5b4096bd4738c2dc159222202eb648
+    new      lines=23 bytes=14191 sha256=7fb6317161f8d7bb786c8973bf4a33561efe6530f375e90ca634c0ee57ffd48f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=DBLP/part-r-00000
+    baseline lines=1855 bytes=1111622 sha256=d75325b0da815843cf5d773e8135d2a40df4fe9f3e040e8a0c362d9af5e50136
+    new      lines=1855 bytes=1111622 sha256=21de57a8e63be44cad540af3fe59859ee918392fc1aaa4a939a913892cdad93a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=DBLP/part-r-00001
+    baseline lines=1793 bytes=1073864 sha256=e81e8cd7ccafd538775a91a18227473bf139d590bba9fa300abafdabadbb1b1a
+    new      lines=1793 bytes=1073864 sha256=cc12bd0dda77213be4694dda09f4ad0412e41b30ec8273a29640ffb206bb60bb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=OPENALEX/part-r-00000
+    baseline lines=196 bytes=114668 sha256=3ff838be190a27085c07300116b7ee92113b213bc8b2845d1451913ae26117db
+    new      lines=196 bytes=114668 sha256=0a56c5469066622e64030a06e8d493f480d941e50a370c344ecf60bb60728e38
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=OPENALEX/part-r-00001
+    baseline lines=199 bytes=116402 sha256=95f03ceca8acd4cf53f6ac8d51db76c780e40a610f7aae479e0e18e9b9434d00
+    new      lines=199 bytes=116402 sha256=0a74c6f2781911875621ee4a2ca722e5c62dcd2d15957435321e6cab4ab2f564
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=OPENCITATIONS/part-r-00000
+    baseline lines=1 bytes=623 sha256=791b860c9fa5af7deca0b6b1d887bffc9d39f5098778c252c191e09c998424ca
+    new      lines=1 bytes=623 sha256=7ea731ab395032fbb4b9ff2cce32da77acec356a8996f619cd4150a38fe9f04c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=ORCID/part-r-00000
+    baseline lines=5 bytes=3005 sha256=ce304dc75c0c4ea811833ecb4a0463daace9ba06c35cd90a39ddafca45c1e751
+    new      lines=5 bytes=3005 sha256=7bd2bee9d5b2bdfdb48da4e7a811ca4eaac163cff54c8bc57452931f1d3b8639
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=identity-link/source=ORCID/part-r-00001
+    baseline lines=5 bytes=3000 sha256=a73be1f68aa1ca6a308f2abf98d30c9a15c3565d71721368532136997d3d39d5
+    new      lines=5 bytes=3000 sha256=a56bcda0dc9a23d242a1364482203cf00ed7e95da9aa7a3cb726e0aa63a894dc
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=institution/source=CROSSREF/part-r-00000
+    baseline lines=4 bytes=2596 sha256=e4e4cf3e3f7a9bbca249c1ca638ace1624a3e187aeb3a8d7787065aa12802ae0
+    new      lines=4 bytes=2596 sha256=413154cf8da66ce4c2882094ddbb7f35fca9b49ab2522691a3a30909de7ba8b4
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=institution/source=CROSSREF/part-r-00001
+    baseline lines=3 bytes=1811 sha256=eded5cef19a968ca12e20972f174867579e91bb88b547f50c262648ad4024247
+    new      lines=3 bytes=1811 sha256=3dc547befb0a39a7d07ce072abd41c666fd3c8489408e41947c885e2c562b255
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=institution/source=OPENALEX/part-r-00000
+    baseline lines=20 bytes=9960 sha256=d2a3c41bf922c9d4b610e6dd00148002ba619fde9753ab67edd1d0c627527d17
+    new      lines=20 bytes=9960 sha256=200314399a89458cb82e62e9e056b651b3652c16ac7699403a5abfb5ed658bf1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=institution/source=OPENALEX/part-r-00001
+    baseline lines=18 bytes=9215 sha256=87928979ddef5ef2f29516467f3f82ac2fa94df850014c31faddb07838e9d207
+    new      lines=18 bytes=9215 sha256=572310493a494245d4f212e5fe336abd6a7c9a9c2ffd3bb84d82b0f93018cf89
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=CROSSREF/part-r-00000
+    baseline lines=98 bytes=80473 sha256=1181653655a732698025aab5db3a02a931b23b785c4aade01929261419d7bffc
+    new      lines=98 bytes=80473 sha256=8631d6848b01b6efe19f28c49c535f2eeba6695abdcb4e6acac9ab3bd9bbd8cd
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=CROSSREF/part-r-00001
+    baseline lines=85 bytes=69919 sha256=0161ee5930d9499c1620c5f86ed301fc1196087188699874233105b8cca9c67b
+    new      lines=85 bytes=69919 sha256=f4df68d5f3d966e898425694dee6a5ef76faa9bed08d01844f80335d045e3bb9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=DBLP/part-r-00000
+    baseline lines=38827 bytes=31062274 sha256=015a95bae755a6ad7f3b0d2b8a0406a8d2c3db9b82d331cd5c05d4f3c955dd2b
+    new      lines=38827 bytes=31062274 sha256=e74446807001353e90eaab67cd08e0184721042caad1b1e95db7fcb3eb514dca
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=DBLP/part-r-00001
+    baseline lines=39118 bytes=31312558 sha256=192adca27bc6b6c4fd436396d63c3b71315a6aa33f03b51705221a5be8f27a3d
+    new      lines=39118 bytes=31312558 sha256=ea54a92aad96621248c7971b5365aed38e70054295adaaf2ce3c360f806bc067
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=OPENALEX/part-r-00000
+    baseline lines=335 bytes=261472 sha256=ec478cd0ca3538fb60ac9e803c90aeed759376247602b51508e48728e25e8f91
+    new      lines=335 bytes=261472 sha256=406cee87e684c04ed6ae8aac6715cc4ce56898a88d775e36bf7040c759ed088a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=OPENALEX/part-r-00001
+    baseline lines=328 bytes=255927 sha256=27e7b563eac55d62cf9df530c1d11bab31583369f55cdae3b65fd9f5550dde5b
+    new      lines=328 bytes=255927 sha256=4ec155c0defff3f5d48949b6081b851be80af749bf9794717f7c671f8eadd68b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=OPENCITATIONS/part-r-00000
+    baseline lines=4 bytes=3308 sha256=a646f9fad07e341b2cd93a991eb89e80b435cb4d896dc0cdef52594947ef084a
+    new      lines=4 bytes=3308 sha256=57291d63135a97f0676ed1b3936598db1301507d835482b63da6d1b019c5186a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=match-candidate/source=OPENCITATIONS/part-r-00001
+    baseline lines=8 bytes=6620 sha256=b0d38547da7bd5200f215327ebc31ca6f1a276d95ac5566539e8f635e306f5b0
+    new      lines=8 bytes=6620 sha256=687a19cec39e4b8c4eedca7622c87eb6fc58ab0dcee3ee0ae6d035167d5ba7d9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=CROSSREF/part-r-00000
+    baseline lines=25 bytes=17509 sha256=274615dac72d79e962ac95bd304293a5077b5e63056dd721e6aebe1e2ba13662
+    new      lines=25 bytes=17509 sha256=b16f025c510378350ad5411fbbffe96fedc250a81cedf708d97c7da0ef6c2baa
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=CROSSREF/part-r-00001
+    baseline lines=29 bytes=20400 sha256=69ceb49610e60fdb0f964c76f308d0cdae2ed2846550b44c4a9aac275fbe80af
+    new      lines=29 bytes=20400 sha256=b3f6178108d0e2033f0a51aeec8f1d74b244fa035688695a655bcadbfb304487
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=DBLP/part-r-00000
+    baseline lines=8335 bytes=5787903 sha256=a98b97114ea13f47d81f51b5694f6004e4949246ecca4f9d0adebcb319222a5e
+    new      lines=8335 bytes=5787903 sha256=7566e7dd9dfe094310d28b7dee8c31845c733cf6ed4641a1a32c812754c3ed02
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=DBLP/part-r-00001
+    baseline lines=8482 bytes=5891067 sha256=5cc5e598d47de1e53b7ee58995903d60c6d4cdf07e6543f575163a152f2d84e6
+    new      lines=8482 bytes=5891067 sha256=bf9eb1c2d173c896160789d1fa450f3dd5d1f2b27d74ff3a66e8c157e0238390
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=OPENALEX/part-r-00000
+    baseline lines=140 bytes=96684 sha256=7247e8b03a362a2d990374acdbca075e792d9dff3caa96ce212178fb1b454d39
+    new      lines=140 bytes=96684 sha256=731dd84dbfec4ed58d3ff740d5f896e0dc9b381167c2ffe8f7bce0c9dc486be9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=OPENALEX/part-r-00001
+    baseline lines=142 bytes=98058 sha256=fa8c3fe8dbaf7f6a88efcb260e3e14ccc1c93bb7fd23e381e86fbbbd22f35d8b
+    new      lines=142 bytes=98058 sha256=14394fbaee9676c8047d56439963f14a31065707f801f47e1b243727cf312421
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=OPENCITATIONS/part-r-00000
+    baseline lines=4 bytes=2824 sha256=d4be3392778af08c0b316493eb7632ef8ad280ac671d5b05343d241e40bfe9c8
+    new      lines=4 bytes=2824 sha256=f4ab682348b4d13096ba0927be485d0d801bc68fabf96497729880f75e6c9c33
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=pair-observation/source=OPENCITATIONS/part-r-00001
+    baseline lines=2 bytes=1412 sha256=164161aedef02968cb1f8fc6ae2d62481c6371e76f9427e42148f20b4e26a5e4
+    new      lines=2 bytes=1412 sha256=1aeb92d4f97f17df271b8d2e8bd4161b5448b2d8e66f596707521f2923badf11
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=researcher/source=ORCID/part-r-00000
+    baseline lines=3 bytes=1969 sha256=5f90ea7c01c29d49890e95d1a2497ee2f401f661df320d2ba7b7abf49617f24f
+    new      lines=3 bytes=1969 sha256=a6fba61554b0b6f4e565c2157788181f30ad0d161e761704fa346e9ae5f3ef63
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=researcher/source=ORCID/part-r-00001
+    baseline lines=2 bytes=1448 sha256=beadbe2e1d6b1b11be1041974f31dd934f427311cb52ffef86e92da637a4af0e
+    new      lines=2 bytes=1448 sha256=1e59eeb33da51679520049b0873d7d8074bdc2c09909891a26abacf9a3ff0c60
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=CROSSREF/part-r-00000
+    baseline lines=13 bytes=8560 sha256=e1c533e1560c938c03f90adce6c93f52ddea3a33e5b5ae9e8b72b5c2b3a4d692
+    new      lines=13 bytes=8560 sha256=b8cdbe22114e5b8bc2429ccc88eaea3d1ecd3c28f6603ec1e56f0cab732c8733
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=CROSSREF/part-r-00001
+    baseline lines=23 bytes=15076 sha256=6c486c10815a8f1aa47d8c09965ee8d787226c8d480569eb564697a89404f0a8
+    new      lines=23 bytes=15076 sha256=fc31301f111e0a85986c7614ab2e006025b91d88e1c9b76a26e105d7a7ec856c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=DBLP/part-r-00000
+    baseline lines=3833 bytes=2299295 sha256=8d490e2d3e0099767d51da63159898fe33e0dd3bc277b53f03b0e1fcf4b14b38
+    new      lines=3833 bytes=2299295 sha256=d3bf997d08725774a64914826c334e2bc17c2fb14c3d84a8c88a072bdfd3c706
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=DBLP/part-r-00001
+    baseline lines=3744 bytes=2244557 sha256=b77348f737687f93ecdc45091e5f0dfbb8f92793fd036285cc548069a9efa563
+    new      lines=3744 bytes=2244557 sha256=0849b8e5ab3749b9c46d0d9c2baab855cb1a15886269da1480539a5b372b7a8e
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=OPENALEX/part-r-00000
+    baseline lines=53 bytes=33110 sha256=899e4c49a9a1d9fa78b990a9481410fcbeb922769089dce0f35387bb1d2ed55e
+    new      lines=53 bytes=33110 sha256=c002dfc73cf82d13b23d39532388c7d667c00641670237ec3f06900dc3719141
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=OPENALEX/part-r-00001
+    baseline lines=58 bytes=36400 sha256=63c5ad0576b4f1061739166c04fae54af41282a295fdd8ea087e3514b7134d98
+    new      lines=58 bytes=36400 sha256=91f9c7cd7c831ee5e6f8a89b36a339635210bef1f24275e6c3dfb0cd32f99e28
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=OPENCITATIONS/part-r-00000
+    baseline lines=2 bytes=1220 sha256=2a91e7b2fd48ed49de167cddb9ec543ef92ae617623aa75f1ed18fde8a4dde28
+    new      lines=2 bytes=1220 sha256=f6159a6460d084c4c0f4dd10d0369be26213fd2e9193e5d657d709514d03b703
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=source-author/source=OPENCITATIONS/part-r-00001
+    baseline lines=2 bytes=1216 sha256=6906e5cc5854146951371e9101126837ad620ef9039ceb6f921aa4f2f91b9a1b
+    new      lines=2 bytes=1216 sha256=8c9a39cfcff11d5516671a1b5693644a1a21542bfb7e3f7cbca830a38c196f5e
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=team/source=CROSSREF/part-r-00000
+    baseline lines=3 bytes=2476 sha256=542c4a2c9b44b03ef8024b45740268f473d3e7538b7ca8ed4b7e9fbcbc77032d
+    new      lines=3 bytes=2476 sha256=b30c9b7505e522725176387800aee5f283a4392632f2c34d146e726e82eb2269
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=team/source=CROSSREF/part-r-00001
+    baseline lines=7 bytes=5454 sha256=471d7cbd0221d9aa70f9e0fd166c324a44a8448d793329ccc09a12d7d42399f0
+    new      lines=7 bytes=5454 sha256=5070a108b215d8f7e822d76677c9d84369a7dadc86b8d42d7822b456679d24de
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=team/source=DBLP/part-r-00000
+    baseline lines=990 bytes=790939 sha256=4d2b3fb795d4a307a56a220a0bbc2ea0f08b273241d3a60e21a102c3ecc8211c
+    new      lines=990 bytes=790939 sha256=16f4d49c3dfdf34bed6a8c8eb4976197fa9e119b864634c1c12cb51a6129546f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=team/source=DBLP/part-r-00001
+    baseline lines=1007 bytes=797786 sha256=cd80f0a3a61395514da2717b7fd0413edb816f5b46444bdfc6a368890602f898
+    new      lines=1007 bytes=797786 sha256=79f3b804926dc25888241e3bf0f3b5494f4e43f1d31c9f4f2c335fca6d2818ff
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=team/source=OPENALEX/part-r-00000
+    baseline lines=6 bytes=5869 sha256=9ff1a8642b3925dcca3a936357bd87480b20dfca2b3d635e33af0c06d94b0635
+    new      lines=6 bytes=5869 sha256=0071b174892d96fb695a4adca53b56c1badb5191d7d423c2d493a2143bb3cd5b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=team/source=OPENALEX/part-r-00001
+    baseline lines=9 bytes=7362 sha256=509de9e2ae620bd025a57580cbea62c009d1ddc10bc79c39ab2be831781fdd40
+    new      lines=9 bytes=7362 sha256=e03873fd699159382eafb7e7a855ad7430a66905935a091cba8af68d015e64e9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=team/source=OPENCITATIONS/part-r-00001
+    baseline lines=1 bytes=826 sha256=1021e9985fa002c0d03df4a79aa18d323e9863119ccedd9183c3bd3fc3f190ac
+    new      lines=1 bytes=826 sha256=e0368894e74c928c6f6c7a12e4cb985c47d8b27466d4bf67ca5ce76bce8ac387
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=venue/source=DBLP/part-r-00000
+    baseline lines=1 bytes=473 sha256=f528146559676e17471387451c8e94f5e2d6f89b06821d0cb676389c1ba858de
+    new      lines=1 bytes=473 sha256=00fa47ee0e075d6dd95799dba3a5acb0b4fba1993d65ff3331eaa3eb11945070
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=venue/source=DBLP/part-r-00001
+    baseline lines=4 bytes=2015 sha256=8ddf5ffebdd275c69c2e30f108a82ed0196a57b1a409464c6126cd07b39e9cc9
+    new      lines=4 bytes=2015 sha256=62494dca594393182847192e3a34a20e74e76b848e1d1708d4ec9d3a108acc7d
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=work/source=CROSSREF/part-r-00000
+    baseline lines=3 bytes=10856 sha256=0b2a9e477784012261caa7499077ccb0c6f79e6c22136ea0fcf845c1151a5467
+    new      lines=3 bytes=10856 sha256=f3a536e6ad756ba6655507308392839b02fbf28d7609c87958b47ae90773941c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=work/source=CROSSREF/part-r-00001
+    baseline lines=7 bytes=21695 sha256=49fcff58620a6fbdc07a14e3b4d134bc91d0ec942d0c14b1c4a821e3c4a58d26
+    new      lines=7 bytes=21695 sha256=8eb653d2719e9c027b7386e843e5fe73846e1d5f625d61f86d90d62e1c402af8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=work/source=DBLP/part-r-00000
+    baseline lines=945 bytes=2998399 sha256=64f5b67393b38c960cc249a7394be9c230dab15cf7f1ca49cd68bedf6268ef7f
+    new      lines=945 bytes=2998399 sha256=0a2f1c0bbde6b517377af217f81614544cdf2ebf131dfbcf93648a0bd8da79f1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=work/source=DBLP/part-r-00001
+    baseline lines=1052 bytes=3356187 sha256=8a22178ac3c9e633f18264c34238f5e8d8dfaaf831a9e07401a37ee12b8e57fd
+    new      lines=1052 bytes=3356187 sha256=432f149b559542fbf727b2b40036949e44abb24b7c0eb1a401ce47da60420878
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=work/source=OPENALEX/part-r-00000
+    baseline lines=8 bytes=31231 sha256=a73150cb8bbd3f5d7e0cca729d56e6b1d316455503640e0d6a40a7bdf3862819
+    new      lines=8 bytes=31231 sha256=4b5dccbcc27ed024411eb370266ddd3861d2f0de1eea80aeda1c0980937cb8a8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=work/source=OPENALEX/part-r-00001
+    baseline lines=7 bytes=29803 sha256=612ca281500042de1bd8621f3e2b8efbb638f1e9c5241e0ad817f6ef379ec0bc
+    new      lines=7 bytes=29803 sha256=bf781fec9b147a9da880101e204e02c595e1c051d862507b029540d9b143c0eb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/export/entity=work/source=OPENCITATIONS/part-r-00001
+    baseline lines=1 bytes=3297 sha256=0ffe436c886cb5e6019dea86915541313e043783663fc94e93936c8cd1a40175
+    new      lines=1 bytes=3297 sha256=ef2df3500303710c53153d2152df20a1a730251ab90802d585026479ef8f7bd0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00000
+    baseline lines=5 bytes=3599 sha256=b80a366c3f20ac679d533b6a13db13464244564c744c67632d4838d214fde615
+    new      lines=5 bytes=3599 sha256=4928988de1fb651f5f5eea28994d1bee9413d3db442d65989408b32d9b21d09f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00001
+    baseline lines=4 bytes=2946 sha256=f3e9e582aef6929c0c2599ebe4ac5d027004287ae5a2959b7ef3355ca12ec035
+    new      lines=4 bytes=2946 sha256=ba254624f4127d6103c48893e282360606b3dfed051f62f34aa9dbe237c0bc58
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00002
+    baseline lines=4 bytes=2838 sha256=6d14051ea4e6ce0fa72d9853705f5c6e73e5836b0d8f77f40a6c2d68874d58e7
+    new      lines=4 bytes=2838 sha256=08a44c2e22a6d247ad595b095d30fd598efaf842cab61affbd11ff1a76544577
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00003
+    baseline lines=6 bytes=3917 sha256=d52fecc9366ff9fb8414ff7dc9185cd08fea5bb79a05bf333a4f1d3e52a24739
+    new      lines=6 bytes=3917 sha256=b402be5615af2c5bdeabc893137c4007811d619fa6ff6806a049d3d9ebdf1e03
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00004
+    baseline lines=3 bytes=2173 sha256=5d74224f6189cc7d3783a2f42fa3f974247dbf5bb7ed99ec4f112f52dda62b60
+    new      lines=3 bytes=2173 sha256=29bfdef8105888b17b84572eacd8fa1b9589f322543bb1ca967c1e767bcd7ace
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00005
+    baseline lines=2 bytes=1486 sha256=5a47fc4396ee75dbbf1573e69cd652046827e93d67fb46d81395f545081012d5
+    new      lines=2 bytes=1486 sha256=836df700f8110f05af7e83a5410041c4d6bcde0edaa362dce1b662c29b12dc76
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00006
+    baseline lines=4 bytes=2559 sha256=a8e0d1b45ac08201dd26f6f4de81ea36c2699e5f358be130bb7fd751173cb4c6
+    new      lines=4 bytes=2559 sha256=28a62667e93f126af1fd5884466bd72847114d740e3e0117ae66375640e620d6
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00007
+    baseline lines=3 bytes=1932 sha256=5fa5bb5b3db9c71c1947c562bc104392bcc0dfc79f430678ada0cb6e49e2b3a1
+    new      lines=3 bytes=1932 sha256=9a5fc9e0d301acd4d6d51d93b372a00b65a482bb17660a5643d7e4b0bf39efe0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00008
+    baseline lines=3 bytes=1911 sha256=6617ce2e1804ed954f4e9f78a0b9007acc7d70f6d14a9823dedec33dac97b96e
+    new      lines=3 bytes=1911 sha256=bdc06931ac05e0e10c455eaac64eb9657f938a12b7e2862ee29fd906c88aa0bd
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00009
+    baseline lines=2 bytes=1252 sha256=e2c64f85f92bf1fc23afe5f79f51284bec4b1018bb80e161356c419ffcedb3e8
+    new      lines=2 bytes=1252 sha256=f0950267e555dfb5cb7bf83a41d0d18b2884e0279067fa434eb6f7df55ec355d
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00000
+    baseline lines=6 bytes=3646 sha256=f191af206bc0c7eb771688e6b2bea5310cc75d04f1807dff237ece3057aa0fac
+    new      lines=6 bytes=3646 sha256=eb87ec08afaa3bcdc4048daad112043ef277b5a4ed5b551619425338665d4b11
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00001
+    baseline lines=5 bytes=3036 sha256=1bb46f339bb07d470b3381dbc611e9cd5d5e65fe877915c05cccc2fc079263d2
+    new      lines=5 bytes=3036 sha256=cfcee9398219fa29b64129907a5be4baf624be88cb88ca986d4c933a1a679f43
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00002
+    baseline lines=3 bytes=1816 sha256=6555348d433fc51389c4ff9787783d72c57cc7027a98841aceb6d4e45c5470c4
+    new      lines=3 bytes=1816 sha256=03aa9abc137c2f4ecff3cb68db3a2323207506ba0f083d86e3bae3e42d5dcfb5
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00003
+    baseline lines=4 bytes=2569 sha256=1460d153d64848430044de70da372db1b9a434f58d11cea4d5c9c4c952e131d3
+    new      lines=4 bytes=2569 sha256=f3fc0884e2a9d892458509842b5e9bae3f515d9c1aadabe35bd72922435fea8d
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00004
+    baseline lines=4 bytes=2530 sha256=680e0ed3c15fe74fc67829d5af08083f61c1f38abac3f0f963531aa272e96528
+    new      lines=4 bytes=2530 sha256=9dfe0b79d7d8320997abb9ae303a14fbb0a246dd744867502457c045d4ba78e5
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00005
+    baseline lines=3 bytes=1876 sha256=4b23febf616a69ecd1016d60e7d1be03ddcd1bd512ad11aa5469a9804bd00a06
+    new      lines=3 bytes=1876 sha256=f6ee40920b3de012e78f8991a5184adffbc20657c9125918f5eebfebdd4a9544
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00006
+    baseline lines=1 bytes=640 sha256=568f19f4f3479d9346a28ed64f3a92a941ec3d28028e114b3e8e1a6cff7235c7
+    new      lines=1 bytes=640 sha256=bce28e6b098b051e6e2613046d6fda6d770df86b6e22441056d8df5d1edf1c92
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00007
+    baseline lines=1 bytes=636 sha256=e166239a781a666e050f315dc8b4185753382a159d1ccd7beec4f66493cd7a82
+    new      lines=1 bytes=636 sha256=8097f59fc99a66fb05b3b0eb6d0445fef259d936199d849e1fa2b87ec64311cf
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00008
+    baseline lines=1 bytes=640 sha256=3a970a1f25b35879db79d9b1c0c9dfcb72a42057c72f9c429f67cb45e0a15137
+    new      lines=1 bytes=640 sha256=d5edba3070473a3b04beaf9831e747d3f61d1c4fb5ab681103f2241686a93ceb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00009
+    baseline lines=1 bytes=600 sha256=94f889a530ca8e47489253ae4be4e9bb69f00d339dea075955389f08936626e4
+    new      lines=1 bytes=600 sha256=b3359455e6139c9dc6ec6bf67dffea2103d0a35ca509132f287def8e56827c01
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00000
+    baseline lines=1 bytes=684 sha256=a4733fdd1ae13415550c96cfac2c0ba6d6d19568cd05b00021967c377026a75a
+    new      lines=1 bytes=684 sha256=afdf61296136108d5b3bb9d233885ed5b878c68cefa7c74ce25b8fad89a516b1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00001
+    baseline lines=3 bytes=1801 sha256=b5bde594525c4e306e4faa3469a734a38be0f37f044be9eacf7700b6991fac08
+    new      lines=3 bytes=1801 sha256=14505b2bb2b9cf74c54af765089325848bafb0ea7c964854bf5088670681ee9b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00002
+    baseline lines=2 bytes=1228 sha256=9bb92a5f54e3776c43d48b718c902362f49c6d7e410869f1dd5075c626a80807
+    new      lines=2 bytes=1228 sha256=c7bbaa119ed8fe239556c4e7a86831853cdf3f63ad773784a9821102c412aa83
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00004
+    baseline lines=1 bytes=589 sha256=44003f7b507da84c779a2769fecd967f3d2ae91ffde9ec36ac235e33cd8aa6e2
+    new      lines=1 bytes=589 sha256=35290bc6b33d930c2600650f9e2cd398626e1f352114ff08a0cd2cdaa207b4a2
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00005
+    baseline lines=1 bytes=737 sha256=a68860cc5ed88773481d0f310b9b7f65c3870a1fd2960fb100571b82da6a2c88
+    new      lines=1 bytes=737 sha256=df30e562d6fbcf7133f77174750c09f581a2727bb81c2849675c9967936f6f67
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00000
+    baseline lines=5 bytes=3434 sha256=426bb94906f3d960ab5d63a305649eb25347cbfda4461fe1fc46f9c89701d686
+    new      lines=5 bytes=3434 sha256=09c17c2c113cd5cfa4fc29acdfc02bcc1c501685d71aaf3b55195ed4321b2994
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00001
+    baseline lines=4 bytes=2814 sha256=93cb4eeec6a8e8f086dd8b3ef565655716a15b41673249e35dee36a89a695e95
+    new      lines=4 bytes=2814 sha256=d7a1f1076ef8474f3f541447f0a1fbb477b78be47898e5682328c0b5899165b6
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00002
+    baseline lines=4 bytes=2706 sha256=a43411e00ac84db9568f681f2880282032a77aec9332729b2976133bd177f75e
+    new      lines=4 bytes=2706 sha256=14b6bb4a90f4cbfcb9d9fceffdfde8882eebf4d1ae7aa71fd6b2b1a999acf98f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00003
+    baseline lines=6 bytes=3785 sha256=15058e58ad861ef6db81a75e55bc63e8126b4e4bc6a110010e83968fe281fbb2
+    new      lines=6 bytes=3785 sha256=2cd14a0c337af12f1f457b797f8d410568383b24c4de780179d0ea52e1294805
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00004
+    baseline lines=3 bytes=2098 sha256=9ea1812b138a20487a68f7b9c181f06618b033055ec13b039c02f9c6c963a4ed
+    new      lines=3 bytes=2098 sha256=5fccb5b20f8c6f7b671a6545fd44b61ae5ce6eff93123845c201bc0c1dfec124
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00005
+    baseline lines=2 bytes=1432 sha256=c9c61cdfaa7e8505650cf9c0e4188cdf198562b10bf4ec81233fd2dc5fac293a
+    new      lines=2 bytes=1432 sha256=94fb1647d8bfc099c3768991fe6addcd64775db72af4241529df461fe2efd9bd
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00006
+    baseline lines=4 bytes=2471 sha256=33f46c4e9327d4808c07454d544849ad62d7067cde660d0fbee3c5ed712b327f
+    new      lines=4 bytes=2471 sha256=7fee190d564b6116cdc3a844fb17e1e0e31fdda3d3477156af17eb0bffa43ebd
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00007
+    baseline lines=3 bytes=1863 sha256=8d07bb3f90d8059b6f45f25b1b477ec54c1b96806758d3a2b4286cddf895117d
+    new      lines=3 bytes=1863 sha256=f98fc44d3b836ddd783162bbeb1b5c3e66b86b4d85d391edb0baa958b03fb8b1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00008
+    baseline lines=3 bytes=1845 sha256=249631b79c64241d211d1a66898a10a955a4a8f5e0a486f75af3f9abe5425575
+    new      lines=3 bytes=1845 sha256=bdd0cdc3db268c947293ef5e27761b342f969d9185952080a5ec2a6b1d20b391
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00009
+    baseline lines=2 bytes=1188 sha256=c238098b897cd8be3a34a6d8c5430349acbea5dec092aedc9e100039bab6605f
+    new      lines=2 bytes=1188 sha256=6a73be17a902f58612aefb5dd65b62ce7d496fe1b09424d20e01e165ccfffc29
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00000
+    baseline lines=1 bytes=4389 sha256=435901b4d7cd0438901a4cac27acbf5b68d7a3cbb462deb72b87c157cc692dd7
+    new      lines=1 bytes=4389 sha256=63846dc3a1be666f895a536a0d2a0337823af839b7f800f9e72afe4c8512464c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00001
+    baseline lines=1 bytes=3710 sha256=68cfab0ef097e3ab14b9473e1eef88f5bd11b0febb5426324bba0f49cb141995
+    new      lines=1 bytes=3710 sha256=13fe8da29a6b076dfea0ec95e58050017fc9fb2361173d0453c7c4e22456fd58
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00002
+    baseline lines=1 bytes=3660 sha256=41c550e8b5790f4eb23588272de615c54ef568411d26cf9480fb9fef93b8a22d
+    new      lines=1 bytes=3660 sha256=a20e5834c406d0f871569f0671f1abbb113b1c9af300375942265b0748507ef3
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00003
+    baseline lines=1 bytes=4776 sha256=cd1fe0b43968ae407f9fd3526f43efdd4bfcff71fa3d6744ff41deec160a5531
+    new      lines=1 bytes=4776 sha256=4f47fc4305c346c4f152ffea3d1f31d3c71ae79ca26f96178e95eff2c7604905
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00004
+    baseline lines=1 bytes=2963 sha256=7446166dd2e2ea4c12caa510fc8d4b8025537535be0a898d95b61694ecb39281
+    new      lines=1 bytes=2963 sha256=7c534f81469b6cd073dbffbb38eefdbbd56b739d6552daa294e4ffea02bfc553
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00005
+    baseline lines=1 bytes=2370 sha256=1a222c206113baaf5b6b94e9158a82d01f19812c735fb7ca1d6733ea9939ac01
+    new      lines=1 bytes=2370 sha256=c115add946a0e4ff9f19f8487a3bc1161a096b63538b962b65c3156a55d12610
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00006
+    baseline lines=1 bytes=3297 sha256=0be75599418fa32068d130f88a8b1c54fec25346fe05a505cf89d118d406ef72
+    new      lines=1 bytes=3297 sha256=1980e695bf2e9f3d8c253f6c0d17df8b736288ca4836ee56e32078c1d9b06fa1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00007
+    baseline lines=1 bytes=2808 sha256=88d4562c39864d2caeec9b4b45fc3443a5d28c5c45d491be66a4eb0f3fdafec0
+    new      lines=1 bytes=2808 sha256=717657cae923ef6d8e2e2a8e0df5ad25a034d0f5348e44547d092017bff069d9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00008
+    baseline lines=1 bytes=2612 sha256=040ad4a8fc69db3eca331dcf40e922a2d9d12e2fd284403733af98f719091c44
+    new      lines=1 bytes=2612 sha256=4a188db8b544d09d246897eb99f0061477695e0f2ac11ac0985887717648ebe7
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/CROSSREF/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00009
+    baseline lines=1 bytes=1966 sha256=c07d2923aa39ad57dfa1a27da02dc307c07b67257507fc29bd244288d318f74c
+    new      lines=1 bytes=1966 sha256=adba2bb5153afde9519dc7ac239707bef7d8895c3f9cf42ee020230d17eac915
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00000
+    baseline lines=19 bytes=12710 sha256=68de17a84b68f56b58df8a296dc37c965dad81eccb6452014507178bf5f9c280
+    new      lines=19 bytes=12710 sha256=48b16ab0fe7178f5111f600a0ea94276e1d931295b188f49a2b6b7789e4a8bb8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00001
+    baseline lines=6 bytes=4095 sha256=f341336abb57048695d76f7f7d49f67df7e5edc172b0f763f6e8089098bdeec9
+    new      lines=6 bytes=4095 sha256=77a5d41e89a297bd08cab6d2591c9d35d7bc050b68bc8444be76ded1e869192c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00002
+    baseline lines=9 bytes=5949 sha256=c468e9f4d1d3d1c29a7e5b8b6715b3884c8f5ad432236a28f34cb6df1b46b94a
+    new      lines=9 bytes=5949 sha256=61521846562c5c42ff58040d59147d4015fb529771f4d9038dd3e0dca9ebae9e
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00003
+    baseline lines=6 bytes=4002 sha256=c7e22fb0edf35ce34e05dba8f36f9ba31ec78cf179d16c94ec315fc6c1350b80
+    new      lines=6 bytes=4002 sha256=a8a85263826c9ba2c989cf7381718fad77f5e53a67fe32f6bc342ed605543218
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00004
+    baseline lines=5 bytes=3343 sha256=32d2ca43fc36f0f5e3a141e0a86a1c0a46b4ea54847b012700c860cfaad269df
+    new      lines=5 bytes=3343 sha256=d6599ed610f683d1325cb5647755532a4a081b57d070859d43119a161e2d91c1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00005
+    baseline lines=4 bytes=2680 sha256=da0f328eb82153d3374e1787529ed1edddb3107dc8812312f8659ce77e79ed4b
+    new      lines=4 bytes=2680 sha256=0e4bca15773829f46a247707427854b97975da1de276913f1eb9d90e8dd3c418
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00006
+    baseline lines=5 bytes=3321 sha256=c117c8aa5df8d30eaec48b3ed03203e0d50c2b2b684e322859477afe8e5f5709
+    new      lines=5 bytes=3321 sha256=a604d466234455171f56560795f9b5b04194db1867647e074b4ca4ebbb9f6373
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00007
+    baseline lines=6 bytes=3956 sha256=5a53ef6a802d0bb5d960daa866e8a56b5bf8ae6f4104fae5c8cfecd770a64166
+    new      lines=6 bytes=3956 sha256=6769efc9999efb1b99b5229be432c13d9745514c2af1c43d6d16cb5013aab135
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00008
+    baseline lines=4 bytes=2646 sha256=03e89e7f5e12602e2b3f177111964d45799708be918e7dab416df2e2784e9d7c
+    new      lines=4 bytes=2646 sha256=5dcb3aa1d8dbbea797415f9c4488119ee79929fce2cc1830b09d722b20d6ef31
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00009
+    baseline lines=4 bytes=2660 sha256=6eb351004fd4c0635cd9c68c12ee9fef4a8c79de2b460ec626c9cd1985083bd6
+    new      lines=4 bytes=2660 sha256=8d5e1e774be8d4e4d3df4029630003aa1ee1e7756d1e04f2fb53826396bc8891
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00010
+    baseline lines=4 bytes=2698 sha256=8d0e83e2715aab616af0d54ec544e419a915e6841d00da7cc14646b69975dd37
+    new      lines=4 bytes=2698 sha256=c9d37e4ab49f08e481825f4b8dd2bec760dcd7f2237779a847fb9a980f0013c9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00011
+    baseline lines=4 bytes=2655 sha256=318af0649d334acc46278fb7288a3d3806f3959de8a816c122f003c15e77bc82
+    new      lines=4 bytes=2655 sha256=ec39d25f635f2f01031a582025cf391f40127cbda9a6de30dbfe38d47f7b8c6c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00012
+    baseline lines=4 bytes=2644 sha256=d1080299ae9d1b8947b24a412f07cb99a51ef8956d35069faa0296c05024ec53
+    new      lines=4 bytes=2644 sha256=4ef73ed0c071f15881e848e5169f5741257cc0cd2598ad514e558fa8891d3f5d
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00013
+    baseline lines=4 bytes=2609 sha256=3c1381bd06ebe4e22eea996ee428b72464722b4fa0c7f5c1064889b863bf8b54
+    new      lines=4 bytes=2609 sha256=98097603ba9a4c479d37f31df12d7a3a66cc8f65fef99aa691564d7910e39425
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00014
+    baseline lines=3 bytes=1977 sha256=31e8bd3b45bbead2c3a7f3d8b977ccf32311a6a946d20e63ebe3dfdefbf3b159
+    new      lines=3 bytes=1977 sha256=cd31f8542fb7d492a731b6dd711d5716d08fef6ee49121a80702807ae26e57ca
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00015
+    baseline lines=3 bytes=2001 sha256=504d3f1b440b177032f624e838a01b032e967c791194c1ecc5c00e05bc8d5732
+    new      lines=3 bytes=2001 sha256=11be7f60a54c4fac84ad831bc6974f020cdd631ad403eda6d66d3f6c78645de0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00016
+    baseline lines=3 bytes=1987 sha256=67232669dc0d7ba3084e99268db677caf8d219b642bbf911b87d36abd154f23e
+    new      lines=3 bytes=1987 sha256=4ce92f88093ec515a5eb6c221d327112c13a4d126085b0b6e9d1f2d35a341dea
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00017
+    baseline lines=3 bytes=1978 sha256=01f78e84503be2ea241ed80b852eee10ae4c00d40da96e41f3e06589b85dd306
+    new      lines=3 bytes=1978 sha256=7f3a38bf50bfcf9c74acc9c95d4d983e3427747493fffd5f6a0732b0f2fe9460
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00018
+    baseline lines=3 bytes=2030 sha256=89d150cfe353fec21d576a0149b5cfa7a00cb16313e806ac613f0cf8605be3a7
+    new      lines=3 bytes=2030 sha256=1809e484b1154a23831c4faccf6160064bf4ba3cf18c1018964e3d540de6c964
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00019
+    baseline lines=3 bytes=1943 sha256=50713fa5b6ac65051737b8427604a88459397b15eb1f45328cd1932058afebaa
+    new      lines=3 bytes=1943 sha256=da810720bf71949c1ed70c3ec7353250e8fe506e0b4463f788fed55feca7c8eb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00020
+    baseline lines=2 bytes=1362 sha256=2779d1c916e7df5e9a33e389be28a56a0534851fe6e5ea2fde0fdf7d28495b57
+    new      lines=2 bytes=1362 sha256=41891beb2ed1a0d2e6b09effb573ebde986bab8c89293483d4c2c296d105826b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00021
+    baseline lines=2 bytes=1323 sha256=82796c01b48a533d18969dcb2888337ee7563a5106983606ddd424b24315cb0e
+    new      lines=2 bytes=1323 sha256=130d344a67b053d6a153c31805f606c7c4693418c7320f0648aa6247b07ea056
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00022
+    baseline lines=2 bytes=1305 sha256=75ab38d4eb2d94cb5b0ee2e1c5b0edc08505c46dac59835ab513a3c1df0bfb6f
+    new      lines=2 bytes=1305 sha256=529eb9356392524a04b1346901d46cf7dccff968ee22dd716deefdc9984c07ed
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00023
+    baseline lines=2 bytes=1312 sha256=8ed60a34ccf7cdb87aea4d7020bc4a68c9196f74b2f86609cb197fd62eaafa4e
+    new      lines=2 bytes=1312 sha256=e0a4d44e3330d7a64d91c45cc4e280ba659d36eecdd0aa75333b293d1cac4f4b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00024
+    baseline lines=1 bytes=653 sha256=2067174d5357590b74b285d5da6577edf711261305b8ad14172a1ef3580d667d
+    new      lines=1 bytes=653 sha256=6745defdf5de2a1935956cfd4be6ef864db280f76f343a3e94e7405507305af9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00000
+    baseline lines=36 bytes=21219 sha256=9952c91f45cce368452b552f6e390e52a19ba75a0a9168e00751d2d498cfd1f1
+    new      lines=36 bytes=21219 sha256=221907e61e19b51f1104e68f877330a01c3a02d1f531e1c7f8359d2badeea7f8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00001
+    baseline lines=13 bytes=7669 sha256=f81353d196083ba6404632add53900a600425fa687e097066cf1690e663a7b41
+    new      lines=13 bytes=7669 sha256=7c12c37f304157493a9008a52b82e3be91ded3d04562eda3664e4aea7fe97b6e
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00002
+    baseline lines=17 bytes=10014 sha256=ae6a04206394f2c301374d7a7cc12fa87eb612757e845de8fa01e7f3cd696ea0
+    new      lines=17 bytes=10014 sha256=1f86a446a7358b6d21ee9e2ea99844941c15f89f101748cc1872987e9921b88f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00003
+    baseline lines=13 bytes=7665 sha256=28ce4daa9e927ce1834a5f0d4840d264677d8e81b2812f10caa4eb45ee7827c3
+    new      lines=13 bytes=7665 sha256=ffb76c9176f99396b16bcdb7556a08ea6a95c8c805bb1d2f7e13b56e45d7d98a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00004
+    baseline lines=11 bytes=6485 sha256=945dde3e2ceed8c263e0130bf56f77e713f33ce0f07b459ec14aa3ab52e10176
+    new      lines=11 bytes=6485 sha256=cefabfad65d0848af1cc6c72d7986045a34e24fedbd3a3d9e1f00572c21c8c39
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00005
+    baseline lines=7 bytes=4123 sha256=d7210507550b90bf44de1254ebd9f866577116ded461c775624fc962204ad3ec
+    new      lines=7 bytes=4123 sha256=cf501cad8da2f9fa25214dc04ad0342c52f8cb43481ae868e3df0458a21c13bb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00006
+    baseline lines=11 bytes=6473 sha256=620528dd08035606e7952736aa6b4c45a8505735615ad2643e4d1252fd92da5c
+    new      lines=11 bytes=6473 sha256=92192882aada06d7735f4a28b9eee7f4bf4898e8f0af418dfae2ee7784f63bc5
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00007
+    baseline lines=13 bytes=7663 sha256=5c939723ed268e2519684b3bf8de208ac711f1b5c3f8c72aad159d540853fffb
+    new      lines=13 bytes=7663 sha256=fb9f36d78645fc0a2f34bda79f3228f6943ed81bdbc96a93c5c9b956cb630e6c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00008
+    baseline lines=7 bytes=4111 sha256=294e9a596c03842276e36e08ee3b2c9d688bc6f44ecac1a9b7631fde1b0cb3ac
+    new      lines=7 bytes=4111 sha256=43a52a4dcaca1726cd50eacbc59fef2f0fdcf42cb0d2d688e2a935bcf6304454
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00009
+    baseline lines=9 bytes=5294 sha256=6b94f28273ebc80d2cb054e34693a7e2a47bce76ed9a1e38fdc66e2a6bfd6888
+    new      lines=9 bytes=5294 sha256=534aee55c81e464c02115ff8ef4f4a3c63301a937a38ac84f71565ec1b2a11a5
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00010
+    baseline lines=8 bytes=4709 sha256=f221eb1d05a0d4172d124304f9e93fdb9f642e23b21ca95ae5b537407652e12b
+    new      lines=8 bytes=4709 sha256=8be88c42f738d8fea22fc02458ac6f7c57140e9c9f731f136553541aca1944f0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00011
+    baseline lines=9 bytes=5293 sha256=fdf49b68075d42bea1cf68f40ac7fbe67c7c2e23cc01917761e923fb366b43ee
+    new      lines=9 bytes=5293 sha256=20437a2b768c37c6329652c0111246806ca2c98c7b50c6078a37d490056d048a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00012
+    baseline lines=9 bytes=5294 sha256=e15c49da0cafa33faf94d1f26997113409cf8755012bdb11442557bf1d5dc88e
+    new      lines=9 bytes=5294 sha256=d69334ad9502172b9dbe396034a8c6860e73a4e420cf06633b01c319f3b8f5da
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00013
+    baseline lines=7 bytes=4121 sha256=cb5e1daf0c6d3b5d939d296395c51f5be367310952e005db11815b6157aa39d6
+    new      lines=7 bytes=4121 sha256=370b2b2af2d16d42e8e84bf822b47f6824db27066ed7df8271135b555b2bf1ca
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00014
+    baseline lines=7 bytes=4124 sha256=c14a10e6f040ff01f81d328a65949922f1cba210bfa934756fdc68af180ba336
+    new      lines=7 bytes=4124 sha256=309a015aa05b941a4ca813f7c0cabf14f09b2f80819aa5929ee6c711ce7c45c3
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00015
+    baseline lines=7 bytes=4125 sha256=638e4f45f9489699ea1e33f059ce9b6f71d466256436ba88342192fc5f43b178
+    new      lines=7 bytes=4125 sha256=d520a2e7b8a47d4294b65a8c605e8e944ec74a2dacbc34857bcc2a283d06270d
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00016
+    baseline lines=7 bytes=4123 sha256=dc053dba2c9e49cf8aaf232f58c090b93f92d24c2b7f679b8a6bade4b2b9f34b
+    new      lines=7 bytes=4123 sha256=304bc2fe2260f64685c1b505292a24a3a10f46bb6261532e24f10aaee05c8792
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00017
+    baseline lines=7 bytes=4123 sha256=b4b86a8b7d0cc71ecf8eb41ae658e5ca0b52b3899b98111d0b2accb6575210d5
+    new      lines=7 bytes=4123 sha256=372bd0294d26f4ab3a09eee65a598e8de9413aaa9d8c69bd59927c1b81fe98cf
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00018
+    baseline lines=6 bytes=3527 sha256=73601269abd33fed39315d8bc7724091190c6ecb94e5d3d1fee85615729f07d8
+    new      lines=6 bytes=3527 sha256=92bb905b327d8087a2fbc7826ddcbe0fe4bc532c6a0af423500a8ffaa87e4997
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00019
+    baseline lines=5 bytes=2947 sha256=2488b79e8892d77872a6579f1bf4ac0f1aa864427162c2b7ef2fd4264bed05ea
+    new      lines=5 bytes=2947 sha256=98d8b9247de295f710bfbbfa33e616b55705a5b0c67c3533218ffdf75d80ea15
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00020
+    baseline lines=5 bytes=2942 sha256=859b4787f16cc92b9dcb5716e1a829d2b5712541f8539feea2e306d1b1d93c5d
+    new      lines=5 bytes=2942 sha256=fa0181e0c84938ec98b207e21427f17aaf8e6efb2e57ab8ff9ea3dcb5ac0f3e8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00021
+    baseline lines=5 bytes=2939 sha256=56d5b9ed764da40a28aad27259143acbd95293bb5aac2bab4df6076cba27584c
+    new      lines=5 bytes=2939 sha256=b874be8d63e516acb762df4ed9a71499296507e96153a43b8eedcf4bdf35d12c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00022
+    baseline lines=5 bytes=2937 sha256=75d1a30904cde67570afc5470b6ba3899a4980f598e03fcf6cd4334a7c8f7327
+    new      lines=5 bytes=2937 sha256=3df7de86e1d8345cb34db9d5b986785815422bdac8d637b61211b861b9e05446
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00023
+    baseline lines=5 bytes=2942 sha256=cc56319bb191bd91bebb97deeb3ce378865cca084841b11b73c08db9cfe984e9
+    new      lines=5 bytes=2942 sha256=98944019103a3b8e4fc5ba65e61f02cdfd7946fbdd693d9fe69aa1092825e6e9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00024
+    baseline lines=3 bytes=1759 sha256=9eab65aa16010db6f87f611499284852c45b6076fc7b6a054433755ad6d31fa7
+    new      lines=3 bytes=1759 sha256=82afd22eb6656007f582932bf2aa6c8b18584388a09b321cd3b4be6b47d92488
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00000
+    baseline lines=10 bytes=5200 sha256=e7a64283a6d4b593b44265fb3ac803930c55d2bb0a425c663218b99ee0fbad59
+    new      lines=10 bytes=5200 sha256=d58de72046245b2c7d784f75de6f3bd1dbfcfadbfa204bbc7376dd00db1a4454
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00001
+    baseline lines=2 bytes=964 sha256=343782f698db760cd3d0ae590958c6350a8df72df7ab78a0c94c9d238efa2f7c
+    new      lines=2 bytes=964 sha256=0e876d0a1e4ce86675b2c332e88247f3976331d9076256b7bac592a3df9bfabd
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00002
+    baseline lines=1 bytes=492 sha256=7509c531f84f0d8c2a2df818c8fa9cd739a7e224630c4bc709d1e310563b929a
+    new      lines=1 bytes=492 sha256=40faa0503f6ce0e5b3bb556b1ca24ea4df552c01fe8c28882326c8564fc64ca1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00003
+    baseline lines=3 bytes=1506 sha256=25820f44b16ed161429d75f52dda2a2239b8ecfc44f068bbeab3873bc211f0dd
+    new      lines=3 bytes=1506 sha256=c43341ea4117d933a1c0af1b81ec39dbc7ba4fa298b42f04df19bf932020c2fa
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00004
+    baseline lines=2 bytes=1012 sha256=eb0f8faf8289274b6a883a6e54b7cf65f83c51998deddaec9e78e30a5c7f847e
+    new      lines=2 bytes=1012 sha256=502e29dad7712e058711124e104c573be9a620b5ae4ff0f8c5c003c5b79871a6
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00005
+    baseline lines=7 bytes=3452 sha256=62644b54c971ce398ac52f77ec29943cffba1ac97a124c9431eaedf22142ea7f
+    new      lines=7 bytes=3452 sha256=bc78631cdc0690913676bfc7d376dcdad8e37bc6e078beeaa8d9a3b94970aca4
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00006
+    baseline lines=1 bytes=492 sha256=8a7899ad172bf3082db70599ebabf1f68a36ff1bf4e6699ad3956ae54dd54e6d
+    new      lines=1 bytes=492 sha256=336721c0ec54b75f8cf01190dfbb21b687d2bb4a7b6251054c6475514613d80c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00007
+    baseline lines=3 bytes=1514 sha256=1cfd412fb735d2884345905c256f60eab6c82185af5b0bff1f9553966aff76cb
+    new      lines=3 bytes=1514 sha256=65e41baebeac1575007482702d91e917d216854ac0303fd6a7e8efd53f463fb1
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00008
+    baseline lines=4 bytes=1989 sha256=5c5cd7656415a695e30d77641cbe4c03642d9b3900cd2399feb6680442edfe56
+    new      lines=4 bytes=1989 sha256=05b43a6002a0d6784c77b57089a3b5d6f0ab11f4b8eea5d1dce63026a5a8443c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00009
+    baseline lines=2 bytes=1038 sha256=356cd088e85527978936975dbed8a441bc5815a566130291655fc5a0198d8a9d
+    new      lines=2 bytes=1038 sha256=6b74e1a03b249fe938bdab2eddbbc7e72102a0eaa92a81d6cb11a5e6063dcf81
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00010
+    baseline lines=1 bytes=502 sha256=c5c08d27b807ff0eaff3c5681f6601e9f2cc2e3ea50672c7d93bb2df8040faa9
+    new      lines=1 bytes=502 sha256=b1568e7454c18dafb6e7ee17786838b3677392a9067cfb8f0c24d067a69e6aee
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00011
+    baseline lines=2 bytes=1016 sha256=248f55a0e866081268e12de44b02a68b1fbec60d393e25e28e8741d7d7283a10
+    new      lines=2 bytes=1016 sha256=88b9ba2840aa350150332049115a897f7b6690b0c7c293c9edeabe75813f91e0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00012
+    baseline lines=1 bytes=492 sha256=d4702dfdaa8b3b51ba9a9a78abfaae5f660cd8509851dce232c151f898f81a2c
+    new      lines=1 bytes=492 sha256=284e5acc81ad50c8c6049f4528559e06af5934cd6f5e2430869742d2e675f3d9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00013
+    baseline lines=1 bytes=506 sha256=8c38842181b07aaa5a2d56b461a26872ad7f851d5fe0dc038392b16e8c6c7b28
+    new      lines=1 bytes=506 sha256=74bbe77b3fbc499cfc6818cebb1fe395c58f8a82453dc75ef6f367700fb09692
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00014
+    baseline lines=1 bytes=492 sha256=ee8aaf30117802aa066ca5de3183417dc25d8470478eff5878e6b69ee910d72a
+    new      lines=1 bytes=492 sha256=37d91310753f06e8ed8b26b660b75ebd7ee9339123f8a11aef268480ea3343c6
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00015
+    baseline lines=1 bytes=508 sha256=32efc12a4688841303c54f36a379a89f15913fa5774fc47deaa7f33e09181530
+    new      lines=1 bytes=508 sha256=7e3b706fee8bc9a0ad7a10d1b0ecb753c64532783dc6df5012bae7075d5cba77
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00016
+    baseline lines=1 bytes=492 sha256=b0fccc4d3314f2b9826a91a69f4749d40d7283f88c6404912adfffa9bd235153
+    new      lines=1 bytes=492 sha256=b16f6c9ce65a0893eb1d7f482551feef50c335905826ea53b6c8bba9491e9e6c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00017
+    baseline lines=1 bytes=488 sha256=16b64c7deefe26ae00e7e72b866e36e2f34fd0eb125e5d3846f8239cd38b1488
+    new      lines=1 bytes=488 sha256=d428814a85f0e3affec6830cf47a5dc274c11efeb8f70dd556111a8f96e5d4db
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00018
+    baseline lines=3 bytes=1496 sha256=6305f5120a761f8a1d3f4bcb3ac1dbe23a222fa30e4d0eb10ab1595dbf49e1e3
+    new      lines=3 bytes=1496 sha256=c4901b3833201101d75bc9de45232332c6518fdc151198b56e5bd955d95c5d93
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00019
+    baseline lines=2 bytes=980 sha256=79e4963b5c30f7a92bebb06d0cc66cf51c56e3e8e8a98706909daab3286ad125
+    new      lines=2 bytes=980 sha256=2b7101dcd775b22b38e1fcf298328a4c9cedf40c0181a0f84d408fa4e811d5bb
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00020
+    baseline lines=1 bytes=502 sha256=88094b65d55a6857061b9a1256cbf9e9e8621326c6c22773fd23c70ce6b4206d
+    new      lines=1 bytes=502 sha256=a6834f8b8abc95840e3770641199f3e15da0c26876d3ee7fef03035c5c293571
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00021
+    baseline lines=1 bytes=506 sha256=52b8434a1ffc4946f105e5a6409e7852691cc66aacd19c7e7aa004018238276f
+    new      lines=1 bytes=506 sha256=318fa3e383b33ac837d49a5a0ebf9a95e4f7a155d6d8c017afbb02ba13ad3587
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00022
+    baseline lines=1 bytes=482 sha256=d7d6660ba0ecda468522cff238af8e229523cc02ad05520d153d3d54c2b990de
+    new      lines=1 bytes=482 sha256=0541515d3624188c08f36cc4479501dae40934d6469de46d393a839c4ca53027
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00023
+    baseline lines=1 bytes=490 sha256=2cc7f61b29d88799b7b9d681f0293a5be336e7457239774f36bcfbc66a49ea1c
+    new      lines=1 bytes=490 sha256=dcfcd9160c4a79fa1b8c89ceaf23930464ca98ed423772f14fb8e9b73a3229ce
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/institution/part-m-00024
+    baseline lines=1 bytes=530 sha256=078dc7002100f1220b0417c92f51af6083dd14daf46bd7e8ab13295703de1f58
+    new      lines=1 bytes=530 sha256=2a0e9f0cb73e6bb72a02163ea9ff9d6b8fc256624e87d71647b5408372958ca6
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00000
+    baseline lines=19 bytes=11969 sha256=e430ef95549c5b9c01108197290c3a963a176deb4e2293d15693a7b1ca2736cb
+    new      lines=19 bytes=11969 sha256=cce233e183c9ca19547c6867fc473c92d7b1aeb30f3b8fa72554639cd425196c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00001
+    baseline lines=6 bytes=3861 sha256=f1dc26ae314815e56d72262cc22d963387a9d0325d6e0f8d64ec564611e4613b
+    new      lines=6 bytes=3861 sha256=45ade4cd6e4d9a20e86ca2010f420dcd86e270e7d77780d80a1eca8f66399b7c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00002
+    baseline lines=9 bytes=5598 sha256=1f3c4b75218fd8adb355c8d92fb58c13be3643441b12e68c326829a8c14f503d
+    new      lines=9 bytes=5598 sha256=edd39edc86dad55d13dc7763bfc3e36590ea3ec6fda9a0f419717cd6a39918b8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00003
+    baseline lines=6 bytes=3768 sha256=555fffbcc8915da784e653a357f40332c7c7f6d4c65f1a844c7af88537a4d302
+    new      lines=6 bytes=3768 sha256=944635b7106235c937fe06409476ef7e64169dfdb060755ebfcf61ca0b41b316
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00004
+    baseline lines=5 bytes=3148 sha256=94165def35a99e75e91bd36e4b11cc6d1ce5447513ced53c57400e02b1f24612
+    new      lines=5 bytes=3148 sha256=210a318e636b689e55fc2326493543f67db049513e9135bcc2bb6836952551de
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00005
+    baseline lines=4 bytes=2524 sha256=61b8fd9a4b58d27ff230336a939b28de4d43d36c0ba769cf56dcd86d3b6a4c92
+    new      lines=4 bytes=2524 sha256=236935391614992eac9b7d2562a78dfe8441ed34aef92c7199ac3b2ee4d00386
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00006
+    baseline lines=5 bytes=3126 sha256=ec6a9f0ddb56e9149500e343a774fa7854a733a1fad4964133281969449a304b
+    new      lines=5 bytes=3126 sha256=d7434a505e0d31335249f4f156f215f97a14f2a8f9cd29c87c8b4410aee12831
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00007
+    baseline lines=6 bytes=3722 sha256=b142dd9d2c5547e6c970dd25490081812977e82d3622460878929a52881eea9a
+    new      lines=6 bytes=3722 sha256=2209fdfa91486db82174292a92936732115ce1bcc44a7f26fd483b2ee4e114b8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00008
+    baseline lines=4 bytes=2490 sha256=f128f47b7e83e1422499bc6333108dc1bd463b3071ebdd26a86c28900a877f3c
+    new      lines=4 bytes=2490 sha256=c5c1cf248385d7110d08f546fa9fe5e8576ea1250f0cdbbcc5a3d982de4e6747
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00009
+    baseline lines=4 bytes=2504 sha256=ada0528a7f55c9b345924ea6d65561c1c98ccc94c9f0ecea42112fa1557bdfaf
+    new      lines=4 bytes=2504 sha256=7dc0fffd42785acebec37696e14ed8e2d07b2360fcc5166ce44ead8d71589ea8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00010
+    baseline lines=4 bytes=2542 sha256=c67eec19204c512e2236a5017562a5f2c1138ecfd6a099870cc3591e239a2193
+    new      lines=4 bytes=2542 sha256=3a51a73fddf7353804458c087facf9d882fdf94ea4906b26410c7b2449c7f46b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00011
+    baseline lines=4 bytes=2499 sha256=d4946563a599b22042f0e9710fadc067e0e5c24f40141f2fcf1163102f72540c
+    new      lines=4 bytes=2499 sha256=e38fbeb7525d89a61975468ec9452af5e092be0dbec589a03b2c66162b6dc1ba
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00012
+    baseline lines=4 bytes=2488 sha256=030b18b4c2a82cfd71793ff93f3b49027f577c9983e99ba6316aac6e42eea035
+    new      lines=4 bytes=2488 sha256=f1084beadc1514234d476cf4045416c3cdecccc52a6287aba93029a036b468c8
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00013
+    baseline lines=4 bytes=2453 sha256=3e96ea09c2b79a8deb67f47ef8506abb56b76d611e90d07a4a716299191f28e1
+    new      lines=4 bytes=2453 sha256=d7da2c357de8c8c28fc3fab39c400e46555f373a3baa50bea3841a2f32f73f2b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00014
+    baseline lines=3 bytes=1860 sha256=051fd012d63a5f7646d0394772afe4a92d6df1ec17bfcc3c37625e417761b2c4
+    new      lines=3 bytes=1860 sha256=2f53c9ac39ccedbcf0d192066c8811bc17110028dbd3fe908b608b3136794bee
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00015
+    baseline lines=3 bytes=1884 sha256=1ed28dde6245001f67835035b8d3c3a5e02e7f3977b5b59a9a1fc9953dbd2455
+    new      lines=3 bytes=1884 sha256=292182600481bfdb53109586a3c84582040c8de333d75de84ac3d045595a5ba0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00016
+    baseline lines=3 bytes=1870 sha256=43496e44e46ed5db57aae4abb62d2f2e3cff06a4ae7e85ae055a2d49fa2b9cff
+    new      lines=3 bytes=1870 sha256=f751f872cff3615258e78f4ac1ac7bd33609a916b381d3735504fd012c814f1c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00017
+    baseline lines=3 bytes=1861 sha256=1bb18c261b7e3bfcb7ff35d96affa3a662562a74ec4c7dc9c3c4f41f54c08fdd
+    new      lines=3 bytes=1861 sha256=79d1036c0d6a5bfbb573b7ac07d37130e63b75eb42ceb46340839bc0b97a8d17
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00018
+    baseline lines=3 bytes=1913 sha256=e07db3130d08e2f42cdfa26108a283cb185ffaa492c4e18cd956d6096c92f5a9
+    new      lines=3 bytes=1913 sha256=ae1c67a31c7bc357d57ce067fdb57696dd5ef2abbf54d82aadfbc94f2314d8b9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00019
+    baseline lines=3 bytes=1826 sha256=9d4e416a67fcd6e863d9eebe9bf938c0aba1a4462da79f3ab080c6e03a7fc9d7
+    new      lines=3 bytes=1826 sha256=d9ed5f5b2f5a6d41d7c327ee3c5125cdb3879020e98202bbd0c66dfa151036c4
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00020
+    baseline lines=2 bytes=1284 sha256=e2f0b541525eb25e3226178fd594482e428325063f0cd8c0a5c4e74645ea9b6b
+    new      lines=2 bytes=1284 sha256=701413c800a4146ce7ca4cd5d8d513de55d994c99942e1b258d0e0b3fa6340ff
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00021
+    baseline lines=2 bytes=1245 sha256=69db0e6bb081f0bd725c688a2fc885b8e62757c5e1a3735d4c7dca136266901b
+    new      lines=2 bytes=1245 sha256=b386552007b372806fa2d3f6d12cf26062171c23961d40b948424189e5010322
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00022
+    baseline lines=2 bytes=1227 sha256=46ce478f9e640ad549f59f33f8c431f5f2458cc6c581228d776f0cf6baaa12c0
+    new      lines=2 bytes=1227 sha256=531fabfe142cdbb352a8ec9ab974aa62f34ed6cbee4747f3f4286423d576c433
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00023
+    baseline lines=2 bytes=1234 sha256=aff65f06468d267f6acb207a0a66ad2ac7a57a6870568f150394bfd1f5a96e2a
+    new      lines=2 bytes=1234 sha256=e4f97ec1a209f348eeec706f688ddfc5031297322f6faebf53dc56e435b2ef24
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00024
+    baseline lines=1 bytes=614 sha256=13444a00f756d3f55869d5bdf9d3b32351e0d8f5058a17326a1b45b4d0276010
+    new      lines=1 bytes=614 sha256=978df457091fcb20f1b47122fcb28cecae6106e2fe22e9ea93662729226b4d9a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00000
+    baseline lines=1 bytes=13523 sha256=d037e65f0862f6040a48f2e3cd9dd00457829c17bdae11de28e4b904b78f8fda
+    new      lines=1 bytes=13523 sha256=5e1e12e1c1fd30029a82ec450e86ed1fcad63cb48f4c2a8ac5cd4dbea6759a9f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00001
+    baseline lines=1 bytes=4865 sha256=75df8e5890873703204f91bb53859fd31623be1ccc13f6b26bd6a1004bf70ff6
+    new      lines=1 bytes=4865 sha256=542c7fbf1f557ac8b2d47176593bdfc0f8142d10186ce3ee42a4eb388adcd19f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00002
+    baseline lines=1 bytes=6677 sha256=a6756ec6fb66efb527aab2d0d9a96d9dd20a2ad26c39d304511ed2275475b2b5
+    new      lines=1 bytes=6677 sha256=0081f29b63f2db7fd3062eccbc2465dedeee62265ededaafc703063ba8292658
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00003
+    baseline lines=1 bytes=4863 sha256=5949963289718f1f4f20531dce3982a7eeded29b1330a6fcb846377335ebf45c
+    new      lines=1 bytes=4863 sha256=ab53e23446f28cb39810c63c6811c1ea32baa28181f87bda0846d81ce43d9d57
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00004
+    baseline lines=1 bytes=4176 sha256=d09814d4d14f28915b7592643c0e4390cf803a17325b4c2dabd66b566c0938da
+    new      lines=1 bytes=4176 sha256=d1c0d7330ffd1a9f5f0e4d75e9cf4f4abb04bec6fe94270f4355e94d7867f332
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00005
+    baseline lines=1 bytes=3370 sha256=3f13a2ca5a543de6b9ca47f18b8a2d3f46080c5e52370915cc0fffa69c631bc1
+    new      lines=1 bytes=3370 sha256=5b4c925aa19c9bfd18f3b87a312f5470f0b7c499c4d033c132b895f665d63099
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00006
+    baseline lines=1 bytes=4032 sha256=9377f0086edc099de826bb4b7fe1cb541378b196f510de0d94f0bca1db267878
+    new      lines=1 bytes=4032 sha256=00bee3ed6d9fcb75fe7e1074a629acd6e3c236494b494fe9efb0ecdda9abcd4c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00007
+    baseline lines=1 bytes=4714 sha256=3c2859828f7c2545015261f96bb10a25dc272ee4d6cf058e2e832e2fc6efe89b
+    new      lines=1 bytes=4714 sha256=8dd0de0e4e31ed5cf9d809f22768a6cabac7621f205425dd7f2920b5269dd64d
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00008
+    baseline lines=1 bytes=3301 sha256=490c734fc12b7382329708dfb31865ab190514a8a09696c1b4e6c7589502b815
+    new      lines=1 bytes=3301 sha256=80ec8830265f7581794d9a584e30e096cf9830cbb983844f5c3f018d423ce775
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00009
+    baseline lines=1 bytes=3345 sha256=91b08ab2123eb3c1f03b9c3347bdb992586598402698741937c17c5eb205cba6
+    new      lines=1 bytes=3345 sha256=2b473d25ef3bbfae516c336073983572ed7ee316ba7c7c35c54a3aa393c25e5e
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00010
+    baseline lines=1 bytes=3396 sha256=35e906d13720ca64cabc768cc134f7f3aae1a8ddeb5d0f38eb5090538428868b
+    new      lines=1 bytes=3396 sha256=c1e4d175125e9f010faa2af268d57221f8e36b950228850262e45ee198c219f6
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00011
+    baseline lines=1 bytes=3286 sha256=1cf73671eb7b613c6322d2df5df128545ccf68fd8ea526dc790e8b2e5f117dab
+    new      lines=1 bytes=3286 sha256=aa44c852e7a0800c0c23289b688e6e157aa3aa745476d486dd9a4d2d8b223624
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00012
+    baseline lines=1 bytes=3387 sha256=81632ec79470047f0d72bda7abb9d3c69c79a404b8e336b23a2b7059b289604b
+    new      lines=1 bytes=3387 sha256=01dc11fd819bab99a1a202c5b623f43d7d70eec89ec0c82ee9b02083db72e47f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00013
+    baseline lines=1 bytes=3246 sha256=609f14032f3aeb8bb0110924dc569fe3423bd8f9c442252d5e9441ff052dd5ab
+    new      lines=1 bytes=3246 sha256=e8343114eb839ac974e9526fb37390a4e126b57f55f24d542ccdda05a662f3e7
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00014
+    baseline lines=1 bytes=2762 sha256=70d1ab0f55304e928300260e150e24010d78ba99f2a89013c70ad126fde48b80
+    new      lines=1 bytes=2762 sha256=df12118e3203f65d008ab3c238ffed73569b14ac50b7eb78a1b080bc9a3a3c66
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00015
+    baseline lines=1 bytes=2778 sha256=1ab5bd971af8acd83ec0d40612891397adce5ec7dcaba8c0aa7e69b51d42aeb0
+    new      lines=1 bytes=2778 sha256=9155b089cb112ea0064aa47fc5179e809f735ee37d181e3415da47c8a7191464
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00016
+    baseline lines=1 bytes=2685 sha256=acd41e9bb4c65ff34838c91a6c51c6da0734c401323af55a75092e6512eb5c59
+    new      lines=1 bytes=2685 sha256=5524e900f8e8e29a162188375fb4bc397f247a27d16f45287294184a16e91ddf
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00017
+    baseline lines=1 bytes=2673 sha256=f9666659adac773afb491d0201718a31e4664e723ee237ad0e481fa80d67c019
+    new      lines=1 bytes=2673 sha256=d65876ac1f565bc49128e37629f3a2b8a9cf717bcc90be8eed0fafeb7aee9dc9
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00018
+    baseline lines=1 bytes=2795 sha256=ce43e461bb97b183deae1730e35e15a18a0f31a97ddda56da2b5ddc9bd0c860e
+    new      lines=1 bytes=2795 sha256=4350cd88a59b3230c9ede32265ce59f43bd5cd2f7895ece7d4e9a71c3ec32b62
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00019
+    baseline lines=1 bytes=2543 sha256=d7fb1a4490f7c31227b96bb299838ffb2d2870b41776a8bdd9498de01dc6578e
+    new      lines=1 bytes=2543 sha256=38dd1255ec056c4e664008f180cf05de337956d510f1c4079849e60bd9727ced
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00020
+    baseline lines=1 bytes=2155 sha256=bb06b314b10e69164b414423ed074a6aaf2476e9b3bc6debd783efc89b4e6733
+    new      lines=1 bytes=2155 sha256=b5a7fa1f1d0f2980da0fe9de673fc7f23897900ec090715e329df773be4aa70a
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00021
+    baseline lines=1 bytes=2074 sha256=491c9beacd4bef073ccad6722b7b1e4323159f5374fcc178109f702c21707374
+    new      lines=1 bytes=2074 sha256=fe14e2dc1e381c381df86604cb7b4a09cae613ed11af1f89ee51b12762ed7820
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00022
+    baseline lines=1 bytes=1938 sha256=f99dfd65710bb615a077d6b26b0e967f59f27fb0261e0d4c76b427865a403609
+    new      lines=1 bytes=1938 sha256=287b1b419c4818195faa5ff055ebe8af02fdf9ec5610b5ab78399c5179dc5005
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00023
+    baseline lines=1 bytes=1950 sha256=0f9ae11004ae3b61918892b49ffa4982cbfddac27af6bf028664d25ed486bf51
+    new      lines=1 bytes=1950 sha256=3b10bc73281545cfbbfa05b704af8956c1a6e38eeb9e7d73bfaa087297201d89
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENALEX/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00024
+    baseline lines=1 bytes=1311 sha256=2e3a091985a0a15df95a7d74b3619790562acd62ae46f213fd2455d4868974e3
+    new      lines=1 bytes=1311 sha256=aadf62760013ddb47ce720945106563932f5a148a73a148e916f05ec63005950
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENCITATIONS/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/author-mention/part-m-00000
+    baseline lines=4 bytes=2544 sha256=0826bdae8ff64aac5471b11cb808c2fa6212569cc1d7bd82d4e7b37e3089c707
+    new      lines=4 bytes=2544 sha256=d85a907b7f641ec90108dcfc09e6945a7cd6e2bb192c2a71e12fc02ab7593f17
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENCITATIONS/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00000
+    baseline lines=1 bytes=623 sha256=791b860c9fa5af7deca0b6b1d887bffc9d39f5098778c252c191e09c998424ca
+    new      lines=1 bytes=623 sha256=7ea731ab395032fbb4b9ff2cce32da77acec356a8996f619cd4150a38fe9f04c
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENCITATIONS/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/source-author/part-m-00000
+    baseline lines=4 bytes=2436 sha256=dd81470f576ad551100877e5440c01726636ff149258da7d5993c732702fe4b9
+    new      lines=4 bytes=2436 sha256=ce77208eab42bc10ce01f3d39a5d1cac159f01828fe4386257855b6d6c49cdd2
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/OPENCITATIONS/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/work/part-m-00000
+    baseline lines=1 bytes=3297 sha256=0ffe436c886cb5e6019dea86915541313e043783663fc94e93936c8cd1a40175
+    new      lines=1 bytes=3297 sha256=ef2df3500303710c53153d2152df20a1a730251ab90802d585026479ef8f7bd0
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00000
+    baseline lines=1 bytes=603 sha256=1d27182804511160ab430620017485141451be1ca0847c4fe5a1f2c923184993
+    new      lines=1 bytes=603 sha256=96f6bad1944dfb3a53d279211b1b2be73cdf059f26f3905f68e8a1a0072db36b
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00001
+    baseline lines=1 bytes=603 sha256=de2ccca131968d373d2f865522b1dd96cbf5ae1a3f430ee286f91648826b5f9e
+    new      lines=1 bytes=603 sha256=e3579745a24cafada373304f81bf4ccf96ca6c7a30303774221e4fcef8e5ab16
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00002
+    baseline lines=1 bytes=603 sha256=60db9c618ae2e41192b591dafae769a3889ddc1b34ebdcbe19de9e87ce977b88
+    new      lines=1 bytes=603 sha256=e555192bf9a6c3419ceeb15b3509c056da4e69a6eae0b5e65f7c715cb99ac136
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00003
+    baseline lines=1 bytes=603 sha256=12b1be3c10fc84b988362e5a9005c6a0ea24d24fec8d04bafb9f64b681f6cfc5
+    new      lines=1 bytes=603 sha256=a41609393f1231b6b561a1734501ac62de7f3028637e75420c78b2102bf7a956
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/identity-link/part-m-00004
+    baseline lines=1 bytes=603 sha256=779b96972149067b960bd0f496e93359464edaa016e8b024e046f43803a8cb77
+    new      lines=1 bytes=603 sha256=707a43136d54f2c60d7839460f6b5c24580a5d6a1b8d7964d2b5eb832f37dcda
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/researcher/part-m-00000
+    baseline lines=1 bytes=793 sha256=2760275f3f1cfd98771d6065c720c14a63e56dcbda8ae6163a968eb5d1eab7d6
+    new      lines=1 bytes=793 sha256=410ac3ab1c3a3a13fcae759226c52fecd78da06acb02e084c7ae69ac3c4f7dab
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/researcher/part-m-00001
+    baseline lines=1 bytes=655 sha256=728a790eb19f3faad400e35b3bb278aaed16b679510eaffc060ce244dcaaaa9e
+    new      lines=1 bytes=655 sha256=a2a38ff366351dcb742bc0f5139a12c65130ddd0fa6ed81148870ea63c58a8ac
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/researcher/part-m-00002
+    baseline lines=1 bytes=643 sha256=45260b1ed448d7ce46a2fe5e04f95966af5b9c2fe5f9850e390ffef7f4e7bb8a
+    new      lines=1 bytes=643 sha256=fbed79d614bc8cc69cbe79d3da8e01aae90e8ea55584d5675780728ba8e61395
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/researcher/part-m-00003
+    baseline lines=1 bytes=667 sha256=ed78176093c151c93d1fc6feb27839d98edfc97b5e16786bd4498387c434c6a3
+    new      lines=1 bytes=667 sha256=f1a97b4c3adf27603cecafb31a9d77f0828d00d0feea912c6180e974e9c33c2f
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/external/ORCID/RUNID/dblp-2026-11-19-slice2000/ExternalNormalizeJob/researcher/part-m-00004
+    baseline lines=1 bytes=659 sha256=09b3c7f6e208483963989d0727a10f4d22243e486587c0bd90998e87ce46b1d1
+    new      lines=1 bytes=659 sha256=a875489b115371db55b1e3e065fa0535ad1b4b83f772334bf88ec16bebedc3a7
+    line counts equal: ordering-only difference possible
+  hadoop/RUNID/dblp-2026-11-19-slice2000/rejects/DblpExtractJob/schema-version=1.0.0/reason=DBLP_NO_AUTHORS/part-m-00000
+    baseline lines=3 bytes=1925 sha256=8e5038df4c7bc92f4a5616816986dd0ab18c21a815b800b332c0851f1b33f0a1
+    new      lines=3 bytes=1925 sha256=f40950e2a118be2a628dfe9eea0fcb3a0b7dd3b3cd17bf679ec7a94552bcb4d5
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00000-UUID-c000.snappy.ndjson
+    baseline lines=1923 bytes=1347751 sha256=a4d0a64093f026d2e986adeee89de6aad257780205a4053def2de0d3db02b29e
+    new      lines=1923 bytes=1347751 sha256=b7194b39b9d17d6407597dcfd83a730280524973962f869f58ed3df2e11e2a36
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00000-UUID-c000.snappy.parquet
+    baseline lines=980 bytes=476773 sha256=b6c0b98cf3240d4a6c804541ba011aa2699c70383017252015c4c6a332bf1a53
+    new      lines=980 bytes=476773 sha256=9476d506658a8cb1cd8f4d207f0c26257849449591f9f39ede06f0d1be50fa00
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00001-UUID-c000.snappy.ndjson
+    baseline lines=1923 bytes=1347507 sha256=3a2affbf985f8990a267a59bda06e605136016fb91bbfd2c7918d6a72c418dc6
+    new      lines=1923 bytes=1347507 sha256=8e72b0eac2b401fb186b39211f0ffc6972f0b7beeec2a68de7f86195df694f2d
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00001-UUID-c000.snappy.parquet
+    baseline lines=995 bytes=476347 sha256=1b0de9f0cdece43d2f925bca0eaa0b62628847012c90d7a16218fe8a396860da
+    new      lines=995 bytes=476347 sha256=f6a2596b0ff6bed03e373d9e061fa07ec242f00361fa1fd8eef0a9f77a795aa3
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00002-UUID-c000.snappy.ndjson
+    baseline lines=1923 bytes=1347825 sha256=5fe9fa4fe718687afe83f179c90cb14293a8f7bf75eade630927639a1585b0ea
+    new      lines=1923 bytes=1347825 sha256=a3274ed7e0021312130a32eeb58fb1e868dd812a93d37f374d66904b3aecc524
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00002-UUID-c000.snappy.parquet
+    baseline lines=1038 bytes=477356 sha256=c1ba50580cd41d522b60376d56eaf29be80fdb580b5923478da733a9433a4dc2
+    new      lines=1038 bytes=477356 sha256=bb297fe19242b77dc6e6f097f59355b0db2f9286c848ee04ca63c76cd4dfba02
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00003-UUID-c000.snappy.ndjson
+    baseline lines=1923 bytes=1347653 sha256=a353a0d168641edd77a9b7cc838a3f32d9f34bf8d6c8c5d93555647365fc5c58
+    new      lines=1923 bytes=1347653 sha256=0246e171fa28d83cacdb90a6f0f73645b64705f183181c10fdb27e5c361e2cb7
+    line counts equal: ordering-only difference possible
+  spark/export/all/authored-edges/part-00003-UUID-c000.snappy.parquet
+    baseline lines=981 bytes=476356 sha256=cebec74a3202f72eddb34a6184819ce11a48bb531dd313f3c78a2c24f3c1edc6
+    new      lines=981 bytes=476356 sha256=16a83b8146d5821459cac790e257fa79710e65a3c1cf42ff44b9c11f9f0b43e6
+    line counts equal: ordering-only difference possible
+  spark/export/all/coauthored-with/part-00000-UUID-c000.snappy.parquet
+    baseline lines=25 bytes=24656 sha256=d22ccb7523f88ee48c5014f955576c8463af356ff5bcc530da5c6897594e04a4
+    new      lines=25 bytes=24656 sha256=d8aa8dd06fe99342fad773fc0fd0c10ba37fb256e567a92c12858b0c62062184
+    line counts equal: ordering-only difference possible
+  spark/export/all/coauthored-with/part-00001-UUID-c000.snappy.parquet
+    baseline lines=26 bytes=24484 sha256=f26469ea74f521da7741375b614b5d48b8c85a135b51a870e601f858de9d6982
+    new      lines=26 bytes=24484 sha256=63de3e264905271047ee3c3d31afcfa6546ba08a1ee618c64d054520b9371e28
+    line counts equal: ordering-only difference possible
+  spark/export/all/coauthored-with/part-00002-UUID-c000.snappy.parquet
+    baseline lines=21 bytes=23881 sha256=b1cb29d7e4dd13caa13ae38ca276a085998da9fec95bd03aef2fd3c8a9995081
+    new      lines=21 bytes=23881 sha256=b30ad997c33b6ae98bdcc879abf055a5183b13e87b2710b1be96b18f411a6bef
+    line counts equal: ordering-only difference possible
+  spark/export/all/coauthored-with/part-00003-UUID-c000.snappy.parquet
+    baseline lines=25 bytes=23338 sha256=542d45ab511a925240a2d50bb32015beab51a99abb71075327dcb17d61d0b743
+    new      lines=25 bytes=23338 sha256=083e751671f9c6dad2fe57dc76b5f3e99898b88791d606d0181cb4e786d6bed5
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-metrics/part-00000-UUID-c000.snappy.parquet
+    baseline lines=32 bytes=24176 sha256=664eafde67c7efe2b7cc25935887ed68b90523f25d78e606f1bc1306cfee256d
+    new      lines=32 bytes=24176 sha256=609debf7ac8a12b316b75d219b74e9b9bbc12177ab8cd80cfab0cd4fecc4260c
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-metrics/part-00001-UUID-c000.snappy.parquet
+    baseline lines=38 bytes=24096 sha256=7cbaa6836df127955300e3a6c3f6080cd1fee94ac124cb3a242bdbf5584437f2
+    new      lines=38 bytes=24096 sha256=e39b7c0b33cf268439ca6297b85eb1f20b9de8e065b9771a0a4f94d71430ff4b
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-metrics/part-00002-UUID-c000.snappy.parquet
+    baseline lines=26 bytes=23039 sha256=7d30b6d02203a664fb01f8319c98963342003be2db69b9d2df829e356c0a5914
+    new      lines=26 bytes=23039 sha256=c10e14a062f733d35f65ea7f7bd4556954a4f1d76eef04e1dcc379ceb1eb122e
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-metrics/part-00003-UUID-c000.snappy.parquet
+    baseline lines=47 bytes=25195 sha256=5c351a2ce21775c5a6dcb9acf785375603023acba03d4af6405c4b814cc7d3fa
+    new      lines=47 bytes=25195 sha256=3053d2fff6c1a929f267d953aa4f2a62e80137cf583952138c5a54b65ded9e0d
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-nodes/part-00000-UUID-c000.snappy.parquet
+    baseline lines=40 bytes=27438 sha256=700008ce50d3081c17afe2938106854c133632991e551c351cd7493589d2ac14
+    new      lines=40 bytes=27438 sha256=8470cc77f29bead232cf3bdc35184b762ec7bf43d14f60122f01a8df287aedfd
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-nodes/part-00001-UUID-c000.snappy.parquet
+    baseline lines=46 bytes=28423 sha256=bfea1e0ca7a84b5a076b79bc2ea5fd70086b45fdb5f01d497255b0755f46eb1f
+    new      lines=46 bytes=28423 sha256=80b41fc60c87af1fe5a58d6f20a5aedac1902027de6b42f776db396106dce332
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-nodes/part-00002-UUID-c000.snappy.parquet
+    baseline lines=39 bytes=26688 sha256=7f88df6f0cfe14d66547a65d9549a6cd994e12d241733755b626203c08fe5239
+    new      lines=39 bytes=26688 sha256=57828fc77a2c50fb1af8882438a3c039cd664749e6979ff7a2d03bf64e1202cf
+    line counts equal: ordering-only difference possible
+  spark/export/all/researcher-nodes/part-00003-UUID-c000.snappy.parquet
+    baseline lines=36 bytes=26484 sha256=ebfb829350da6c19f62ea9af72e9b0f03cb956075d5f922da7b93f3cd107dda4
+    new      lines=36 bytes=26484 sha256=c424a599cd98d92d00bda6f7b413ab6d2dcc762a9b239561616b7ec62098a81e
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-researcher-profile/part-00000-UUID-c000.snappy.parquet
+    baseline lines=33 bytes=16437 sha256=6a0755043ad78f4d90e2af0a68bbb00b679cb6fe8abbde1f6ba0bd91bf65a149
+    new      lines=33 bytes=16437 sha256=0233e48dec05aa72f1fdbf1a228da55e1bccdfd144bf2f6b8898f22472399835
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-researcher-profile/part-00001-UUID-c000.snappy.parquet
+    baseline lines=27 bytes=16488 sha256=9ee6ccc5559f55b2371bae0538d51fd3de7d15b7d6801669d7274c9efc329ff4
+    new      lines=27 bytes=16488 sha256=540e15b6bb4ab1c6122203595f062d87a980f604c220437b3409844c1a5dbbe5
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-researcher-profile/part-00002-UUID-c000.snappy.parquet
+    baseline lines=34 bytes=16715 sha256=8c433fff04ac4032fe412e146b68b55bc38b0d3eb94a604be5299403125076dd
+    new      lines=34 bytes=16715 sha256=6250da3d0ff2aca7fe74cbc89491b3fa540cb5f62f982589f40c9a13a7e4db9c
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-researcher-profile/part-00003-UUID-c000.snappy.parquet
+    baseline lines=41 bytes=16588 sha256=672fca5d0a79e4f544cde79c409f8f91215698a532c050c0c260a0282a44854a
+    new      lines=41 bytes=16588 sha256=e51c88ec08d07dc4bf5189e352b656781950752e9c8fc7a36e75ef684e83ab01
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-work-summary/part-00000-UUID-c000.snappy.parquet
+    baseline lines=412 bytes=89899 sha256=73cc4371d2c5d10af3f9beed0e935561391dd89cdcbe625349833ae33148622d
+    new      lines=412 bytes=89899 sha256=a619abaaccdedcb18094e69ad44254d4dcedc268cdc2254a37e11531facdc5fd
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-work-summary/part-00001-UUID-c000.snappy.parquet
+    baseline lines=410 bytes=90319 sha256=f098e98cf1918d21b097f038a2484d49d567cdcc32d5339884e28833657d2bd4
+    new      lines=410 bytes=90319 sha256=4831dc45ee1790f42fe7e1e157d24121ced662a8c8a7b71b42be9f1b1dca1221
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-work-summary/part-00002-UUID-c000.snappy.parquet
+    baseline lines=411 bytes=89301 sha256=9b2375502e1c2862c14faa9b10f624eb47d1ca483450a68535973e928129081a
+    new      lines=411 bytes=89301 sha256=566e06e4d8f83b7e87a75b3cb59f0eac47c7224a974a278599b0434ee197e19e
+    line counts equal: ordering-only difference possible
+  spark/export/all/semantic-work-summary/part-00003-UUID-c000.snappy.parquet
+    baseline lines=462 bytes=90960 sha256=321a527d843aad6c72b99ce8392b9cb2aee1a50bbca0d50b1ce6579a9e73a8b7
+    new      lines=462 bytes=90960 sha256=e52b00ab694c52c6ec6f5833dc86cd9dfadecb9c2a409c1cbad75964dc14fa13
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00000-UUID-c000.snappy.ndjson
+    baseline lines=2 bytes=983 sha256=8069e6d23d1531afe363da04607ead4d1ce421638dd5ff1737fca35fc5afdc1a
+    new      lines=2 bytes=983 sha256=5fc67f8587212c7b8b4b25516fe1b6d1b61ee38f763344980de600c103a637f9
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00000-UUID-c000.snappy.parquet
+    baseline lines=20 bytes=5442 sha256=138c73754c22fa5780175a87263a5c81d7f8842f2ae084e2843bad51eb02d803
+    new      lines=20 bytes=5442 sha256=b4593250f9c95a49629fea54e1ff75761b26003009cfaceba65fc112b9c9ee94
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00001-UUID-c000.snappy.ndjson
+    baseline lines=1 bytes=579 sha256=7fb8c4b9d297215485868ec66fc1cbaef5c91d4359b9fd6f5cb3e7d45249e797
+    new      lines=1 bytes=579 sha256=b7d62c1854d732cf29b3b749760db8b1720f4b5ba1cac87bc49b1675ef73a99e
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00001-UUID-c000.snappy.parquet
+    baseline lines=22 bytes=5879 sha256=ef4e6a33bcd93f1a2f978b91ee954be10c43c8b1ac6a19f12edc4812d7d73ed1
+    new      lines=22 bytes=5879 sha256=2cdca70d4269be7c5e790bf5aea95c2af446c76aa2500aea6ed09d095db174db
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00002-UUID-c000.snappy.ndjson
+    baseline lines=1 bytes=471 sha256=ba4cf2e203eeee844a8739c2b2af03eb231d3142f276ddeef7f2b4cb7551ee06
+    new      lines=1 bytes=471 sha256=40791dd3983776bc798c87bf3e1614caa2af37bbf9c19f290cd412a9964615fc
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00002-UUID-c000.snappy.parquet
+    baseline lines=21 bytes=5110 sha256=bd34043a818387e302d5f0659e83970b8edbd730ceded7dda0fc6b05f40a239f
+    new      lines=21 bytes=5110 sha256=2fdbaf010db06179e11b8802a11162b0847fa3124d56f1e5ee3b5953cddc5eb4
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00003-UUID-c000.snappy.ndjson
+    baseline lines=1 bytes=480 sha256=87e76caa0d03765a7200efec68eca359cf9336f18cd9e886c6c2c3567fc9b7a2
+    new      lines=1 bytes=480 sha256=c415b20393941474a1fd3be2f0e9b76dde5ae17ba0a8b40cb9c05840d20744c3
+    line counts equal: ordering-only difference possible
+  spark/export/all/venues/part-00003-UUID-c000.snappy.parquet
+    baseline lines=22 bytes=5174 sha256=a1e1d752077a6e86385c675e83466ea3e4654f8fc1155ff5357a973cf73db72c
+    new      lines=22 bytes=5174 sha256=0803d31f4763e465fc8afd82b07713d663f80b9ee402cd5bfba42ed4b3880513
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00000-UUID-c000.snappy.ndjson
+    baseline lines=506 bytes=371696 sha256=d27de1fc8cc2cedc67cbe428821ef686f08a2833efb8e6b8f479cff5b115265c
+    new      lines=506 bytes=371696 sha256=1f4c121b824753b7a1930b38c4b185779db829d3ad2a2d0f92c85a5aad9433d9
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00000-UUID-c000.snappy.parquet
+    baseline lines=448 bytes=96820 sha256=e73be67fbc8a7b160ba49c1005247c8734d6ab47d412d4d6d0e569ae12ee41ca
+    new      lines=448 bytes=96820 sha256=8f3de0babdf3131c92d983bec54fbb9c5e28a6310dfb2728ffbb483e3d82d6ac
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00001-UUID-c000.snappy.ndjson
+    baseline lines=506 bytes=369723 sha256=0b0636552c5135f904aa50ab533faa3d42917006fe04f7ebd986ed6a9b6b21be
+    new      lines=506 bytes=369723 sha256=f5a230cc9d3affe19b4ea77d0d2bb581da1ddb074acfba4110412205c1098667
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00001-UUID-c000.snappy.parquet
+    baseline lines=530 bytes=95708 sha256=5723868a19c7c8d5902b52fa9b9fd998dd461c84d0bb4e1e747d05f3d6b16200
+    new      lines=530 bytes=95708 sha256=0aeb7611451257c5ea8d8bb40c4be9418e48525cdc0b71c6837b48b2394e4308
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00002-UUID-c000.snappy.ndjson
+    baseline lines=506 bytes=371840 sha256=42aa5824c0a50b222d8864ad480cf8202f8f81d171a774aa7111b4cc9ed3f2b7
+    new      lines=506 bytes=371840 sha256=ea9b234ccc72c551507c544967c3f57ded5b70edfbfc0432e429be1047db9946
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00002-UUID-c000.snappy.parquet
+    baseline lines=429 bytes=97535 sha256=798d74901f50ef680b8926e2a4567c1c31bd5d2518e9213eb5d4083e7c6f0e07
+    new      lines=429 bytes=97535 sha256=5cb4aff831a7a5da80152bbe6ea5095fd1e6e7efb561fd529ea2d5b996890ede
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00003-UUID-c000.snappy.ndjson
+    baseline lines=505 bytes=370073 sha256=de15f5d2b5d92c17c86c63cd7e4d4eb2af83c9c7356f40b8664f825abb76283a
+    new      lines=505 bytes=370073 sha256=ac5eeec25015d06bb6ed3778ddfe25cc4f306c9c703a0ea94df06bbf413f9bf8
+    line counts equal: ordering-only difference possible
+  spark/export/all/works/part-00003-UUID-c000.snappy.parquet
+    baseline lines=450 bytes=96790 sha256=2359d134f3ee42c1bd2e9e0d06a2adfc79c14651adf4b5521cad5504e0ce9d8d
+    new      lines=450 bytes=96790 sha256=9157fcb59ff0cd11e34491b849bfdbebce1ba0d2c907a3a303f9307a17744b93
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-participation/part-00000-UUID-c000.snappy.parquet
+    baseline lines=9 bytes=6943 sha256=bccd86466f292029af08dbe9cba535076c8afd1b2300bbc1bcc961cff1cf4afc
+    new      lines=9 bytes=6943 sha256=e103c4e80dea6d6aaf72ac3c9f026e2937ed09879cf15f2e910bbe49f8fea6c3
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-participation/part-00001-UUID-c000.snappy.parquet
+    baseline lines=7 bytes=6792 sha256=b698a62c4c50044e6b11d863bbaab7a981944c0fd5abb46b14ca92eac3de6097
+    new      lines=7 bytes=6792 sha256=e15c6b0c53b4441750d34a1fa624631b5e517199eb855c4d35f160ccfcef5c2e
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-participation/part-00002-UUID-c000.snappy.parquet
+    baseline lines=10 bytes=6730 sha256=9f456e1e609927aca21435936bbc2c54d777952de6d8a829a7ab2b52642ebf6e
+    new      lines=10 bytes=6730 sha256=296d7af7661f2cbc2b5b688b6e04371dfa328d373f491b24ad0d65fc91067ef2
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-participation/part-00003-UUID-c000.snappy.parquet
+    baseline lines=10 bytes=6794 sha256=6df8dfbd5e748924ee301dfa7462fa36b3ac38ba9c59d0280268ee05942d2c3b
+    new      lines=10 bytes=6794 sha256=ca53eb3cf4c5e41189bfd963d7805122e9fd033485805ae9eff83d2139813267
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-scores/part-00000-UUID-c000.snappy.parquet
+    baseline lines=15 bytes=14274 sha256=1ea4166a53ded8959057c4475b78fc90bb18985d44e2b50e7f9d5880824ec868
+    new      lines=15 bytes=14274 sha256=e465268478dbe2873513f199ab2d11dd33f2007e7219dcbd529f20ea3755dd97
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-scores/part-00001-UUID-c000.snappy.parquet
+    baseline lines=22 bytes=14267 sha256=b3eda90e649660c2ebab98aa117c88e72172f5fee86abcd9546a1f748d2d895d
+    new      lines=22 bytes=14267 sha256=1b5aedeafd1d86f41d458fcf5252f028a4d0ee75d222e21aaa6c873b31bb1ca0
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-scores/part-00002-UUID-c000.snappy.parquet
+    baseline lines=21 bytes=14215 sha256=ee52c94871dcf368785437786c1f94dd0bf4b074b6d91292ac78cb0c86ed44a0
+    new      lines=21 bytes=14215 sha256=0fe802fe563a528ff9a5c10d46cec88cc02b5463785bd5095fcee34f85a25a57
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/bridge-scores/part-00003-UUID-c000.snappy.parquet
+    baseline lines=15 bytes=14187 sha256=d1374a1806794b9bb4f70dfd468d905d0a2d67b613a77f9d1d98ac0db6aa3398
+    new      lines=15 bytes=14187 sha256=e186c53498680c1e09b4765f079ba8f66eff021fe7336636d8cc83061b5a9c9e
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/community-membership/part-00000-UUID-c000.snappy.parquet
+    baseline lines=16 bytes=15079 sha256=5b96e541a21f57af1c2c053467f122cd6d2aa02cf7f4deb6dca385375e4e4c46
+    new      lines=16 bytes=15079 sha256=ca6887dd96108f6183563c90a6eabdd55f763b973d03a70677ec4cf16fe0ae33
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/community-membership/part-00001-UUID-c000.snappy.parquet
+    baseline lines=21 bytes=15057 sha256=341b324ecd05e45b6e58a47ddb707b0c45a6077127598326d3334c22b04b2bda
+    new      lines=21 bytes=15057 sha256=730b3545ead27e764c74f2522e9a2e798e757609943e23933f7cf27931e2f4ae
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/community-membership/part-00002-UUID-c000.snappy.parquet
+    baseline lines=22 bytes=15026 sha256=405b11d32489a1dac4ef9cf880a95dd82d0dca561d742a63d3abe8c5b0491d2c
+    new      lines=22 bytes=15026 sha256=234229751d06a031e243dc917463b49e4d979c5be496da5fd8cb6e7c3a05c2d3
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/community-membership/part-00003-UUID-c000.snappy.parquet
+    baseline lines=15 bytes=14978 sha256=05b7d0403b2cbb9e10c83c69edd17caf5bfc2c0332edc57e500e74dc27a7e9a7
+    new      lines=15 bytes=14978 sha256=db1ae57bdc49111acdad322db7ef43d1840e46f282c2fd1867b182f1d0666dc8
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/components/part-00000-UUID-c000.snappy.parquet
+    baseline lines=10 bytes=12927 sha256=8202fe4af8aa6f63ec498cf85199aff27c1eea839b3f6f370aa50dffa532b2ec
+    new      lines=10 bytes=12927 sha256=9f3f2b3e049af9d3b52d011fd5a71351dd9e4a5281c015b9cc1dc113b34792d5
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/components/part-00001-UUID-c000.snappy.parquet
+    baseline lines=15 bytes=12850 sha256=10da9382681bc009c30790f65389e8b148bbf4e089624e7fa170ddafda350e45
+    new      lines=15 bytes=12850 sha256=224ae1a64933042c4b5f53ed3a5c3b7aada27a8c111758abbc606eee7d6ebd95
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/components/part-00002-UUID-c000.snappy.parquet
+    baseline lines=17 bytes=12846 sha256=5593af3c631346ff8ec343e1fdb648dbf865894c5e7f4aaadfa08d8c46b5b0cb
+    new      lines=17 bytes=12846 sha256=2b6e2d2aeda617d8f23bec3e079e2c39d4f51f9d5585bdc1d02302aa4a5b5a78
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/components/part-00003-UUID-c000.snappy.parquet
+    baseline lines=12 bytes=12663 sha256=0a54bd47acc87eab4fd76db857ab6110318707287915e37114715017af4ba6cd
+    new      lines=12 bytes=12663 sha256=6589c3d267547f2d0e3b93bc7a913baa4f4ca540c47ac73becd760bfaae9595e
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/k-core-nodes/part-00000-UUID-c000.snappy.parquet
+    baseline lines=17 bytes=8409 sha256=a76678e28c93625b65d3a23394c3b3f2dd5fbf34899a6fa989f0d09bb5babd95
+    new      lines=17 bytes=8409 sha256=4af98513c8e6660dcfb654249a7f9fe34daeeff012e194a49ea23bd00cf7b12c
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/k-core-nodes/part-00001-UUID-c000.snappy.parquet
+    baseline lines=20 bytes=8414 sha256=e9c0bcd47b1d506470c79a69b5bc4e90358cd79586d4c8576e566b8e3eb280fe
+    new      lines=20 bytes=8414 sha256=5f72bd8cdf7cd61676cfcb31b8884bbdad589c1c692f8f3444cc33b9c3c02c46
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/k-core-nodes/part-00002-UUID-c000.snappy.parquet
+    baseline lines=16 bytes=8407 sha256=772ae41a62285f9312ef8c4c29c1aa917080ed6bad433e63c038d844abc96d43
+    new      lines=16 bytes=8407 sha256=9a799b5bf609479d01de829c7549656a98a43a2b70a60f068ea5c685c528d712
+    line counts equal: ordering-only difference possible
+  spark/export/including-provisional/k-core-nodes/part-00003-UUID-c000.snappy.parquet
+    baseline lines=18 bytes=8354 sha256=b8d16e6aab9b73c26e57d13520f33ebd1ba4a1f5da39d1728888c933f2cd32d6
+    new      lines=18 bytes=8354 sha256=f0858c3d0c0f71dced33adec6f5e6af8063ad15226b8152b67af5fe5fe0d2883
+    line counts equal: ordering-only difference possible
+  spark/export/manifests/dynamodb/part-00000-UUID-c000.csv
+    baseline lines=19 bytes=3457 sha256=ba6d7c3464b6517a2295c20916900604ee14edb51f81d8b3bac73cdf4f3bfbdb
+    new      lines=19 bytes=3457 sha256=7ac0fa21396121cb832268dd9b4f24dd51b8fa318f81a9864f4e76e1441a0692
+    line counts equal: ordering-only difference possible
+  spark/export/manifests/neptune/part-00000-UUID-c000.csv
+    baseline lines=19 bytes=3888 sha256=7d7766e1e9ab1aa1e0bee2b8da65522a365cf543db36227dcb6dbb41da8b708a
+    new      lines=19 bytes=3888 sha256=b4b96b2286c19805b5d9701be8953b33a52466e46f03183423ddf3c703d1bb13
+    line counts equal: ordering-only difference possible
+  spark/export/manifests/s3-vectors/part-00000-UUID-c000.csv
+    baseline lines=19 bytes=3572 sha256=9e20aff397b018002af0d7047292edddecc9b0b01e3f93431ecd9a424b87af1a
+    new      lines=19 bytes=3572 sha256=001b322ee6f42d968eb8ba5f783707948d3024af866d964765fd3eb5c1de2ec9
+    line counts equal: ordering-only difference possible
+  spark/export/manifests/s3/part-00000-UUID-c000.csv
+    baseline lines=19 bytes=3405 sha256=aa281a036ecbaccf4b5c1969fd4c79d206f3e54ea50c40f2f085c819857975df
+    new      lines=19 bytes=3405 sha256=e406684dfea8d3b31d229adc3ec71565b1c6bcfd3a50b28892b5a0e7091ad90b
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-participation/part-00000-UUID-c000.snappy.parquet
+    baseline lines=7 bytes=6774 sha256=b9044b8c52251c5d66405eeb7b7c03dbe92a41eb5de651e850bea588a1b893fb
+    new      lines=7 bytes=6774 sha256=e4c7c3b9a0d0a9ba85b1154b36109dc99828c94353edc9ed566e5b29bc9ce1f4
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-participation/part-00001-UUID-c000.snappy.parquet
+    baseline lines=11 bytes=6694 sha256=f9ac2e1b43d8027bb7b34deea6da5001d99f688e36dd6dc0e34d8155387b580c
+    new      lines=11 bytes=6694 sha256=bdc7eb4f41e362254e06520deba5a437080ae4bd8187a380134171a6d8cb97cf
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-participation/part-00002-UUID-c000.snappy.parquet
+    baseline lines=12 bytes=6727 sha256=be2d61afae8db9af9b9a34e26de39ceca7d7ca50135aa8ab666a605b6437af68
+    new      lines=12 bytes=6727 sha256=ffc1791aeb4d10dddedb0ffb6b123db33b9fa7de4e1bff63e37a66557f694e0e
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-participation/part-00003-UUID-c000.snappy.parquet
+    baseline lines=7 bytes=6762 sha256=18a2a67266a0237a2fac18b0b6103dcb66eb2c596b41a498d2ac8cbc29f7aa82
+    new      lines=7 bytes=6762 sha256=a8821b3aa4f99825bde99cbcec4202907bd9ed70489ab121fd835e6da041d975
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-scores/part-00000-UUID-c000.snappy.parquet
+    baseline lines=22 bytes=14427 sha256=062be7218723093ddbc64628fdda64cab1e4b3e6f729aa2589ac13b8c6854dc9
+    new      lines=22 bytes=14427 sha256=42d5813a4ce9c15f962b8d650180137c70e7c98cd808e95cba0a1fb8cf5c5bcf
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-scores/part-00001-UUID-c000.snappy.parquet
+    baseline lines=16 bytes=13859 sha256=4ff66528e377f5419b4706caea7dd6ce3e233bc91ea43fac465a51cb869cfbc6
+    new      lines=16 bytes=13859 sha256=622cdd291b26fa9f158ebae028f371078f1af0b73ce4adbb2d4f38b89b40fdc1
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-scores/part-00002-UUID-c000.snappy.parquet
+    baseline lines=27 bytes=14139 sha256=a9935b6c349748c74e17e13307955794d6a71ce3649296c71de5195a92fe26c0
+    new      lines=27 bytes=14139 sha256=bb62d00dd326d63a5f93531f6848b51c27b04374c87d55dee916adec2b5ac12b
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/bridge-scores/part-00003-UUID-c000.snappy.parquet
+    baseline lines=17 bytes=14175 sha256=37f04c3c27abd5271d3279fdcba2a5d0c4dda139a35159e88feee294b9a7ef1f
+    new      lines=17 bytes=14175 sha256=e2b14b9379251f2586662b9b1d580f5475569575fedeadca970c28f80144d5a5
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/community-membership/part-00000-UUID-c000.snappy.parquet
+    baseline lines=21 bytes=15200 sha256=76387341e6c0bdb831d18a64910c4977b8274eaf3c0acc9e09eff4897278ee66
+    new      lines=21 bytes=15200 sha256=1d09eafeee8d163478ad3bbe46970644dcfde582c65e38ded53f87060d3eda5e
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/community-membership/part-00001-UUID-c000.snappy.parquet
+    baseline lines=19 bytes=14604 sha256=a3dd7589e6b3b1fe1c3eaa801098ceac636dd9152dc0f36b4059899472b7fb4b
+    new      lines=19 bytes=14604 sha256=467bf97dbb0ba7225f0341de296f0ad4fbaf2d010294498334241314f9fe4c09
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/community-membership/part-00002-UUID-c000.snappy.parquet
+    baseline lines=29 bytes=14836 sha256=2ee3e3101c37aac3cfc6bc6752c5f4a03ab5174d8bf2ee3a8611e509be3387ef
+    new      lines=29 bytes=14836 sha256=13e63d44d830f27da52e40181754c4870a4bc5b0550e48483e72c9d33e423228
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/community-membership/part-00003-UUID-c000.snappy.parquet
+    baseline lines=16 bytes=14886 sha256=792766f533b2097fe286cc938e6802e47eca5d070c4f219c4a1a11d335c1736a
+    new      lines=16 bytes=14886 sha256=93b83f9121da35deffade43dee610c143cca6c0ce158ff478d7626be928107c6
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/components/part-00000-UUID-c000.snappy.parquet
+    baseline lines=12 bytes=12943 sha256=5a36afcdeb671ffe70a52342062b5b0e05fa14d358912e1a88072a3ae0a31bf3
+    new      lines=12 bytes=12943 sha256=9f17bd48473b132aa25e9dba29bab89046f7f011cacfda67fae7ee812468d3ff
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/components/part-00001-UUID-c000.snappy.parquet
+    baseline lines=13 bytes=12563 sha256=629c228385c10c894c872a9315d9c84cc7f9538a2b596899d4537b2f476a671e
+    new      lines=13 bytes=12563 sha256=6dc0eaf44de349f298d589da7925697bfe1fe9524b3f9967a0173dea0f1c22e0
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/components/part-00002-UUID-c000.snappy.parquet
+    baseline lines=18 bytes=12493 sha256=952b3b247143f2e88e67819d772bd98b3a06afc60cb401b429e55d770619b463
+    new      lines=18 bytes=12493 sha256=60c64dafedf77ffc7cc7bd8ea11491b2cd81b6feb3d2e4bd768c312c623fdbb7
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/components/part-00003-UUID-c000.snappy.parquet
+    baseline lines=15 bytes=12552 sha256=68f86835efe80b03aeed03e537d4363704829abc1ff3d3cc5e0c56b416636f36
+    new      lines=15 bytes=12552 sha256=86b1eefbe047dbdefa9e60ae4dbaaa0f6b6efced82db12bc1c96f6c408034a6d
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/k-core-nodes/part-00000-UUID-c000.snappy.parquet
+    baseline lines=16 bytes=8184 sha256=c054e83b598fc0bb3ffe1cf4cbc01ede3760723ddcf1609ee320792ad76943a3
+    new      lines=16 bytes=8184 sha256=ead0359e4e7d0b0101a206f84962bfe16a884a09f784dfb1b38e42f1776c41d1
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/k-core-nodes/part-00001-UUID-c000.snappy.parquet
+    baseline lines=20 bytes=8170 sha256=0f16f91a19045e0fb64ee4a4c2314ac46358f81d34a5ea6d549afff8c3333236
+    new      lines=20 bytes=8170 sha256=36046ac14ace66d997a196506bf716b5bb86e2dc4d6312a79e52764aa848fb58
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/k-core-nodes/part-00002-UUID-c000.snappy.parquet
+    baseline lines=18 bytes=8135 sha256=fba48eb1ec23344635450fa4cab57d96d7eb7cf25f36fdbc7057caba3bb5b421
+    new      lines=18 bytes=8135 sha256=e53747d053f88b7757ad94b5a8b5d783c1f6f78a81c1d5cde7da2ca06c0fb07c
+    line counts equal: ordering-only difference possible
+  spark/export/resolved-only/k-core-nodes/part-00003-UUID-c000.snappy.parquet
+    baseline lines=17 bytes=8112 sha256=5bb681e4bd1227c93483d85efbb8ae934660a63af4efb3171e3cff7356680146
+    new      lines=17 bytes=8112 sha256=404f68897b3e453774b8bece28c7dc968429441026138e218112c1275b84f4f0
+    line counts equal: ordering-only difference possible
+  spark/run-report.md
+    baseline lines=- bytes=21192 sha256=b74d4b12d6e58f6b73e82b7020055a2ba217a13b5dd294d7dedaf1355b4c79c3
+    new      lines=- bytes=21218 sha256=addc07cff6cc7c751a6dd81bd7e1d8093eb9e7fb1e73031693e030a74fea45c0
+
+== ONLY IN BASELINE ==
+
+== ONLY IN NEW ==
