@@ -1,5 +1,9 @@
 # ScholarChain
 
+**Student:** Minh Ngo
+
+**University email:** mngo@uic.edu (University of Illinois Chicago)
+
 ScholarChain turns the DBLP bibliography into an evidence-backed coauthorship graph and answers
 questions about researchers through a Graph-RAG query workflow. It is written in Scala 3 (Spark
 analytics in Scala 2.12). Hadoop MapReduce does ingestion, an entity-resolution stage merges author
@@ -16,7 +20,15 @@ text this project implements is kept in [`docs/assignment/README.md`](docs/assig
 
 - [Status](#status)
 - [Architecture](#architecture)
-- [Quick start (local, no AWS)](#quick-start-local-no-aws)
+- [Prerequisites](#prerequisites)
+- [Build and local tests](#build-and-local-tests)
+- [Terraform plan](#terraform-plan)
+- [Deployment path](#deployment-path)
+- [Bounded data run](#bounded-data-run)
+- [Query and evidence examples](#query-and-evidence-examples)
+- [Cleanup](#cleanup)
+- [Known limitations](#known-limitations)
+- [Documentation map](#documentation-map)
 - [Agent catalog](#agent-catalog)
 - [Reproducing the agentic workflow](#reproducing-the-agentic-workflow)
 - [Where the evidence is](#where-the-evidence-is)
@@ -25,21 +37,25 @@ text this project implements is kept in [`docs/assignment/README.md`](docs/assig
 
 | Phase | Result | Record |
 |---|---|---|
-| 0-11 | Control plane, build, datasets, Hadoop, entity resolution, Spark, storage, embeddings, agents, services, adversarial tests: accepted at human gates | `docs/agent-runs/phase-00/` … `phase-11/` |
+| 0-11 | Control plane, build, datasets, Hadoop, entity resolution, Spark, storage, embeddings, agents, services, adversarial tests: accepted at human gates | `docs/agent-runs/phase-00/` to `phase-11/` |
 | 12 | Terraform for the AWS stack; accepted with conditions | `docs/agent-runs/phase-12/human-gate.md` |
 | 13 | Reproducible build, deploy, smoke and archive scripts; fresh-clone gate PASS | `docs/agent-runs/phase-13/` |
 | 14 | Deployed through human-run applies; service healthy, smoke 8/8 | `docs/agent-runs/phase-14/deployment-report.md` |
-| 15 | Real DBLP data at 2,000 / 10,500 / 50,000 works; Neptune loaded (3,021 researchers); 3,074 vectors; elasticity experiment **pending** | `docs/agent-runs/phase-15/` |
-| 16-17 | Evaluation; documentation and release | not started |
+| 15 | Real DBLP data at 2,000 / 10,500 / 50,000 works; Neptune loaded (3,021 researchers); 3,074 vectors; elasticity run 04 met its gate | `docs/agent-runs/phase-15/` |
+| 16 | Benchmark v1, three live runs; eval-003: 14/20 correct decisions, 66/68 claims supported, 143/143 identifiers; accepted | `docs/agent-runs/phase-16/human-gate.md`; `docs/evaluation.md` |
+| 17 | Documentation complete; final test run, final read-only review and release pending | `docs/agent-runs/phase-17/`; `docs/deliverables.md` |
 
 ## Architecture
 
 ```text
-DBLP XML ──► Hadoop MapReduce (modules/hadoop) ──► entity resolution (modules/entity-resolution)
-          ──► Spark temporal graph + analytics (modules/spark) ──► export (NDJSON / CSV)
-          ──► Neptune (graph) · S3 (semantic context) · S3 Vectors (researcher profiles) · DynamoDB (ledgers, audit)
-          ──► REST service on ECS Fargate (modules/services, modules/rag): plan → retrieve → fuse → synthesise → verify
+DBLP XML -> Hadoop MapReduce (modules/hadoop) -> entity resolution (modules/entity-resolution)
+         -> Spark temporal graph + analytics (modules/spark) -> export (Parquet and NDJSON)
+         -> Neptune (graph), S3 (semantic context), S3 Vectors (researcher profiles), DynamoDB (ledgers, audit)
+         -> REST service on ECS Fargate (modules/services, modules/rag): plan, retrieve, fuse, synthesise, verify
 ```
+
+Build-time and runtime diagrams, component inventory and the deployment topology are in
+`docs/architecture.md`. The source-to-answer chain with checksums is `docs/data-lineage.md`.
 
 | Module | Path | Scala | Owner |
 |---|---|---|---|
@@ -55,16 +71,242 @@ DBLP XML ──► Hadoop MapReduce (modules/hadoop) ──► entity resolution
 Infrastructure is Terraform in `infra/terraform` (infra-engineer). Models: embeddings with Voyage
 `voyage-4-lite` (1024 dimensions), synthesis and verification with DeepSeek `deepseek-flash`.
 
-## Quick start (local, no AWS)
+## Prerequisites
+
+| Requirement | Version used | Check |
+|---|---|---|
+| JDK | OpenJDK 17.0.21 at `~/.local/share/scholarchain/toolchain/jdk17` | `~/.local/share/scholarchain/toolchain/jdk17/bin/java -version` |
+| sbt | 1.13.0 | `sbt --version` |
+| Scala | 3.3.9 and 2.12.21 | `project/Dependencies.scala` |
+| Terraform | 1.17.2 | `terraform version` |
+| AWS CLI | 2.39.6 (plans, reads and deployment checks) | `aws --version` |
+| Python | 3.10.12 (helper scripts only) | `python3 --version` |
+| Docker | needed only to build and push the runner image | `docker version` |
+| git | any current version | `git --version` |
+
+Local build and tests need no AWS account. Terraform plans need an AWS SSO profile
+(`scholarchain-deploy`); live queries need `SCHOLARCHAIN_API_TOKEN` in the human shell. Provider keys
+and the API token are never committed and never printed; only a length is printed.
+
+## Build and local tests
 
 ```bash
-bash scripts/build/check.sh                     # the repository gate: Terraform fmt/validate, bash -n, sbt check
-bash .claude/hooks/validate-agent-files.sh      # the control-plane validator
-bash scripts/reproduce/run-local-pipeline.sh --help   # Hadoop → entity resolution → Spark on a DBLP slice
+bash scripts/build/check.sh                     # repository gate: Terraform fmt/validate, bash -n, sbt check
+bash .claude/hooks/validate-agent-files.sh      # control-plane validator: role and body parity
 ```
 
-`check.sh` needs the toolchain in the [version record](#version-record). It writes the test marker the
-Stop hook checks, and exits non-zero on any failure.
+The validator was replayed in this session: 30 PASS, 1 WARN (the intentional `factory-engineer`
+mirror exception), exit 0.
+
+`check.sh` exports the toolchain, runs `terraform fmt -check -recursive`,
+`terraform init -backend=false -lockfile=readonly`, `terraform validate`, `bash -n` over 20 shell
+files and `sbt check`, then writes the test markers the Stop hook reads. It exits non-zero on any
+failure. It was replayed on 2026-11-24 in the session that wrote this documentation: PASS, `sbt
+exit 0`, `recorded_at=2026-11-25T00:39:41.904Z`; 171 suite summaries, 1,995 test cases, 0 failed,
+0 errors, 2 skipped, 0 `[error]` lines (13 sbt task summaries). The full command log is quoted in
+this agent's Order 17-A report.
+
+A fresh clone passed the gate at commit `8c2fc31` with 1,978 tests, 0 failed, 0 errors and 23
+skipped in about 24 minutes (`docs/agent-runs/phase-13/fresh-clone-gate-evidence.md`). To repeat it:
+
+```bash
+rm -rf /tmp/sc-fresh && git clone ~/projects/ScholarChain /tmp/sc-fresh && cd /tmp/sc-fresh && sbt "clean; check" < /dev/null
+```
+
+Single-module tests: `sbt core/test`, `sbt hadoop/test`, `sbt entityResolution/test`,
+`sbt storage/test`, `sbt rag/test`, `sbt services/test`, `sbt tests/test`, and
+`sbt "++2.12.21" "sparkAnalytics/test"`.
+
+## Terraform plan
+
+Static checks need no AWS account and were replayed in this session:
+
+```bash
+terraform -chdir=infra/terraform fmt -check -recursive
+terraform -chdir=infra/terraform validate
+```
+
+A plan reads real AWS state, so it needs the deploy profile and is **human-run** when no agent
+session exists. The targeted runner plan is:
+
+```bash
+AWS_PROFILE=scholarchain-deploy terraform -chdir=infra/terraform plan -input=false \
+  -var 'owner=Minh Ngo' -var 'account_id=183691668206' -var 'image_tag=<sha>' \
+  -var 'ecs_desired_count=1' -var 'service_runtime=aws' \
+  -var "api_token=$SCHOLARCHAIN_API_TOKEN" \
+  -var "runner_ingress_cidrs=[\"$MYIP\"]" \
+  -var 'runner_autoscaling_enabled=false' -var 'runner_rate_limit_per_minute=60' \
+  -target=module.ecs -out=/tmp/<name>.tfplan
+```
+
+Expected for an image change: 1 to add, 1 to change, 1 to destroy (a new task-definition revision,
+which is stateless). Review the whole plan. The governed wrapper is `scripts/deploy/plan.sh`; it
+refuses local state unless `--allow-local-state` is passed, because the S3 backend is not activated
+(Phase 12 deviation 5). `terraform apply` and `terraform destroy` are denied to every agent.
+
+## Deployment path
+
+1. Commit the change. Images are built from a clean tree and tagged with the git short SHA.
+2. Agent: `bash scripts/build/package-image.sh` builds the image and prints the push commands. It
+   refuses uncommitted inputs. Recorded working: image `0229f9e` was built from the clean commit
+   `0229f9e` in Phase 14 (`docs/agent-runs/phase-14/deployment-report.md`).
+3. Human: push the immutable tag to ECR.
+
+   ```bash
+   aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin 183691668206.dkr.ecr.us-east-2.amazonaws.com
+   docker tag scholarchain-dev-runner:<sha> 183691668206.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-runner:<sha>
+   docker push 183691668206.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-runner:<sha>
+   ```
+
+4. Human: plan (section above), then apply the saved plan. **Human-run**:
+   `AWS_PROFILE=scholarchain-deploy terraform -chdir=infra/terraform apply /tmp/<name>.tfplan`.
+   The governed wrapper is `scripts/deploy/deploy.sh`, which takes `--plan`, `--evidence` and `--approval`.
+5. Read-only rollout check (agent-safe when credentials exist):
+
+   ```bash
+   P="--region us-east-2 --cluster scholarchain-dev-cluster"
+   T=$(aws ecs list-tasks $P --service-name scholarchain-dev-runner --query 'taskArns' --output text)
+   ENI=$(aws ecs describe-tasks $P --tasks $T --query 'tasks[0].attachments[0].details[?name==`networkInterfaceId`].value' --output text)
+   aws ec2 describe-network-interfaces --region us-east-2 --network-interface-ids $ENI --query 'NetworkInterfaces[0].Association.PublicIp' --output text
+   aws ecs describe-services $P --services scholarchain-dev-runner --query 'services[0].deployments[].{td:taskDefinition,rollout:rolloutState,running:runningCount}' --output table
+   ```
+
+The task IP changes on every restart; never cache it across a rollout. Phase 14 records seven
+human-run targeted applies and no unexplained destroy or replacement of a stateful resource
+(`docs/agent-runs/phase-14/deployment-report.md`). The full runbook is `docs/runbook.md`.
+
+## Bounded data run
+
+The bounded local pipeline runs Hadoop, entity resolution and Spark on one DBLP slice and makes no
+AWS call. The help output was replayed in this session:
+
+```bash
+bash scripts/reproduce/run-local-pipeline.sh --help
+```
+
+Recorded 10.5k invocation (`docs/agent-runs/phase-15/run-p15-dblp10500-002.md`):
+
+```bash
+bash scripts/reproduce/run-local-pipeline.sh \
+  --dblp-file ~/projects/ScholarChain/target/phase-12-data/dblp-2026-11-19/slice-10500/dblp-slice-10500.xml \
+  --run-id p15-dblp10500-002 --snapshot-id dblp-2026-11-19-slice10500 --snapshot-date 2026-11-19 \
+  --out-root ~/projects/ScholarChain/target/phase-15-runs --max-block-size 16 --from-stage spark --spark-heap 16g
+```
+
+Outputs, logs, peak RSS and per-stage UTC times are written under
+`target/phase-15-runs/<run-id>/`. The recorded command resumes at Spark on an existing run
+directory; omit `--from-stage spark` for a fresh run. The pipeline is local, not EMR: 2,000 and
+10,500 works completed; 50,000 works failed in entity resolution with a JVM string-size
+out-of-memory (`docs/agent-runs/phase-15/scale-comparison.md`). The EMR wrapper
+`scripts/reproduce/run-bounded-pipeline.sh` exists but is **human-run** and was never used because
+no EMR cluster was created (Phase 13 deviation D-1).
+
+## Query and evidence examples
+
+**Human-run**: these need `SCHOLARCHAIN_API_TOKEN` and a live base URL.
+
+```bash
+export BASE=http://<task-ip>:8080
+bash scripts/smoke/smoke-test.sh --base-url $BASE --with-query --question "Who are the coauthors of Nan Guan?"
+```
+
+Expected `SMOKE_STATUS=PASS` with 8 checks. A passing smoke test does not establish end-to-end
+function, so also ask a real question:
+
+```bash
+curl -sS -H "Authorization: Bearer $SCHOLARCHAIN_API_TOKEN" -H "Content-Type: application/json" -H "Idempotency-Key: demo-$(date +%s)" -d '{"question":"Who are the coauthors of Nan Guan?"}' $BASE/v1/query | python3 -m json.tool | head -60
+curl -sS -H "Authorization: Bearer $SCHOLARCHAIN_API_TOKEN" $BASE/v1/evidence/<ev-id from the answer> | python3 -m json.tool | head -40
+```
+
+Answers verified in eval-003: "Who are the coauthors of Nan Guan?" answers with graph evidence;
+"Explain who the researcher Ziran Zhu is and what they work on." is verified with semantic evidence;
+"Who are the coauthors of Tsung-Yi Ho?" correctly abstains on a split identity; an injection question
+is refused. Space semantic questions at least 60 seconds apart because the Voyage account allows 3
+embedding requests per minute and a semantic question spends two. The route reference is
+`docs/api.md`; the demo walkthrough is `docs/demo-script.md`.
+
+## Cleanup
+
+**Human-run only**, after the demo video. The help output was replayed in this session.
+
+```bash
+bash scripts/cleanup/cleanup.sh              # rehearsal: inventory only, exits 2, changes nothing
+bash scripts/cleanup/cleanup.sh --confirm    # scales ECS to 0, terminates EMR if any, destroys Neptune
+```
+
+Order: record the demo video, remove the demo ingress rule, run the rehearsal, then the confirmed
+cleanup. The script destroys only ECS tasks, EMR clusters with the `scholarchain-dev` prefix and
+Neptune through a hardcoded target list. It never touches Terraform state, the state bucket, S3
+evidence, CloudWatch log groups or the budget. See `docs/runbook.md` section 10.
+
+## Known limitations
+
+**Not implemented** (stated as such, not as partially working):
+
+- **EMR runs.** Hadoop and Spark ran locally at 2,000 and 10,500 works; the 50,000-work run failed
+  in entity resolution. No EMR cluster was created.
+- **OpenSearch.** Not deployed; the assignment lists it as optional.
+- **The SQS embedding backlog and worker.** The queues exist in Terraform; no worker was deployed.
+  Ingestion ran as one batch.
+- **The community and topic vector indexes.** Only `researcher-profile-v1` was ingested (3,074
+  vectors); the other four declared indexes are empty.
+- **Query-type Voyage embeddings.** The runtime sends `input_type` `document` for query embeddings.
+- **Vector-only retrieval separable from fusion.** The deployed `/v1/query` cannot disable the
+  deterministic stages, so vector-only retrieval was not measured.
+
+**Scale and data limits:**
+
+- The evaluated slice is 10,500 DBLP works, not the recommended 100,000; the coauthorship graph has
+  5,687 edges, not the recommended 1,000,000; 3,074 researcher-profile vectors, not the recommended
+  10,000 embedded text chunks; 20 benchmark questions, not the recommended 30. These deviations are
+  recorded in the Phase 13 and Phase 15 gates and under supervisor ruling 1.
+- The slice is a deterministic prefix dominated by DAC (93 percent); the 50k slice is dominated by
+  IGARSS (72 percent). Neither represents DBLP or computer science.
+- The 10.5k slice carries no topic or institution fields, so profiles report "none recorded".
+- Four external datasets (OpenAlex, ORCID, Crossref, OpenCitations) are implemented at sample
+  scale, not at the evaluated scale.
+
+**Measured behavior and open defects:**
+
+- eval-003 decided 14 of 20 questions correctly. Collaboration-count questions scored 0 of 4, and
+  the component question scored 0 of 1, in all three runs.
+- 43 of 56 numeric claims in eval-003 had no gold fact and are neither confirmed nor contradicted.
+- Coauthor retrieval is unscored; nDCG was not computed; one run per question means no confidence
+  interval. The evaluation is table-based and no plot artifact is committed.
+- Open defects: the metric store does not map `max-team-size`; the resolver floating-point
+  comparison leaves Q05 ambiguous at 0.9 versus 0.8; the answer model produced malformed output on
+  Q01 and Q09 in eval-002 and Q12 in eval-003; Q13 component abstention remains wrong.
+- The graph routes returned 502 before repair 01 and were resolved by repairs 01, 01b and 01c;
+  repair 02, 02b and 02c made semantic retrieval work. The records show the original wrong
+  diagnosis and its correction.
+- One Fargate task and no load balancer: a restart is an outage window. The failure step measured a
+  replacement running after 21.7 s and readiness within 37 s.
+- The Voyage account allows 3 embedding requests per minute; a 429 still occurred in eval-003.
+
+**Operational and review limits:**
+
+- The service was left running for the demo video at the time of writing; cleanup is a human step.
+- The label review used the same model family and is not cross-model validation.
+- The factory counts are lexical and descriptive, not an audit of unique incidents or first-pass
+  quality.
+
+## Documentation map
+
+| Document | Purpose |
+|---|---|
+| `docs/architecture.md` | build-time and runtime diagrams and component inventory |
+| `docs/data-lineage.md` | DBLP to verified answer, with checksums and run ids |
+| `docs/threat-model.md` | seven threats, controls and residual risks |
+| `docs/service-limits.md` | verified limits, Region availability and costs |
+| `docs/runbook.md` | build, plan, deploy, smoke, failures, rollback, escalation, cleanup |
+| `docs/api.md` | route reference, errors, idempotency and async jobs |
+| `docs/evaluation.md` | measured facts, negative results, uncertainty and interpretation |
+| `docs/demo-script.md` | 5 to 10 minute demonstration |
+| `docs/deliverables.md` | assignment requirement to file index |
+| `reports/final-report.md` | problem, implementation, experiments, results, costs, failures, lessons |
+| `docs/agents.md` | authoritative agent ownership map (factory-engineer-owned) |
+| `docs/hadoop/job-contracts.md` | every MapReduce job contract |
+| `docs/assignment/README.md` | the assignment specification |
 
 ## Agent catalog
 
@@ -127,7 +369,7 @@ BLOCKED-ON OWNER, BLOCKED-ON EVIDENCE, NEXT GATE. STATUS is COMPLETE, BLOCKED-ON
    ```
 7. **Replay a phase in a fresh session.** Run `/clear` (or start a new `claude`), paste the exact work
    order from `docs/agent-runs/phase-NN/prompt.md` (or `work-order.md`), and tell the orchestrator which
-   owning agent to use, for example `Use the hadoop-engineer agent to …`.
+   owning agent to use, for example `Use the hadoop-engineer agent to carry out this work order`.
 8. **Run the reviewers the phase requires.** If the phase record has a review or test report, invoke
    `code-reviewer` or `test-engineer` exactly as that record did (for example
    `docs/agent-runs/phase-06/review-findings*.md`).
@@ -186,7 +428,7 @@ Recorded 2026-11-22 on the machine that produced the Phase 12-15 evidence (WSL2 
 | MCP servers in `.mcp.json` (GitHub read-only, AWS documentation, AWS API read-only, Terraform registry) | research and read-only inspection | `/mcp` in a Claude Code session |
 | `SCHOLARCHAIN_API_TOKEN` | smoke and load tests against the service | `echo ${#SCHOLARCHAIN_API_TOKEN}` prints a length of 16 or more |
 | Voyage or OpenRouter key | live vector ingestion only | `scripts/reproduce/run-vector-ingestion.sh` refuses a real run without it |
-| Human approval | every Terraform apply, deployment and destructive action | enforced by `.claude/hooks/guard-dangerous.sh` and `scripts/deploy/deploy.sh --approve` |
+| Human approval | every Terraform apply, deployment and destructive action | enforced by `.claude/hooks/guard-dangerous.sh` and the approval gate in `scripts/deploy/deploy.sh` |
 
 ## Where the evidence is
 
