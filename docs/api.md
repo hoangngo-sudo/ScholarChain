@@ -211,7 +211,7 @@ Query parameters:
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `depth` | 1 | integer depth |
+| `depth` | 1 | must be exactly `1`; any other integer is refused with 422 UNSUPPORTED_CONSTRAINT |
 | `limit` | 20 (capped by `graphMaxResults`, 100) | maximum neighbours |
 | `cursor` | none | continuation token from `nextCursor` |
 | `edgeTypes` | none | comma-separated list; `COAUTHORED_WITH` is the deployed edge type |
@@ -222,6 +222,18 @@ Response: `nodeId`, `depth`, `edgeTypes`, `nodes`, `edges`, `truncated`, `timedO
 is 400 INVALID_PARAMETER. An unknown parameter is 422. A graph store failure is 502
 DOWNSTREAM_FAILURE; a graph call over the 2,000 ms timeout is a failure the service reports as a
 bounded result (`timedOut` true) or as a store failure, depending on the port.
+
+Depth is bounded to one hop by the service itself: `GraphService.validateDepth` accepts `1` and
+refuses every other integer with 422 UNSUPPORTED_CONSTRAINT
+(`modules/services/src/main/scala/dev/scholarchain/services/service/GraphService.scala:103-111`).
+The configuration field `graphMaxDepth` is not consulted on this path. It defaults to `2` in the
+local configuration (`ServiceConfig.scala:80`). The environment parser accepts only `1`:
+`SCHOLARCHAIN_GRAPH_MAX_DEPTH` is parsed with minimum 1 and maximum 1 (`ServiceConfig.scala:165`),
+and any other value appends a problem (`ServiceConfig.scala:104`, in the integer parser at
+`:97-107`) so configuration loading returns `Left(problems)` (`ServiceConfig.scala:171-172`) and
+startup fails; the parser does not clamp. The deployed maximum and the hardcoded request bound
+therefore agree. A request with a non-integer `depth` fails earlier in the router as 400
+INVALID_PARAMETER.
 
 ### 5.4 GET /v1/explain/{queryId}
 
@@ -275,7 +287,7 @@ The mapping is asserted by `ApiContractSpec` in `modules/services/src/contract/s
 | JOB_NOT_SUCCEEDED | 409 | result requested for a failed or timed-out job |
 | PAYLOAD_TOO_LARGE | 413 | body over the configured bound |
 | UNSUPPORTED_MEDIA_TYPE | 415 | body is not `application/json` |
-| UNSUPPORTED_CONSTRAINT | 422 | unknown field, unknown parameter, or an unsupported mode |
+| UNSUPPORTED_CONSTRAINT | 422 | unknown field, unknown parameter, unsupported mode, or a graph `depth` other than 1 |
 | VALIDATION_FAILED | 422 | a required field is missing or invalid |
 | RATE_LIMITED | 429 | per-subject rate limit exceeded |
 | QUEUE_SATURATED | 429 | asynchronous queue is full |

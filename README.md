@@ -43,7 +43,7 @@ text this project implements is kept in [`docs/assignment/README.md`](docs/assig
 | 14 | Deployed through human-run applies; service healthy, smoke 8/8 | `docs/agent-runs/phase-14/deployment-report.md` |
 | 15 | Real DBLP data at 2,000 / 10,500 / 50,000 works; Neptune loaded (3,021 researchers); 3,074 vectors; elasticity run 04 met its gate | `docs/agent-runs/phase-15/` |
 | 16 | Benchmark v1, three live runs; eval-003: 14/20 correct decisions, 66/68 claims supported, 143/143 identifiers; accepted | `docs/agent-runs/phase-16/human-gate.md`; `docs/evaluation.md` |
-| 17 | Documentation complete; final test run, final read-only review and release pending | `docs/agent-runs/phase-17/`; `docs/deliverables.md` |
+| 17 | Documentation, final test run (17-B) and final review (APPROVE) done; demo video, cleanup and release tag pending (human) | `docs/agent-runs/phase-17/`; `docs/deliverables.md` |
 
 ## Architecture
 
@@ -101,10 +101,16 @@ mirror exception), exit 0.
 `check.sh` exports the toolchain, runs `terraform fmt -check -recursive`,
 `terraform init -backend=false -lockfile=readonly`, `terraform validate`, `bash -n` over 20 shell
 files and `sbt check`, then writes the test markers the Stop hook reads. It exits non-zero on any
-failure. It was replayed on 2026-11-24 in the session that wrote this documentation: PASS, `sbt
-exit 0`, `recorded_at=2026-11-25T00:39:41.904Z`; 171 suite summaries, 1,995 test cases, 0 failed,
-0 errors, 2 skipped, 0 `[error]` lines (13 sbt task summaries). The full command log is quoted in
-this agent's Order 17-A report.
+failure. The Phase 17 final run (Order 17-B) produced 14 sbt test summaries over 171 suites,
+1,995 test cases, 0 failed, 0 errors and 2 skipped in the working tree
+(`docs/agent-runs/phase-17/17-B-evidence/sbt-summaries.txt`; suite count from
+`17-B-evidence/17B-worktree-derived-totals.txt`). That file is a filtered extract of the `Passed:`
+and summary lines, so it cannot show a negative over the full log; the preserved full log
+`target/phase-17-test/17B-worktree-check.log` (git-ignored, not committed) contains 0 `[error]`
+lines, rechecked 2026-11-25. The fresh-clone section of `sbt-summaries.txt` records the run at
+commit `6878a13`: exit 0, the same 1,995 test cases, 0 failed, 0 errors and 23 skipped (tests whose
+git-ignored local inputs are absent), ending at `END_UTC=2026-11-25T04:42:09Z` (`sbt-summaries.txt:37`);
+the clone identity and the empty `status --porcelain` are in `17-B-evidence/17B-fresh-clone-head.txt`.
 
 A fresh clone passed the gate at commit `8c2fc31` with 1,978 tests, 0 failed, 0 errors and 23
 skipped in about 24 minutes (`docs/agent-runs/phase-13/fresh-clone-gate-evidence.md`). To repeat it:
@@ -227,7 +233,11 @@ embedding requests per minute and a semantic question spends two. The route refe
 
 ## Cleanup
 
-**Human-run only**, after the demo video. The help output was replayed in this session.
+**Human-run only**, after the demo video. Not replayed in Phase 17: agent execution of this script
+is forbidden in any form, so the supporting evidence is a read-only inspection, not a run. The
+inspection recorded in `docs/agent-runs/phase-17/17-A-orchestrator-verification.md` notes that
+without `--confirm` the script prints `CLEANUP_STATUS=REFUSED` and exits 2
+(`scripts/cleanup/cleanup.sh:182-183`).
 
 ```bash
 bash scripts/cleanup/cleanup.sh              # rehearsal: inventory only, exits 2, changes nothing
@@ -282,6 +292,23 @@ evidence, CloudWatch log groups or the budget. See `docs/runbook.md` section 10.
 - One Fargate task and no load balancer: a restart is an outage window. The failure step measured a
   replacement running after 21.7 s and readiness within 37 s.
 - The Voyage account allows 3 embedding requests per minute; a 429 still occurred in eval-003.
+
+**Reproducibility limits:**
+
+- **Reruns are not byte-identical.** Records carry run-scoped provenance (a run id hash,
+  `pipelineRunId` and timestamps), so a rerun over the same input produces different bytes.
+  Counters, row counts and the file set match. The 17-B rerun produced 494 files against 494 in the
+  Phase 15 baseline, with none missing or extra
+  (`docs/agent-runs/phase-17/17-B-evidence/17B-compare-002.txt`, a file-set comparison that holds no
+  counters). The `hadoop_JOB` counter lines live in
+  `target/phase-15-runs/p15-dblp2000-002/run-summary.txt:17-26` (Phase 15 baseline) and
+  `docs/agent-runs/phase-17/17-B-evidence/p17-dblp2000-002-run-summary.txt` (17-B rerun); their
+  identity is recorded at `docs/agent-runs/phase-17/17-B-orchestrator-verification.md:15`.
+- **`scripts/reproduce/run-local-pipeline.sh` resolves relative paths against the module
+  directory.** Pass absolute paths for every path flag. The recorded failure used a relative
+  `--external-dir`, which resolved to `modules/hadoop/target/phase-06-input`
+  (`docs/agent-runs/phase-17/17-B-evidence/17B-local-pipeline-attempt-01.log`). The workaround is
+  documented, not repaired; the defect is owned by `infra-engineer`.
 
 **Operational and review limits:**
 

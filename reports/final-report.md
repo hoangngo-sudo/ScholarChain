@@ -2,8 +2,13 @@
 
 Student: Minh Ngo, mngo@uic.edu, University of Illinois Chicago.
 Submission date: 2026-11-24.
-Repository state: commit `7ec4361` at the time this report was written; the Phase 17 documentation
-is uncommitted at that point.
+Repository state: the Phase 17 fresh-clone gate passed at commit `6878a13` (exit 0,
+`END_UTC=2026-11-25T04:42:09Z` at
+`docs/agent-runs/phase-17/17-B-evidence/sbt-summaries.txt:37`; counts in the same file; clone
+identity and empty porcelain in
+`docs/agent-runs/phase-17/17-B-evidence/17B-fresh-clone-head.txt`). The later commit `0fab363`
+adds only Phase 17 records under
+`docs/agent-runs/phase-17/`; later commits change only `README.md`, `docs/**` and `reports/**`.
 
 This report has two parts. Section 5 states only measured facts and names the evidence file for
 every table. Section 6 interprets those facts and states what they do not support. Sections 7 to 11

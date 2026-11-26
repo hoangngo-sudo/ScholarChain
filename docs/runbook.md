@@ -39,11 +39,18 @@ export MYIP="$(curl -s https://checkip.amazonaws.com)/32"
 bash scripts/build/check.sh
 ```
 
-**Replayed** in this documentation session on 2026-11-24. It runs `terraform fmt -check -recursive`,
-`terraform init -backend=false -lockfile=readonly`, `terraform validate`, `bash -n` over 20 shell
-files, and `sbt check`, then writes the test markers the Stop hook reads. Result: PASS, `sbt exit 0`,
-`recorded_at=2026-11-25T00:39:41.904Z`; 171 suite summaries, 1,995 test cases, 0 failed, 0 errors,
-2 skipped, 0 `[error]` lines (13 sbt task summaries).
+**Run** in the Phase 17 final gate (Order 17-B; archived evidence, not a session replay). It runs
+`terraform fmt -check -recursive`, `terraform init -backend=false -lockfile=readonly`,
+`terraform validate`, `bash -n` over 20 shell files, and `sbt check`, then writes the test markers
+the Stop hook reads. Result: PASS, `sbt exit 0`, 14 sbt test summaries over 171 suites, 1,995 test
+cases, 0 failed, 0 errors, 2 skipped in the working tree
+(`docs/agent-runs/phase-17/17-B-evidence/sbt-summaries.txt`). That file is a filtered extract of
+the `Passed:` and summary lines, so it cannot show a negative over the full log; the preserved full
+log `target/phase-17-test/17B-worktree-check.log` (git-ignored, not committed) contains 0 `[error]`
+lines, rechecked 2026-11-25. The fresh-clone section of `sbt-summaries.txt` records exit 0, 1,995
+tests, 0 failed, 0 errors and 23 skipped (tests whose git-ignored local inputs are absent), ending at
+`END_UTC=2026-11-25T04:42:09Z` (`sbt-summaries.txt:37`); the clone commit `6878a13` and the empty
+`status --porcelain` are in `17-B-evidence/17B-fresh-clone-head.txt`.
 
 Recorded prior result: a fresh clone at commit `8c2fc31` passed with 1,978 tests, 0 failed,
 0 errors, 23 skipped in about 24 minutes
@@ -122,8 +129,11 @@ Terraform state is local at `infra/terraform/terraform.tfstate`
 
 Agent step after a commit: `bash scripts/build/package-image.sh`. It tags the image with the git
 short SHA, refuses uncommitted inputs, builds from the clean tree and prints the push commands.
-The help output was replayed in this session; the full build was recorded in Phase 14, where image
-`0229f9e` was built from the clean commit `0229f9e`
+The `--help` output was replayed on 2026-11-25T06:34:59Z (exit 0; it prints the header and
+`Usage: scripts/build/package-image.sh [--image-name scholarchain-dev-runner]`) and archived with
+its command line and timestamps at `target/phase-17-test/17AR1-r2-package-image-help.txt`
+(git-ignored evidence under `target/`, not committed). The full build was recorded in Phase 14,
+where image `0229f9e` was built from the clean commit `0229f9e`
 (`docs/agent-runs/phase-14/deployment-report.md`).
 
 **Human-run** push, quoted from `docs/agent-runs/phase-17/HANDOFF.md` section 3.4:
@@ -155,8 +165,14 @@ destroy or replacement of a stateful resource. Every destroy was an ECS task-def
 
 ### 4.3 Check the rollout
 
-**Replayed** read-only inspection commands, quoted from `docs/agent-runs/phase-17/HANDOFF.md`
-section 3.2 and recorded working:
+**Not replayed in Phase 17; human-run (credentials).** The commands are quoted from
+`docs/agent-runs/phase-17/HANDOFF.md` section 3.2 (lines 64-76) and from `docs/demo-script.md`,
+section "Before recording", item 1. The Phase 14 deployment record does not contain these
+commands; what it records is the state they inspect: on task definition `:5` the service was
+running and `/healthz` and `/readyz` returned 200
+(`docs/agent-runs/phase-14/deployment-report.md`, "Gate (README Phase 14)"). An agent session
+without an AWS session cannot run them; only the Phase 17 documentation and test runs are recorded
+in `docs/agent-runs/phase-17/`.
 
 ```bash
 P="--region us-east-2 --cluster scholarchain-dev-cluster"
@@ -339,7 +355,11 @@ automatically; no manual rollback or destructive repair was performed
 
 ## 10. Cleanup
 
-**Human-run only**, after the demo video. Read `--help` first.
+**Human-run only**, after the demo video. This script has not been replayed in Phase 17 and must not
+be executed by an agent in any form. The evidence is a read-only inspection recorded in
+`docs/agent-runs/phase-17/17-A-orchestrator-verification.md`: without `--confirm` the script prints
+`CLEANUP_STATUS=REFUSED` and exits 2 (`scripts/cleanup/cleanup.sh:182-183`). Read `--help` first in
+the human shell.
 
 Order of operations (`docs/agent-runs/phase-17/HANDOFF.md` section 3.7):
 
@@ -368,3 +388,23 @@ in the Phase 17 phase records.
 
 The rehearsal and the confirmed cleanup are human steps and were not executed before this document
 was written.
+
+## 11. Known limitations
+
+These limits apply to reproducing the runs in this runbook. Both are stated, not repaired.
+
+- **Reruns are not byte-identical.** Records carry run-scoped provenance (a run id hash,
+  `pipelineRunId` and timestamps), so a rerun over the same input produces different bytes.
+  Counters, row counts and the file set do match. The 17-B rerun produced 494 files against 494 in
+  the Phase 15 baseline, with none missing or extra
+  (`docs/agent-runs/phase-17/17-B-evidence/17B-compare-002.txt`, a file-set comparison that holds no
+  counters). The `hadoop_JOB` counter lines live in
+  `target/phase-15-runs/p15-dblp2000-002/run-summary.txt:17-26` (Phase 15 baseline) and
+  `docs/agent-runs/phase-17/17-B-evidence/p17-dblp2000-002-run-summary.txt` (17-B rerun); their
+  identity is recorded at `docs/agent-runs/phase-17/17-B-orchestrator-verification.md:15`. Compare
+  counters and file sets, not checksums, across reruns.
+- **`scripts/reproduce/run-local-pipeline.sh` resolves relative paths against the module
+  directory.** Pass absolute paths for every path flag. The recorded failure used a relative
+  `--external-dir`, which resolved to `modules/hadoop/target/phase-06-input` (preserved in
+  `docs/agent-runs/phase-17/17-B-evidence/17B-local-pipeline-attempt-01.log`). The defect is owned
+  by `infra-engineer` and was not repaired before the Phase 17 deadline.

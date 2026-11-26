@@ -57,7 +57,7 @@ runtime environment; the same defaults are used by tests.
 | Requests per minute per subject | 60 in the final deployment (10000 during elasticity run 04) | `infra/terraform/autoscaling.tf` `runner_rate_limit_per_minute`; `docs/agent-runs/phase-17/HANDOFF.md` |
 | Total query budget | 30,000 ms (largest value the service accepts) | `infra/terraform/autoscaling.tf` `runner_query_timeout_ms`; `ServiceConfig.MaxQueryTimeoutMillis` |
 | Graph call timeout | 2,000 ms | `ServiceConfig.localDefault` |
-| Graph maximum depth | 2 | `ServiceConfig.localDefault` |
+| Graph maximum depth | 1 in the deployed runtime and in request validation; the local configuration default is 2 | `ServiceConfig.scala:165` and `:104` (environment parser accepts only 1; any other value appends a problem and fails startup at `:171-172`, it is not clamped), `ServiceConfig.scala:80` (local default), `GraphService.validateDepth` (accepts only 1) |
 | Graph maximum results | 100; `/neighbors` limit defaults to 20 | `ServiceConfig.localDefault`; `Router.graphNeighbors` |
 | Request body | 65,536 bytes default, hard ceiling 1,048,576 bytes | `ServiceConfig` |
 | Job workers / queue capacity | 2 / 8 | `ServiceConfig.localDefault` |

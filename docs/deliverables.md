@@ -16,12 +16,12 @@ satisfy it, and states where the repository does not meet a requirement. The ass
 | Threat model | `docs/threat-model.md` | complete |
 | Service limits and Region availability | `docs/service-limits.md` | complete |
 | Runbook | `docs/runbook.md` | complete |
-| Evaluation methods, raw pointers, tables, uncertainty, threats to validity | `docs/evaluation.md` | complete (Phase 16); tables and raw pointers, no plot artifact |
+| Evaluation methods, raw pointers, tables, uncertainty, threats to validity | `docs/evaluation.md` | partial: methods, tables, raw pointers, uncertainty and threats to validity are present (Phase 16); the plots requirement is not met, because no plot artifact is committed. Do not describe this document as complete |
 | Final report | `reports/final-report.md` | complete |
 | Demo script | `docs/demo-script.md` | complete |
 | API specification or route reference | `docs/api.md` | complete |
 | Complete deliverable index | `docs/deliverables.md` | this file |
-| Release manifest | under `docs/agent-runs/phase-17/` (orchestrator deliverable, prepared after this order) | planned |
+| Release manifest | `docs/agent-runs/phase-17/release-manifest.json` | complete |
 
 ## 2. Required final capability
 
@@ -64,7 +64,7 @@ Assignment table: `docs/assignment/README.md`, "Required technology stack".
 | Operational NoSQL | DynamoDB | implemented; 6 required tables and 1 optional |
 | Durable semantic retrieval | S3 Vectors | implemented; one index ingested with 3,074 vectors |
 | Optional hot/hybrid search | OpenSearch | **not deployed**; optional under the assignment |
-| LLM and embeddings | Bedrock or an instructor-approved endpoint | **not Bedrock**; decision of 2026-11-12 uses Voyage `voyage-4-lite` and DeepSeek `deepseek-flash` (`docs/agent-runs/phase-11/condition-traceability.md`) |
+| LLM and embeddings | Amazon Bedrock or an instructor-approved model endpoint | **not Bedrock**; the human architect's decision of 2026-11-12 selects Voyage `voyage-4-lite` for embeddings and DeepSeek `deepseek-flash` for synthesis and verification, recorded as a provider change from Bedrock in condition 5 of `docs/agent-runs/phase-11/condition-traceability.md`. Instructor approval is recorded, with limits: a signed student statement held at `docs/agent-runs/phase-17/instructor-approval.md` (signed Minh Ngo, Date: 11/25/26) records the instructor's approval of Voyage `voyage-4-lite` embeddings, DeepSeek `deepseek-flash` as the runtime answer-synthesis LLM, and a coding agent other than Claude Code (VS Code Copilot with `deepseek-flash`), each with the form of approval recorded as Microsoft Team. That record is the student's signed statement, not a copy of the instructor's own message; the file itself states that no copy of the instructor's message is stored in the repository unless attached to it. The file is currently untracked in git, so it is not yet in the committed repository |
 | Runtime services | ECS Fargate | implemented; one task, service role `all` |
 | Workflow orchestration | Step Functions and SQS where asynchronous work is needed | SQS queues exist in `infra/terraform/modules/workflow`; **no Step Functions**; async work uses an in-process job queue |
 | IaC | Terraform | implemented; `infra/terraform/**` |
@@ -171,7 +171,7 @@ Each phase directory holds its prompt or work order, agent report, reviews and h
 
 | Artifact | Location |
 |---|---|
-| Release manifest (commit SHA, image digests, plan checksum, dataset snapshots, run ids, prompt and model versions, test counts, artifact checksums) | under `docs/agent-runs/phase-17/` (orchestrator deliverable; file name chosen by the orchestrator) |
+| Release manifest (commit SHA, image digests, plan checksum, dataset snapshots, run ids, prompt and model versions, test counts, artifact checksums) | `docs/agent-runs/phase-17/release-manifest.json` |
 | Commit records | `docs/agent-runs/phase-*/commit.txt` |
 | Human gates | `docs/agent-runs/phase-*/human-gate.md` |
 | Fresh-clone gate | `docs/agent-runs/phase-13/fresh-clone-gate-evidence.md` |
@@ -179,17 +179,49 @@ Each phase directory holds its prompt or work order, agent report, reviews and h
 | Final read-only review | Order 17-C report under `docs/agent-runs/phase-17/` |
 | Cleanup rehearsal and cleanup | Phase 17 records, human-run |
 
+### 9.1 Phase 17 final-gate mapping
+
+The eight final-gate lines are quoted from `docs/assignment/README.md:2183-2190`, section
+"Phase 17". Each line maps to evidence that exists, or to the human action still outstanding. Two
+further Phase 17 requirements are not part of that eight-line gate; they follow the table with
+their own provenance.
+
+| Final-gate line | Evidence or state |
+|---|---|
+| `sbt clean check` succeeds from a clean checkout | Met: `docs/agent-runs/phase-17/17-B-evidence/sbt-summaries.txt` (fresh clone, 1,995 tests, 0 failed, `EXIT_CODE=0`, `END_UTC=2026-11-25T04:42:09Z`) and `docs/agent-runs/phase-17/17-B-evidence/17B-fresh-clone-head.txt` (clone of `6878a13`, porcelain empty) |
+| Terraform validates and the archived plan matches the deployed environment or documented final state | Met, with the Phase 14 limitation (no plan checksums recorded for the Phase 14 applies): `docs/agent-runs/phase-17/17-B-evidence/17B-terraform-fmt.log` and `docs/agent-runs/phase-17/17-B-evidence/17B-terraform-validate.log` exit 0. The release manifest records the last applied saved plan `repair-02c.tfplan`, SHA-256 `d3c12e2e95ea55189c8afed449ffef0373423470662f6e8c1a371bf345bb9b92` (`terraform_plan.sha256` in `docs/agent-runs/phase-17/release-manifest.json`), which replaces the task definition with image `373c522`, the image running on task definition `:14`; the plan file itself is not committed because it embeds the API token |
+| README commands have been replayed | Partly met: the local read-only commands are recorded in `docs/agent-runs/phase-17/17-A-orchestrator-verification.md`; `scripts/build/package-image.sh --help` was replayed on 2026-11-25T06:34:59Z (exit 0), archived at `target/phase-17-test/17AR1-r2-package-image-help.txt` (git-ignored evidence under `target/`, not committed). Token-bearing, AWS-mutating and cleanup commands are marked human-run; live query replay is pending human action |
+| The bounded pipeline can be rerun | Met: `docs/agent-runs/phase-17/17-B-evidence/p17-dblp2000-002-run-summary.txt` (Hadoop, entity resolution and Spark all return code 0, code revision `6878a13`); `docs/agent-runs/phase-17/17-B-evidence/17B-compare-002.txt` (494 against 494 files, none missing or extra); the `hadoop_JOB` counters compared against `target/phase-15-runs/p15-dblp2000-002/run-summary.txt:17-26` are identical, as recorded at `docs/agent-runs/phase-17/17-B-orchestrator-verification.md:15` |
+| Query and evidence examples work | Recorded for the evaluated runs: smoke 8/8 and eval-003 (`docs/agent-runs/phase-14/deployment-report.md`; `docs/evaluation.md`). Re-running them live needs the API token, so that replay is pending human action |
+| Final reviewer returns APPROVE | Met: Order 17-C-R1 returned APPROVE in its fourth cycle (`docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`, section "Re-review cycles") |
+| Cleanup script has been rehearsed in a safe environment | Pending human action: the rehearsal and the cleanup are human-run and were not executed by an agent |
+| Release manifest is complete | Met: `docs/agent-runs/phase-17/release-manifest.json` (image digest `sha256:27e059a4efc8e1309d1e39528c66b0f21f8f48de0326c269262e8180c726a3f9`, equal to the running container's digest) |
+
+Additional Phase 17 requirements outside the eight-line final gate:
+
+| Phase requirement | Provenance | Evidence or state |
+|---|---|---|
+| Demo video | `docs/assignment/README.md:2783` (D19, demonstration video; submission-checklist link at `:3016`) | Pending human action (`docs/demo-script.md`) |
+| Signed Phase 17 human gate | `docs/assignment/README.md:761` (each phase saves its human gate decision under `docs/agent-runs/phase-NN/`) | Pending human action (`docs/agent-runs/phase-17/`) |
+
 ## 10. Known gaps in the deliverable set
 
-- The release manifest, final test report and final review report are produced by the
-  orchestrator and Orders 17-B and 17-C after this order. They are named here, not claimed.
+- The release manifest is `docs/agent-runs/phase-17/release-manifest.json`; the final test report
+  is `docs/agent-runs/phase-17/reports/17-B-test-engineer.md` with evidence in
+  `docs/agent-runs/phase-17/17-B-evidence/`; the final review report, ending in APPROVE, is
+  `docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`.
 - EMR, OpenSearch, the SQS worker, the community and topic indexes, query-type embeddings and
   vector-only retrieval are not implemented; see `reports/final-report.md` section 10.
 - The scale recommendations in section 5 are not met; the deviations are recorded under supervisor
-  ruling 1 and the Phase 13 and Phase 15 gates. The repository does not contain a separate
-  instructor-approval document for the reduced scale; that approval is not recorded here.
+  ruling 1 and the Phase 13 and Phase 15 gates. No instructor approval for the reduced scale is
+  recorded: the signed student statement at `docs/agent-runs/phase-17/instructor-approval.md` covers
+  only the model providers and the coding agent listed in section 3 (Voyage `voyage-4-lite`
+  embeddings, DeepSeek `deepseek-flash` as the runtime answer-synthesis LLM, and a coding agent other
+  than Claude Code), not the reduced scale.
 - Four external datasets are implemented at sample scale only, not at the evaluated scale.
-- The evaluation is table-based; no plot artifact is committed under `experiments/evaluation/`.
+- The evaluation is table-based. The Phase 17 work order asks for plots, and that requirement is
+  not met: no plot artifact is committed under `experiments/evaluation/`. No plot was created for
+  this repair.
 - Step Functions and OpenTelemetry are not used.
 - The demo video, cleanup rehearsal, cleanup, push and tag are human steps and had not been done
   when this index was written.
