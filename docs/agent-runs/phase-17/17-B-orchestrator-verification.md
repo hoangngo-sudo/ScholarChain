@@ -24,7 +24,7 @@ that is a role deviation recorded here and does not change the evidence.
 
 1. The derived table `17B-worktree-derived-totals.txt` shows 0 skipped, but the sbt log shows one
    summary `Total 25, ... Passed 23, Skipped 2`. The sbt log is authoritative: **1,995 tests, 0 failed,
-   2 skipped** (in both runs). The Phase 17 docs cite 0 failed and do not depend on the skip count.
+   2 skipped** (in both runs) [superseded: see the Correction section below]. The Phase 17 docs cite 0 failed and do not depend on the skip count.
 2. The report's "171 suites" agrees with the derived table (171 suite classes over 14 sbt summaries),
    which confirms the 17-A wording nit ("171 suite summaries" should be "171 suites").
 
@@ -37,3 +37,12 @@ that is a role deviation recorded here and does not change the evidence.
 | `run-local-pipeline.sh` resolves relative paths against the module directory | Real usability defect, owner `infra-engineer`. Not repaired before the deadline; documented workaround is absolute paths (the README example already uses absolute paths). Recorded as a known limitation. |
 
 Verdict: Order 17-B gate lines pass; proceed to Order 17-C.
+
+## Correction (2026-11-25, after Order 17-C finding F3)
+
+Discrepancy 1 above is wrong in one respect: the skip count is **not** the same in both runs.
+`17-B-evidence/sbt-summaries.txt` shows the working tree with **2 skipped** (line 8) and the fresh
+clone with **23 skipped** (lines 25, 27, 29: 2 + 2 + 19). The extra skips in the clone are tests whose
+inputs are git-ignored local data absent from a fresh clone; Phase 13 recorded the same 23
+(`docs/agent-runs/phase-13/fresh-clone-gate-evidence.md:13`). Both runs: 1,995 tests, 0 failed,
+0 errors. The original text above is kept unchanged as the record of what was first written.

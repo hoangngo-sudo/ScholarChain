@@ -1,0 +1,176 @@
+{
+  "manifest": "ScholarChain release manifest",
+  "schema": "scholarchain-release-manifest-1",
+  "release_tag_proposed": "v1.0.0",
+  "prepared_by": "Phase 17 orchestrator (Claude Code session)",
+  "prepared_at_utc": "2026-11-26T06:30:37Z",
+  "source": {
+    "tested_commit": "6878a13aedde7d68c215a6a31b6d232519ffbc66",
+    "tested_by": "Order 17-B fresh clone sbt clean check, exit 0, 2026-11-25T04:42:09Z",
+    "release_commit": "the commit that adds this manifest (git log -1 -- docs/agent-runs/phase-17/release-manifest.json); commits after 6878a13 change only README.md, docs/** and reports/**",
+    "note": "artifact checksums are of the working tree when this manifest was written"
+  },
+  "deployed_environment": {
+    "region": "us-east-2",
+    "account_id": "183691668206",
+    "ecs_cluster": "scholarchain-dev-cluster",
+    "ecs_service": "scholarchain-dev-runner",
+    "task_definition_revision": 14,
+    "runtime": "aws",
+    "desired_count": 1,
+    "rate_limit_per_minute": 60,
+    "query_budget_seconds": 30,
+    "autoscaling": "off",
+    "image": "183691668206.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-runner:373c522",
+    "image_tag_is_git_sha": "373c522",
+    "image_digest": "sha256:27e059a4efc8e1309d1e39528c66b0f21f8f48de0326c269262e8180c726a3f9",
+    "image_digest_verified": "2026-11-25, read-only: aws ecr describe-images (tag 373c522, pushed 2026-11-24T14:40:48-06:00, 147,811,922 bytes) equals the imageDigest of the RUNNING container from aws ecs describe-tasks; service rollout COMPLETED on task definition :14, 1 running",
+    "evidence": [
+      "docs/agent-runs/phase-16/human-gate.md",
+      "docs/agent-runs/phase-16/reports/16-repair-02-vector-filter.md"
+    ]
+  },
+  "terraform_plan": {
+    "last_applied_plan_file": "/tmp/repair-02c.tfplan (human's machine; not committed because a saved plan embeds the api_token variable)",
+    "sha256": "d3c12e2e95ea55189c8afed449ffef0373423470662f6e8c1a371bf345bb9b92",
+    "verified": "terraform show -json of that plan (read-only, 2026-11-25) replaces module.ecs.aws_ecs_task_definition.this with image scholarchain-dev-runner:373c522, the image of the running task definition :14",
+    "earlier_saved_plans_sha256": {
+      "autoscaling-off.tfplan": "579101a4650e8e571dc73fffe5bbc60b60cf5878d66b0bea6e71fbbc56e3232f",
+      "elasticity.tfplan": "f00ee3f1fcf09ccbca4c3111b0f4220851edb765ae87a382c7e44161b3282b61",
+      "elasticity2.tfplan": "253e21f5a2f71991ce07e12616eae6d3adf127e8baf9de22bf975d233655166c",
+      "elasticity4.tfplan": "38e4798f294fc78f4f432e2a61a191fdd9e22bb39dda8616833b56c42fe74806",
+      "neptune-fix.tfplan": "89c2a04049cf06f0c520c5a2cf9f8ff018dbcaf42d4cd2b459a09daf5829afa3",
+      "reduce-fix.tfplan": "833a7e3f0bf052d80d8bfb822cbe0e3a34ddb23eda9a8873d3d83265fb9abae2",
+      "reduce-fix2.tfplan": "f3e03b050fdd03827b02cbdc4f5d238a03a4d4af3a2f0567cef6fd49e15ce40e",
+      "repair-02b.tfplan": "512975eb9071b5f2a743f01373a93055dc6902e79d4cb161bff7809082534bdb",
+      "timeout.tfplan": "dda3d86a50802d9712069d264254c498ccb406083d3183047241247dbf579597",
+      "vector-fix.tfplan": "ad053e91ac614b6a7333ae5dfa4e14a058fd3a2d124fdd819a864b60639d4f97"
+    },
+    "limitation": "Phase 14 applies 1-7 were manual targeted applies without recorded plan checksums (docs/agent-runs/phase-14/deployment-report.md, deviation 1). The Phase 15-16 saved-plan checksums above were recorded only now, from the files on disk.",
+    "static_checks": "terraform fmt -check and validate exit 0 at 2026-11-25T04:15Z (docs/agent-runs/phase-17/17-B-evidence/)"
+  },
+  "dataset_snapshots": {
+    "dblp_full_dump": {
+      "source": "https://dblp.org/xml/dblp.xml.gz",
+      "snapshot_id": "dblp-2026-11-19",
+      "bytes": 1122310554,
+      "md5_published": "3aa5d12ca2c25d93172b75d0385ce890",
+      "sha256": "0070082378b55f9db21293eef8a87de47181cbf60a9663b9749ba88fc5e816df",
+      "server_last_modified": "Thu, 19 Nov 2026 22:14:08 GMT",
+      "evidence": "docs/agent-runs/phase-15/real-data-slices.md"
+    },
+    "slices_sha256": {
+      "dblp-2026-11-19-slice2000": "678e494ec293225af5a0c0fb57e8e499f1d33c955ea9e0d9cea793a8b20396ba",
+      "dblp-2026-11-19-slice10500": "fa0f26e264661aa123b2917445f14ddec8ce19832c5558591e52bf544ed0014b",
+      "dblp-2026-11-19-slice50000": "7dd52f1650677fc34a54244170ec82a5fbd9bd50c72e78f1efed8c9d515d6e08"
+    },
+    "manifest": "datasets/dataset-manifest.yaml",
+    "loaded": "slice10500 to Neptune (3,021 researchers, 5,687 coauthor edges); S3 Vectors researcher-profile-v1 3,074 vectors"
+  },
+  "run_ids": {
+    "pipeline_phase15": [
+      "p15-dblp2000-001 (spark stage failed)",
+      "p15-dblp2000-002",
+      "p15-dblp10500-001",
+      "p15-dblp10500-002",
+      "p15-dblp50000-001 (failed in entity resolution)"
+    ],
+    "pipeline_phase17_rerun": [
+      "p17-dblp2000-001 (failed attempt, preserved)",
+      "p17-dblp2000-002 (run of record)"
+    ],
+    "elasticity": [
+      "failure-step-20261123T163208Z",
+      "phase15-elasticity-ecs-cpu-01-20261123T024723Z",
+      "phase15-elasticity-ecs-cpu-02-20261123T050243Z",
+      "phase15-elasticity-ecs-cpu-03-20261123T064645Z",
+      "phase15-elasticity-ecs-cpu-04-20261123T150307Z"
+    ],
+    "evaluation": [
+      "phase16-eval-001",
+      "phase16-eval-002",
+      "phase16-eval-003",
+      "phase16-smoke-001",
+      "phase16-smoke-002",
+      "phase16-smoke-003"
+    ]
+  },
+  "prompt_versions": {
+    "answer_synthesis": "phase-09-answer-prompt-1 (modules/rag/src/main/scala/dev/scholarchain/rag/runtime/answer/AnswerSynthesisAgent.scala:26)",
+    "identity_resolution_policy": "phase-09-resolver-1 (modules/rag/src/main/scala/dev/scholarchain/rag/runtime/identity/ResolutionPolicy.scala:58)"
+  },
+  "model_versions": {
+    "runtime_answer_and_verification": "deepseek-flash (DeepSeek V4.1 Flash; infra/terraform/runtime_aws.tf:26-28, 60)",
+    "embeddings": "voyage-4-lite via OpenRouter, dimension 1024, input_type document for documents and queries (infra/terraform/runtime_aws.tf:25)",
+    "coding_agents": "deepseek-flash in VS Code Copilot for every specialist role; Claude Code as orchestrator in Phases 16-17",
+    "instructor_approval": "docs/agent-runs/phase-17/instructor-approval.md"
+  },
+  "test_counts": {
+    "working_tree": {
+      "command": "bash scripts/build/check.sh",
+      "window_utc": "2026-11-25T03:05:02Z/2026-11-25T03:40:04Z",
+      "sbt_summaries": 14,
+      "suites": 171,
+      "tests": 1995,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "fresh_clone": {
+      "command": "git clone, then sbt \"clean; check\"",
+      "commit": "6878a13",
+      "window_utc": "2026-11-25T04:15:02Z/2026-11-25T04:42:09Z",
+      "sbt_summaries": 14,
+      "tests": 1995,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 23
+    },
+    "evidence": "docs/agent-runs/phase-17/17-B-evidence/sbt-summaries.txt"
+  },
+  "review": {
+    "final_verdict": "APPROVE (Order 17-C-R1, fourth cycle)",
+    "same_model_family": "yes; not cross-model validation",
+    "record": "docs/agent-runs/phase-17/reports/"
+  },
+  "artifact_checksums_sha256": {
+    "README.md": "ade11f3a59e5a2f4080005309e9547890e84f5d57d6b0bcb34a3d13ce58bc3e6",
+    "docs/agents.md": "9054fb53b3b1c93c0fbcba2a1d4981d1ad713c7c554112656746e9ee4ebbfa1a",
+    "docs/api.md": "51b03c58f3b1cbd98017c157e29f53b40667252c0ea3ee3a285770f9d4103fca",
+    "docs/architecture.md": "82f0143d9de5b45a4df7a0afe33830e2965807ab0a175a47b5f52ded46772fe4",
+    "docs/data-lineage.md": "40218fd006fd51b702decf70b7338878b031b15c9854b9ea94058635aa0d6369",
+    "docs/deliverables.md": "b3bed982a21725efebd6c47e5549d729d889394e39e86de5b46c37872c399614",
+    "docs/demo-script.md": "712b16d3253881d7bb51ef7a2ea9030a6c7e8e3e2715ed31726a49011f3da34a",
+    "docs/evaluation.md": "12b9a7ca2fc95955bf6f8ab93f92cd36843f451040013f1e43b10b4a453ffcca",
+    "docs/runbook.md": "61afbdf1dce4314fe29fb0abf46763b018924930f43c70546ed0d9449128c3ad",
+    "docs/service-limits.md": "2136858ecd759e8678ace2227e5c3300ef4ba7035f32be08a9def699acae808f",
+    "docs/threat-model.md": "c55f99223154d8717e95e2cc1fa035f2f172ccced97be4058cb15df8195b5515",
+    "reports/final-report.md": "191106a8f67f5cd30c220d2e10d06c08753c1fe8fbaadc9b91ebd99f4f5abf2b",
+    "experiments/evaluation/benchmark-v1.json": "8d4a929262749f08a4642410df382b087ba6c7881790735c9365029412be2911",
+    "experiments/evaluation/manifest.json": "d118716080cd48cfcea5c3504d7ca0ac4092e36196bcda083152042819ea5501",
+    "experiments/evaluation/derived/phase16-eval-003/summary.json": "913eda384dadb9df180ab924bc646e27bdd212d01ace3a6a4050bfd5707df16a",
+    "experiments/evaluation/derived/phase16-eval-003/raw-checksums.txt": "ac480ea15968f112ae5f54e3c00e33d5a74603de4f51bf7c07b6abd48f95a842",
+    "experiments/elasticity/manifest-04.json": "ea0bdda7c459f6d79ede8969cc5cb9812c6d2a572350374f0bf4f27bf9197804",
+    "datasets/dataset-manifest.yaml": "ea87ee8083c0bcf9df3db93eb561d44c24c0c52a0b728fe7e471fbff6f2ac0bf",
+    "datasets/checksums/samples.sha256": "a47219671095c5ba2c67e12c4fd0daa8886a657cc474092684f9e1905fffc0c8",
+    "docs/agent-runs/phase-17/17-B-evidence/sbt-summaries.txt": "2c1adb3bbfdd48eb58ed6a4d6be1abe51d67b653420b7a1bdf5815bf144dc9bc",
+    "docs/agent-runs/phase-17/17-B-evidence/p17-dblp2000-002-run-summary.txt": "4ecea1c1ed305cfc7ba4e347d6b2995f1e9182eb4671cb703213cfa9a4537314",
+    "docs/agent-runs/phase-17/instructor-approval.md": "c328fcbcd09ff7b53ac80e3cd3de195d4f17685bf1df8c78a5d67002e71d5fd0"
+  },
+  "not_implemented": [
+    "EMR runs (local Hadoop and Spark only)",
+    "OpenSearch",
+    "SQS embedding backlog and worker",
+    "community and topic vector indexes (collaboration-community-v1 exists, empty)",
+    "query-type Voyage embeddings",
+    "vector-only retrieval separable from fusion through the API",
+    "byte-identical reruns (run-scoped provenance by design)"
+  ],
+  "pending_human": [
+    "demo video",
+    "cleanup rehearsal and confirmed cleanup",
+    "final cost after cleanup",
+    "signed Phase 17 gate",
+    "push and tag v1.0.0"
+  ]
+}
