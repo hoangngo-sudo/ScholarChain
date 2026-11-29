@@ -1,0 +1,38 @@
+module.network.data.aws_ami.al2023_arm64[0]: Reading...
+module.network.aws_iam_role.proxy_ssm[0]: Refreshing state... [id=scholarchain-dev-egress-proxy-ssm]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-08472a87ed1e8062b]
+module.network.aws_iam_instance_profile.proxy[0]: Refreshing state... [id=scholarchain-dev-egress-proxy]
+module.network.data.aws_ami.al2023_arm64[0]: Read complete after 0s [id=ami-08057fc301bd4df7d]
+module.network.aws_subnet.proxy_public[0]: Refreshing state... [id=subnet-0e41b65996b5ac7c3]
+module.network.aws_security_group.egress_proxy[0]: Refreshing state... [id=sg-022146cfb683334dc]
+module.network.aws_instance.egress_proxy[0]: Refreshing state... [id=i-0e1402afec710735a]
+
+No changes. No objects need to be destroyed.
+
+Either you have not created any objects yet or the existing objects were
+already deleted outside of Terraform.
+
+Warning: Resource targeting is in effect
+
+You are creating a plan with the -target option, which means that the result
+of this plan may not represent all of the changes requested by the current
+configuration.
+
+The -target option is not for routine use, and is provided only for
+exceptional situations such as recovering from errors or mistakes, or when
+Terraform specifically suggests to use it as part of an error message.
+
+Warning: Applied changes may be incomplete
+
+The plan was created with the -target option in effect, so some changes
+requested in the configuration may have been ignored and the output values
+may not be fully updated. Run the following command to verify that no other
+changes are pending:
+    terraform plan
+
+Note that the -target option is not suitable for routine use, and is provided
+only for exceptional situations such as recovering from errors or mistakes,
+or when Terraform specifically suggests to use it as part of an error
+message.
+
+Destroy complete! Resources: 0 destroyed.

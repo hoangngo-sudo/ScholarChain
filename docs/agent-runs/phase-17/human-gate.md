@@ -14,7 +14,7 @@
 | The bounded pipeline can be rerun | met | `p17-dblp2000-002`, all stages rc 0, Hadoop counters and file set identical to `p15-dblp2000-002` (`17-B-evidence/p17-dblp2000-002-run-summary.txt`, `17B-compare-002.txt`); reruns are not byte-identical because of run-scoped provenance (stated limitation) |
 | Query and evidence examples work | met (human demo) | demo video https://youtu.be/5EVMVBh2nho, recorded by you on 2026-11-29 against task definition `:14`. Saved responses: `demo-evidence/` (README, 11 files, `SHA256SUMS`). Orchestrator check of them: smoke test PASS (8/8, 2026-11-29T01:57:57Z); Pileggi coauthors verified (11 claims); one evidence record fetched; Schlichtmann-to-Pileggi path answered, the verifier removed one claim with a wrong hop count (unverified); top-5 ranking verified; injection refused; Alan Turing (unknown) and Martin D. F. Wong (two identities) abstained; the Ziran Zhu semantic question abstained (the model wrote no verifiable claims; the same question verified on 2026-11-26 and in eval-003) |
 | Final reviewer returns APPROVE | met | Order 17-C-R1, fourth cycle, APPROVE (`docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`); same model family, not cross-model validation |
-| Cleanup script has been rehearsed in a safe environment | **pending human** | `bash scripts/cleanup/cleanup.sh` without `--confirm` (inventory only, exits 2); save the output to `docs/agent-runs/phase-17/cleanup-rehearsal.txt` |
+| Cleanup script has been rehearsed in a safe environment | met, with recorded gaps | rehearsal by you, exit 2, nothing destroyed (`cleanup-rehearsal.txt`); then the confirmed cleanup, exit 0, 6 resources destroyed (`cleanup-confirmed.txt`); the egress proxy the script missed was then terminated (`cleanup-egress-proxy.txt`). After-state check, retained resources and five script gaps (owner `infra-engineer`, not repaired): `cleanup-record.md` |
 | Release manifest is complete | met | `release-manifest.json`; image digest `sha256:27e059a4…c726a3f9` read from ECR on 2026-11-25 and equal to the running container's digest (task definition `:14`, rollout COMPLETED) |
 
 ## Deviations and open items
@@ -37,8 +37,8 @@
 1. Done 2026-11-25: SSO login; the orchestrator filled the image digest.
 2. Done 2026-11-29: demo video recorded and uploaded (https://youtu.be/5EVMVBh2nho); the README link
    follows from Order 17-A-R4.
-3. Remove the demo ingress, if you want it removed before cleanup (`HANDOFF.md` section 3.4).
-4. Cleanup rehearsal (no `--confirm`), then the confirmed cleanup; save both outputs here.
+3. Optional: the temporary demo ingress rule (port 8080 from one /32 host) is still on the runner security group, but nothing is attached to it after cleanup, so nothing is reachable (`cleanup-record.md`). Removing it is the step in `HANDOFF.md` section 3.4.
+4. Done 2026-11-29: cleanup rehearsal, confirmed cleanup and egress-proxy removal (`cleanup-record.md`).
 5. Sign below, commit, push, tag `v1.0.0`, rerun the course self-check.
 
 Delivered commit: to be filled by the orchestrator after the Phase 17 commit (`commit.txt`).

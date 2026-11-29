@@ -3,7 +3,7 @@
   "schema": "scholarchain-release-manifest-1",
   "release_tag_proposed": "v1.0.0",
   "prepared_by": "Phase 17 orchestrator (Claude Code session)",
-  "prepared_at_utc": "2026-11-29T05:50:35Z",
+  "prepared_at_utc": "2026-11-29T07:14:03Z",
   "source": {
     "tested_commit": "6878a13aedde7d68c215a6a31b6d232519ffbc66",
     "tested_by": "Order 17-B fresh clone sbt clean check, exit 0, 2026-11-25T04:42:09Z",
@@ -140,6 +140,14 @@
     "recorded_by": "human",
     "saved_responses": "docs/agent-runs/phase-17/demo-evidence/ (SHA256SUMS inside)"
   },
+  "cleanup": {
+    "record": "docs/agent-runs/phase-17/cleanup-record.md",
+    "rehearsal": "cleanup-rehearsal.txt (exit 2, 2026-11-29T06:37:12Z)",
+    "confirmed": "cleanup-confirmed.txt (exit 0, 6 resources destroyed, started 2026-11-29T06:38:21Z)",
+    "egress_proxy": "terminated 2026-11-29T07:11:44Z (cleanup-egress-proxy.txt)",
+    "after_state_checked_utc": "2026-11-29T07:14Z",
+    "run_by": "human"
+  },
   "artifact_checksums_sha256": {
     "README.md": "63e2e7418317dce8a093bf746fd1bd3bdb8d14ff2b0bb802df17b6c77192ab6c",
     "docs/agents.md": "9054fb53b3b1c93c0fbcba2a1d4981d1ad713c7c554112656746e9ee4ebbfa1a",
@@ -174,7 +182,6 @@
     "byte-identical reruns (run-scoped provenance by design)"
   ],
   "pending_human": [
-    "cleanup rehearsal and confirmed cleanup",
     "final cost after cleanup",
     "signed Phase 17 gate",
     "push and tag v1.0.0"

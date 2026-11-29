@@ -1,0 +1,20 @@
+PHASE12_CLEANUP_START
+CLEANUP_TIMESTAMP_UTC=2026-11-29T06:37:12Z
+--- CLEANUP INVENTORY (exactly what would be destroyed) ---
+CLEANUP_PREFIX=scholarchain-dev
+CLEANUP_TARGETS=neptune,emr,ecs
+INVENTORY_EMR=none active
+INVENTORY_ECS_CLUSTER=arn:aws:ecs:us-east-2:183691668206:cluster/scholarchain-dev-cluster
+SERVICEARNS	arn:aws:ecs:us-east-2:183691668206:service/scholarchain-dev-cluster/scholarchain-dev-runner
+TASKARNS	arn:aws:ecs:us-east-2:183691668206:task/scholarchain-dev-cluster/ff1ec20861e84c3f8dd357649607dbbd
+INVENTORY_NEPTUNE=module.neptune.aws_neptune_cluster.this
+INVENTORY_NEPTUNE=module.neptune.aws_neptune_cluster_instance.this
+INVENTORY_NEPTUNE=module.neptune.aws_neptune_subnet_group.this
+INVENTORY_EGRESS_COMPUTE=none: modules/network provides no egress path (D10/E4 selected, not built)
+--- CLEANUP WILL PRESERVE ---
+PRESERVE=terraform state and the D2 state bucket/lock table (bootstrap/ is never touched)
+PRESERVE=S3 prefixes raw/, curated/, semantic-context/, reports/ (no S3 call is made by this script)
+PRESERVE=CloudWatch log groups, alarms, budget and SNS topic
+PRESERVE=evidence directories written by scripts/reproduce and scripts/deploy
+CLEANUP_STATUS=REFUSED (no --confirm; nothing was destroyed)
+PHASE12_CLEANUP_EXIT=2

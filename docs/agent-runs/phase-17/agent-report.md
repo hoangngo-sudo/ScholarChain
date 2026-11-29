@@ -99,7 +99,7 @@ VALIDATION RESULTS (README Phase 17 final gate; detail in `human-gate.md`):
   `sha256:27e059a4efc8e1309d1e39528c66b0f21f8f48de0326c269262e8180c726a3f9`, equal to the running
   container's digest; 22 artifact checksums re-verified 2026-11-26).
 - Query and evidence examples work: met by the human demo (https://youtu.be/5EVMVBh2nho, 2026-11-29; responses in `docs/agent-runs/phase-17/demo-evidence/`).
-- Cleanup rehearsed in a safe environment: pending human.
+- Cleanup rehearsed in a safe environment: met by the human on 2026-11-29 (rehearsal exit 2, confirmed cleanup exit 0, egress proxy removed afterwards; `docs/agent-runs/phase-17/cleanup-record.md`, which also lists five gaps in the cleanup script).
 
 DEVIATIONS:
 - Order 17-A-R1 said an out-of-range graph `depth` returns 400; the code returns 422
@@ -128,8 +128,8 @@ MANUAL ACTION REQUIRED (human):
 1. Done 2026-11-27: the deadline change is recorded and signed in `instructor-approval.md`.
 2. Done 2026-11-29: demo video recorded and uploaded (https://youtu.be/5EVMVBh2nho); README link added
    by Order 17-A-R4.
-3. Cleanup rehearsal without `--confirm`, saved as `cleanup-rehearsal.txt`; then the confirmed cleanup,
-   saved here; the orchestrator then records the cleanup and the final cost.
+3. Done 2026-11-29: cleanup rehearsal, confirmed cleanup and egress-proxy removal (`cleanup-record.md`);
+   the final cost is still to be read once billing has posted.
 4. Fill the accepted commit hash in `human-gate.md`; the orchestrator writes `commit.txt`.
 5. Push, tag `v1.0.0`, push the tag, rerun the course self-check.
 

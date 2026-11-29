@@ -1,0 +1,468 @@
+PHASE12_CLEANUP_START
+CLEANUP_TIMESTAMP_UTC=2026-11-29T06:38:21Z
+--- CLEANUP INVENTORY (exactly what would be destroyed) ---
+CLEANUP_PREFIX=scholarchain-dev
+CLEANUP_TARGETS=neptune,emr,ecs
+INVENTORY_EMR=none active
+INVENTORY_ECS_CLUSTER=arn:aws:ecs:us-east-2:183691668206:cluster/scholarchain-dev-cluster
+SERVICEARNS	arn:aws:ecs:us-east-2:183691668206:service/scholarchain-dev-cluster/scholarchain-dev-runner
+TASKARNS	arn:aws:ecs:us-east-2:183691668206:task/scholarchain-dev-cluster/ff1ec20861e84c3f8dd357649607dbbd
+INVENTORY_NEPTUNE=module.neptune.aws_neptune_cluster.this
+INVENTORY_NEPTUNE=module.neptune.aws_neptune_cluster_instance.this
+INVENTORY_NEPTUNE=module.neptune.aws_neptune_subnet_group.this
+INVENTORY_EGRESS_COMPUTE=none: modules/network provides no egress path (D10/E4 selected, not built)
+--- CLEANUP WILL PRESERVE ---
+PRESERVE=terraform state and the D2 state bucket/lock table (bootstrap/ is never touched)
+PRESERVE=S3 prefixes raw/, curated/, semantic-context/, reports/ (no S3 call is made by this script)
+PRESERVE=CloudWatch log groups, alarms, budget and SNS topic
+PRESERVE=evidence directories written by scripts/reproduce and scripts/deploy
+ECS_SCALED_TO_ZERO=arn:aws:ecs:us-east-2:183691668206:service/scholarchain-dev-cluster/scholarchain-dev-runner
+data.aws_iam_policy_document.neptune_s3_read_assume: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-08472a87ed1e8062b]
+data.aws_iam_policy_document.neptune_s3_read_assume: Read complete after 0s [id=3650820999]
+aws_iam_role.neptune_s3_read: Refreshing state... [id=scholarchain-dev-neptune-s3-read]
+module.network.aws_subnet.private["us-east-2b"]: Refreshing state... [id=subnet-075f7cd9fc7e6cca4]
+module.network.aws_subnet.private["us-east-2a"]: Refreshing state... [id=subnet-01fdb14746f520dd1]
+module.network.aws_security_group.dynamo_writer: Refreshing state... [id=sg-09fd7758ced223ff7]
+module.network.aws_security_group.s3_loader: Refreshing state... [id=sg-00a0512acde5b8919]
+module.network.aws_security_group.s3vectors_writer: Refreshing state... [id=sg-01f135c0fb83e7c70]
+module.network.aws_security_group.neptune_loader: Refreshing state... [id=sg-08855990c30296bf9]
+module.network.aws_security_group.neptune: Refreshing state... [id=sg-0bbb076649f9be80b]
+module.network.aws_security_group.runner: Refreshing state... [id=sg-0358b5e5be06e8bb1]
+module.neptune.aws_neptune_subnet_group.this: Refreshing state... [id=scholarchain-dev-neptune]
+module.neptune.aws_neptune_cluster.this: Refreshing state... [id=scholarchain-dev-neptune]
+module.neptune.aws_neptune_cluster_instance.this: Refreshing state... [id=scholarchain-dev-neptune-1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_ecs_task_definition.neptune_load will be destroyed
+  - resource "aws_ecs_task_definition" "neptune_load" {
+      - arn                      = "arn:aws:ecs:us-east-2:183691668206:task-definition/scholarchain-dev-neptune-load:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-2:183691668206:task-definition/scholarchain-dev-neptune-load" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - command          = [
+                      - <<-EOT
+                            set -eu
+                            EP="https://$NEPTUNE_ENDPOINT:8182"
+                            echo "NEPTUNE_LOAD_START source=$LOAD_SOURCE endpoint=$NEPTUNE_ENDPOINT"
+                            load() {
+                              id=$(aws neptunedata start-loader-job --endpoint-url "$EP" --source "$1" --format opencypher \
+                                --s3-bucket-region "$AWS_REGION" --iam-role-arn "$S3_READ_ROLE_ARN" --fail-on-error \
+                                --parallelism MEDIUM --query 'payload.loadId' --output text)
+                              echo "LOAD_STARTED source=$1 loadId=$id"
+                              n=0
+                              while [ "$n" -lt 180 ]; do
+                                st=$(aws neptunedata get-loader-job-status --endpoint-url "$EP" --load-id "$id" \
+                                  --query 'payload.overallStatus.status' --output text)
+                                echo "LOAD_STATUS loadId=$id status=$st"
+                                case "$st" in
+                                  LOAD_COMPLETED)
+                                    aws neptunedata get-loader-job-status --endpoint-url "$EP" --load-id "$id" --details --errors --output json
+                                    return 0 ;;
+                                  LOAD_NOT_STARTED|LOAD_IN_QUEUE|LOAD_IN_PROGRESS) sleep 10 ;;
+                                  *)
+                                    aws neptunedata get-loader-job-status --endpoint-url "$EP" --load-id "$id" --details --errors --output json
+                                    return 1 ;;
+                                esac
+                                n=$((n + 1))
+                              done
+                              echo "LOAD_TIMEOUT loadId=$id"
+                              return 1
+                            }
+                            load "$LOAD_SOURCE/nodes/"
+                            load "$LOAD_SOURCE/rels/"
+                            aws neptunedata execute-open-cypher-query --endpoint-url "$EP" \
+                              --open-cypher-query "MATCH (r:Researcher) RETURN count(r) AS researchers" --output json
+                            aws neptunedata execute-open-cypher-query --endpoint-url "$EP" \
+                              --open-cypher-query "MATCH ()-[e:COAUTHORED_WITH]->() RETURN count(e) AS coauthoredWith" --output json
+                            echo "NEPTUNE_LOAD_DONE"
+                        EOT,
+                    ]
+                  - entryPoint       = [
+                      - "/bin/sh",
+                      - "-c",
+                    ]
+                  - environment      = [
+                      - {
+                          - name  = "AWS_REGION"
+                          - value = "us-east-2"
+                        },
+                      - {
+                          - name  = "LOAD_SOURCE"
+                          - value = "s3://scholarchain-dev-graph-183691668206/graph/neptune/p15-dblp10500-002"
+                        },
+                      - {
+                          - name  = "NEPTUNE_ENDPOINT"
+                          - value = "scholarchain-dev-neptune.cluster-crg0usaug8e3.us-east-2.neptune.amazonaws.com"
+                        },
+                      - {
+                          - name  = "S3_READ_ROLE_ARN"
+                          - value = "arn:aws:iam::183691668206:role/scholarchain/scholarchain-dev-neptune-s3-read"
+                        },
+                    ]
+                  - essential        = true
+                  - image            = "public.ecr.aws/aws-cli/aws-cli@sha256:71a65c33c30e36dbfdff15707514f3b7b6fc789f2f134722f959b5cd13b93dd5"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "scholarchain-dev-ecs_runner"
+                          - awslogs-region        = "us-east-2"
+                          - awslogs-stream-prefix = "neptune-load"
+                        }
+                    }
+                  - mountPoints      = []
+                  - name             = "neptune-load"
+                  - portMappings     = []
+                  - systemControls   = []
+                  - volumesFrom      = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::183691668206:role/scholarchain/scholarchain-dev-task-execution" -> null
+      - family                   = "scholarchain-dev-neptune-load" -> null
+      - id                       = "scholarchain-dev-neptune-load" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "us-east-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {
+          - "Function" = "neptune-bulk-load"
+          - "Name"     = "scholarchain-dev-neptune-load"
+        } -> null
+      - tags_all                 = {
+          - "Function" = "neptune-bulk-load"
+          - "Name"     = "scholarchain-dev-neptune-load"
+          - "Owner"    = "Minh Ngo"
+          - "Phase"    = "12"
+          - "Project"  = "ScholarChain"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::183691668206:role/scholarchain/scholarchain-dev-neptune-loader" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.ecs.aws_ecs_service.runner will be destroyed
+  - resource "aws_ecs_service" "runner" {
+      - arn                                = "arn:aws:ecs:us-east-2:183691668206:service/scholarchain-dev-cluster/scholarchain-dev-runner" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-2:183691668206:cluster/scholarchain-dev-cluster" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:us-east-2:183691668206:service/scholarchain-dev-cluster/scholarchain-dev-runner" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "scholarchain-dev-runner" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "us-east-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {
+          - "Function" = "runner"
+          - "Name"     = "scholarchain-dev-runner"
+        } -> null
+      - tags_all                           = {
+          - "Function" = "runner"
+          - "Name"     = "scholarchain-dev-runner"
+          - "Owner"    = "Minh Ngo"
+          - "Phase"    = "12"
+          - "Project"  = "ScholarChain"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-2:183691668206:task-definition/scholarchain-dev-runner:14" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0358b5e5be06e8bb1",
+            ] -> null
+          - subnets          = [
+              - "subnet-0e41b65996b5ac7c3",
+            ] -> null
+        }
+    }
+
+  # module.ecs.aws_ecs_task_definition.this will be destroyed
+  - resource "aws_ecs_task_definition" "this" {
+      - arn                      = "arn:aws:ecs:us-east-2:183691668206:task-definition/scholarchain-dev-runner:14" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-2:183691668206:task-definition/scholarchain-dev-runner" -> null
+      - container_definitions    = (sensitive value) -> null
+      - cpu                      = "1024" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::183691668206:role/scholarchain/scholarchain-dev-task-execution" -> null
+      - family                   = "scholarchain-dev-runner" -> null
+      - id                       = "scholarchain-dev-runner" -> null
+      - memory                   = "2048" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "us-east-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 14 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {
+          - "Function" = "runner"
+          - "Name"     = "scholarchain-dev-runner"
+        } -> null
+      - tags_all                 = {
+          - "Function" = "runner"
+          - "Name"     = "scholarchain-dev-runner"
+          - "Owner"    = "Minh Ngo"
+          - "Phase"    = "12"
+          - "Project"  = "ScholarChain"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::183691668206:role/scholarchain/scholarchain-dev-runner-task" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.neptune.aws_neptune_cluster.this will be destroyed
+  - resource "aws_neptune_cluster" "this" {
+      - apply_immediately                    = true -> null
+      - arn                                  = "arn:aws:rds:us-east-2:183691668206:cluster:scholarchain-dev-neptune" -> null
+      - availability_zones                   = [
+          - "us-east-2a",
+          - "us-east-2b",
+          - "us-east-2c",
+        ] -> null
+      - backup_retention_period              = 1 -> null
+      - cluster_identifier                   = "scholarchain-dev-neptune" -> null
+      - cluster_members                      = [
+          - "scholarchain-dev-neptune-1",
+        ] -> null
+      - cluster_resource_id                  = "cluster-O45EQ3SE3K36FVOTP7Y76WOCVM" -> null
+      - copy_tags_to_snapshot                = false -> null
+      - deletion_protection                  = false -> null
+      - enable_cloudwatch_logs_exports       = [] -> null
+      - endpoint                             = "scholarchain-dev-neptune.cluster-crg0usaug8e3.us-east-2.neptune.amazonaws.com" -> null
+      - engine                               = "neptune" -> null
+      - engine_version                       = "1.4.8.0" -> null
+      - hosted_zone_id                       = "Z18MU2VX5LLW0S" -> null
+      - iam_database_authentication_enabled  = true -> null
+      - iam_roles                            = [
+          - "arn:aws:iam::183691668206:role/scholarchain/scholarchain-dev-neptune-s3-read",
+        ] -> null
+      - id                                   = "scholarchain-dev-neptune" -> null
+      - kms_key_arn                          = "arn:aws:kms:us-east-2:183691668206:key/a10fff1a-c9ae-4230-a0d8-ea3d5cb1f807" -> null
+      - neptune_cluster_parameter_group_name = "default.neptune1.4" -> null
+      - neptune_subnet_group_name            = "scholarchain-dev-neptune" -> null
+      - network_type                         = "IPV4" -> null
+      - port                                 = 8182 -> null
+      - preferred_backup_window              = "09:42-10:12" -> null
+      - preferred_maintenance_window         = "sun:03:03-sun:03:33" -> null
+      - reader_endpoint                      = "scholarchain-dev-neptune.cluster-ro-crg0usaug8e3.us-east-2.neptune.amazonaws.com" -> null
+      - region                               = "us-east-2" -> null
+      - skip_final_snapshot                  = true -> null
+      - storage_encrypted                    = true -> null
+      - tags                                 = {
+          - "Name"    = "scholarchain-dev-neptune"
+          - "Purpose" = "per-test-window"
+        } -> null
+      - tags_all                             = {
+          - "Name"    = "scholarchain-dev-neptune"
+          - "Owner"   = "Minh Ngo"
+          - "Phase"   = "12"
+          - "Project" = "ScholarChain"
+          - "Purpose" = "per-test-window"
+        } -> null
+      - vpc_security_group_ids               = [
+          - "sg-0bbb076649f9be80b",
+        ] -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.neptune.aws_neptune_cluster_instance.this will be destroyed
+  - resource "aws_neptune_cluster_instance" "this" {
+      - address                      = "scholarchain-dev-neptune-1.crg0usaug8e3.us-east-2.neptune.amazonaws.com" -> null
+      - apply_immediately            = true -> null
+      - arn                          = "arn:aws:rds:us-east-2:183691668206:db:scholarchain-dev-neptune-1" -> null
+      - auto_minor_version_upgrade   = true -> null
+      - availability_zone            = "us-east-2a" -> null
+      - cluster_identifier           = "scholarchain-dev-neptune" -> null
+      - dbi_resource_id              = "db-GZLC6AT6CJ7FVA2JXOKHEA4WDA" -> null
+      - endpoint                     = "scholarchain-dev-neptune-1.crg0usaug8e3.us-east-2.neptune.amazonaws.com:8182" -> null
+      - engine                       = "neptune" -> null
+      - engine_version               = "1.4.8.0" -> null
+      - id                           = "scholarchain-dev-neptune-1" -> null
+      - identifier                   = "scholarchain-dev-neptune-1" -> null
+      - instance_class               = "db.t4g.medium" -> null
+      - kms_key_arn                  = "arn:aws:kms:us-east-2:183691668206:key/a10fff1a-c9ae-4230-a0d8-ea3d5cb1f807" -> null
+      - neptune_parameter_group_name = "default.neptune1.4" -> null
+      - neptune_subnet_group_name    = "scholarchain-dev-neptune" -> null
+      - port                         = 8182 -> null
+      - preferred_backup_window      = "09:42-10:12" -> null
+      - preferred_maintenance_window = "sat:09:06-sat:09:36" -> null
+      - promotion_tier               = 1 -> null
+      - publicly_accessible          = false -> null
+      - region                       = "us-east-2" -> null
+      - storage_encrypted            = true -> null
+      - storage_type                 = "standard" -> null
+      - tags                         = {
+          - "Name"    = "scholarchain-dev-neptune-1"
+          - "Purpose" = "per-test-window"
+        } -> null
+      - tags_all                     = {
+          - "Name"    = "scholarchain-dev-neptune-1"
+          - "Owner"   = "Minh Ngo"
+          - "Phase"   = "12"
+          - "Project" = "ScholarChain"
+          - "Purpose" = "per-test-window"
+        } -> null
+      - writer                       = true -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.neptune.aws_neptune_subnet_group.this will be destroyed
+  - resource "aws_neptune_subnet_group" "this" {
+      - arn         = "arn:aws:rds:us-east-2:183691668206:subgrp:scholarchain-dev-neptune" -> null
+      - description = "Private subnets for the ScholarChain Neptune cluster. No public subnet is a member." -> null
+      - id          = "scholarchain-dev-neptune" -> null
+      - name        = "scholarchain-dev-neptune" -> null
+      - region      = "us-east-2" -> null
+      - subnet_ids  = [
+          - "subnet-01fdb14746f520dd1",
+          - "subnet-075f7cd9fc7e6cca4",
+        ] -> null
+      - tags        = {
+          - "Name" = "scholarchain-dev-neptune"
+        } -> null
+      - tags_all    = {
+          - "Name"    = "scholarchain-dev-neptune"
+          - "Owner"   = "Minh Ngo"
+          - "Phase"   = "12"
+          - "Project" = "ScholarChain"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 0 to add, 0 to change, 6 to destroy.
+module.neptune.aws_neptune_cluster_instance.this: Destroying... [id=scholarchain-dev-neptune-1]
+aws_ecs_task_definition.neptune_load: Destroying... [id=scholarchain-dev-neptune-load]
+module.ecs.aws_ecs_service.runner: Destroying... [id=arn:aws:ecs:us-east-2:183691668206:service/scholarchain-dev-cluster/scholarchain-dev-runner]
+aws_ecs_task_definition.neptune_load: Destruction complete after 0s
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 00m10s elapsed]
+module.ecs.aws_ecs_service.runner: Still destroying... [id=arn:aws:ecs:us-east-2:183691668206:serv...in-dev-cluster/scholarchain-dev-runner, 00m10s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 00m20s elapsed]
+module.ecs.aws_ecs_service.runner: Still destroying... [id=arn:aws:ecs:us-east-2:183691668206:serv...in-dev-cluster/scholarchain-dev-runner, 00m20s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 00m33s elapsed]
+module.ecs.aws_ecs_service.runner: Still destroying... [id=arn:aws:ecs:us-east-2:183691668206:serv...in-dev-cluster/scholarchain-dev-runner, 00m33s elapsed]
+module.ecs.aws_ecs_service.runner: Destruction complete after 39s
+module.ecs.aws_ecs_task_definition.this: Destroying... [id=scholarchain-dev-runner]
+module.ecs.aws_ecs_task_definition.this: Destruction complete after 0s
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 00m43s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 00m53s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 01m05s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 01m15s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 01m25s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 01m37s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 01m47s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 01m57s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 02m09s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 02m19s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 02m29s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 02m42s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 02m52s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 03m02s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 03m14s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 03m24s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 03m34s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 03m46s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 03m56s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 04m06s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 04m18s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 04m28s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 04m38s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 04m51s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 05m01s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 05m11s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 05m23s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 05m33s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 05m43s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 05m55s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 06m05s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 06m15s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 06m27s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 06m37s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 06m47s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 07m00s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 07m10s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 07m20s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 07m32s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 07m42s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 07m52s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 08m04s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 08m14s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 08m24s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 08m36s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 08m46s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Still destroying... [id=scholarchain-dev-neptune-1, 08m56s elapsed]
+module.neptune.aws_neptune_cluster_instance.this: Destruction complete after 9m2s
+module.neptune.aws_neptune_cluster.this: Destroying... [id=scholarchain-dev-neptune]
+module.neptune.aws_neptune_cluster.this: Still destroying... [id=scholarchain-dev-neptune, 00m13s elapsed]
+module.neptune.aws_neptune_cluster.this: Still destroying... [id=scholarchain-dev-neptune, 00m23s elapsed]
+module.neptune.aws_neptune_cluster.this: Still destroying... [id=scholarchain-dev-neptune, 00m33s elapsed]
+module.neptune.aws_neptune_cluster.this: Still destroying... [id=scholarchain-dev-neptune, 00m45s elapsed]
+module.neptune.aws_neptune_cluster.this: Still destroying... [id=scholarchain-dev-neptune, 00m55s elapsed]
+module.neptune.aws_neptune_cluster.this: Still destroying... [id=scholarchain-dev-neptune, 01m05s elapsed]
+module.neptune.aws_neptune_cluster.this: Destruction complete after 1m5s
+module.neptune.aws_neptune_subnet_group.this: Destroying... [id=scholarchain-dev-neptune]
+module.neptune.aws_neptune_subnet_group.this: Destruction complete after 0s
+
+Warning: Resource targeting is in effect
+
+You are creating a plan with the -target option, which means that the result
+of this plan may not represent all of the changes requested by the current
+configuration.
+
+The -target option is not for routine use, and is provided only for
+exceptional situations such as recovering from errors or mistakes, or when
+Terraform specifically suggests to use it as part of an error message.
+
+Warning: Applied changes may be incomplete
+
+The plan was created with the -target option in effect, so some changes
+requested in the configuration may have been ignored and the output values
+may not be fully updated. Run the following command to verify that no other
+changes are pending:
+    terraform plan
+
+Note that the -target option is not suitable for routine use, and is provided
+only for exceptional situations such as recovering from errors or mistakes,
+or when Terraform specifically suggests to use it as part of an error
+message.
+
+Destroy complete! Resources: 6 destroyed.
+NEPTUNE_DESTROYED=module.neptune
+CLEANUP_STATUS=COMPLETE
+CLEANUP_NOTE=billing data lags; a scripts/cleanup/cleanup.sh balance is not evidence that consumption has stopped (2026-11-16 supervisor ruling 4)
+PHASE12_CLEANUP_EXIT=0
