@@ -101,14 +101,14 @@ The provider's published rate limits and context limits are not recorded in this
 
 | Provider | Figure | Period | Source |
 |---|---|---|---|
-| AWS | USD 5.27 month-to-date | November 2026 | `docs/agent-runs/phase-15/cost-record.md` |
-| DeepSeek | CNY 5.36 (about USD 0.75 at roughly 7.2 CNY per USD) | this month | same |
-| Voyage through OpenRouter | USD 0.021 | lifetime of the key | same |
-| Total | about USD 6.04 against a USD 25 ceiling | | same |
+| AWS | USD 14.52 month-to-date | November 2026, read 2026-11-29 | `docs/agent-runs/phase-17/cost-record.md` |
+| DeepSeek | CNY 6.67 (about USD 0.93 at roughly 7.2 CNY per USD) | to 2026-11-29 | same |
+| Voyage through OpenRouter | USD 0.0214 | lifetime of the key | same |
+| Total | about USD 15.47 against a USD 25 ceiling | | same |
 
 Two cost checks remained open when the record was written: Neptune did not appear in the AWS
 service breakdown, and the console did not state whether credits were netted. Both are recorded,
-not resolved (`docs/agent-runs/phase-15/cost-record.md`, "Open points").
+not resolved (`docs/agent-runs/phase-17/cost-record.md`, "Open points").
 
 ## 5. Not verified or not recorded
 

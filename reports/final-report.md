@@ -127,7 +127,7 @@ only designed.
 | Elasticity | ECS target tracking on CPU, four runs, one scale-out and scale-in event in run 04 | `experiments/elasticity/**`; `docs/agent-runs/phase-15/elasticity-gate.md` |
 | Failure and recovery | stop the only task, measure replacement and readiness | `experiments/elasticity/derived/failure-step-20261123T163208Z.md` |
 | Quality evaluation | 20-question benchmark, three live runs, labels from the export tables, independent read-only review | `experiments/evaluation/**`; `docs/evaluation.md` |
-| Costs | provider console figures, gross of credits | `docs/agent-runs/phase-15/cost-record.md` |
+| Costs | provider console figures, gross of credits | `docs/agent-runs/phase-17/cost-record.md` (2026-11-29, after cleanup); earlier reading `docs/agent-runs/phase-15/cost-record.md` (2026-11-23) |
 
 The benchmark has 20 questions in nine categories: coauthor lookup (4), collaboration count (4),
 coauthor path (2), semantic explanation (2), component (1), ranking (2), split-identity abstention
@@ -305,16 +305,16 @@ and not a curated audit.
 
 ### 5.8 Costs
 
-Source: `docs/agent-runs/phase-15/cost-record.md`, recorded from provider consoles on 2026-11-23.
+Source: `docs/agent-runs/phase-17/cost-record.md`, recorded from provider consoles on 2026-11-29 after the cleanup (the 2026-11-23 reading is kept in `docs/agent-runs/phase-15/cost-record.md`).
 
 | Provider | Figure | Period |
 |---|---|---|
-| AWS | USD 5.27 month-to-date | November 2026 |
-| DeepSeek | CNY 5.36 (about USD 0.75 at roughly 7.2 CNY per USD), 1,582 requests, 2,449,059 tokens | this month |
-| Voyage through OpenRouter | USD 0.021 | lifetime of the key |
-| Total | about USD 6.04 against a USD 25 ceiling | |
+| AWS | USD 14.52 month-to-date | November 2026, read 2026-11-29 |
+| DeepSeek | CNY 6.67 (about USD 0.93 at roughly 7.2 CNY per USD) | to 2026-11-29 |
+| Voyage through OpenRouter | USD 0.0214 | lifetime of the key |
+| Total | about USD 15.47 against a USD 25 ceiling | |
 
-Costs after 2026-11-23, including the cleanup days, had not posted when this report was written; billing data lags, so they are not claimed here.
+Billing data lags, so the cleanup day (2026-11-29) may not be fully included in these figures.
 
 ## 6. Interpretation
 
@@ -435,9 +435,7 @@ exceptions to the one-owner rule; each repair report states the exception.
 
 ## 9. Costs
 
-See section 5.8. The total was about USD 6.04 against a USD 25 ceiling. ECS at USD 3.85 was the
-largest AWS line; Neptune did not appear in the breakdown, and the console did not state whether
-credits were netted. Both open points are recorded in `docs/agent-runs/phase-15/cost-record.md`.
+See section 5.8. The total was about USD 15.47 against a USD 25 ceiling. ECS at USD 10.65 was the largest AWS line; Neptune did not appear in the breakdown, and the console did not state whether credits were netted. Both open points are recorded in `docs/agent-runs/phase-17/cost-record.md`.
 
 ## 10. What is not implemented
 
@@ -525,7 +523,7 @@ These are stated as not implemented, not as partially working:
 | Scale | `docs/agent-runs/phase-15/scale-comparison.md`; `docs/agent-runs/phase-15/run-p15-dblp*-*.md` |
 | Evaluation | `experiments/evaluation/RUN-REPORT.md`; `experiments/evaluation/manifest.json`; `docs/evaluation.md` |
 | Elasticity | `experiments/elasticity/raw/**`; `experiments/elasticity/derived/**`; `docs/agent-runs/phase-15/elasticity-gate.md` |
-| Costs | `docs/agent-runs/phase-15/cost-record.md` |
+| Costs | `docs/agent-runs/phase-17/cost-record.md` (2026-11-29, after cleanup); earlier reading `docs/agent-runs/phase-15/cost-record.md` (2026-11-23) |
 | Deployment | `docs/agent-runs/phase-14/deployment-report.md` |
 | Repairs | `docs/agent-runs/phase-16/reports/**` |
 | Incident | `docs/incidents/2026-11-23-graph-routes-502.md` |
