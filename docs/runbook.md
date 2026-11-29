@@ -386,8 +386,7 @@ bucket and lock table, S3 evidence (`raw/`, `curated/`, `semantic-context/`, `re
 log groups and the budget. It makes no S3 call at all. Record the rehearsal and the confirmed run
 in the Phase 17 phase records.
 
-The rehearsal and the confirmed cleanup are human steps and were not executed before this document
-was written.
+The human ran the rehearsal and the confirmed cleanup on 2026-11-29; record, retained resources and script gaps: `docs/agent-runs/phase-17/cleanup-record.md`.
 
 ## 11. Known limitations
 

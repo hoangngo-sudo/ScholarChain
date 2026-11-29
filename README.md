@@ -27,8 +27,8 @@ text this project implements is kept in [`docs/assignment/README.md`](docs/assig
 | Release manifest | `docs/agent-runs/phase-17/release-manifest.json` |
 | Agent runs, reports and human gates | `docs/agent-runs/` |
 | Instructor-approved deviations | `docs/agent-runs/phase-17/instructor-approval.md` |
-| Deployed application | ECS Fargate service in us-east-2, running at the time of writing for the demo; it is removed by the cleanup in the Cleanup section, after which it is no longer available |
-| Resource inventory and cleanup | the Cleanup section of this README; the inventory and cleanup records go under `docs/agent-runs/phase-17/` when the human runs them |
+| Deployed application | Removed by the cleanup on 2026-11-29 (`docs/agent-runs/phase-17/cleanup-record.md`); no longer available. The demo video shows it running. |
+| Resource inventory and cleanup | Done 2026-11-29: `docs/agent-runs/phase-17/cleanup-record.md` (what was destroyed, what was kept and why, the after-state check); planned cleanup date was the same day. |
 
 ## Contents
 
@@ -58,7 +58,7 @@ text this project implements is kept in [`docs/assignment/README.md`](docs/assig
 | 14 | Deployed through human-run applies; service healthy, smoke 8/8 | `docs/agent-runs/phase-14/deployment-report.md` |
 | 15 | Real DBLP data at 2,000 / 10,500 / 50,000 works; Neptune loaded (3,021 researchers); 3,074 vectors; elasticity run 04 met its gate | `docs/agent-runs/phase-15/` |
 | 16 | Benchmark v1, three live runs; eval-003: 14/20 correct decisions, 66/68 claims supported, 143/143 identifiers; accepted | `docs/agent-runs/phase-16/human-gate.md`; `docs/evaluation.md` |
-| 17 | Documentation, final test run (17-B), final review (APPROVE) and demo video done; cleanup and release tag pending (human) | `docs/agent-runs/phase-17/`; `docs/deliverables.md` |
+| 17 | Documentation, final test run (17-B), final review (APPROVE), demo video and cleanup done; release tag pending (human) | `docs/agent-runs/phase-17/`; `docs/deliverables.md` |
 
 ## Architecture
 
@@ -254,6 +254,8 @@ inspection recorded in `docs/agent-runs/phase-17/17-A-orchestrator-verification.
 without `--confirm` the script prints `CLEANUP_STATUS=REFUSED` and exits 2
 (`scripts/cleanup/cleanup.sh:182-183`).
 
+Run by the human on 2026-11-29: rehearsal exit 2, confirmed cleanup exit 0, 6 resources destroyed; the egress proxy the script missed was terminated afterwards. Record, kept resources and five script gaps: `docs/agent-runs/phase-17/cleanup-record.md`.
+
 ```bash
 bash scripts/cleanup/cleanup.sh              # rehearsal: inventory only, exits 2, changes nothing
 bash scripts/cleanup/cleanup.sh --confirm    # scales ECS to 0, terminates EMR if any, destroys Neptune
@@ -327,7 +329,7 @@ evidence, CloudWatch log groups or the budget. See `docs/runbook.md` section 10.
 
 **Operational and review limits:**
 
-- The service was left running for the demo video at the time of writing; cleanup is a human step.
+- The deployed service was removed by the cleanup on 2026-11-29. `scripts/cleanup/cleanup.sh` has five recorded gaps (it misses the egress proxy, its inventory omits Terraform dependents, it does not pass required Terraform variables, untracked files block it, and `$0` expands in its closing note); owner infra-engineer, not repaired; `docs/agent-runs/phase-17/cleanup-record.md`.
 - The label review used the same model family and is not cross-model validation.
 - The factory counts are lexical and descriptive, not an audit of unique incidents or first-pass
   quality.

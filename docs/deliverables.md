@@ -194,7 +194,7 @@ their own provenance.
 | The bounded pipeline can be rerun | Met: `docs/agent-runs/phase-17/17-B-evidence/p17-dblp2000-002-run-summary.txt` (Hadoop, entity resolution and Spark all return code 0, code revision `6878a13`); `docs/agent-runs/phase-17/17-B-evidence/17B-compare-002.txt` (494 against 494 files, none missing or extra); the `hadoop_JOB` counters compared against `target/phase-15-runs/p15-dblp2000-002/run-summary.txt:17-26` are identical, as recorded at `docs/agent-runs/phase-17/17-B-orchestrator-verification.md:15` |
 | Query and evidence examples work | Met: shown live in the demonstration video (https://youtu.be/5EVMVBh2nho, 2026-11-29), with the run's saved API responses in `docs/agent-runs/phase-17/demo-evidence/` (see its README); earlier recorded runs: smoke 8/8 and eval-003 (`docs/agent-runs/phase-14/deployment-report.md`; `docs/evaluation.md`) |
 | Final reviewer returns APPROVE | Met: Order 17-C-R1 returned APPROVE in its fourth cycle (`docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`, section "Re-review cycles") |
-| Cleanup script has been rehearsed in a safe environment | Pending human action: the rehearsal and the cleanup are human-run and were not executed by an agent |
+| Cleanup script has been rehearsed in a safe environment | Met, with recorded gaps: rehearsal and confirmed cleanup by the human on 2026-11-29 (`docs/agent-runs/phase-17/cleanup-record.md`) |
 | Release manifest is complete | Met: `docs/agent-runs/phase-17/release-manifest.json` (image digest `sha256:27e059a4efc8e1309d1e39528c66b0f21f8f48de0326c269262e8180c726a3f9`, equal to the running container's digest) |
 
 Additional Phase 17 requirements outside the eight-line final gate:
@@ -223,5 +223,5 @@ Additional Phase 17 requirements outside the eight-line final gate:
   not met: no plot artifact is committed under `experiments/evaluation/`. No plot was created for
   this repair.
 - Step Functions and OpenTelemetry are not used.
-- The demo video is recorded (https://youtu.be/5EVMVBh2nho). The cleanup rehearsal, cleanup, push and tag are human steps and had not been done when this index was written.
+- The demo video is recorded (https://youtu.be/5EVMVBh2nho) and the cleanup is done (`docs/agent-runs/phase-17/cleanup-record.md`). The push and tag are human steps and had not been done when this index was written.
 - The status header of `docs/agents.md` still says amendment 01 (repair-02) and amendment 02 are pending human ratification. Both were ratified: `docs/agent-runs/phase-01/repair-02-factory-engineer/human-gate.md` (RATIFIED, 2026-10-24) and `docs/agent-runs/phase-02/human-gate-02.md` (RATIFIED, 10/24/26). The header text is stale; it is a constitutional file owned by factory-engineer and was not edited in Phase 17.

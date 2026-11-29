@@ -219,8 +219,7 @@ step (`docs/agent-runs/phase-17/HANDOFF.md` section 3.7).
 
 **Residual risk.** The guard is pattern-based and can be bypassed by text that does not match. A
 human with full access can still run anything; the controls protect against agent action and
-careless script use, not against a determined operator. The rehearsal and the confirmed cleanup
-were not executed before this document was written (they are human steps after the demo video).
+careless script use, not against a determined operator. The rehearsal and the confirmed cleanup were run by the human on 2026-11-29 (`docs/agent-runs/phase-17/cleanup-record.md`).
 
 ## 7. Provenance tampering
 

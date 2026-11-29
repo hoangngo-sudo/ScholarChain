@@ -314,6 +314,8 @@ Source: `docs/agent-runs/phase-15/cost-record.md`, recorded from provider consol
 | Voyage through OpenRouter | USD 0.021 | lifetime of the key |
 | Total | about USD 6.04 against a USD 25 ceiling | |
 
+Costs after 2026-11-23, including the cleanup days, had not posted when this report was written; billing data lags, so they are not claimed here.
+
 ## 6. Interpretation
 
 ### 6.1 The decision-accuracy change is mostly a change in evidence availability
@@ -487,8 +489,7 @@ These are stated as not implemented, not as partially working:
 - One task, no load balancer; a restart is an outage window.
 - The community index is refused by IAM by design, and that refusal appears in semantic answers.
 - The Voyage account allows 3 requests per minute, so semantic questions must be spaced.
-- Neptune and the other AWS resources were left running after the demo video (recorded 2026-11-29) at the time of writing;
-  cleanup is a human step.
+- The deployed resources were removed by the cleanup on 2026-11-29; state, data, images and logs were kept (`docs/agent-runs/phase-17/cleanup-record.md`). The cleanup script has five recorded gaps, not repaired.
 
 ### 11.4 Review limitations
 
