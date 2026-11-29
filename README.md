@@ -16,8 +16,23 @@ The whole repository was produced by an agent factory: one orchestrator session 
 role-scoped subagents, executable hooks, and a human gate at the end of every phase. The assignment
 text this project implements is kept in [`docs/assignment/README.md`](docs/assignment/README.md).
 
+## Submission links
+
+| Item | Where |
+|---|---|
+| Demonstration video | https://youtu.be/5EVMVBh2nho (recorded 2026-11-29 against the deployed service); the run's saved API responses are in `docs/agent-runs/phase-17/demo-evidence/` |
+| Final report | `reports/final-report.md` |
+| Deliverable index | `docs/deliverables.md` |
+| Archived experiment results | `experiments/evaluation/` (runs phase16-eval-001 to 003, raw and derived) and `experiments/elasticity/` |
+| Release manifest | `docs/agent-runs/phase-17/release-manifest.json` |
+| Agent runs, reports and human gates | `docs/agent-runs/` |
+| Instructor-approved deviations | `docs/agent-runs/phase-17/instructor-approval.md` |
+| Deployed application | ECS Fargate service in us-east-2, running at the time of writing for the demo; it is removed by the cleanup in the Cleanup section, after which it is no longer available |
+| Resource inventory and cleanup | the Cleanup section of this README; the inventory and cleanup records go under `docs/agent-runs/phase-17/` when the human runs them |
+
 ## Contents
 
+- [Submission links](#submission-links)
 - [Status](#status)
 - [Architecture](#architecture)
 - [Prerequisites](#prerequisites)
