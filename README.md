@@ -43,7 +43,7 @@ text this project implements is kept in [`docs/assignment/README.md`](docs/assig
 | 14 | Deployed through human-run applies; service healthy, smoke 8/8 | `docs/agent-runs/phase-14/deployment-report.md` |
 | 15 | Real DBLP data at 2,000 / 10,500 / 50,000 works; Neptune loaded (3,021 researchers); 3,074 vectors; elasticity run 04 met its gate | `docs/agent-runs/phase-15/` |
 | 16 | Benchmark v1, three live runs; eval-003: 14/20 correct decisions, 66/68 claims supported, 143/143 identifiers; accepted | `docs/agent-runs/phase-16/human-gate.md`; `docs/evaluation.md` |
-| 17 | Documentation, final test run (17-B) and final review (APPROVE) done; demo video, cleanup and release tag pending (human) | `docs/agent-runs/phase-17/`; `docs/deliverables.md` |
+| 17 | Documentation, final test run (17-B), final review (APPROVE) and demo video done; cleanup and release tag pending (human) | `docs/agent-runs/phase-17/`; `docs/deliverables.md` |
 
 ## Architecture
 
@@ -318,6 +318,8 @@ evidence, CloudWatch log groups or the budget. See `docs/runbook.md` section 10.
   quality.
 
 ## Documentation map
+
+Demonstration video: https://youtu.be/5EVMVBh2nho (narrated, recorded 2026-11-29 against the deployed service; walkthrough in `docs/demo-script.md`).
 
 | Document | Purpose |
 |---|---|

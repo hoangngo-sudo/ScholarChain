@@ -487,7 +487,7 @@ These are stated as not implemented, not as partially working:
 - One task, no load balancer; a restart is an outage window.
 - The community index is refused by IAM by design, and that refusal appears in semantic answers.
 - The Voyage account allows 3 requests per minute, so semantic questions must be spaced.
-- Neptune and the other AWS resources were left running for the demo video at the time of writing;
+- Neptune and the other AWS resources were left running after the demo video (recorded 2026-11-29) at the time of writing;
   cleanup is a human step.
 
 ### 11.4 Review limitations

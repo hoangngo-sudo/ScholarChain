@@ -201,7 +201,7 @@ Additional Phase 17 requirements outside the eight-line final gate:
 
 | Phase requirement | Provenance | Evidence or state |
 |---|---|---|
-| Demo video | `docs/assignment/README.md:2783` (D19, demonstration video; submission-checklist link at `:3016`) | Pending human action (`docs/demo-script.md`) |
+| Demo video | `docs/assignment/README.md:2783` (D19, demonstration video; submission-checklist link at `:3016`) | Recorded: https://youtu.be/5EVMVBh2nho (2026-11-29) |
 | Signed Phase 17 human gate | `docs/assignment/README.md:761` (each phase saves its human gate decision under `docs/agent-runs/phase-NN/`) | Pending human action (`docs/agent-runs/phase-17/`) |
 
 ## 10. Known gaps in the deliverable set
@@ -223,5 +223,4 @@ Additional Phase 17 requirements outside the eight-line final gate:
   not met: no plot artifact is committed under `experiments/evaluation/`. No plot was created for
   this repair.
 - Step Functions and OpenTelemetry are not used.
-- The demo video, cleanup rehearsal, cleanup, push and tag are human steps and had not been done
-  when this index was written.
+- The demo video is recorded (https://youtu.be/5EVMVBh2nho). The cleanup rehearsal, cleanup, push and tag are human steps and had not been done when this index was written.
