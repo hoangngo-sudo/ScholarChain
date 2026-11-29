@@ -3,7 +3,7 @@
   "schema": "scholarchain-release-manifest-1",
   "release_tag_proposed": "v1.0.0",
   "prepared_by": "Phase 17 orchestrator (Claude Code session)",
-  "prepared_at_utc": "2026-11-29T04:18:21Z",
+  "prepared_at_utc": "2026-11-29T05:50:35Z",
   "source": {
     "tested_commit": "6878a13aedde7d68c215a6a31b6d232519ffbc66",
     "tested_by": "Order 17-B fresh clone sbt clean check, exit 0, 2026-11-25T04:42:09Z",
@@ -141,12 +141,12 @@
     "saved_responses": "docs/agent-runs/phase-17/demo-evidence/ (SHA256SUMS inside)"
   },
   "artifact_checksums_sha256": {
-    "README.md": "d5617915be6837f7aa1c1e297016398a1a9b4b7ef0a5416dee1a56fd6cc7bb18",
+    "README.md": "63e2e7418317dce8a093bf746fd1bd3bdb8d14ff2b0bb802df17b6c77192ab6c",
     "docs/agents.md": "9054fb53b3b1c93c0fbcba2a1d4981d1ad713c7c554112656746e9ee4ebbfa1a",
     "docs/api.md": "51b03c58f3b1cbd98017c157e29f53b40667252c0ea3ee3a285770f9d4103fca",
     "docs/architecture.md": "82f0143d9de5b45a4df7a0afe33830e2965807ab0a175a47b5f52ded46772fe4",
     "docs/data-lineage.md": "40218fd006fd51b702decf70b7338878b031b15c9854b9ea94058635aa0d6369",
-    "docs/deliverables.md": "80379a8c3e0f696f26ca5453df022ef37634a6cd11aac40e099febb3472e7007",
+    "docs/deliverables.md": "52713a8134033826ca675fbe0c62eebd2a3bb1f4c58d6d705375ed0021fd3094",
     "docs/demo-script.md": "712b16d3253881d7bb51ef7a2ea9030a6c7e8e3e2715ed31726a49011f3da34a",
     "docs/evaluation.md": "12b9a7ca2fc95955bf6f8ab93f92cd36843f451040013f1e43b10b4a453ffcca",
     "docs/runbook.md": "61afbdf1dce4314fe29fb0abf46763b018924930f43c70546ed0d9449128c3ad",
