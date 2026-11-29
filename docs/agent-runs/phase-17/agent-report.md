@@ -4,11 +4,11 @@ Assembled by the Phase 17 orchestrator (Claude Code session) on 2026-11-27 from 
 `reports/` and the orchestrator verifications in this directory. Nothing here adds a result that
 those records do not hold.
 
-STATUS: COMPLETE for the agent work orders (17-A with repairs R1-R3, 17-B, 17-C with its re-review
+STATUS: COMPLETE for the agent work orders (17-A with repairs R1-R4, 17-B, 17-C with its re-review
 cycles). The phase itself is not closed: the demo video, cleanup, release tag and final commit record
 are human steps (MANUAL ACTION REQUIRED below).
 
-OWNER: documentation-engineer (17-A, 17-A-R1, R2, R3), test-engineer (17-B), code-reviewer (17-C,
+OWNER: documentation-engineer (17-A, 17-A-R1, R2, R3, R4), test-engineer (17-B), code-reviewer (17-C,
 17-C-R1). The orchestrator assembled `docs/agent-runs/phase-17/**`.
 
 Notes on roles: the specialists ran in the VS Code Copilot runtime, where `deepseek-flash` resolves;
@@ -20,7 +20,7 @@ from this session (`reports/17-C-code-reviewer.md`, "Re-review cycles"). Review 
 family as the authors; that is not cross-model validation.
 
 WORK ORDER: `prompt.md` and `HANDOFF.md`; Orders `order-17-A.md`, `order-17-B.md`, `order-17-C.md`;
-repairs `order-17-A-R1.md`, `order-17-C-R1.md`, `order-17-A-R2.md`, `order-17-A-R3.md`.
+repairs `order-17-A-R1.md`, `order-17-C-R1.md`, `order-17-A-R2.md`, `order-17-A-R3.md`, `order-17-A-R4.md` (demo video link).
 
 FILES CREATED:
 - `docs/architecture.md`, `docs/data-lineage.md`, `docs/threat-model.md`, `docs/service-limits.md`,
@@ -34,7 +34,7 @@ FILES CREATED:
   `human-gate.md` (decision fields are the human's), `instructor-approval.md` (human-signed), this file
 
 FILES MODIFIED:
-- `README.md` (17-A, then status and accuracy repairs in 17-A-R1 to R3)
+- `README.md` (17-A, then status and accuracy repairs in 17-A-R1 to R3; the demo video link in 17-A-R4)
 - `docs/api.md`, `docs/deliverables.md`, `docs/runbook.md`, `docs/service-limits.md`,
   `reports/final-report.md` (17-A-R1 to R3)
 - `17-B-orchestrator-verification.md` (a correction appended after finding F3; the original line is
@@ -98,7 +98,7 @@ VALIDATION RESULTS (README Phase 17 final gate; detail in `human-gate.md`):
 - Release manifest complete: met (`release-manifest.json`; image digest
   `sha256:27e059a4efc8e1309d1e39528c66b0f21f8f48de0326c269262e8180c726a3f9`, equal to the running
   container's digest; 22 artifact checksums re-verified 2026-11-26).
-- Query and evidence examples work: pending human (demo video).
+- Query and evidence examples work: met by the human demo (https://youtu.be/5EVMVBh2nho, 2026-11-29; results in `human-gate.md`).
 - Cleanup rehearsed in a safe environment: pending human.
 
 DEVIATIONS:
@@ -125,10 +125,9 @@ RISKS:
 - Costs are recorded to 2026-11-23 (about USD 6.04); the stack keeps billing until cleanup.
 
 MANUAL ACTION REQUIRED (human):
-1. Record any deadline change you were granted in `instructor-approval.md` and sign it; the assignment
-   grades only commits before the stated deadline unless the instructor says otherwise.
-2. Record and upload the demo video (`docs/demo-script.md`); its link then goes into the README through a
-   documentation-engineer order.
+1. Done 2026-11-27: the deadline change is recorded and signed in `instructor-approval.md`.
+2. Done 2026-11-29: demo video recorded and uploaded (https://youtu.be/5EVMVBh2nho); README link added
+   by Order 17-A-R4.
 3. Cleanup rehearsal without `--confirm`, saved as `cleanup-rehearsal.txt`; then the confirmed cleanup,
    saved here; the orchestrator then records the cleanup and the final cost.
 4. Fill the accepted commit hash in `human-gate.md`; the orchestrator writes `commit.txt`.

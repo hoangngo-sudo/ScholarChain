@@ -3,7 +3,7 @@
   "schema": "scholarchain-release-manifest-1",
   "release_tag_proposed": "v1.0.0",
   "prepared_by": "Phase 17 orchestrator (Claude Code session)",
-  "prepared_at_utc": "2026-11-26T06:30:37Z",
+  "prepared_at_utc": "2026-11-29T04:18:21Z",
   "source": {
     "tested_commit": "6878a13aedde7d68c215a6a31b6d232519ffbc66",
     "tested_by": "Order 17-B fresh clone sbt clean check, exit 0, 2026-11-25T04:42:09Z",
@@ -133,19 +133,25 @@
     "same_model_family": "yes; not cross-model validation",
     "record": "docs/agent-runs/phase-17/reports/"
   },
+  "demo_video": {
+    "url": "https://youtu.be/5EVMVBh2nho",
+    "recorded": "2026-11-29",
+    "against": "task definition :14, image 373c522",
+    "recorded_by": "human"
+  },
   "artifact_checksums_sha256": {
-    "README.md": "ade11f3a59e5a2f4080005309e9547890e84f5d57d6b0bcb34a3d13ce58bc3e6",
+    "README.md": "d5617915be6837f7aa1c1e297016398a1a9b4b7ef0a5416dee1a56fd6cc7bb18",
     "docs/agents.md": "9054fb53b3b1c93c0fbcba2a1d4981d1ad713c7c554112656746e9ee4ebbfa1a",
     "docs/api.md": "51b03c58f3b1cbd98017c157e29f53b40667252c0ea3ee3a285770f9d4103fca",
     "docs/architecture.md": "82f0143d9de5b45a4df7a0afe33830e2965807ab0a175a47b5f52ded46772fe4",
     "docs/data-lineage.md": "40218fd006fd51b702decf70b7338878b031b15c9854b9ea94058635aa0d6369",
-    "docs/deliverables.md": "b3bed982a21725efebd6c47e5549d729d889394e39e86de5b46c37872c399614",
+    "docs/deliverables.md": "80379a8c3e0f696f26ca5453df022ef37634a6cd11aac40e099febb3472e7007",
     "docs/demo-script.md": "712b16d3253881d7bb51ef7a2ea9030a6c7e8e3e2715ed31726a49011f3da34a",
     "docs/evaluation.md": "12b9a7ca2fc95955bf6f8ab93f92cd36843f451040013f1e43b10b4a453ffcca",
     "docs/runbook.md": "61afbdf1dce4314fe29fb0abf46763b018924930f43c70546ed0d9449128c3ad",
     "docs/service-limits.md": "2136858ecd759e8678ace2227e5c3300ef4ba7035f32be08a9def699acae808f",
     "docs/threat-model.md": "c55f99223154d8717e95e2cc1fa035f2f172ccced97be4058cb15df8195b5515",
-    "reports/final-report.md": "191106a8f67f5cd30c220d2e10d06c08753c1fe8fbaadc9b91ebd99f4f5abf2b",
+    "reports/final-report.md": "c886ccb11914d0c397b5385068eb3e9038460380f38daf351e341b07431f372f",
     "experiments/evaluation/benchmark-v1.json": "8d4a929262749f08a4642410df382b087ba6c7881790735c9365029412be2911",
     "experiments/evaluation/manifest.json": "d118716080cd48cfcea5c3504d7ca0ac4092e36196bcda083152042819ea5501",
     "experiments/evaluation/derived/phase16-eval-003/summary.json": "913eda384dadb9df180ab924bc646e27bdd212d01ace3a6a4050bfd5707df16a",
@@ -155,7 +161,7 @@
     "datasets/checksums/samples.sha256": "a47219671095c5ba2c67e12c4fd0daa8886a657cc474092684f9e1905fffc0c8",
     "docs/agent-runs/phase-17/17-B-evidence/sbt-summaries.txt": "2c1adb3bbfdd48eb58ed6a4d6be1abe51d67b653420b7a1bdf5815bf144dc9bc",
     "docs/agent-runs/phase-17/17-B-evidence/p17-dblp2000-002-run-summary.txt": "4ecea1c1ed305cfc7ba4e347d6b2995f1e9182eb4671cb703213cfa9a4537314",
-    "docs/agent-runs/phase-17/instructor-approval.md": "c328fcbcd09ff7b53ac80e3cd3de195d4f17685bf1df8c78a5d67002e71d5fd0"
+    "docs/agent-runs/phase-17/instructor-approval.md": "360e7f350e9241d0e9db6a143254b497c5f6ab2a2a3b5ca87ba27345c88e66b2"
   },
   "not_implemented": [
     "EMR runs (local Hadoop and Spark only)",
@@ -167,7 +173,6 @@
     "byte-identical reruns (run-scoped provenance by design)"
   ],
   "pending_human": [
-    "demo video",
     "cleanup rehearsal and confirmed cleanup",
     "final cost after cleanup",
     "signed Phase 17 gate",

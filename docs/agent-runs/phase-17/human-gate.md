@@ -12,7 +12,7 @@
 | Terraform validates and the archived plan matches the deployed environment or documented final state | met, with a recorded limitation | `fmt -check` and `validate` exit 0 (`17-B-evidence/`); last applied saved plan `repair-02c.tfplan` SHA-256 `d3c12e2e…5bb9b92` replaces the task definition with image `373c522`, which is the running `:14` (`release-manifest.json` `terraform_plan`). Plan files stay on your machine (they embed the API token). Phase 14 applies had no recorded plan checksums (phase-14 deviation 1). After cleanup, the documented final state is the cleanup record. |
 | README commands have been replayed | met for local commands; live ones pending human | local, read-only commands replayed (`17-A-orchestrator-verification.md`; `package-image.sh --help` archived by 17-A-R1); token-bearing and AWS-changing commands are human-run, replayed during the demo |
 | The bounded pipeline can be rerun | met | `p17-dblp2000-002`, all stages rc 0, Hadoop counters and file set identical to `p15-dblp2000-002` (`17-B-evidence/p17-dblp2000-002-run-summary.txt`, `17B-compare-002.txt`); reruns are not byte-identical because of run-scoped provenance (stated limitation) |
-| Query and evidence examples work | **pending human** | the demo (`docs/demo-script.md`): smoke test, graph answer with evidence, semantic answer, abstention, refused injection; last verified live in eval-003 (Phase 16) |
+| Query and evidence examples work | met (human demo) | demo video https://youtu.be/5EVMVBh2nho, recorded by you on 2026-11-29 against task definition `:14`. Orchestrator check of the run's saved responses: smoke test PASS (8/8, 2026-11-29T01:57:57Z); Pileggi coauthors verified (11 claims); one evidence record fetched; Schlichtmann-to-Pileggi path answered, the verifier removed one claim with a wrong hop count (unverified); top-5 ranking verified; injection refused; Alan Turing (unknown) and Martin D. F. Wong (two identities) abstained; the Ziran Zhu semantic question abstained (the model wrote no verifiable claims; the same question verified on 2026-11-26 and in eval-003) |
 | Final reviewer returns APPROVE | met | Order 17-C-R1, fourth cycle, APPROVE (`docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`); same model family, not cross-model validation |
 | Cleanup script has been rehearsed in a safe environment | **pending human** | `bash scripts/cleanup/cleanup.sh` without `--confirm` (inventory only, exits 2); save the output to `docs/agent-runs/phase-17/cleanup-rehearsal.txt` |
 | Release manifest is complete | met | `release-manifest.json`; image digest `sha256:27e059a4…c726a3f9` read from ECR on 2026-11-25 and equal to the running container's digest (task definition `:14`, rollout COMPLETED) |
@@ -35,7 +35,8 @@
 ## Your remaining steps, in order
 
 1. Done 2026-11-25: SSO login; the orchestrator filled the image digest.
-2. Record the demo video (`docs/demo-script.md`; space semantic questions at least 60 s apart).
+2. Done 2026-11-29: demo video recorded and uploaded (https://youtu.be/5EVMVBh2nho); the README link
+   follows from Order 17-A-R4.
 3. Remove the demo ingress, if you want it removed before cleanup (`HANDOFF.md` section 3.4).
 4. Cleanup rehearsal (no `--confirm`), then the confirmed cleanup; save both outputs here.
 5. Sign below, commit, push, tag `v1.0.0`, rerun the course self-check.
