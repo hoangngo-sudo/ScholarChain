@@ -3,7 +3,7 @@
   "schema": "scholarchain-release-manifest-1",
   "release_tag_proposed": "v1.0.0",
   "prepared_by": "Phase 17 orchestrator (Claude Code session)",
-  "prepared_at_utc": "2026-11-29T07:26:34Z",
+  "prepared_at_utc": "2026-11-29T07:58:02Z",
   "source": {
     "tested_commit": "6878a13aedde7d68c215a6a31b6d232519ffbc66",
     "tested_by": "Order 17-B fresh clone sbt clean check, exit 0, 2026-11-25T04:42:09Z",
@@ -148,6 +148,16 @@
     "after_state_checked_utc": "2026-11-29T07:14Z",
     "run_by": "human"
   },
+  "costs": {
+    "record": "docs/agent-runs/phase-17/cost-record.md",
+    "read_on": "2026-11-29",
+    "aws_usd": "14.52 (November 2026 month to date)",
+    "deepseek_cny": "6.67 (about USD 0.93)",
+    "voyage_openrouter_usd": "0.0214",
+    "total_usd_approx": "15.47",
+    "ceiling_usd": "25",
+    "note": "billing lags; Neptune absent from the AWS breakdown; credits not stated"
+  },
   "artifact_checksums_sha256": {
     "README.md": "efe4d59187b2a663a86cfa07ae5589702d9f98a78b2ee26f330fe4abc2071873",
     "docs/agents.md": "9054fb53b3b1c93c0fbcba2a1d4981d1ad713c7c554112656746e9ee4ebbfa1a",
@@ -158,9 +168,9 @@
     "docs/demo-script.md": "712b16d3253881d7bb51ef7a2ea9030a6c7e8e3e2715ed31726a49011f3da34a",
     "docs/evaluation.md": "12b9a7ca2fc95955bf6f8ab93f92cd36843f451040013f1e43b10b4a453ffcca",
     "docs/runbook.md": "8de17bb8932f218549f8409c84abcadb08526656cca0a09c7aab89cc5a271298",
-    "docs/service-limits.md": "2136858ecd759e8678ace2227e5c3300ef4ba7035f32be08a9def699acae808f",
+    "docs/service-limits.md": "dc98d42184902bf6b4232b58cec9c48f003dd5609bf30c1f624714a9f8e7d592",
     "docs/threat-model.md": "dd3b24668f056c706314e83a89d866ffd425b24a6e9e81287910a15457128c8a",
-    "reports/final-report.md": "018782627f4e424b8456ce4193714e26bc333ebf5a08b12216c92fd86a1f3c6d",
+    "reports/final-report.md": "08fa0fe6cda9ffd963e890cdaeec3dc4af269e89bf6416f8e60547fcdd1b021e",
     "experiments/evaluation/benchmark-v1.json": "8d4a929262749f08a4642410df382b087ba6c7881790735c9365029412be2911",
     "experiments/evaluation/manifest.json": "d118716080cd48cfcea5c3504d7ca0ac4092e36196bcda083152042819ea5501",
     "experiments/evaluation/derived/phase16-eval-003/summary.json": "913eda384dadb9df180ab924bc646e27bdd212d01ace3a6a4050bfd5707df16a",
@@ -182,7 +192,6 @@
     "byte-identical reruns (run-scoped provenance by design)"
   ],
   "pending_human": [
-    "final cost after cleanup",
     "signed Phase 17 gate",
     "push and tag v1.0.0"
   ]
