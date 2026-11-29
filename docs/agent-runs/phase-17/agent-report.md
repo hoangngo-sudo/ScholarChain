@@ -4,11 +4,11 @@ Assembled by the Phase 17 orchestrator (Claude Code session) on 2026-11-27 from 
 `reports/` and the orchestrator verifications in this directory. Nothing here adds a result that
 those records do not hold.
 
-STATUS: COMPLETE for the agent work orders (17-A with repairs R1-R5, 17-B, 17-C with its re-review
+STATUS: COMPLETE for the agent work orders (17-A with repairs R1-R6, 17-B, 17-C with its re-review
 cycles). The phase itself is not closed: the demo video, cleanup, release tag and final commit record
 are human steps (MANUAL ACTION REQUIRED below).
 
-OWNER: documentation-engineer (17-A, 17-A-R1, R2, R3, R4, R5), test-engineer (17-B), code-reviewer (17-C,
+OWNER: documentation-engineer (17-A, 17-A-R1, R2, R3, R4, R5, R6), test-engineer (17-B), code-reviewer (17-C,
 17-C-R1). The orchestrator assembled `docs/agent-runs/phase-17/**`.
 
 Notes on roles: the specialists ran in the VS Code Copilot runtime, where `deepseek-flash` resolves;
@@ -20,7 +20,7 @@ from this session (`docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`, "Re
 family as the authors; that is not cross-model validation.
 
 WORK ORDER: `prompt.md` and `HANDOFF.md`; Orders `order-17-A.md`, `order-17-B.md`, `order-17-C.md`;
-repairs `order-17-A-R1.md`, `order-17-C-R1.md`, `order-17-A-R2.md`, `order-17-A-R3.md`, `order-17-A-R4.md` (demo video link), `order-17-A-R5.md` (submission links and pre-cleanup accuracy pass).
+repairs `order-17-A-R1.md`, `order-17-C-R1.md`, `order-17-A-R2.md`, `order-17-A-R3.md`, `order-17-A-R4.md` (demo video link), `order-17-A-R5.md` (submission links and pre-cleanup accuracy pass), `order-17-A-R6.md` (post-cleanup status).
 
 FILES CREATED:
 - `docs/architecture.md`, `docs/data-lineage.md`, `docs/threat-model.md`, `docs/service-limits.md`,
@@ -34,9 +34,9 @@ FILES CREATED:
   `human-gate.md` (decision fields are the human's), `instructor-approval.md` (human-signed), this file
 
 FILES MODIFIED:
-- `README.md` (17-A, then status and accuracy repairs in 17-A-R1 to R3; the demo video link in 17-A-R4; the submission links in 17-A-R5)
+- `README.md` (17-A, then status and accuracy repairs in 17-A-R1 to R3; the demo video link in 17-A-R4; the submission links in 17-A-R5; post-cleanup status in 17-A-R6)
 - `docs/api.md`, `docs/deliverables.md`, `docs/runbook.md`, `docs/service-limits.md`,
-  `reports/final-report.md` (17-A-R1 to R3; `docs/deliverables.md` and `reports/final-report.md` again in 17-A-R4, `docs/deliverables.md` in 17-A-R5)
+  `reports/final-report.md` (17-A-R1 to R3; `docs/deliverables.md` and `reports/final-report.md` again in 17-A-R4, `docs/deliverables.md` in 17-A-R5; `docs/deliverables.md`, `docs/runbook.md`, `docs/threat-model.md` and `reports/final-report.md` in 17-A-R6)
 - `17-B-orchestrator-verification.md` (a correction appended after finding F3; the original line is
   kept and marked superseded)
 
