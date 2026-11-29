@@ -137,7 +137,8 @@
     "url": "https://youtu.be/5EVMVBh2nho",
     "recorded": "2026-11-29",
     "against": "task definition :14, image 373c522",
-    "recorded_by": "human"
+    "recorded_by": "human",
+    "saved_responses": "docs/agent-runs/phase-17/demo-evidence/ (SHA256SUMS inside)"
   },
   "artifact_checksums_sha256": {
     "README.md": "d5617915be6837f7aa1c1e297016398a1a9b4b7ef0a5416dee1a56fd6cc7bb18",

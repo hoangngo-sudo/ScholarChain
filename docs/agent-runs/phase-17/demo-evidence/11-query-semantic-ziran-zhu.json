@@ -1,0 +1,70 @@
+{
+  "queryId": "q-9da45d7444df37083a154b6b019e7a14",
+  "status": "completed",
+  "answer": {
+    "text": "I cannot produce a verified answer.\nUncertainty and missing evidence:\n- Ziran Zhu is resolved to a researcher subject under the resolved-only identity scope. Deterministic metrics record 8 publications, 17 distinct coauthors, and weighted degree 33. The descriptive profile records no topics or institutions, so the bundle does not establish what Ziran Zhu works on; team-size and bridge-importance metrics are also absent.\n- No research topics are recorded in the bundle, so the researcher's substantive work focus cannot be determined.\n- Team-size and bridge-importance metrics are not present in the bundle, so collaboration breadth and intensity cannot be compared with them.\n- Catalogue coverage counts are recorded as -1 (not recorded) and are not used as coverage figures.\n- index 'collaboration-community-v1' failed: storage failure: backend 's3-vectors' unavailable: query index 'collaboration-community-v1': AccessDeniedException (status 403 code AccessDeniedException): User: arn:aws:sts::183691668206:assumed-role/scholarchain-dev-runner-task/ff1ec20861e84c3f8dd357649607dbbd is not authorized to perform: s3vectors:QueryVectors on resource: arn:aws:s3vectors:us-east-2:183691668206:bucket/scholarchain-dev-vectors-183691668206/index/collaboration-community-v1 because no identity-based policy allows the s3vectors:QueryVectors action (Service: S3Vectors, Status Code: 403, Request ID: 1fa0ac06-c2e4-85fe-ac10-e54ac15c8282) (SDK Attempt Count: 1)\n",
+    "abstained": true,
+    "claims": [],
+    "removedClaimIds": [],
+    "uncertainties": [
+      "Ziran Zhu is resolved to a researcher subject under the resolved-only identity scope. Deterministic metrics record 8 publications, 17 distinct coauthors, and weighted degree 33. The descriptive profile records no topics or institutions, so the bundle does not establish what Ziran Zhu works on; team-size and bridge-importance metrics are also absent.",
+      "No research topics are recorded in the bundle, so the researcher's substantive work focus cannot be determined.",
+      "Team-size and bridge-importance metrics are not present in the bundle, so collaboration breadth and intensity cannot be compared with them.",
+      "Catalogue coverage counts are recorded as -1 (not recorded) and are not used as coverage figures.",
+      "index 'collaboration-community-v1' failed: storage failure: backend 's3-vectors' unavailable: query index 'collaboration-community-v1': AccessDeniedException (status 403 code AccessDeniedException): User: arn:aws:sts::183691668206:assumed-role/scholarchain-dev-runner-task/ff1ec20861e84c3f8dd357649607dbbd is not authorized to perform: s3vectors:QueryVectors on resource: arn:aws:s3vectors:us-east-2:183691668206:bucket/scholarchain-dev-vectors-183691668206/index/collaboration-community-v1 because no identity-based policy allows the s3vectors:QueryVectors action (Service: S3Vectors, Status Code: 403, Request ID: 1fa0ac06-c2e4-85fe-ac10-e54ac15c8282) (SDK Attempt Count: 1)"
+    ],
+    "allVerified": false
+  },
+  "plan": {
+    "operation": "semantic-explanation",
+    "researcherNames": [
+      "Ziran Zhu"
+    ],
+    "yearWindow": null,
+    "comparisonWindow": null,
+    "topic": null,
+    "venue": null,
+    "institution": null,
+    "rankingMetric": null,
+    "topK": 10,
+    "rejected": []
+  },
+  "resolutions": [
+    {
+      "name": "Ziran Zhu",
+      "status": "resolved",
+      "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+      "displayName": "Ziran Zhu",
+      "confidence": 0.9,
+      "candidates": [
+        {
+          "canonicalId": "sch1:0b82f134044ae488048390cafcdb42688e62d73f808a9a3ac155e973e2655ba5",
+          "displayName": "Ziran Zhu",
+          "confidence": 0.9
+        }
+      ],
+      "reason": null
+    }
+  ],
+  "stages": [
+    "plan",
+    "resolve",
+    "metrics",
+    "graph",
+    "semantic",
+    "evidence",
+    "synthesis"
+  ],
+  "evidenceIds": [
+    "ev-8a454064665e4d7c",
+    "ev-9fc72314b84bcaaa",
+    "ev-a95eeefbc911ab73",
+    "ev-d37d904056e92c08",
+    "ev-91edf1a2ab7bf54e",
+    "ev-6b605c7de1b7dcb3"
+  ],
+  "verificationStatus": "abstained",
+  "auditPersisted": true,
+  "requestId": "req-a8d260b704c1471b8f0c",
+  "traceId": "req-a8d260b704c1471b8f0c"
+}

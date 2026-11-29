@@ -1,0 +1,15 @@
+SMOKE_START
+SMOKE_TIMESTAMP_UTC=2026-11-29T01:57:57Z
+CHECK PASS: GET http://13.184.107.96:8080/healthz -> HTTP 200
+CHECK PASS: readyz GET /readyz -> HTTP 200
+CHECK PASS: auth-required POST /v1/query without token -> HTTP 401
+CHECK PASS: query-sync POST /v1/query -> HTTP 200, evidence id ev-18139000b779276b
+CHECK PASS: idempotent replay with the same key -> HTTP 200, Idempotency-Replayed: true
+CHECK PASS: evidence GET /v1/evidence/ev-18139000b779276b -> HTTP 200
+CHECK PASS: query-async POST /v1/query mode=async -> HTTP 202, job job-671c68f2e8fb468c99f4
+CHECK PASS: job-result GET /v1/jobs/job-671c68f2e8fb468c99f4/result -> HTTP 200 (attempt 9)
+SMOKE_CHECKS=8
+SMOKE_FAILURES=0
+SMOKE_STATUS=PASS
+NOTE: a passing smoke test does not establish end-to-end function (2026-11-16 supervisor ruling 3).
+SMOKE_EXIT=0

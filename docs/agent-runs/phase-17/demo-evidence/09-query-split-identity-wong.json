@@ -1,0 +1,59 @@
+{
+  "queryId": "q-0d9fe441a3fbe07959718a006ffe8317",
+  "status": "completed",
+  "answer": {
+    "text": "I cannot answer this question because the researcher identity is not established.\nUncertainty and missing evidence:\n- Martin D F Wong is ambiguous: candidates are sch1:86693e3b7a1ea3729cc6efc1c42ee2b08cd43c795e5fa1f52230a8e21cd5a15a (Martin D. F. Wong), sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 (Martin D. F. Wong)\n",
+    "abstained": true,
+    "claims": [],
+    "removedClaimIds": [],
+    "uncertainties": [
+      "Martin D F Wong is ambiguous: candidates are sch1:86693e3b7a1ea3729cc6efc1c42ee2b08cd43c795e5fa1f52230a8e21cd5a15a (Martin D. F. Wong), sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 (Martin D. F. Wong)"
+    ],
+    "allVerified": false
+  },
+  "plan": {
+    "operation": "direct-collaborators",
+    "researcherNames": [
+      "Martin D F Wong"
+    ],
+    "yearWindow": null,
+    "comparisonWindow": null,
+    "topic": null,
+    "venue": null,
+    "institution": null,
+    "rankingMetric": null,
+    "topK": 10,
+    "rejected": []
+  },
+  "resolutions": [
+    {
+      "name": "Martin D F Wong",
+      "status": "ambiguous",
+      "canonicalId": null,
+      "displayName": null,
+      "confidence": 0.9,
+      "candidates": [
+        {
+          "canonicalId": "sch1:86693e3b7a1ea3729cc6efc1c42ee2b08cd43c795e5fa1f52230a8e21cd5a15a",
+          "displayName": "Martin D. F. Wong",
+          "confidence": 0.9
+        },
+        {
+          "canonicalId": "sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881",
+          "displayName": "Martin D. F. Wong",
+          "confidence": 0.9
+        }
+      ],
+      "reason": "several researchers match 'Martin D F Wong' and none is clearly the intended one"
+    }
+  ],
+  "stages": [
+    "plan",
+    "resolve"
+  ],
+  "evidenceIds": [],
+  "verificationStatus": "abstained",
+  "auditPersisted": true,
+  "requestId": "req-62ef3b745363428ab387",
+  "traceId": "req-62ef3b745363428ab387"
+}

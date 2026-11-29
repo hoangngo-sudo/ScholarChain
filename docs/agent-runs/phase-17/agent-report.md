@@ -15,8 +15,8 @@ Notes on roles: the specialists ran in the VS Code Copilot runtime, where `deeps
 the Claude Code session was the orchestrator only (wrote the orders, verified each report against the
 repository, assembled the records). Two role deviations are disclosed in the order reports and not
 hidden here: the Copilot orchestrator launched 17-B step 4 after the test-engineer's turn ended on
-long waits (`reports/17-B-test-engineer.md`), and it ran review cycles 3 and 4 without a new order
-from this session (`reports/17-C-code-reviewer.md`, "Re-review cycles"). Review used the same model
+long waits (`docs/agent-runs/phase-17/reports/17-B-test-engineer.md`), and it ran review cycles 3 and 4 without a new order
+from this session (`docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`, "Re-review cycles"). Review used the same model
 family as the authors; that is not cross-model validation.
 
 WORK ORDER: `prompt.md` and `HANDOFF.md`; Orders `order-17-A.md`, `order-17-B.md`, `order-17-C.md`;
@@ -27,10 +27,10 @@ FILES CREATED:
   `docs/runbook.md`, `docs/demo-script.md`, `docs/api.md`, `docs/deliverables.md` (17-A)
 - `reports/final-report.md` (17-A)
 - `docs/agent-runs/phase-17/`: `HANDOFF.md`, `prompt.md`, the seven order files above,
-  `17-A-orchestrator-verification.md`, `17-B-orchestrator-verification.md`, `17-B-evidence/` (12 files,
+  `17-A-orchestrator-verification.md`, `17-B-orchestrator-verification.md`, `demo-evidence/` (the demo run's saved API responses, with README and checksums), `17-B-evidence/` (12 files,
   small deterministic extracts; full logs stay in git-ignored `target/phase-17-test/` and
-  `target/phase-17-runs/`), `reports/17-A-documentation-engineer.md`,
-  `reports/17-B-test-engineer.md`, `reports/17-C-code-reviewer.md`, `release-manifest.json`,
+  `target/phase-17-runs/`), `docs/agent-runs/phase-17/reports/17-A-documentation-engineer.md`,
+  `docs/agent-runs/phase-17/reports/17-B-test-engineer.md`, `docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`, `release-manifest.json`,
   `human-gate.md` (decision fields are the human's), `instructor-approval.md` (human-signed), this file
 
 FILES MODIFIED:
@@ -83,7 +83,7 @@ Bounded pipeline rerun `p17-dblp2000-002`: hadoop rc 0 (153 s), entity resolutio
 (`17-B-evidence/p17-dblp2000-002-run-summary.txt`, `17-B-evidence/17B-compare-002.txt`).
 
 Review: 17-C returned APPROVE-WITH-FINDINGS (F1-F10, no blockers); after repairs, the fourth cycle
-returned APPROVE on the diff against `0fab363` (`reports/17-C-code-reviewer.md`).
+returned APPROVE on the diff against `0fab363` (`docs/agent-runs/phase-17/reports/17-C-code-reviewer.md`).
 
 VALIDATION RESULTS (README Phase 17 final gate; detail in `human-gate.md`):
 - `sbt clean check` from a clean checkout: met (fresh clone of `6878a13`, exit 0).
@@ -98,7 +98,7 @@ VALIDATION RESULTS (README Phase 17 final gate; detail in `human-gate.md`):
 - Release manifest complete: met (`release-manifest.json`; image digest
   `sha256:27e059a4efc8e1309d1e39528c66b0f21f8f48de0326c269262e8180c726a3f9`, equal to the running
   container's digest; 22 artifact checksums re-verified 2026-11-26).
-- Query and evidence examples work: met by the human demo (https://youtu.be/5EVMVBh2nho, 2026-11-29; results in `human-gate.md`).
+- Query and evidence examples work: met by the human demo (https://youtu.be/5EVMVBh2nho, 2026-11-29; responses in `docs/agent-runs/phase-17/demo-evidence/`).
 - Cleanup rehearsed in a safe environment: pending human.
 
 DEVIATIONS:

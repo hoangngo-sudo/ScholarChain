@@ -1,0 +1,210 @@
+{
+  "queryId": "q-c13caad00cf9ac4e26dada2d1066e66e",
+  "status": "completed",
+  "answer": {
+    "text": "Lawrence T Pileggi resolves to the researcher node sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 (rendered 'Lawrence T. Pileggi') under resolver phase-09-resolver-1. The bundle supports ten direct-collaborator edges from that node, each a shortest coauthorship path of length hops=1: sch1:04fe6bdd900204e1af09fcdca6b9fd6734460f92026974e2b387013ce644c247, sch1:10188de31381da24517f46a0d633ee9b228c47b16300184bb14f5d0ba5af4153, sch1:14b8a60e1e1b5f5cda86dc859e264c72d5dfef35788f96c7bd39533a8809283d, sch1:175f6ee8dc73b0306c43b0c6b6bc7a5638289d137af09a53f24d0ca4732b8880, sch1:195ad46b088efbfdd3aa12123b11825560e31bb171ac8560f22c6578085abdac, sch1:4c8d961f59864c2eb4c44bc55a2c4dec7d1f4d6de6a56713a034ef2eca55dfb2, sch1:52998106bb42f3058baea53999f0a1df88ab145f0b88b9af77e824e40127ce2e, sch1:57da543dce3cac65cfd3967560ba12fce7167ad6f983f2a39fe0fef85a470c4f, sch1:6567eb7bc49d70d1f490326e7b7e20124ce3612c5f8a9698945c275249510958, and sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd. The bundle carries only opaque coauthor node identifiers: no display names, aliases or profile records for these ten nodes are present, so the collaborators can be enumerated but not named from this evidence.\n- The query name 'Lawrence T Pileggi' resolves to researcher node sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876, rendered 'Lawrence T. Pileggi', at scope resolved-only with confidence 0.900 under identity resolution policy phase-09-resolver-1.\n- sch1:04fe6bdd900204e1af09fcdca6b9fd6734460f92026974e2b387013ce644c247 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:10188de31381da24517f46a0d633ee9b228c47b16300184bb14f5d0ba5af4153 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:14b8a60e1e1b5f5cda86dc859e264c72d5dfef35788f96c7bd39533a8809283d is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:175f6ee8dc73b0306c43b0c6b6bc7a5638289d137af09a53f24d0ca4732b8880 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:195ad46b088efbfdd3aa12123b11825560e31bb171ac8560f22c6578085abdac is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:4c8d961f59864c2eb4c44bc55a2c4dec7d1f4d6de6a56713a034ef2eca55dfb2 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:52998106bb42f3058baea53999f0a1df88ab145f0b88b9af77e824e40127ce2e is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:57da543dce3cac65cfd3967560ba12fce7167ad6f983f2a39fe0fef85a470c4f is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:6567eb7bc49d70d1f490326e7b7e20124ce3612c5f8a9698945c275249510958 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\n- sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.\nUncertainty and missing evidence:\n- The bundle contains no display names, aliases or profile records for the ten coauthor nodes; they can only be reported as opaque researcher identifiers, so the collaborators cannot be named from this evidence.\n- The direct-collaborator retrieval was bounded by the plan's topK=10, so the ten returned edges are a capped list and must not be read as the complete set of Lawrence T. Pileggi's coauthors.\n- The run catalogue records resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components as -1 ('not recorded'), and metricVersion is null, so collaboration breadth (distinct coauthor count) and collaboration intensity (weighted degree) cannot be quantified or compared here; no statement of disagreement between breadth, intensity, team size and bridge importance can be made.\n- Per-edge collaboration weights and coauthorship years appear as edge annotations in the path evidence, but no metric version or declared measure for them is recorded, so they are not asserted as numeric claims.\n- No community or bridge-importance evidence was returned for these collaborators, so the relative structural importance of the ties is unknown.\n- metric store does not hold metric 'max-team-size'\n",
+    "abstained": false,
+    "claims": [
+      {
+        "claimId": "c1",
+        "claimType": "identity",
+        "text": "The query name 'Lawrence T Pileggi' resolves to researcher node sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876, rendered 'Lawrence T. Pileggi', at scope resolved-only with confidence 0.900 under identity resolution policy phase-09-resolver-1.",
+        "value": null,
+        "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+        "evidenceIds": [
+          "ev-08332559f346209a"
+        ],
+        "measure": null,
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c2",
+        "claimType": "path",
+        "text": "sch1:04fe6bdd900204e1af09fcdca6b9fd6734460f92026974e2b387013ce644c247 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:04fe6bdd900204e1af09fcdca6b9fd6734460f92026974e2b387013ce644c247",
+        "evidenceIds": [
+          "ev-473995734e461b39"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c3",
+        "claimType": "path",
+        "text": "sch1:10188de31381da24517f46a0d633ee9b228c47b16300184bb14f5d0ba5af4153 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:10188de31381da24517f46a0d633ee9b228c47b16300184bb14f5d0ba5af4153",
+        "evidenceIds": [
+          "ev-cda9502e03404369"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c4",
+        "claimType": "path",
+        "text": "sch1:14b8a60e1e1b5f5cda86dc859e264c72d5dfef35788f96c7bd39533a8809283d is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:14b8a60e1e1b5f5cda86dc859e264c72d5dfef35788f96c7bd39533a8809283d",
+        "evidenceIds": [
+          "ev-fb804d4e41aba4a5"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c5",
+        "claimType": "path",
+        "text": "sch1:175f6ee8dc73b0306c43b0c6b6bc7a5638289d137af09a53f24d0ca4732b8880 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:175f6ee8dc73b0306c43b0c6b6bc7a5638289d137af09a53f24d0ca4732b8880",
+        "evidenceIds": [
+          "ev-7dbffe14695dcf41"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c6",
+        "claimType": "path",
+        "text": "sch1:195ad46b088efbfdd3aa12123b11825560e31bb171ac8560f22c6578085abdac is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:195ad46b088efbfdd3aa12123b11825560e31bb171ac8560f22c6578085abdac",
+        "evidenceIds": [
+          "ev-668c312dd6b4cea3"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c7",
+        "claimType": "path",
+        "text": "sch1:4c8d961f59864c2eb4c44bc55a2c4dec7d1f4d6de6a56713a034ef2eca55dfb2 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:4c8d961f59864c2eb4c44bc55a2c4dec7d1f4d6de6a56713a034ef2eca55dfb2",
+        "evidenceIds": [
+          "ev-28970ef9b481d2c9"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c8",
+        "claimType": "path",
+        "text": "sch1:52998106bb42f3058baea53999f0a1df88ab145f0b88b9af77e824e40127ce2e is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:52998106bb42f3058baea53999f0a1df88ab145f0b88b9af77e824e40127ce2e",
+        "evidenceIds": [
+          "ev-9e1e3262225bfa0f"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c9",
+        "claimType": "path",
+        "text": "sch1:57da543dce3cac65cfd3967560ba12fce7167ad6f983f2a39fe0fef85a470c4f is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:57da543dce3cac65cfd3967560ba12fce7167ad6f983f2a39fe0fef85a470c4f",
+        "evidenceIds": [
+          "ev-037126cb6454a685"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c10",
+        "claimType": "path",
+        "text": "sch1:6567eb7bc49d70d1f490326e7b7e20124ce3612c5f8a9698945c275249510958 is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:6567eb7bc49d70d1f490326e7b7e20124ce3612c5f8a9698945c275249510958",
+        "evidenceIds": [
+          "ev-a110f45533276a36"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c11",
+        "claimType": "path",
+        "text": "sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd is a direct collaborator of Lawrence T. Pileggi: the shortest coauthorship path between them has length hops=1.",
+        "value": "1",
+        "subjectId": "sch1:79811a441f5dc3289c83f4614a49fa3dbb1d8465e6ff916da92db7fe615c06cd",
+        "evidenceIds": [
+          "ev-37efca8efac17bcd"
+        ],
+        "measure": "hops",
+        "verdict": "VERIFIED"
+      }
+    ],
+    "removedClaimIds": [],
+    "uncertainties": [
+      "The bundle contains no display names, aliases or profile records for the ten coauthor nodes; they can only be reported as opaque researcher identifiers, so the collaborators cannot be named from this evidence.",
+      "The direct-collaborator retrieval was bounded by the plan's topK=10, so the ten returned edges are a capped list and must not be read as the complete set of Lawrence T. Pileggi's coauthors.",
+      "The run catalogue records resolvedResearchers, provisionalResearchers, researcherNodes, works, coauthorshipEdges, communities and components as -1 ('not recorded'), and metricVersion is null, so collaboration breadth (distinct coauthor count) and collaboration intensity (weighted degree) cannot be quantified or compared here; no statement of disagreement between breadth, intensity, team size and bridge importance can be made.",
+      "Per-edge collaboration weights and coauthorship years appear as edge annotations in the path evidence, but no metric version or declared measure for them is recorded, so they are not asserted as numeric claims.",
+      "No community or bridge-importance evidence was returned for these collaborators, so the relative structural importance of the ties is unknown.",
+      "metric store does not hold metric 'max-team-size'"
+    ],
+    "allVerified": true
+  },
+  "plan": {
+    "operation": "direct-collaborators",
+    "researcherNames": [
+      "Lawrence T Pileggi"
+    ],
+    "yearWindow": null,
+    "comparisonWindow": null,
+    "topic": null,
+    "venue": null,
+    "institution": null,
+    "rankingMetric": null,
+    "topK": 10,
+    "rejected": []
+  },
+  "resolutions": [
+    {
+      "name": "Lawrence T Pileggi",
+      "status": "resolved",
+      "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+      "displayName": "Lawrence T. Pileggi",
+      "confidence": 0.9,
+      "candidates": [
+        {
+          "canonicalId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+          "displayName": "Lawrence T. Pileggi",
+          "confidence": 0.9
+        }
+      ],
+      "reason": null
+    }
+  ],
+  "stages": [
+    "plan",
+    "resolve",
+    "graph",
+    "evidence",
+    "synthesis",
+    "verify",
+    "audit"
+  ],
+  "evidenceIds": [
+    "ev-08332559f346209a",
+    "ev-bdc145425c9a59af",
+    "ev-473995734e461b39",
+    "ev-cda9502e03404369",
+    "ev-fb804d4e41aba4a5",
+    "ev-7dbffe14695dcf41",
+    "ev-668c312dd6b4cea3",
+    "ev-28970ef9b481d2c9",
+    "ev-9e1e3262225bfa0f",
+    "ev-037126cb6454a685",
+    "ev-a110f45533276a36",
+    "ev-37efca8efac17bcd"
+  ],
+  "verificationStatus": "verified",
+  "auditPersisted": true,
+  "requestId": "req-6f77853c4e0441028739",
+  "traceId": "req-6f77853c4e0441028739"
+}

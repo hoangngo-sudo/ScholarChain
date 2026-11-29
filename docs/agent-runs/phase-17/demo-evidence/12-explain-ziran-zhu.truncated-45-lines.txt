@@ -1,0 +1,45 @@
+{
+    "queryId": "q-9da45d7444df37083a154b6b019e7a14",
+    "auditQueryId": "q-9da45d7444df37083a154b6b019e7a14",
+    "plan": {
+        "operation": "semantic-explanation",
+        "researcherNames": [
+            "Ziran Zhu"
+        ],
+        "yearWindow": null,
+        "comparisonWindow": null,
+        "topic": null,
+        "venue": null,
+        "institution": null,
+        "rankingMetric": null,
+        "topK": 10,
+        "rejected": []
+    },
+    "planRendered": "operation: semantic-explanation\nresearcherNames: Ziran Zhu\nyearWindow: none\ncomparisonWindow: none\ntopic: none\nvenue: none\ninstitution: none\nrankingMetric: none\ntopK: 10\nrejected: none\n",
+    "stages": [
+        "plan",
+        "resolve",
+        "metrics",
+        "graph",
+        "semantic",
+        "evidence",
+        "synthesis"
+    ],
+    "promptVersions": {
+        "evidenceSchema": "phase-09-evidence-bundle-2",
+        "synthesis": "phase-09-answer-prompt-1",
+        "queryPlanSchema": "phase-09-query-plan-1",
+        "planner": "phase-09-query-planner-1",
+        "verificationSchema": "phase-09-verification-1"
+    },
+    "modelVersions": {
+        "answerModel": "deepseek-flash",
+        "embeddingModel": "voyage-4-lite-d1024"
+    },
+    "evidenceIds": [
+        "ev-8a454064665e4d7c",
+        "ev-9fc72314b84bcaaa",
+        "ev-a95eeefbc911ab73",
+        "ev-d37d904056e92c08",
+        "ev-91edf1a2ab7bf54e",
+        "ev-6b605c7de1b7dcb3"

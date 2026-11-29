@@ -1,0 +1,23 @@
+{
+    "evidenceId": "ev-473995734e461b39",
+    "bundleEvidenceId": "EV-path-3",
+    "queryId": "q-c13caad00cf9ac4e26dada2d1066e66e",
+    "kind": "path",
+    "deterministic": true,
+    "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876->sch1:04fe6bdd900204e1af09fcdca6b9fd6734460f92026974e2b387013ce644c247",
+    "label": "path length 1",
+    "value": "hops=1 | sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 -[3]-> sch1:04fe6bdd900204e1af09fcdca6b9fd6734460f92026974e2b387013ce644c247 (1998,2000)",
+    "provenance": "bounded template direct-collaborators elapsedMillis=94",
+    "supportingWorkIds": [
+        "sch1:5c3dab18f2a52959bbdb180e4c68c912ae28ec8f35f5add72261ac96b494bd64",
+        "sch1:8ac6da5da02f980e074ced23a1761a6a284b26bfc065b7c6204e4fdf06154777",
+        "sch1:e9d867541f6dad27fa435ed3a8f85752031d236f447fb1ef0621422e2c6ffa5e"
+    ],
+    "declaredValues": [
+        {
+            "measure": "hops",
+            "value": "1"
+        }
+    ],
+    "sourceUri": null
+}

@@ -1,0 +1,2 @@
+healthz=200
+readyz=200

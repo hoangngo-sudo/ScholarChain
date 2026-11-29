@@ -1,0 +1,48 @@
+{
+  "queryId": "q-d45faecf93e5760fcfa6215e3f84854b",
+  "status": "completed",
+  "answer": {
+    "text": "I cannot answer this question because the researcher identity is not established.\nUncertainty and missing evidence:\n- Alan Turing is unknown to the researcher directory\n",
+    "abstained": true,
+    "claims": [],
+    "removedClaimIds": [],
+    "uncertainties": [
+      "Alan Turing is unknown to the researcher directory"
+    ],
+    "allVerified": false
+  },
+  "plan": {
+    "operation": "direct-collaborators",
+    "researcherNames": [
+      "Alan Turing"
+    ],
+    "yearWindow": null,
+    "comparisonWindow": null,
+    "topic": null,
+    "venue": null,
+    "institution": null,
+    "rankingMetric": null,
+    "topK": 10,
+    "rejected": []
+  },
+  "resolutions": [
+    {
+      "name": "Alan Turing",
+      "status": "unresolved",
+      "canonicalId": null,
+      "displayName": null,
+      "confidence": 0,
+      "candidates": [],
+      "reason": "no researcher in the directory matches 'Alan Turing'"
+    }
+  ],
+  "stages": [
+    "plan",
+    "resolve"
+  ],
+  "evidenceIds": [],
+  "verificationStatus": "abstained",
+  "auditPersisted": true,
+  "requestId": "req-b7bcc9f828f94ebb94c1",
+  "traceId": "req-b7bcc9f828f94ebb94c1"
+}

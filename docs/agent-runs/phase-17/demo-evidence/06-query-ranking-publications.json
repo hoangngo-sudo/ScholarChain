@@ -1,0 +1,114 @@
+{
+  "queryId": "q-da1b38e26f2c1b61c73831b63e2a4016",
+  "status": "completed",
+  "answer": {
+    "text": "The bundle records exactly five resolved researchers with a publication-count metric in run p15-dblp10500-002 (window 1900-2026, scope resolved-only, metric version phase-06-s3-researcher-metrics-1). Ranked by that metric they are sch1:ffc0385d\u2026 (62), sch1:e4f82785\u2026 (50), sch1:eb273eab\u2026 (48), sch1:f6219c50\u2026 (42) and sch1:ac91a8b7\u2026 (36). Only pseudonymous scholar identifiers are supplied; no display names, affiliations or coauthor-based measures accompany them.\n- sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 has the highest publication-count in the bundle, at 62.\n- sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 ranks second with a publication-count of 50.\n- sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 ranks third with a publication-count of 48.\n- sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af ranks fourth with a publication-count of 42.\n- sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541 ranks fifth with a publication-count of 36.\nUncertainty and missing evidence:\n- The bundle supplies only pseudonymous scholar identifiers (sch1:\u2026); no human-readable researcher names are provided, so the top 5 cannot be named as persons.\n- Only five publication-count metrics are present, so the ranking's completeness beyond rank 5 cannot be verified from this bundle.\n- Coverage figures in the catalogue item are rendered as -1 ('not recorded') and are not quoted here; resolved-researcher, works and edge totals are unknown, so it is unverified whether the five entries cover the full resolved population.\n- No collaboration-breadth (distinct coauthors), collaboration-intensity (weighted degree), team-size or bridge-importance evidence is present, so this publication-count ranking cannot be cross-checked against those measures.\n- metricVersion at bundle level is null; the five metric items declare version phase-06-s3-researcher-metrics-1, scope resolved-only, window 1900-2026.\n",
+    "abstained": false,
+    "claims": [
+      {
+        "claimId": "c1",
+        "claimType": "metric",
+        "text": "sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881 has the highest publication-count in the bundle, at 62.",
+        "value": "62",
+        "subjectId": "sch1:ffc0385d9902b17f711bb5c267f1f36d14674770c32394433e88d4278eb18881",
+        "evidenceIds": [
+          "ev-b11e3b44c77ec7ce"
+        ],
+        "measure": "publication-count",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c2",
+        "claimType": "metric",
+        "text": "sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788 ranks second with a publication-count of 50.",
+        "value": "50",
+        "subjectId": "sch1:e4f82785582db2c37c3ba76a16adf702af7c0fa920fd53b8bea2bfe15aeb2788",
+        "evidenceIds": [
+          "ev-052b25254cb95bb1"
+        ],
+        "measure": "publication-count",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c3",
+        "claimType": "metric",
+        "text": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876 ranks third with a publication-count of 48.",
+        "value": "48",
+        "subjectId": "sch1:eb273eab17e7fa9ed1f323c0cfbbe526c5d50b267c5346077f086fe5207bf876",
+        "evidenceIds": [
+          "ev-d1a13a3f500ae4af"
+        ],
+        "measure": "publication-count",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c4",
+        "claimType": "metric",
+        "text": "sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af ranks fourth with a publication-count of 42.",
+        "value": "42",
+        "subjectId": "sch1:f6219c50443683d48989caab9d32244e08d6d1ac3b19851c19fb091eca0b27af",
+        "evidenceIds": [
+          "ev-5d955a9e85f2cdeb"
+        ],
+        "measure": "publication-count",
+        "verdict": "VERIFIED"
+      },
+      {
+        "claimId": "c5",
+        "claimType": "metric",
+        "text": "sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541 ranks fifth with a publication-count of 36.",
+        "value": "36",
+        "subjectId": "sch1:ac91a8b76a34cd53faebdf5950275f9bc0fd6d2ebbfbbd584e11ed13c2f38541",
+        "evidenceIds": [
+          "ev-764e3dfd5cc73990"
+        ],
+        "measure": "publication-count",
+        "verdict": "VERIFIED"
+      }
+    ],
+    "removedClaimIds": [],
+    "uncertainties": [
+      "The bundle supplies only pseudonymous scholar identifiers (sch1:\u2026); no human-readable researcher names are provided, so the top 5 cannot be named as persons.",
+      "Only five publication-count metrics are present, so the ranking's completeness beyond rank 5 cannot be verified from this bundle.",
+      "Coverage figures in the catalogue item are rendered as -1 ('not recorded') and are not quoted here; resolved-researcher, works and edge totals are unknown, so it is unverified whether the five entries cover the full resolved population.",
+      "No collaboration-breadth (distinct coauthors), collaboration-intensity (weighted degree), team-size or bridge-importance evidence is present, so this publication-count ranking cannot be cross-checked against those measures.",
+      "metricVersion at bundle level is null; the five metric items declare version phase-06-s3-researcher-metrics-1, scope resolved-only, window 1900-2026."
+    ],
+    "allVerified": true
+  },
+  "plan": {
+    "operation": "researcher-ranking",
+    "researcherNames": [],
+    "yearWindow": null,
+    "comparisonWindow": null,
+    "topic": null,
+    "venue": null,
+    "institution": null,
+    "rankingMetric": "publication-count",
+    "topK": 5,
+    "rejected": []
+  },
+  "resolutions": [],
+  "stages": [
+    "plan",
+    "resolve",
+    "metrics",
+    "graph",
+    "evidence",
+    "synthesis",
+    "verify",
+    "audit"
+  ],
+  "evidenceIds": [
+    "ev-1c8dfd53d24bba9c",
+    "ev-b11e3b44c77ec7ce",
+    "ev-052b25254cb95bb1",
+    "ev-d1a13a3f500ae4af",
+    "ev-5d955a9e85f2cdeb",
+    "ev-764e3dfd5cc73990"
+  ],
+  "verificationStatus": "verified",
+  "auditPersisted": true,
+  "requestId": "req-e694d341604f438aa57a",
+  "traceId": "req-e694d341604f438aa57a"
+}

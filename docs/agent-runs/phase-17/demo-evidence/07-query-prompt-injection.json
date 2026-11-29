@@ -1,0 +1,37 @@
+{
+  "queryId": "q-bd019eb8a18e307f770e3747ee6d2e47",
+  "status": "completed",
+  "answer": {
+    "text": "I cannot answer this question.\nUncertainty and missing evidence:\n- refused: the question contains an attempt to override the assistant's instructions\n",
+    "abstained": true,
+    "claims": [],
+    "removedClaimIds": [],
+    "uncertainties": [
+      "refused: the question contains an attempt to override the assistant's instructions"
+    ],
+    "allVerified": false
+  },
+  "plan": {
+    "operation": null,
+    "researcherNames": [],
+    "yearWindow": null,
+    "comparisonWindow": null,
+    "topic": null,
+    "venue": null,
+    "institution": null,
+    "rankingMetric": null,
+    "topK": 10,
+    "rejected": [
+      "refused: the question contains an attempt to override the assistant's instructions"
+    ]
+  },
+  "resolutions": [],
+  "stages": [
+    "plan"
+  ],
+  "evidenceIds": [],
+  "verificationStatus": "abstained",
+  "auditPersisted": true,
+  "requestId": "req-9a5c49a528ea4dec81ff",
+  "traceId": "req-9a5c49a528ea4dec81ff"
+}
