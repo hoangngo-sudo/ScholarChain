@@ -1,0 +1,21 @@
+8657e81086f853a6d63b409a6ce56f3c3f5d6633 phase-17 orchestrator: record the final costs after cleanup and Orders 17-A-R7 and R8
+
+Accepted commit for Phase 17 (named in human-gate.md). Earlier Phase 17 commits, oldest first:
+c6c677b7f51989f66e4f228bc38c34128800a38d phase-17 orchestrator: add Phase 17 handoff, work orders and Order 17-A
+238b8c3f25386310c3a0f803ae68d1f9e9987c9e phase-17 documentation-engineer: complete README and Phase 17 documentation set (Order 17-A)
+6878a13aedde7d68c215a6a31b6d232519ffbc66 phase-17 orchestrator: record the Order 17-A verification and add Order 17-B
+0fab363673d24563110449f690113b331c7e0080 phase-17 orchestrator: record the Order 17-B evidence and verification and add Order 17-C
+7873ac2372932fb864778e9d7b189e089a5d9f0b phase-17 documentation-engineer: status and accuracy repairs from Orders 17-A-R1 to R3
+9e6e88312c2ae1f9b5956f8a3578295c42ceef83 phase-17 orchestrator: record the 17-C review cycles, instructor approval, release manifest and human gate
+5e833252ed0d2424e413612a0ec92d4500209b8c phase-17 orchestrator: add the Phase 17 agent report
+a4ba358a612c4496059a098ab49eef463752f57f phase-17 documentation-engineer: add the demonstration video link (Order 17-A-R4)
+70b708471c7c32986e13309105c2a85def379256 phase-17 orchestrator: record the demo video, the signed deadline extension and Order 17-A-R4
+2da527d6e349f56a7b539b2323b34af5cf9b0122 phase-17 orchestrator: add the demonstration run's saved responses as Phase 17 evidence
+b785ad1b41ca3e424ef75185ced8b5c6f80b149f phase-17 documentation-engineer: add submission links and the pre-cleanup accuracy pass (Order 17-A-R5)
+0b41e9d762cc864a42e79cfaff85de1369a5a616 phase-17 orchestrator: record Order 17-A-R5
+718a492a84a521946c5b54bfbb3777dc5d99cc25 phase-17 orchestrator: record the cleanup, the egress-proxy removal and Order 17-A-R6
+5731a541998ccbc6a8ac946499f9e7826bf19c51 phase-17 documentation-engineer: post-cleanup status pass (Order 17-A-R6)
+00fb903ad6dacdbbb8db5ba173084db88b040f50 phase-17 orchestrator: record Order 17-A-R6 and the replayed live commands
+e19045d3040773df2de034726ae49f24700b2505 phase-17 documentation-engineer: final costs and their source citations (Orders 17-A-R7 and R8)
+
+Recorded 2026-11-29 from git rev-parse.

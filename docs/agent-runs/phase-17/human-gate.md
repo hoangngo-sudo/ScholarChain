@@ -30,7 +30,7 @@
 - Instructor approvals: `instructor-approval.md` (signed by you; Microsoft Teams).
 - Not implemented (stated in the README and the final report): EMR runs, OpenSearch, the SQS embedding
   worker, community and topic vector indexes, query-type embeddings, vector-only retrieval.
-- Costs are recorded to 2026-11-23 (about USD 6.04); the final cost after cleanup is still to be added.
+- Costs after cleanup, read 2026-11-29: about USD 15.47 in total (AWS USD 14.52, DeepSeek CNY 6.67, Voyage USD 0.0214) against the USD 25 ceiling (`cost-record.md`); billing lags, and Neptune does not appear in the AWS breakdown.
 
 ## Your remaining steps, in order
 
@@ -45,8 +45,8 @@ Delivered commit: to be filled by the orchestrator after the Phase 17 commit (`c
 
 ## Decision (human fills)
 
-- Decision (ACCEPTED or REJECTED): ACCEPT
-- Accepted commit hash:
+- Decision (ACCEPTED or REJECTED): ACCEPTED
+- Accepted commit hash: 8657e81086f853a6d63b409a6ce56f3c3f5d6633
 - Deviations and open items above acknowledged (yes/no): yes
 - Date: 11/25/26
 - Initials: MN
